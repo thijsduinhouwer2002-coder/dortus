@@ -5,19 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Dortus: small apps and tools that fill a real gap</title>
-  <meta name="description" content="Dortus makes small tools that do one thing well: Click Joints and Click Cuts for Blender, Ebb for Garmin, Rollwright for Obsidian and Bison &amp; Flex for JetBrains." />
+  <title>Dortus: Blender add-ons for articulated 3D printed figures</title>
+  <meta name="description" content="Turn a Blender figure into an articulated action figure you can 3D print. Click Joints Pro cuts ball joints and hinges from your rig; Click Cuts splits big models to fit your printer." />
   <meta name="theme-color" content="#1d1426" />
   <link rel="icon" href="/assets/dortus-door-small.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/dortus-door-512.png" />
   <link rel="canonical" href="https://dortus.com/" />
-  <meta property="og:title" content="Dortus: focused tools today, small games on the way" />
-  <meta property="og:description" content="Ebb for Garmin, Click Joints and Click Cuts for Blender, Rollwright for Obsidian, Bison &amp; Flex for JetBrains. Made by Thijs in the Netherlands." />
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <meta property="og:title" content="Articulated 3D printed figures, straight from Blender" />
+  <meta property="og:description" content="Click Joints Pro: ball joints and hinges from your rig in one click, with elbows and knees that stop where your rig stops. Click Cuts: split big models to fit your printer." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dortus.com/" />
   <meta property="og:site_name" content="Dortus" />
-  <meta property="og:image" content="https://dortus.com/assets/og-dortus-home.png" />
-  <meta property="og:image:alt" content="Dortus: focused tools today, small games on the way. The Dortus D as a door standing ajar with warm light behind it." />
+  <meta property="og:image" content="https://dortus.com/assets/home/robot-pro-1200.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:image:alt" content="Click Joints Pro: a robot action figure taken apart into printable parts, with gold ball joints and hinges. Rig in. Joints out." />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
@@ -30,7 +33,7 @@
         "url": "https://dortus.com/",
         "logo": "https://dortus.com/assets/dortus-door-512.png",
         "email": "thijs@dortus.com",
-        "description": "Dortus makes small tools that do one thing well: Click Joints and Click Cuts for Blender, Ebb for Garmin, Rollwright for Obsidian and Bison & Flex for JetBrains.",
+        "description": "Dortus makes Blender add-ons for 3D printing: Click Joints for articulated figures and Click Cuts for splitting big models. Also Ebb for Garmin, Rollwright for Obsidian and Bison & Flex for JetBrains.",
         "founder": { "@type": "Person", "name": "Thijs" },
         "sameAs": ["https://github.com/thijsduinhouwer2002-coder"]
       },
@@ -58,94 +61,99 @@
   }
   </script>
   <style>
-    @font-face { font-family: "Archivo"; font-weight: 500 800; font-display: swap; src: url("/assets/fonts/archivo-latin.woff2") format("woff2"); }
-    @font-face { font-family: "Public Sans"; font-weight: 400 700; font-display: swap; src: url("/assets/fonts/publicsans-latin.woff2") format("woff2"); }
-    :root { --bg: #1d1426; --bg-2: #160f1d; --card: #2a1e33; --line: #3f2846; --ink: #fff4e0; --ink-2: #cdbfd8; --ink-3: #a597b3; --accent: #ffd25c; --lila: #a58cff; }
+    @font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-display: swap; src: url("/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+    :root {
+      --bg: #1d1426; --bg-2: #140d1b; --card: #261b30; --line: #3a2a45; --line-2: #5a4b78;
+      --ink: #fff4e0; --ink-2: #d2c5dc; --ink-3: #a597b3; --gold: #ffd25c; --gold-2: #ffe08f; --lila: #a58cff;
+      --head: "Bricolage Grotesque", "Archivo", system-ui, sans-serif;
+      --text: "Inter", system-ui, sans-serif;
+    }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Public Sans", system-ui, sans-serif; }
+    body { margin: 0; color: var(--ink); font: 17px/1.6 var(--text);
+      background: radial-gradient(1200px 640px at 72% -8%, #3b2163 0%, rgba(59,33,99,0) 62%), var(--bg); background-repeat: no-repeat; }
     a { color: inherit; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    header { padding: 22px 0; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    header { padding: 20px 0; }
     header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; font: 700 22px "Archivo", sans-serif; text-decoration: none; }
-    .brand img { width: 36px; height: 36px; border-radius: 9px; }
-    header nav { display: flex; gap: 20px; font-size: 15px; color: var(--ink-2); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font: 700 21px var(--head); text-decoration: none; letter-spacing: -0.01em; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    header nav { display: flex; gap: 22px; font-size: 15px; color: var(--ink-2); }
     header nav a { text-decoration: none; }
     header nav a:hover { color: var(--ink); }
-    .hero { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 32px; padding: 56px 0 48px; }
-    .door { width: 100%; max-width: 320px; justify-self: center; }
-    .hero h1 { font: 800 clamp(36px, 6vw, 64px)/1.05 "Archivo", sans-serif; letter-spacing: -0.02em; margin: 0 0 20px; max-width: 14ch; }
-    .hero h1 em { font-style: normal; color: var(--accent); }
-    .hero p { color: var(--ink-2); font-size: 20px; max-width: 46ch; margin: 0; }
-    .hero .cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
-    .hero .cta .btn.store { font-size: 17px; padding: 13px 22px; border-radius: 12px; }
-    .hero .cta .quiet { color: var(--ink-2); font-size: 16px; text-underline-offset: 4px; }
-    .hero .cta .quiet:hover { color: var(--ink); }
-    .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; padding-bottom: 32px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s; }
-    .card:hover { border-color: #5a4b78; }
+
+    .hero { padding: 20px 0 0; }
+    .hero-top { display: grid; grid-template-columns: 1fr auto; gap: 20px 48px; align-items: end; margin-bottom: 24px; }
+    .eyebrow { margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+    .hero h1 { font: 800 clamp(34px, 4.3vw, 54px)/1.04 var(--head); letter-spacing: -0.025em; margin: 0 0 12px; max-width: 21ch; }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero .lead { margin: 0; color: var(--ink-2); font-size: 18px; max-width: 64ch; }
+    .cta { display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-width: 250px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 10px 16px; border-radius: 11px; text-decoration: none; border: 1px solid var(--line-2); color: var(--ink); white-space: nowrap; transition: background-color .15s, border-color .15s; }
+    .btn:hover { border-color: var(--ink-3); }
+    .btn.gold { background: var(--gold); color: #1d1426; border-color: var(--gold); }
+    .btn.gold:hover { background: var(--gold-2); border-color: var(--gold-2); }
+    .btn.big { font-size: 18px; padding: 15px 26px; border-radius: 13px; box-shadow: 0 10px 30px -12px rgba(255,210,92,.55); }
+    .btn .sub { font-weight: 500; opacity: .75; }
+    .cta .note { margin: 2px 0 0; text-align: center; font-size: 14px; color: var(--ink-3); }
+
+    .stage { display: block; position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #0d0a14; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+    .stage img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    .stage:hover { border-color: var(--line-2); }
+
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 72px 0 20px; }
+    .section-head h2 { font: 700 28px/1.2 var(--head); letter-spacing: -0.015em; margin: 0; }
+    .section-head p { margin: 0; color: var(--ink-3); font-size: 15px; }
+
+    .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s; }
+    .card:hover { border-color: var(--line-2); }
     .card .shot { display: block; background: var(--bg-2); }
-    .card img { width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: center; display: block; }
-    .row1 { grid-column: span 3; }
-    .row2 { grid-column: span 2; }
-    .row1 img { --r: 16 / 9; }
-    .row2 img { --r: 3 / 2; }
-    .card .body { padding: 18px 22px 22px; display: flex; flex-direction: column; flex: 1; }
-    .card .where { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 6px; }
-    .card h2 { font: 700 24px "Archivo", sans-serif; margin: 0 0 6px; }
-    .card h2 a { text-decoration: none; }
-    .card h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    .card .body { padding: 20px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+    .card .where { font-size: 13px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 6px; }
+    .card h3 { font: 700 26px/1.2 var(--head); letter-spacing: -0.01em; margin: 0 0 8px; }
+    .card h3 a { text-decoration: none; }
+    .card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
     .card p { margin: 0; color: var(--ink-2); font-size: 16px; }
-    .card .price { margin-top: 10px; font-size: 15px; color: var(--ink); }
-    .actions { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .btn { display: inline-block; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 10px; text-decoration: none; border: 1px solid var(--line); }
-    .btn.store { background: var(--accent); color: #1d1426; border-color: var(--accent); }
-    .btn.store:hover { background: #ffe08f; }
-    .btn.more:hover { border-color: #5a4b78; }
-    .status { font-size: 14px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); }
-    .soon { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; border: 1px dashed #5a4b78; border-radius: 16px; padding: 22px 24px; margin-bottom: 64px; }
-    .soon .cap { width: 232px; height: auto; aspect-ratio: 462 / 174; border-radius: 10px; display: block; }
-    .soon h2 { font: 700 20px "Archivo", sans-serif; margin: 0 0 4px; }
-    .soon p { margin: 0; color: var(--ink-2); font-size: 16px; }
-    .about { border-top: 1px solid var(--line); padding: 48px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-    .about h3 { font: 700 20px "Archivo", sans-serif; margin: 0 0 8px; }
-    .about p { margin: 0; color: var(--ink-2); }
-    .devlog { margin: -40px 0 64px; }
-    .devlog h2 { font: 700 20px "Archivo", sans-serif; margin: 0 0 4px; }
-    .devlog > p { margin: 0 0 16px; color: var(--ink-2); font-size: 16px; }
-    .devlog ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
-    .devlog figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-    .devlog video { display: block; width: 100%; height: auto; aspect-ratio: 2240 / 480; background: var(--bg-2); }
-    .devlog figcaption { padding: 12px 18px 14px; color: var(--ink); font-size: 16px; }
-    .devlog time { color: var(--ink-3); font-size: 14px; margin-right: 8px; }
-    .faq { border-top: 1px solid var(--line); padding: 48px 0 40px; }
-    .faq h2 { font: 700 20px "Archivo", sans-serif; margin: 0 0 16px; }
-    .faq dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    .faq dt { font-weight: 700; margin: 0 0 6px; }
-    .faq dd { margin: 0; color: var(--ink-2); }
-    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--ink-3); font-size: 15px; }
+    .card .price { margin-top: 10px; color: var(--ink); font-size: 15px; }
+    .actions { margin-top: auto; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .others { margin: 72px 0 0; padding: 28px 0 0; border-top: 1px solid var(--line); }
+    .others h2 { font: 600 15px var(--text); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 14px; }
+    .others ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px 24px; }
+    .others li { font-size: 14px; line-height: 1.45; color: var(--ink-3); }
+    .others li a, .others li strong { display: block; color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; margin-bottom: 2px; }
+    .others li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .about { margin-top: 48px; border-top: 1px solid var(--line); padding: 32px 0 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .about h3 { font: 600 16px var(--text); margin: 0 0 6px; }
+    .about p { margin: 0; color: var(--ink-3); font-size: 15px; }
+
+    footer { margin-top: 40px; border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--ink-3); font-size: 15px; }
     footer nav { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; padding: 28px 0 36px; }
-      .door { max-width: 140px; justify-self: start; order: -1; }
-      .grid { grid-template-columns: 1fr; }
-      .row1, .row2 { grid-column: auto; }
-      .card img { --r: var(--own); }
-      .card .body { padding: 16px 18px 20px; }
-      .actions { flex-wrap: nowrap; gap: 8px; }
-      .actions.three { flex-wrap: wrap; }
-      .btn { padding: 9px 13px; white-space: nowrap; }
-      .status { white-space: nowrap; font-size: 13px; padding: 4px 10px; }
-      .soon { grid-template-columns: 1fr; padding: 18px; gap: 14px; }
-      .soon .cap { width: 100%; max-width: 360px; }
-      .about { grid-template-columns: 1fr; }
-      .faq dl { grid-template-columns: 1fr; gap: 20px; }
-      .devlog { margin-top: -48px; }
+
+    @media (max-width: 900px) {
+      .hero { padding-top: 16px; }
+      .hero-top { grid-template-columns: 1fr; gap: 22px; margin-bottom: 22px; }
+      .hero .lead { font-size: 17px; }
+      .cta { min-width: 0; }
+      .tools { grid-template-columns: 1fr; }
+      .others ul { grid-template-columns: 1fr 1fr; }
+      .about { grid-template-columns: 1fr; gap: 20px; }
+      .section-head { margin-top: 56px; flex-direction: column; gap: 4px; }
+      .stage { border-radius: 14px; }
       header nav { display: none; }
     }
-    @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+    @media (max-width: 420px) {
+      .wrap { padding: 0 16px; }
+      .card .body { padding: 16px 18px 20px; }
+      .actions .btn { flex: 1 1 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) { .card, .btn { transition: none; } }
   </style>
   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06"></script>
 </head>
@@ -153,143 +161,90 @@
   <header>
     <div class="wrap">
       <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
-      <nav aria-label="Main"><a href="#products">Products</a><a href="/support.html">Support</a><a href="mailto:thijs@dortus.com">Contact</a></nav>
+      <nav aria-label="Main"><a href="/click-joints/">Click Joints</a><a href="/click-cuts/">Click Cuts</a><a href="/support.html">Support</a><a href="mailto:thijs@dortus.com">Contact</a></nav>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <div>
-        <h1>Small tools that fill a <em>real gap.</em></h1>
-        <p>Dortus makes small apps and plugins that each do one thing well, look good, and say plainly what is free and what is paid. Our first small game is on the way.</p>
+    <section class="hero" aria-labelledby="kop">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">Blender add-ons for 3D printing</p>
+          <h1 id="kop">Turn a Blender figure into an <em>articulated 3D print.</em></h1>
+          <p class="lead">Click Joints Pro reads your rig and cuts ball joints and hinges in one click. Elbows and knees stop where your rig stops. No rig? Put the 3D cursor on a joint and click.</p>
+        </div>
         <div class="cta">
-          <a class="btn store" href="/click-joints/">Try Click Joints, free</a>
-          <a class="quiet" href="#products">See all tools</a>
+          <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="hero">Get Click Joints Pro</a>
+          <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home" data-umami-event-plek="hero">Try it free <span class="sub">on Blender Extensions</span></a>
+          <p class="note">Pro is $19 once. Blender 4.2 or newer.</p>
         </div>
       </div>
-      <img class="door" src="/assets/dortus-door.svg" alt="The Dortus D: a door standing ajar with warm light behind it" />
+      <a class="stage" href="/click-joints/#pro" aria-label="More about Click Joints Pro">
+        <img src="/assets/home/robot-pro-1200.jpg" srcset="/assets/home/robot-pro-800.jpg 800w, /assets/home/robot-pro-1200.jpg 1200w, /assets/home/robot-pro-1920.jpg 1920w" sizes="(max-width: 1208px) calc(100vw - 48px), 1112px" width="1920" height="1080" fetchpriority="high" alt="Click Joints Pro, add-on for Blender. A robot action figure taken apart into printable parts with gold ball joints and hinges. Rig in. Joints out. One click: ball joints and hinges from your rig. Elbows and knees stop where your rig stops. Bend range in degrees, before you print." />
+      </a>
     </section>
 
-    <section class="grid" id="products" aria-label="Products">
-      <article class="card row1">
-        <a class="shot" href="/click-joints/" tabindex="-1" aria-hidden="true"><img style="--own: 1200 / 675" width="1200" height="675" src="/click-joints/poster-1200.jpg" alt="" loading="lazy" /></a>
-        <div class="body">
-          <p class="where">Blender add-on</p>
-          <h2><a href="/click-joints/">Click Joints</a></h2>
-          <p>Ball and pin joints for 3D printed figures, with the bend range measured on the model before you print.</p>
-          <p class="price">Free. Pro turns a rigged figure into printable parts, with a hinge and end stop at every elbow and knee, $19 once. Cyber Week: $14.25 through December 1.</p>
-          <div class="actions three">
-            <a class="btn store" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home">Get it on Blender Extensions</a>
-            <a class="btn more" href="https://duinhouwer8.gumroad.com/l/click-joints-pro/CYBER25?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=home" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home">Pro $14.25 (was $19)</a>
-            <a class="btn more" href="/click-joints/">More</a>
+    <section aria-labelledby="tools">
+      <div class="section-head">
+        <h2 id="tools">Our Blender add-ons</h2>
+        <p>Paid once. No subscription.</p>
+      </div>
+      <div class="tools">
+        <article class="card">
+          <a class="shot" href="/click-joints/" tabindex="-1" aria-hidden="true"><img src="/click-joints/pro-rig.jpg" sizes="(max-width: 900px) calc(100vw - 48px), 556px" width="1600" height="900" alt="" loading="lazy" /></a>
+          <div class="body">
+            <p class="where">Blender add-on · free and Pro</p>
+            <h3><a href="/click-joints/">Click Joints</a></h3>
+            <p>Ball joints and hinges for 3D printed figures, with clearance in mm and the bend range in degrees, measured on the model before you print.</p>
+            <p class="price">Free version on Blender Extensions. Pro adds Figure from rig, hinges with an end stop and a fit test strip: $19 once.</p>
+            <div class="actions">
+              <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=card" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="kaart">Get Pro, $19</a>
+              <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home" data-umami-event-plek="kaart">Try it free</a>
+              <a class="btn" href="/click-joints/">Guide</a>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="card row1">
-        <a class="shot" href="/click-cuts/" tabindex="-1" aria-hidden="true"><img style="--own: 1200 / 675" width="1200" height="675" src="/click-cuts/poster-1200.jpg" alt="" loading="lazy" /></a>
-        <div class="body">
-          <p class="where">Blender add-on</p>
-          <h2><a href="/click-cuts/">Click Cuts</a></h2>
-          <p>Too big for your printer? Pick your printer, click once, and the model is split into parts that fit your bed, with pins or magnet holes and a number on every part.</p>
-          <p class="price">$19 once, no subscription</p>
-          <div class="actions">
-            <a class="btn store" href="https://duinhouwer8.gumroad.com/l/click-cuts" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="home">Get it on Gumroad</a>
-            <a class="btn more" href="/click-cuts/">Guide</a>
+        <article class="card">
+          <a class="shot" href="/click-cuts/" tabindex="-1" aria-hidden="true"><img src="/click-cuts/poster-1200.jpg" sizes="(max-width: 900px) calc(100vw - 48px), 556px" width="1200" height="675" alt="" loading="lazy" /></a>
+          <div class="body">
+            <p class="where">Blender add-on</p>
+            <h3><a href="/click-cuts/">Click Cuts</a></h3>
+            <p>Too big for your printer? Pick your printer, click once, and the model is split into parts that fit your bed, with pins or magnet holes and a number on every part.</p>
+            <p class="price">$19 once, no subscription.</p>
+            <div class="actions">
+              <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=card" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="home" data-umami-event-plek="kaart">Get Click Cuts, $19</a>
+              <a class="btn" href="/click-cuts/">Guide</a>
+            </div>
           </div>
-        </div>
-      </article>
-
-      <article class="card row2">
-        <a class="shot" href="/ebb/" tabindex="-1" aria-hidden="true"><img style="--own: 1200 / 630" width="1200" height="630" src="/ebb/og-1200.jpg" alt="" loading="lazy" /></a>
-        <div class="body">
-          <p class="where">Garmin watches</p>
-          <h2><a href="/ebb/">Ebb for Garmin</a></h2>
-          <p>Breath hold rounds and calm 4-7-8 breathing on your watch, drawn as a small sea that rises and falls with your breath.</p>
-          <p class="price">$4.99 once, no subscription</p>
-          <div class="actions">
-            <a class="btn store" href="https://apps.garmin.com/apps/5280653d-1681-452d-8c03-7cbdc7284641">Get it on Connect IQ</a>
-            <a class="btn more" href="/ebb/">More</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card row2">
-        <a class="shot" href="/rollwright/" tabindex="-1" aria-hidden="true"><img style="--own: 1200 / 800" width="1200" height="800" src="/rollwright/poster-1200.jpg" alt="" loading="lazy" /></a>
-        <div class="body">
-          <p class="where">Obsidian plugin</p>
-          <h2><a href="/rollwright/">Rollwright</a></h2>
-          <p>Roll dice right in your notes. Click to roll again, roll on your own tables, keep a roll log.</p>
-          <p class="price">Free, two optional skins $6</p>
-          <div class="actions">
-            <a class="btn store" href="https://obsidian.md/plugins?id=rollwright">Get it in Obsidian</a>
-            <a class="btn more" href="/rollwright/">More</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card row2">
-        <a class="shot" href="/bison-flex/" tabindex="-1" aria-hidden="true"><img style="--own: 2400 / 1520" width="2400" height="1520" src="/bison-flex/poster-v2.jpg" alt="" loading="lazy" /></a>
-        <div class="body">
-          <p class="where">JetBrains IDEs</p>
-          <h2><a href="/bison-flex/">Bison &amp; Flex</a></h2>
-          <p>Bison/Yacc grammars and Flex/Lex scanners as real languages: colors, errors, structure, rename.</p>
-          <div class="actions">
-            <span class="status">Coming to JetBrains Marketplace</span>
-            <a class="btn more" href="/bison-flex/">More</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section class="soon" aria-label="On the way">
-      <img class="cap" src="/assets/hats-of-the-fallen-462.jpg" width="462" height="174" alt="Hats of the Fallen: a small knight in a pot helmet and a green one-eyed slime on a pile of gold coins" loading="lazy" />
-      <div>
-        <h2>On the way: Hats of the Fallen</h2>
-        <p>Your taskbar has a basement now. Our first small game is not in any store yet; we will put it here when it is.</p>
+        </article>
       </div>
     </section>
 
-    <section class="devlog" aria-label="Hats of the Fallen devlog">
-      <h2>Devlog</h2>
-      <p>One clip from the game each week, with one line about what changed.</p>
-      <ol>
-        <li>
-          <figure>
-            <video src="/assets/devlog/hats-week-1.mp4" poster="/assets/devlog/hats-week-1.jpg" width="2240" height="480" autoplay muted loop playsinline preload="metadata" aria-label="A clip from Hats of the Fallen: a hero with a crown walks up to Gloop, the green one-eyed slime, who swallows him and is left wearing the crown, while another hero in a pot helmet walks in from the left."></video>
-            <figcaption><time datetime="2026-11-16">16 Nov</time>Gloop swallows a hero and keeps his crown.</figcaption>
-          </figure>
-        </li>
-      </ol>
+    <section class="others" aria-labelledby="others">
+      <h2 id="others">Other things we make</h2>
+      <ul>
+        <li><a href="/ebb/">Ebb for Garmin</a>Calm breathing rounds on your watch.</li>
+        <li><a href="/rollwright/">Rollwright</a>Dice rolls in your Obsidian notes.</li>
+        <li><a href="/bison-flex/">Bison &amp; Flex</a>Bison and Flex grammars in JetBrains IDEs.</li>
+        <li><strong>Hats of the Fallen</strong>A small game.</li>
+        <li><a href="/atlassian.html">Confluence apps</a>Earlier apps and guides for Confluence and Jira.</li>
+      </ul>
     </section>
 
-    <section class="about">
+    <section class="about" aria-label="About">
       <div>
         <h3>Who makes this</h3>
         <p>Dortus is Thijs, from the Netherlands. Questions, bugs or ideas go straight to him: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>.</p>
       </div>
       <div>
-        <h3>Earlier: apps for Confluence</h3>
-        <p>We used to make editors and apps for Atlassian Confluence and Jira. The guides and pages are still here: <a href="/atlassian.html">all Confluence apps and guides</a>.</p>
+        <h3>How do you build these?</h3>
+        <p>I choose what to make and decide what ships. Every tool is tested before release: the add-ons in Blender, the plugin in Obsidian, Ebb in Garmin's watch simulator.</p>
       </div>
-    </section>
-
-    <section class="faq" aria-label="Questions">
-      <h2>Questions</h2>
-      <dl>
-        <div>
-          <dt>How do you build these?</dt>
-          <dd>I choose what to make and decide what ships. The code is written with AI coding tools. Every tool is tested before release: the add-on in Blender, the plugin in Obsidian, Ebb in Garmin's watch simulator.</dd>
-        </div>
-        <div>
-          <dt>What is free and what is paid?</dt>
-          <dd>Click Joints and Rollwright are free. Click Cuts ($19), Click Joints Pro ($19), the Rollwright skins ($6) and Ebb ($4.99) are paid once. No subscriptions.</dd>
-        </div>
-        <div>
-          <dt>Found a bug or have an idea?</dt>
-          <dd>Email <a href="mailto:thijs@dortus.com">thijs@dortus.com</a> or open an issue on the tool's GitHub page.</dd>
-        </div>
-      </dl>
+      <div>
+        <h3>What is free and what is paid?</h3>
+        <p>Click Joints and Rollwright are free. Click Joints Pro ($19), Click Cuts ($19), the Rollwright skins ($6) and Ebb ($4.99) are paid once. No subscriptions.</p>
+      </div>
     </section>
   </main>
 
