@@ -28,7 +28,7 @@
     "name": "Click Cuts",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Blender 4.2 or newer (Windows, macOS, Linux)",
-    "softwareVersion": "1.1.0",
+    "softwareVersion": "1.1.10",
     "url": "https://dortus.com/click-cuts/",
     "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" }
@@ -108,14 +108,14 @@
           <h2>Getting started</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p id="install"><strong>Install:</strong> open Blender 4.2 or newer. Drag click_cuts-1.1.0.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
-          <p><strong>Open the panel:</strong> in the 3D viewport press N and open the Click Cuts tab.</p>
+          <p id="install"><strong>Install:</strong> open Blender 4.2 or newer. Drag click_cuts-1.1.10.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
+          <p><strong>Open the panel:</strong> in the 3D viewport press N and open the Click Cuts tab. Or click your model, then right-click it and choose Split to fit (Click Cuts): it splits and opens the tab for you.</p>
           <h3 id="first-split">Your first split</h3>
           <ol class="cc-steps">
             <li>Under Your printer, pick your printer. Not in the list? Pick Custom size and type your bed size in mm (X, Y, Z).</li>
             <li>Click your model in the viewport. The panel shows its name and face count, for example &ldquo;Statue: 500 faces&rdquo;.</li>
             <li>Click Split to fit. Click Cuts plans the cuts, cuts the model into parts that fit your bed, adds pins and pin holes, and engraves a part number on the cut faces. The result box says, for example, &ldquo;8 parts, all fit the bed&rdquo; and &ldquo;12 pins, 0.20 mm clearance&rdquo;.</li>
-            <li>Click Export parts (STL). Every part and the pins are written in millimeters, one file per part: piece_01.stl, piece_02.stl and so on, plus pins_5mm_x12.stl.</li>
+            <li>Save your .blend (Ctrl+S), then click Export parts (STL). Every part and the pins are written in millimeters, one file per part: piece_01.stl, piece_02.stl and so on, plus pins_5mm_x12.stl.</li>
           </ol>
         </div>
         <figure class="frame cc-shot">
@@ -125,10 +125,11 @@
           <figcaption><strong>Three steps in one tab.</strong> Pick your printer, Split to fit, Export as STL or 3MF in millimeters.</figcaption>
         </figure>
         <div class="prose" style="padding-block: 0; margin-top: 1.8rem">
-          <p><strong>Where the files go:</strong> into a click_cuts folder next to your .blend file. Save your .blend first, or the files go to a temporary folder. To pick your own folder, open More settings, step 4, Folder.</p>
+          <p><strong>Where the files go:</strong> into a click_cuts folder next to your .blend file. Not saved yet? Then they go to a temporary folder, and the panel says so under Export parts. To pick your own folder, open More settings, step 4, Folder.</p>
           <p><strong>Your original model is kept:</strong> it is hidden, not changed. The parts are in a new collection called Click Cuts pieces. Click Split to fit again and the old parts are replaced. Ctrl+Z undoes a split.</p>
           <p><strong>Open model?</strong> If the model has holes, Split to fit first makes a watertight copy (the panel then shows the name with &ldquo;(closed)&rdquo;). The original stays hidden and unchanged.</p>
           <p><strong>Wrong unit?</strong> If your model is 1000 times too big or too small (a model made in mm, in a scene in meters), Split to fit stops and tells you. Open More settings, step 2, and click Convert to mm. The model itself does not change.</p>
+          <p><strong>Too big for your bed?</strong> If a model needs more than 200 parts, Split to fit stops and the panel says how big it is, for example &ldquo;Too big: 2,000 x 2,000 x 2,000 mm&rdquo;. Scale it down (S) or pick a bigger printer. Trying it on the default cube? It is 2 m: press S, type 0.2 and press Enter first.</p>
         </div>
         <figure class="frame cc-shot">
           <span class="frame-media">
@@ -188,7 +189,7 @@
       <div class="wrap">
         <div class="head">
           <h2>Choose where it cuts: Draw cut</h2>
-          <p><strong>New in 1.1.0.</strong> Bought 1.0.0? Download the new zip from the page where you bought it and install it the same way.</p>
+          <p><strong>Updating?</strong> Download the newest zip from the page where you bought it and install it the same way.</p>
           <p class="lede">Split to fit cuts along the X, Y and Z axes. Want a cut somewhere else, for example an arm at the shoulder, or a cut that stays out of a face?</p>
         </div>
         <div class="prose" style="padding-block: 0">
@@ -230,7 +231,7 @@
           <h3>3 Joints and numbers</h3>
           <p>Joint (Pins or Magnets). For pins: Pin diameter (mm) (default 5), Smaller pins on small faces (down to 3 mm, on by default) and Pin length (mm) (default 12; each hole is half this deep plus 0.3 mm). Clearance (mm) (default 0.20) and the fit test. Min. wall (mm), the least material around every hole (default 1.2). Engrave numbers: the cut faces get their part number and its neighbor, for example 3-5 on part 3 where it meets part 5, with Number depth (mm) (default 0.6). Split cuts again with these settings.</p>
           <h3>4 Check and export</h3>
-          <p>Every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). STL or 3MF, Lay parts flat, Folder, and Export.</p>
+          <p>Every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue the parts in number order: each next part fits onto one you already have. STL or 3MF, Lay parts flat, Folder, and Export.</p>
         </div>
 
         <div class="head" id="big" style="margin-top: 3rem">
@@ -254,7 +255,7 @@
           </details>
           <details>
             <summary>How do I install it?</summary>
-            <p>Drag click_cuts-1.1.0.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab.</p>
+            <p>Drag click_cuts-1.1.10.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.</p>
           </details>
           <details id="faq-folder">
             <summary>The install failed or I got a folder instead of a zip. What now?</summary>
@@ -295,6 +296,10 @@
           <details>
             <summary>A part is red. What now?</summary>
             <p>The row in More settings, step 4 says why: too big (pick the right printer, or add a cut), not watertight (try Make watertight with a larger Voxel (mm)), or too little wall around a hole (a smaller pin or magnet, or a higher Min. wall (mm) so holes stay further from the edge). Orange means the wall around a hole is thinner than Min. wall (mm).</p>
+          </details>
+          <details>
+            <summary>In which order do I glue the parts?</summary>
+            <p>Glue the parts in number order: each next part fits onto one you already have. The numbers on a cut face, like 3-5, tell you which two parts meet there.</p>
           </details>
           <details>
             <summary>Thin or hollow models?</summary>
@@ -345,7 +350,7 @@
         <div class="head">
           <p class="eyebrow">Click Cuts &middot; paid add-on</p>
           <h2>Get Click Cuts</h2>
-          <p class="lede">On Gumroad and on Superhive. You get the zip to install in Blender, and this guide.</p>
+          <p class="lede">On Gumroad. You get the zip to install in Blender, and this guide.</p>
         </div>
         <dl class="facts facts-4" style="margin-top: 1.6rem">
           <div>
@@ -367,7 +372,6 @@
         </dl>
         <div class="btns" style="margin-top: 1.6rem">
           <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="click-cuts">Get Click Cuts on Gumroad <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-line" href="https://superhivemarket.com/creators/dortus" data-umami-event="superhive-dortus" data-umami-event-pagina="click-cuts">Dortus on Superhive</a>
         </div>
       </div>
     </section>
