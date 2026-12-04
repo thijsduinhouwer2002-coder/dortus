@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>How to split a model for 3D printing in Blender (with pins that fit) · Dortus</title>
+  <meta name="description" content="Too big for your printer bed? Three ways to split a model for 3D printing in Blender: Bisect, a Boolean cut, or one click with Click Cuts. Where to cut, what clearance to give pins and magnets, and how to export the parts." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-cuts/gids/split-model-3d-print-blender/" />
+  <meta property="og:title" content="How to split a model for 3D printing in Blender (with pins that fit)" />
+  <meta property="og:description" content="Bisect, a Boolean cut, or one click: how to split a model that is too big for your printer bed, where to cut, and which clearance to give pins and magnets." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-cuts/gids/split-model-3d-print-blender/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-cuts/hero.jpg" />
+  <meta property="og:image:alt" content="A horse statue of 520 mm next to a 256 mm printer bed, and the same statue split into 12 parts with 48 pins, every part fits the bed." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>.prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to split a model for 3D printing in Blender",
+    "description": "Split a model that is too big for your printer bed into parts in Blender, add pins or magnet holes with a clearance that fits your printer, and export every part in millimetres.",
+    "tool": [
+      { "@type": "HowToTool", "name": "Blender 4.2 or newer" },
+      { "@type": "HowToTool", "name": "Click Cuts (Blender add-on), optional" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "Check size and unit", "text": "Make sure the model is in millimetres and watertight, and compare its size with the usable size of your printer bed." },
+      { "@type": "HowToStep", "name": "Choose where to cut", "text": "Cut where a seam is easy to hide and where the cut face is big enough for a pin or magnet: under the chin, at the shoulder, at a belt line." },
+      { "@type": "HowToStep", "name": "Cut", "text": "By hand: Bisect in Edit Mode with Fill, or a Boolean with a cube. With Click Cuts: pick your printer and press Split to fit." },
+      { "@type": "HowToStep", "name": "Add connectors", "text": "Add pins or holes for disc magnets on both sides of each cut, with a clearance from a fit test print." },
+      { "@type": "HowToStep", "name": "Export", "text": "Export every part as STL or 3MF in millimetres, with a flat cut face down on the bed." }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-cuts/">Click Cuts</a>
+        <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=dortus&amp;utm_medium=zoek&amp;utm_campaign=split-model" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-split-model">Get it <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Blender for 3D printing</p>
+          <h1 style="margin-bottom: 0.9rem">How to split a model for 3D printing in Blender</h1>
+          <p class="lede">
+            Your model is bigger than your printer bed. This page shows three ways to cut it into parts in Blender,
+            where to put the cuts so the seams stay out of sight, and how loose a pin or magnet hole should be
+            so the parts go together without glue gaps or a hammer.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="before">Before you cut: size and unit</h3>
+          <ul>
+            <li><strong>Work in millimetres.</strong> A model exported in metres or inches comes out 1000 times too big or 25 times too small in the slicer. In Blender, check the size in the N panel under Item, Dimensions.</li>
+            <li><strong>Know your usable bed size</strong>, not the size on the box. Leave a few millimetres around the edge for a brim or skirt.</li>
+            <li><strong>Make the mesh watertight first.</strong> A cut through a mesh with holes gives parts the slicer cannot fill. Blender's 3D Print Toolbox (free, on Blender Extensions) shows open edges.</li>
+          </ul>
+
+          <h3 id="where">Where to cut</h3>
+          <ul>
+            <li><strong>On a natural seam.</strong> Under the chin, at the shoulder, at a belt, collar or the top of a boot. A seam there looks like part of the design.</li>
+            <li><strong>Not through a face or thin detail.</strong> A cut across fingers, horns or a nose leaves pieces too small to print or glue.</li>
+            <li><strong>With a big enough cut face.</strong> A pin of 5 mm needs room around its hole. Too thin, and you glue that joint instead.</li>
+            <li><strong>So each part lies flat.</strong> A flat cut face down on the bed often means fewer supports.</li>
+          </ul>
+
+          <h3 id="bisect">Way 1: Bisect (free, built into Blender)</h3>
+          <ol>
+            <li>Select the model, press Tab for Edit Mode, press A to select all.</li>
+            <li>Mesh menu, Bisect. Drag a line across the model where you want the cut.</li>
+            <li>In the Adjust Last Operation box at the bottom left, tick <em>Fill</em> so the cut face is closed, and <em>Clear Inner</em> or <em>Clear Outer</em> to keep one side.</li>
+            <li>Duplicate the model first (Shift D) and keep the other side on the copy, so you get both halves.</li>
+            <li>Repeat for every cut, then add pins by hand: a cylinder as pin, and a Boolean Difference with a slightly bigger cylinder for the hole.</li>
+          </ol>
+          <p>Good for one or two cuts. For a statue that needs ten parts, it is slow, and every pin hole is measured by hand.</p>
+
+          <h3 id="boolean">Way 2: a Boolean with a cube</h3>
+          <ol>
+            <li>Add a cube and scale it so it covers the part you want to cut off.</li>
+            <li>On a copy of the model, add a Boolean modifier, Intersect, with the cube. That is the part.</li>
+            <li>On the model itself, a Boolean Difference with the same cube. That is the rest.</li>
+            <li>Apply both, then add pins and holes the same way as above.</li>
+          </ol>
+          <p>The cube makes it easy to cut at an angle. On a high poly scan a Boolean can be slow or leave a broken face; Make watertight first helps.</p>
+
+          <h3 id="slicer">Way 3: the cut tool in your slicer</h3>
+          <p>PrusaSlicer, Bambu Studio and OrcaSlicer have a cut tool, and some can add connectors. It cuts one plane at a time, and you set every cut and every connector yourself. Fine for a quick split; harder when you need many parts that all fit the bed.</p>
+
+          <h3 id="numbers">How loose a pin or magnet hole should be</h3>
+          <ul>
+            <li><strong>Clearance</strong> is the gap between pin and hole. Too small and the pin does not go in; too big and it wobbles.</li>
+            <li><strong>Start points:</strong> about 0.10 mm for resin, 0.20 mm for PLA, up to 0.30 mm for TPU. Every printer is different.</li>
+            <li><strong>Print a test first.</strong> A small block with the same pin at four clearances tells you which one fits your printer and material. Then use that number on every cut.</li>
+            <li><strong>Magnets:</strong> give the hole your clearance on the diameter and a little extra depth for glue. Glue matching magnets with the right poles: stick the new magnet to the one already glued before you press it in.</li>
+          </ul>
+
+          <h3 id="click-cuts">The quick way: Click Cuts</h3>
+          <p>We make <a href="/click-cuts/">Click Cuts</a>, a Blender add-on that does the steps above in one panel:</p>
+          <ul>
+            <li><strong>Split to fit:</strong> pick your printer (9 printers with their usable bed size, or your own size) and press one button. It plans every cut so each part fits your bed, with pins, pin holes and an engraved part number on the cut faces.</li>
+            <li><strong>Check:</strong> every part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason.</li>
+            <li><strong>Fit test:</strong> print one small block with your own pin at four clearances, pick the one that fits, and Click Cuts keeps it for that printer and material.</li>
+            <li><strong>Draw cut:</strong> after the split, click a part and drag a line where you want it cut, for example under the chin. Click Cuts does not find those places by itself.</li>
+            <li><strong>Pins or magnets:</strong> round pins, or holes for disc magnets of 5x2, 6x2, 6x3, 8x3 or 10x3 mm (magnets not included). No dovetails or snap keys.</li>
+            <li><strong>Export:</strong> all parts and pins as STL or 3MF in millimetres, each part turned with a flat face on the bed if it still fits.</li>
+          </ul>
+        </div>
+
+        <figure class="frame" style="margin: 2rem 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/hero.jpg" alt="Left: a horse statue, 520 mm tall, sticks far out of a gold box that marks a 256 mm printer bed. Right, after 1 click: the same statue in 12 colored parts with 48 pins, every part fits the bed." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>One click.</strong> A 520 mm statue split for a 256 mm bed: 12 parts, 48 pins.</figcaption>
+        </figure>
+
+        <figure class="frame" style="margin: 0 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/fit-test.jpg" alt="The fit test block with a 5 mm pin at four clearances, 0.15, 0.20, 0.25 and 0.30 mm, engraved in front of each hole. Then every cut gets that clearance: part 11 lowers onto part 7 with the pins and holes." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>The fit test.</strong> Print it once, pick the clearance that fits, and every cut uses it.</figcaption>
+        </figure>
+
+        <figure class="frame" style="margin: 0 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/draw-cut.jpg" alt="A horse statue split into 12 parts in Blender. An orange line is drawn under the chin, and the part that comes off lights up white. The Click Cuts panel shows the buttons Draw cut, Cut piece and Flip side." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>Draw cut.</strong> Put a cut where you want it, here under the chin.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="faq">Questions</h3>
+          <p><strong>Which Blender?</strong> Everything on this page works in Blender 4.2 and newer. Click Cuts is tested in Blender 4.2 and 5.3.</p>
+          <p><strong>Big scans?</strong> Click Cuts split a 1 million face scan in about 40 seconds in Blender 5.3 on a 2-core test machine, and about 3 minutes in Blender 4.2 to 4.4.</p>
+          <p><strong>Want the parts to move too?</strong> Splitting makes it fit on the bed. <a href="/click-joints/">Click Joints</a> adds ball joints and hinges so a figure can pose. They work side by side.</p>
+          <p>Step-by-step for every button: <a href="/click-cuts/">the Click Cuts guide</a>.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=dortus&amp;utm_medium=zoek&amp;utm_campaign=split-model" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-split-model">Get Click Cuts on Gumroad <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="/click-cuts/">See how Click Cuts works</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Cuts is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
