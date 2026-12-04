@@ -29,6 +29,11 @@
     ol.steps li { line-height: 1.55; }
     .honest { max-width: 46rem; }
     .fit-note { font-weight: 700; margin-top: 1.6rem; }
+    .hero-split { display: grid; grid-template-columns: 1fr; gap: 1.6rem; align-items: center; }
+    @media (min-width: 900px) { .hero-split { grid-template-columns: 1.05fr 1fr; gap: 2.4rem; } }
+    .hero-split h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); }
+    .hero-figure { margin: 0; }
+    .price-line { margin-top: 1rem; font-size: 1rem; }
   </style>
   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
 </head>
@@ -49,23 +54,26 @@
 
   <main id="main">
     <section class="world-hero world-hero-blue">
-      <div class="wrap">
-        <figure class="frame enter" style="margin: 0 0 2.4rem">
-          <span class="frame-media">
-            <img src="hero.jpg" width="1920" height="1080" style="display:block; width:100%; height:auto" alt="Left: a free VRoid sample avatar as it comes from VRoid. Right: the figure Click Joints Pro makes from it, 8 parts with 7 joints, pulled apart. Rendered in Blender with the add-on's own joints." />
-          </span>
-        </figure>
-        <p class="eyebrow enter enter-1">Click Joints Pro &middot; Blender add-on for 3D printing</p>
-        <h1 class="enter enter-1">Your avatar, as a poseable figure on your desk</h1>
-        <p class="lede enter enter-2">
-          Made in VRoid Studio, also the one you wear in VRChat. Your avatar already has a rig. Click Joints Pro reads it and turns your character into a printable, poseable figure: hinges at the elbows and knees that stop where your rig stops, and ball joints at the shoulders and neck.
-        </p>
-        <div class="btns enter enter-2">
-          <a class="btn btn-light" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=avatar&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="avatar" data-umami-event-plek="hero">Get Click Joints Pro <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-line" href="#how">How it works</a>
-          <a class="btn btn-line mail-link" data-umami-event="mail-link" data-umami-event-plek="avatar-hero" href="mailto:?subject=Click%20Joints%20Pro%20for%20my%20avatar&amp;body=https%3A%2F%2Fdortus.com%2Favatar%2F">On your phone? Email yourself the link</a>
+      <div class="wrap hero-split">
+        <div class="hero-text">
+          <p class="eyebrow enter enter-1">Click Joints Pro &middot; Blender add-on for 3D printing</p>
+          <h1 class="enter enter-1">Your avatar, as a poseable figure on your desk</h1>
+          <p class="lede enter enter-2">
+            Made in VRoid Studio, also the one you wear in VRChat. Your avatar already has a rig. Click Joints Pro reads it and turns your character into a printable, poseable figure: hinges at the elbows and knees that stop where your rig stops, and ball joints at the shoulders and neck.
+          </p>
+          <div class="btns enter enter-2">
+            <a class="btn btn-light" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=avatar&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="avatar" data-umami-event-plek="hero">Get Click Joints Pro <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-line" href="#how">How it works</a>
+            <a class="btn btn-line mail-link" data-umami-event="mail-link" data-umami-event-plek="avatar-hero" href="mailto:?subject=Click%20Joints%20Pro%20for%20my%20avatar&amp;body=https%3A%2F%2Fdortus.com%2Favatar%2F">On your phone? Email yourself the link</a>
+          </div>
+          <p class="lede enter enter-3 price-line"><strong><span data-intro-until="2026-12-06T22:59:00Z" data-regular="$19 once"><s>$19</s> $12 once on Gumroad until Sun 6 Dec</span></strong>, all Pro 1.x updates included.<br /><span class="small vat-note">Price excl. tax; VAT or sales tax is added at checkout where required.</span></p>
         </div>
-        <p class="lede enter enter-3" style="margin-top: 1.1rem; font-size: 1rem"><strong><span data-intro-until="2026-12-06T22:59:00Z" data-regular="$19 once"><s>$19</s> $12 once on Gumroad until Sun 6 Dec</span></strong>, all Pro 1.x updates included.<br /><span class="small vat-note">Price excl. tax; VAT or sales tax is added at checkout where required.</span></p>
+        <figure class="frame enter hero-figure">
+          <span class="frame-media">
+            <img src="figuren.jpg" width="1080" height="830" style="display:block; width:100%; height:auto" alt="Left: a free VRoid sample avatar as it comes from VRoid. Right: the figure Click Joints Pro makes from it, 8 parts with 7 joints, pulled apart." />
+          </span>
+          <figcaption class="small" style="margin-top:0.5rem">Free VRoid sample avatar (CC0). Rendered in Blender with the add-on's own joints.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -75,7 +83,7 @@
           <h2>How it works</h2>
         </div>
         <ol class="steps">
-          <li><strong>Import your avatar.</strong> Open your VRM in Blender with the glTF importer and Bone Dir set to Temperance, so the bones point the right way.</li>
+          <li><strong>Import your avatar.</strong> Open your VRM in Blender with the glTF importer (rename .vrm to .glb first: the import window only shows .glb and .gltf) and Bone Dir set to Temperance, so the bones point the right way.</li>
           <li><strong>Scale it to about 30 cm.</strong> Thin anime arms need room for a hinge.</li>
           <li><strong>Press Figure from rig.</strong> Pro reads the VRoid bone names and places the joints.</li>
           <li><strong>Check every joint.</strong> You see how far each joint bends, in degrees, before you print. A joint that does not fit is skipped, and the list tells you why.</li>
