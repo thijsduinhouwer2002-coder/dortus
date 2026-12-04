@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>How to make a 3D model poseable for 3D printing in Blender · Dortus</title>
+  <meta name="description" content="Turn a static figure into a poseable 3D print in Blender: which joint goes where, how to model a ball joint or hinge by hand, what clearance to use, and how to add joints to parts you already split." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/gids/make-model-poseable-3d-print/" />
+  <meta property="og:title" content="How to make a 3D model poseable for 3D printing in Blender" />
+  <meta property="og:description" content="Which joint goes where, ball joints and hinges by hand, the right clearance, and adding joints to parts you already split." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-joints/gids/make-model-poseable-3d-print/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/gids/hinge-joint-3d-print-blender/2-hinge.jpg" />
+  <meta property="og:image:alt" content="A leg cut into a knee hinge and bent to 60 degrees, with a protractor from 0 to 115 degrees at the knee." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>.prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; } .prose table { border-collapse: collapse; width: 100%; margin: 0 0 1.2rem; font-size: 0.95rem; } .prose th, .prose td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid rgba(19,33,58,0.12); vertical-align: top; }</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to make a 3D model poseable for 3D printing in Blender",
+    "description": "Pick the joint for each body part, cut the model there, model a ball joint or a hinge with a set clearance, check how far it bends, and export one file per part.",
+    "tool": [
+      { "@type": "HowToTool", "name": "Blender 4.2 or newer" },
+      { "@type": "HowToTool", "name": "Click Joints or Click Joints Pro (Blender add-on), optional" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "Pick a joint per body part", "text": "Hinges for elbows, knees and ankles, which bend one way. Ball joints for shoulders, hips and neck, which turn in all directions." },
+      { "@type": "HowToStep", "name": "Check the model", "text": "Millimetres, watertight, and arms and legs that do not touch the body where the joint goes." },
+      { "@type": "HowToStep", "name": "Cut and model the joint", "text": "Cut the limb at the joint and model a ball and socket or a hinge pin, with a clearance of about 0.20 mm." },
+      { "@type": "HowToStep", "name": "Check the range", "text": "Rotate the part to see how far it bends before it hits, and add an end stop on a hinge." },
+      { "@type": "HowToStep", "name": "Print a test", "text": "Print a small test with several clearances before the full figure, then export every part as STL or 3MF." }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-joints/">Click Joints</a>
+        <a href="/click-joints/#pro">Pro</a>
+        <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/">Free download <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Blender for 3D printing</p>
+          <h1 style="margin-bottom: 0.9rem">How to make a 3D model poseable for 3D printing</h1>
+          <p class="lede">
+            You have a figure as one solid piece, or already split into parts, and you want arms and legs that move after printing.
+            This page shows which joint goes where, how to model one by hand in Blender, what gap to leave,
+            and how to know how far it bends before you print.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="which">Which joint goes where</h3>
+          <table>
+            <thead><tr><th>Body part</th><th>Joint</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Elbow, knee, ankle</td><td>Hinge</td><td>Bends one way. An end stop keeps a knee from bending backwards.</td></tr>
+              <tr><td>Shoulder, hip, neck</td><td>Ball joint</td><td>Turns in every direction, a little.</td></tr>
+            </tbody>
+          </table>
+          <p>A simple poseable figure has nine joints: two elbows, two knees, two shoulders, two hips and the neck.</p>
+
+          <h3 id="check">Before you start</h3>
+          <ul>
+            <li><strong>Millimetres and watertight.</strong> Check the size in the N panel and fix open edges first, or the cut parts will not print solid.</li>
+            <li><strong>Room for the joint.</strong> Arms that touch the body, legs that touch each other, or a long skirt over the hips leave no room for a joint there.</li>
+            <li><strong>Big enough.</strong> A figure of about 200 mm tall or more is easiest. On a slim figure at 150 mm the arms can be too thin for a hinge.</li>
+          </ul>
+
+          <h3 id="ball">A ball joint by hand</h3>
+          <ol>
+            <li>Put the 3D cursor in the middle of the limb, where it should turn (Shift right click on the surface, then move it inward).</li>
+            <li>Cut the limb there: Bisect with Fill, keeping both sides as separate objects.</li>
+            <li>Add a UV sphere for the ball, with a short neck (a cylinder) into one part, and join them with a Boolean Union.</li>
+            <li>On the other part, a Boolean Difference with a copy of the ball that is a little bigger: the socket. The difference in radius is your clearance.</li>
+            <li>Rotate the part and watch where the neck hits the socket edge. That is how far it turns.</li>
+          </ol>
+          <p>Full walk-through with numbers: <a href="/click-joints/gids/ball-joint-3d-print-blender/">ball joint for 3D printing in Blender</a>.</p>
+
+          <h3 id="hinge">A hinge by hand</h3>
+          <ol>
+            <li>Cut the limb at the knee or elbow.</li>
+            <li>Model a tongue on one part and a fork on the other, with a hole across both for a pin.</li>
+            <li>Make the pin a little thinner than the hole, by your clearance.</li>
+            <li>Add a block behind the joint so it stops before it bends backwards. Rotate it in Blender to check where it stops.</li>
+          </ol>
+          <p>Full walk-through: <a href="/click-joints/gids/hinge-joint-3d-print-blender/">hinge joint with an end stop</a>.</p>
+
+          <h3 id="numbers">What gap to use</h3>
+          <ul>
+            <li><strong>Clearance: start at 0.20 mm.</strong> Between 0.1 and 0.3 mm is typical for FDM and resin; a looser printer needs more.</li>
+            <li><strong>Wall around the socket.</strong> A wall under about 1 mm next to a socket breaks easily.</li>
+            <li><strong>Print a test first.</strong> A small strip with the same joint at several clearances tells you which one fits your printer, before you print the whole figure.</li>
+          </ul>
+
+          <h3 id="addon">The quick way: Click Joints</h3>
+          <p>Doing nine joints by hand takes a day, and a knee that bends backwards or a ball that is stuck shows up after the print. We make two Blender add-ons that do it for you:</p>
+          <ul>
+            <li><strong>Click Joints (free, on Blender Extensions):</strong> ball and pin joints, one at a time, and it shows how far each ball joint bends.</li>
+            <li><strong>Click Joints Pro:</strong> no rig? Put the 3D cursor on a knee and click Shoulder, Hip, Neck, Elbow, Knee or Ankle, and Pro adds the joint right there, with the clearance you set in millimetres. Hinges get an end stop, and you see the range in degrees before you print. Rigged already? <em>Figure from rig</em> places every joint with one button (<a href="/click-joints/gids/articulated-figure-3d-print-blender/">how that works</a>).</li>
+            <li><strong>Already split with another tool?</strong> Keep those parts. Open one, put the 3D cursor on the knee or elbow, and Pro cuts a hinge or a ball joint right there.</li>
+            <li><strong>Fit test strip</strong> (Pro): five joints from 0.10 to 0.30 mm clearance, each with its number.</li>
+          </ul>
+        </div>
+
+        <figure class="frame" style="margin: 2rem 0 3rem">
+          <span class="frame-media">
+            <img src="/click-joints/gids/hinge-joint-3d-print-blender/2-hinge.jpg" alt="A leg cut into a knee hinge and bent to 60 degrees, with a white protractor from 0 to 115 degrees at the knee and the title Bends 0 to 115 degrees. The panel reads Good fit, and under Hinge: Bends 0 to 115 degrees, Show bend range, Bend 60." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>A hinge with an end stop</strong> (Pro). You see the range in degrees before you print.</figcaption>
+        </figure>
+
+        <figure class="frame" style="margin: 0 0 3rem">
+          <span class="frame-media">
+            <img src="/click-joints/gids/ball-joint-3d-print-blender/2-ball-joint.jpg" alt="A cut limb with a green ring on the cut and a 20 degree bend range drawn on the model. The panel reads Good fit, Bends plus or minus 20 degrees, Wall 1.54 mm, Clearance 0.20 mm measured." width="1550" height="920" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>A ball joint</strong> with its range, wall and clearance as numbers.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <p>Click Joints and Click Joints Pro work in Blender 4.2 or newer. Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: every printer is different.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=dortus&amp;utm_medium=zoek&amp;utm_campaign=poseable" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-poseable">Get Click Joints Pro on Gumroad <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/">Click Joints, free on Blender Extensions</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
