@@ -28,7 +28,7 @@
     "name": "Click Cuts",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Blender 4.2 or newer (Windows, macOS, Linux)",
-    "softwareVersion": "1.1.13",
+    "softwareVersion": "1.1.15",
     "url": "https://dortus.com/click-cuts/",
     "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" }
@@ -108,7 +108,7 @@
           <h2>Getting started</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p id="install"><strong>Install:</strong> open Blender 4.2 or newer. Drag click_cuts-1.1.13.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
+          <p id="install"><strong>Install:</strong> open Blender 4.2 or newer. Drag click_cuts-1.1.15.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
           <p><strong>Open the panel:</strong> in the 3D viewport press N and open the Click Cuts tab. Or click your model, then right-click it and choose Split to fit (Click Cuts): it splits and opens the tab for you.</p>
           <h3 id="first-split">Your first split</h3>
           <ol class="cc-steps">
@@ -231,7 +231,7 @@
           <h3>3 Joints and numbers</h3>
           <p>Joint (Pins or Magnets). For pins: Pin diameter (mm) (default 5), Smaller pins on small faces (down to 3 mm, on by default) and Pin length (mm) (default 12; each hole is half this deep plus 0.3 mm). Clearance (mm) (default 0.20) and the fit test. Min. wall (mm), the least material around every hole (default 1.2). Engrave numbers: the cut faces get their part number and its neighbor, for example 3-5 on part 3 where it meets part 5, with Number depth (mm) (default 0.6). Split cuts again with these settings.</p>
           <h3>4 Check and export</h3>
-          <p>Every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue the parts in number order: each next part fits onto one you already have. STL or 3MF, Lay parts flat, Folder, and Export.</p>
+          <p>Every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue the parts in number order: each next part fits onto one you already have. STL or 3MF, Lay parts flat, Folder, and Export. With 3MF, One file, laid out on beds (on by default) writes one file with every part laid out on the beds of your printer; switch it off for one file per part.</p>
         </div>
 
         <div class="head" id="big" style="margin-top: 3rem">
@@ -255,7 +255,7 @@
           </details>
           <details>
             <summary>How do I install it?</summary>
-            <p>Drag click_cuts-1.1.13.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.</p>
+            <p>Drag click_cuts-1.1.15.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.</p>
           </details>
           <details id="faq-folder">
             <summary>The install failed or I got a folder instead of a zip. What now?</summary>
@@ -315,7 +315,7 @@
           </details>
           <details>
             <summary>Where are my files?</summary>
-            <p>In a click_cuts folder next to your .blend file, one file per part (piece_01.stl and so on) plus the pins, in millimeters. If the .blend is not saved yet, they go to a temporary folder: save first, or pick a Folder in More settings, step 4.</p>
+            <p>In a click_cuts folder next to your .blend file, one file per part (piece_01.stl and so on) plus the pins, in millimeters. If the .blend is not saved yet, they go to a temporary folder: save first, or pick a Folder in More settings, step 4. With 3MF chosen, you get one file instead, with every part laid out on the beds of your printer.</p>
           </details>
           <details>
             <summary>Is my original model changed?</summary>
@@ -359,7 +359,7 @@
           </div>
           <div>
             <dt>Exports</dt>
-            <dd>STL or 3MF, in millimeters, one file per part</dd>
+            <dd>STL or 3MF, in millimeters: one file per part, or one 3MF with every part laid out on your beds</dd>
           </div>
           <div>
             <dt>Account</dt>
