@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>VRoidアバターをフィギュアにして3Dプリントする方法（Blender・無料ソフト） · Dortus</title>
+  <meta name="description" content="VRoid StudioのアバターをBlenderでフィギュア化して3Dプリントする手順。VRMの書き出し、mm単位への変更、髪やスカートに厚みをつける方法、置物として、または可動フィギュアとしてプリントする方法をまとめました。" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/ja/avatar/gids/vroid-figure-3d-print/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/avatar/gids/vroid-figure-3d-print/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/avatar/gids/vroid-vrm-to-3d-print/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/avatar/gids/vroid-vrm-to-3d-print/" />
+  <meta property="og:title" content="VRoidアバターをフィギュアにして3Dプリントする方法" />
+  <meta property="og:description" content="VRMを書き出してBlenderで開き、髪やスカートに厚みをつけて、置物または可動フィギュアとしてプリントする手順。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://dortus.com/ja/avatar/gids/vroid-figure-3d-print/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/avatar/figuren.jpg" />
+  <meta property="og:image:alt" content="VRoidのサンプルアバターと、Click Joints Pro で作ったフィギュアのパーツを並べた画像。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.3; }
+    html[lang="ja"] .eyebrow { letter-spacing: 0.04em; }
+    .prose p, .prose li { line-height: 1.8; }
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }
+    .avatar-fig { max-width: 760px; margin: 2rem auto 3rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "VRoidアバターをフィギュアにして3Dプリントする方法",
+    "description": "VRoid StudioからVRMを書き出し、Blenderで開いてmm単位にし、髪やスカートに厚みをつけて閉じたメッシュにし、STLまたは3MFで書き出します。置物として、または関節のある可動フィギュアとして。",
+    "tool": [
+      { "@type": "HowToTool", "name": "VRoid Studio" },
+      { "@type": "HowToTool", "name": "Blender 4.2以降" },
+      { "@type": "HowToTool", "name": "Click Joints Pro（Blenderアドオン、可動フィギュアの場合）" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "利用規約を確認する", "text": "そのアバターを自分用にプリントしてよいか確認します。" },
+      { "@type": "HowToStep", "name": "VRMを書き出す", "text": "VRoid StudioでVRMとして書き出します。ポリゴン数は高めにします。" },
+      { "@type": "HowToStep", "name": "Blenderで開く", "text": "VRMアドオンで読み込むか、拡張子を.glbに変えてglTFインポーターで開きます。" },
+      { "@type": "HowToStep", "name": "mm単位にする", "text": "Unit Scaleを0.001、LengthをMillimetersにして、高さを約300 mmにします。" },
+      { "@type": "HowToStep", "name": "プリントできる形にする", "text": "髪とスカートに厚みをつけ、パーツを結合して閉じたメッシュにします。" },
+      { "@type": "HowToStep", "name": "書き出す", "text": "STLまたは3MF（mm単位）で書き出します。" }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "ja"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="メインメニュー">
+        <a href="/ja/avatar/">アバターをフィギュアに</a>
+        <a class="btn btn-primary" href="/ja/avatar/">くわしく見る <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">ガイド &middot; VRoid と Blender で3Dプリント</p>
+          <h1 style="margin-bottom: 0.9rem">VRoidアバターをフィギュアにして3Dプリントする方法</h1>
+          <p class="lede">VRoid Studioで作ったアバターを、机の上に置けるフィギュアにしたい。このページでは、VRMの書き出しから、Blender（無料）での準備、3Dプリント用のファイルを作るまでを順番に説明します。置物としてプリントする方法と、ポーズを変えられる可動フィギュアにする方法の両方です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="licence">はじめに：プリントしてよいか確認</h3>
+          <p>自分で作ったアバターなら、自分用にプリントできます。購入したアバターやテクスチャを使っている場合は、利用規約に「3Dプリント」や「グッズ化」についての記載があるか確認してください。書いていなければ、制作者に聞くのが確実です。自分のものではないアバターのプリントを販売してはいけません。</p>
+
+          <h3 id="export">手順1：VRMを書き出す</h3>
+          <p>VRoid Studioでアバターを開き、VRMとして書き出します。書き出し画面でポリゴン数を減らせますが、プリントでは平らな面が目立つので、高めのままにしてください。</p>
+          <p>VRChatのアバターの場合は、VRChat からはファイルを取り出せません。元になった .vrm、.fbx、.blend を使います（<a href="/avatar/gids/vrchat-avatar-3d-print/">英語のガイド</a>）。</p>
+
+          <h3 id="import">手順2：Blenderで開く</h3>
+          <p>Blender 4.2以降を使います。方法は2つあります。</p>
+          <ol>
+            <li><strong>VRMアドオン（無料、Blender Extensions）</strong>を入れると、.vrm をそのまま読み込めます。</li>
+            <li><strong>Blender標準のglTFインポーター。</strong>.vrm の中身は glTF です。拡張子を <em>.vrm</em> から <em>.glb</em> に変えてから、File、Import、glTF 2.0 で開きます。Bone Dir は「Temperance」にします。ボーンが正しい向きになり、あとで関節を入れるときに役立ちます。</li>
+          </ol>
+
+          <h3 id="scale">手順3：mm単位で大きさを決める</h3>
+          <p>VRoidのアバターはメートル単位、実物大で読み込まれます。Sceneタブの Units で、<em>Unit Scale</em> を 0.001、<em>Length</em> を Millimeters にします。これで Blender の1単位が1 mmになり、STLファイルやスライサーと同じ単位になります。</p>
+          <p>次に、N キーで <em>Dimensions</em> を見ながら、高さを約300 mmにします。最後に Ctrl A、Scale で大きさを確定します。アニメ調のアバターは腕や手首が細いので、小さくすると折れやすくなります。</p>
+
+          <h3 id="fix">手順4：プリントできる形にする</h3>
+          <p>ゲーム用のアバターは、画面できれいに見えるように作られていて、中身の詰まった形ではありません。よくある問題と直し方です。</p>
+          <ul>
+            <li><strong>髪とスカートは厚みのない1枚の面です。</strong>このままではプリントできません。Solidify モディファイアーで厚みをつけます（高さ300 mmなら1〜2 mm）。</li>
+            <li><strong>パーツがたくさんに分かれています。</strong>体、髪、服、目は別々のオブジェクトです。Ctrl J で結合し、Voxel Remesh などで1つの閉じたメッシュにします。厚みのない布はこのときに消えることがあるので、結果を確認してください。</li>
+            <li><strong>服の下の肌</strong>は画面では見えませんが、プリントでは服から飛び出すことがあります。服の下に完全に隠れている部分は削除します。</li>
+            <li><strong>目や顔はテクスチャです。</strong>カラープリンターでなければ色は出ません。顔はなめらかな面になるので、プリントのあとで塗装します。</li>
+            <li><strong>穴がないか</strong>、書き出す前に無料の 3D Print Toolbox で確認します。</li>
+          </ul>
+
+          <h3 id="statue">手順5a：置物としてプリントする</h3>
+          <p>Pose Mode でリグを使ってポーズを決め、Armature モディファイアーを適用します。そのあと、全体を STL または 3MF（mm単位）で書き出します。いちばん簡単な方法ですが、ポーズはずっと同じままです。</p>
+
+          <h3 id="poseable">手順5b：可動フィギュアとしてプリントする</h3>
+          <p>VRoidのアバターには、最初から人型のリグがあります。ひじ、ひざ、肩、股関節、首にボーンがあります。手作業で可動フィギュアにするには、関節ごとにメッシュを切り、ヒンジやボールジョイントを正しい隙間で作る必要があります。1日かかることもあり、ひざが逆に曲がるかどうかはプリントするまで分かりません。</p>
+          <p>私たちは <a href="/ja/avatar/">Click Joints Pro</a> という Blender アドオンを作っています。<em>Figure from rig</em> を押すと、リグを読み取り、ひじとひざにはリグの曲がる範囲で止まるヒンジ、肩と首にはボールジョイントを入れます（VRoidアバターの股関節はヒンジです）。隙間はmm単位で設定できます。同じリグについている服や髪も、体と一緒に切られます。プリントする前に、各関節がどこまで曲がるかを角度で確認できます。入らない関節はスキップされ、その理由が一覧に表示されます。最後に、すべてのパーツを STL または 3MF で書き出します。アドオンの画面表示は英語です。</p>
+        </div>
+
+        <figure class="frame avatar-fig">
+          <span class="frame-media">
+            <img src="/avatar/figuren.jpg" width="1080" height="830" loading="lazy" style="display:block; width:100%; height:auto" alt="左：VRoidの無料サンプルアバター。右：Click Joints Pro で作ったフィギュア。8つのパーツと7つの関節を、離して並べたもの。" />
+          </span>
+          <figcaption><strong>テストした内容。</strong>VRoidの無料サンプルアバター AvatarSample_D を高さ30 cmにしてテストしました。Version 1.2.14 では7つの関節（両ひじ、両ひざ、両肩、首）が入り、8つの閉じたパーツになりました（この画像）。Version 1.2.15 からは股関節にもヒンジが入り、0〜60度曲がります。スカートはメッシュを閉じるときに失われました。アバターごとに結果は違います。Pro が表示する一覧を確認してください。</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="numbers">知っておくと便利なこと</h3>
+          <ul>
+            <li><strong>大きさは約30 cm。</strong>アニメ調の腕は細く、ヒンジには場所が必要です。小さいフィギュアでは、ひじがスキップされることがあります。一覧に理由が表示されます。</li>
+            <li><strong>隙間は0.20 mmから。</strong>最初に Fit test strip をプリントしてください。プリンターごとに合う隙間は違います。</li>
+            <li><strong>長いスカートやコート</strong>は脚を覆うので、股関節を入れる場所がないことがあります。ひざは入る場合があります。</li>
+            <li><strong>まず試したい方へ：</strong>無料版 Click Joints は、ボールジョイントとピンジョイントを1つずつ作れます。Figure from rig とストッパー付きヒンジは Pro だけの機能です。</li>
+          </ul>
+          <p>手順をもっとくわしく：<a href="/ja/avatar/">あなたのアバターを、机の上で動かせるフィギュアに</a>。</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="https://dortus.booth.pm/items/9296907?utm_source=dortus-ja-gids&amp;utm_medium=avatar&amp;utm_campaign=gids-vroid-figure" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-gids-vroid-figure">BOOTHで Click Joints Pro を見る <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-ja-gids&amp;utm_medium=avatar&amp;utm_campaign=gids-vroid-figure" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="ja-gids-vroid-figure">Gumroadで購入</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints は <a href="/">Dortus</a> が作っています。Blender は Blender Foundation の商標です。VRoid と VRChat はそれぞれの所有者の商標です。Dortus は Blender Foundation、pixiv（VRoid）、VRChat とは関係ありません。
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
