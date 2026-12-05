@@ -37,7 +37,7 @@
       { "@type": "HowToStep", "name": "Check the licence", "text": "Use an avatar you made yourself, or one whose terms allow a print." },
       { "@type": "HowToStep", "name": "Export VRM", "text": "In VRoid Studio, export your avatar as a .vrm file." },
       { "@type": "HowToStep", "name": "Open it in Blender", "text": "Use the VRM add-on for Blender, or rename .vrm to .glb and use the glTF importer with Bone Dir set to Temperance." },
-      { "@type": "HowToStep", "name": "Scale to millimetres", "text": "Scale the avatar to the height you want in mm, for example 300 mm." },
+      { "@type": "HowToStep", "name": "Scale to millimetres", "text": "Set Unit Scale to 0.001 and Length to millimetres, then scale the avatar to the height you want, for example 300 mm." },
       { "@type": "HowToStep", "name": "Make it printable", "text": "Give thin hair and clothes thickness or remove them, join the parts and make the mesh watertight." },
       { "@type": "HowToStep", "name": "Export", "text": "Export as STL or 3MF in millimetres, as one statue or as parts with joints." }
     ],
@@ -88,7 +88,7 @@
             <li><strong>VRoid Studio:</strong> open your avatar and export it as VRM. The export window lets you lower the polygon count; for a print, keep it high.</li>
             <li><strong>VRChat:</strong> VRChat itself does not give you a file. Use the source file of your avatar: the .vrm, or the .fbx or .blend it was made from. For an avatar from BOOTH or Unity, see <a href="/avatar/gids/vrchat-avatar-3d-print/">how to 3D print your VRChat avatar</a>.</li>
           </ul>
-          <p>Have an MMD model (.pmx) instead? See <a href="/avatar/gids/mmd-model-3d-print/">how to 3D print an MMD model</a>.</p>
+          <p>A 3D VTuber model is a .vrm too: see <a href="/avatar/gids/vtuber-model-3d-print/">how to 3D print your VTuber model</a>. Have an MMD model (.pmx) instead? See <a href="/avatar/gids/mmd-model-3d-print/">how to 3D print an MMD model</a>.</p>
 
           <h3 id="import">Step 2: open it in Blender</h3>
           <p>Blender 4.2 or newer. Two ways:</p>
@@ -100,7 +100,7 @@
           <p>Only need an .stl? See <a href="/avatar/gids/vrm-to-stl/">VRM to STL: how to convert it so it prints</a>.</p>
 
           <h3 id="scale">Step 3: scale it to millimetres</h3>
-          <p>VRoid avatars come in metres, at life size. Set the scene unit to millimetres and scale the avatar to the height you want, for example 300 mm. Then apply the scale (Ctrl A, Scale). Anime proportions mean thin arms and wrists: at 300 mm an arm is only a few millimetres thick, so smaller than that gets fragile, and a joint needs even more room.</p>
+          <p>VRoid avatars come in metres, at life size. In the Scene tab, under Units, set <em>Unit Scale</em> to 0.001 and <em>Length</em> to Millimeters, so one Blender unit is one millimetre in the STL. Then scale the avatar until <em>Dimensions</em> (press N) shows the height you want, for example 300 mm. Then apply the scale (Ctrl A, Scale). Anime proportions mean thin arms and wrists: at 300 mm an arm is only a few millimetres thick, so smaller than that gets fragile, and a joint needs even more room.</p>
 
           <h3 id="fix">Step 4: make it printable</h3>
           <p>A game avatar is made to look right on screen, not to be solid. These are the usual problems:</p>
