@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Model too big for your 3D printer? Print it in parts with Blender · Dortus</title>
+  <meta name="description" content="Your scan or one-piece model is bigger than your printer bed. How to bring it into Blender, set the size in millimetres, make it watertight, split it into parts with pins or magnets, and export every part ready for the slicer." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-cuts/gids/model-too-big-for-3d-printer/" />
+  <meta property="og:title" content="Model too big for your 3D printer? Print it in parts with Blender" />
+  <meta property="og:description" content="Scans and one-piece models are one closed shell with no parts to pull apart. How to set the size, make it watertight, split it to fit your bed and add pins or magnets." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-cuts/gids/model-too-big-for-3d-printer/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-cuts/hero.jpg" />
+  <meta property="og:image:alt" content="A horse statue of 520 mm next to a 256 mm printer bed, and the same statue split into 12 parts with 48 pins, every part fits the bed." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>.prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to print a model that is too big for your 3D printer",
+    "description": "Bring a one-piece model or scan into Blender, set its size in millimetres, make it watertight, split it into parts that fit your printer bed with pins or magnet holes, and export the parts.",
+    "tool": [
+      { "@type": "HowToTool", "name": "Blender 4.2 or newer" },
+      { "@type": "HowToTool", "name": "Click Cuts (Blender add-on), optional" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "Import", "text": "Import the model in Blender with File, Import: glTF for .glb, or OBJ or STL." },
+      { "@type": "HowToStep", "name": "Set the size", "text": "Set the unit to millimetres and scale the model to the height you want to print, then apply the scale." },
+      { "@type": "HowToStep", "name": "Lighten and close the mesh", "text": "Check the face count, use a Decimate modifier if it is very high, and make the mesh watertight." },
+      { "@type": "HowToStep", "name": "Split to fit", "text": "Cut the model into parts that fit the usable size of your printer bed, on seams that are easy to hide." },
+      { "@type": "HowToStep", "name": "Connectors and export", "text": "Add pins or magnet holes with a clearance from a fit test print, then export every part as STL or 3MF in millimetres." }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-cuts/">Click Cuts</a>
+        <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=dortus-big-model&amp;utm_medium=zoek&amp;utm_campaign=big-model" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-big-model">Get it <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Blender for 3D printing</p>
+          <h1 style="margin-bottom: 0.9rem">Model too big for your 3D printer? Print it in parts</h1>
+          <p class="lede">
+            You have a statue, bust or figure you want at full size, and it does not fit on your bed.
+            Scaling it down loses the detail you wanted. This page shows how to print it in parts with Blender:
+            set the real size, close the mesh, cut it where the seams hide, and add pins or magnets so the parts line up.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="why">Why a one-piece model is harder to split</h3>
+          <p>A model made in a game or character tool often has separate parts: a head, a body, a belt. A 3D scan does not, and neither do models made in AI tools like Meshy or Tripo. Those come as one closed shell, so there is nothing to pull apart; every part has to be cut. They also tend to have:</p>
+          <ul>
+            <li><strong>No real size.</strong> The file has no fixed height in millimetres. You decide how big it prints.</li>
+            <li><strong>Many faces.</strong> Hundreds of thousands or millions of faces, which makes every cut slower.</li>
+            <li><strong>Small holes or loose bits</strong> in the mesh, so a cut face cannot be closed and the slicer cannot fill it.</li>
+          </ul>
+          <p>Meshy has its own Split tool, but on their docs it needs a paid plan and works only on models generated in Meshy with certain settings; uploaded models cannot be split. For exact cut positions they point you to a tool such as Blender (<a href="https://docs.meshy.ai/en/webapp/guides/3d-model/auto-split" rel="noopener">Meshy docs, Auto Split</a>).</p>
+
+          <h3 id="import">Step 1: bring it into Blender and set the size</h3>
+          <ol>
+            <li>File, Import: <em>glTF 2.0</em> for a .glb or .gltf file, <em>Wavefront (.obj)</em> or <em>STL</em> for the others.</li>
+            <li>In the Scene properties, under Units, set Unit Scale to 0.001 and Length to Millimeters, so 1 unit is 1 mm.</li>
+            <li>Press N, open Item, and type the height you want under Dimensions, for example 400 mm. Keep the proportions by scaling all three axes together.</li>
+            <li>Press Ctrl A, Scale, so the size is applied to the mesh and not only to the object.</li>
+          </ol>
+
+          <h3 id="clean">Step 2: lighten and close the mesh</h3>
+          <ul>
+            <li><strong>Count the faces.</strong> Turn on Statistics in the Overlays menu. A few hundred thousand faces are fine; for millions, a Decimate modifier brings the count down. Lower the ratio step by step and look at the face and hands after each step.</li>
+            <li><strong>Find the holes.</strong> The free 3D Print Toolbox on Blender Extensions shows open edges and loose parts.</li>
+            <li><strong>Close it.</strong> A Remesh modifier in Voxel mode makes one closed shell. Do it on a copy, and keep the voxel size small enough that faces and fingers stay sharp.</li>
+          </ul>
+
+          <h3 id="cut">Step 3: split it so every part fits your bed</h3>
+          <ul>
+            <li><strong>Use the usable bed size</strong>, a few millimetres smaller than the number on the box, so there is room for a brim.</li>
+            <li><strong>Cut on seams:</strong> under the chin, at the shoulder, at a belt, collar or the top of a base. Not through a face or across thin fingers.</li>
+            <li><strong>By hand</strong> you cut with Bisect or a Boolean with a cube, one cut at a time. Our guide <a href="/click-cuts/gids/split-model-3d-print-blender/">How to split a model for 3D printing in Blender</a> shows both, step by step.</li>
+          </ul>
+
+          <h3 id="connect">Step 4: pins or magnets, then export</h3>
+          <ul>
+            <li><strong>Pins</strong> keep the parts lined up while the glue sets. Give the hole a small clearance: about 0.10 mm for resin, 0.20 mm for PLA. Every printer is different, so print a small test first.</li>
+            <li><strong>Magnets</strong> let you take a big statue apart to move or store it. The hole gets your clearance on the diameter and a little extra depth for glue.</li>
+            <li><strong>Export</strong> every part as STL or 3MF in millimetres, with a flat cut face down on the bed.</li>
+          </ul>
+
+          <h3 id="click-cuts">The quick way: Click Cuts</h3>
+          <p>We make <a href="/click-cuts/">Click Cuts</a>, a Blender add-on that does steps 3 and 4 in one panel, and helps with step 2:</p>
+          <ul>
+            <li><strong>Split to fit:</strong> pick your printer (9 printers with their usable bed size, or your own size) and press one button. It plans every cut so each part fits your bed, with pins, pin holes and an engraved part number on the cut faces.</li>
+            <li><strong>Check:</strong> every part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason.</li>
+            <li><strong>Make watertight</strong> makes a closed copy when the model has holes. Very large or detailed models may need to be cleaned first.</li>
+            <li><strong>Draw cut:</strong> Split to fit cuts along the X, Y and Z axes. After that, click a part and drag a line where you want it cut, for example under the chin. Click Cuts does not find those places by itself.</li>
+            <li><strong>Fit test:</strong> print one small block with your own pin at four clearances, pick the one that fits, and Click Cuts keeps it for that printer and material.</li>
+            <li><strong>Pins or magnets:</strong> round pins, or holes for disc magnets of 5x2, 6x2, 6x3, 8x3 or 10x3 mm (magnets not included).</li>
+            <li><strong>Export:</strong> one 3MF with every part and pin plate already laid out on your bed, or one STL or 3MF per part. Always in millimetres; a wrong unit is caught at once, with Convert to mm.</li>
+          </ul>
+        </div>
+
+        <figure class="frame" style="margin: 2rem 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/hero.jpg" alt="Left: a horse statue, 520 mm tall, sticks far out of a gold box that marks a 256 mm printer bed. Right, after 1 click: the same statue in 12 colored parts with 48 pins, every part fits the bed." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>One closed shell, one click.</strong> A 520 mm statue split for a 256 mm bed: 12 parts, 48 pins.</figcaption>
+        </figure>
+
+        <figure class="frame" style="margin: 0 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/panel.jpg" alt="The Click Cuts tab in Blender: 1 Your printer, Bambu Lab A1, with Horse (closed): 505,742 faces under it. 2 Split to fit, with the result 12 parts, all fit the bed, 48 pins, 0.20 mm clearance. 3 Export parts (STL)." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>Half a million faces, three steps.</strong> Your printer, Split to fit, Export.</figcaption>
+        </figure>
+
+        <figure class="frame" style="margin: 0 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/numbers.jpg" alt="A horse statue split into 12 colored parts with 48 gold pins. A close-up shows part 9 dropping onto part 5: pin holes and the engraved number 5-9 on the cut face, 5 mm pins, 0.2 mm clearance." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>Numbered parts.</strong> 5-9 on the cut face means part 9 goes on part 5.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="faq">Questions</h3>
+          <p><strong>How big a model can it take?</strong> Click Cuts split a 1 million face scan in about 40 seconds in Blender 5.3 on a 2-core test machine, and in about 3 minutes in Blender 4.2 to 4.4. A model of 3 million faces needs about 5 GB of memory in Blender 5.3 and about 9 GB in Blender 4.2 to 4.4.</p>
+          <p><strong>Thin or hollow parts?</strong> Some cuts have no room for a pin or magnet. Click Cuts tells you which ones to glue.</p>
+          <p><strong>Which Blender?</strong> Everything on this page works in Blender 4.2 and newer. Click Cuts is tested in Blender 4.2 and 5.3.</p>
+          <p><strong>Want it to move, not only fit?</strong> Splitting makes it fit on the bed. <a href="/click-joints/">Click Joints</a> adds ball joints and hinges so a figure can pose. They work side by side.</p>
+          <p>Step-by-step for every button: <a href="/click-cuts/">the Click Cuts guide</a>.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=dortus-big-model&amp;utm_medium=zoek&amp;utm_campaign=big-model" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-big-model">Get Click Cuts on Gumroad <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="/click-cuts/">See how Click Cuts works</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Cuts is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation. Meshy and Tripo are names of their owners;
+        Dortus is not affiliated with them.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
