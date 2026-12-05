@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>How to 3D print an MMD model (PMX to STL in Blender) · Dortus</title>
+  <meta name="description" content="There is no PMX to STL button that gives you a print. Open the .pmx in Blender with the free MMD Tools, pick a pose and a face, scale it to millimetres, fix thin hair and skirts, and print it as a statue or as a poseable figure." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/avatar/gids/mmd-model-3d-print/" />
+  <meta property="og:title" content="How to 3D print an MMD model" />
+  <meta property="og:description" content="Open the .pmx in Blender, pick a pose and a face, fix thin hair and skirts, and print a statue or a poseable figure." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/avatar/gids/mmd-model-3d-print/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/avatar/figuren.jpg" />
+  <meta property="og:image:alt" content="A free VRoid sample avatar, and the figure Click Joints Pro makes from it: 8 parts with 7 joints, pulled apart." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>.prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; } .avatar-fig { max-width: 760px; margin: 2rem auto 3rem; } .prose code { font-size: 0.92em; overflow-wrap: anywhere; }</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to 3D print an MMD model",
+    "description": "Open a MikuMikuDance model (.pmx or .pmd) in Blender with the free MMD Tools extension, set a pose and a face, scale it to millimetres, give thin hair and clothes thickness, make it watertight and export STL or 3MF, as a statue or as a poseable figure with joints.",
+    "tool": [
+      { "@type": "HowToTool", "name": "The MMD model (.pmx or .pmd) and its readme" },
+      { "@type": "HowToTool", "name": "Blender 4.2 or newer with the free MMD Tools extension" },
+      { "@type": "HowToTool", "name": "Click Joints Pro (Blender add-on), for a poseable figure" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "Check the readme", "text": "Read the terms that came with the model and check that they allow a 3D print." },
+      { "@type": "HowToStep", "name": "Open the .pmx in Blender", "text": "Install MMD Tools from Get Extensions, then File, Import, MikuMikuDance Model (.pmd, .pmx)." },
+      { "@type": "HowToStep", "name": "Pick a pose and a face", "text": "Pose the model in Pose Mode or load a .vpd pose, set the morphs you want and keep that shape." },
+      { "@type": "HowToStep", "name": "Scale to millimetres", "text": "Set the scene unit to millimetres, scale the model to the height you want and apply the scale." },
+      { "@type": "HowToStep", "name": "Make it printable", "text": "Give thin hair, skirts and ribbons thickness, delete hidden parts, join the meshes and make one closed mesh." },
+      { "@type": "HowToStep", "name": "Export", "text": "Export as STL or 3MF in millimetres, as one statue or as parts with joints." }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/avatar/">Avatar figure</a>
+        <a class="btn btn-primary" href="/avatar/">See how <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; MMD models in Blender</p>
+          <h1 style="margin-bottom: 0.9rem">How to 3D print an MMD model</h1>
+          <p class="lede">
+            You have a MikuMikuDance model you love and you want it on your shelf. A converter can turn
+            a .pmx into an .stl, but that only changes the file type: the model is still made for the screen,
+            with paper-thin hair and skirts and parts that float inside each other. This page shows how to open it in
+            Blender, what to fix, and how to print it as a statue or as a figure you can pose.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <p><strong>Made your avatar in VRoid Studio?</strong> Then you have a .vrm file and the steps are a bit different: see <a href="/avatar/gids/vroid-vrm-to-3d-print/">how to 3D print your VRoid or VRM avatar</a>.</p>
+
+          <h3 id="licence">First: may you print it?</h3>
+          <p>Almost every MMD model comes with a readme (often a .txt in Japanese) with the terms of the creator. Read it before you print. Look for a line about 3D printing, physical goods or figures; in Japanese readmes the words are often 3Dプリント, 立体物 or グッズ. Many creators forbid selling anything made from their model, and some forbid 3D printing altogether. If the readme says nothing, ask the creator. Never sell prints of a model that is not yours.</p>
+
+          <h3 id="import">Step 1: open the .pmx in Blender</h3>
+          <p>Blender cannot open a .pmx on its own. You need the free <strong>MMD Tools</strong> extension: in Blender 4.2 or newer go to Edit, Preferences, Get Extensions, search for MMD Tools and install it.</p>
+          <ol>
+            <li>File, Import, <em>MikuMikuDance Model (.pmd, .pmx)</em>, and pick the .pmx (keep it in its folder, next to its textures).</li>
+            <li>The import window has a <em>Scale</em> of 0.08: one MMD unit becomes 8 cm, so the model comes in at about the height of a person. Leave it; you set the print size in step 3.</li>
+            <li>You get an armature with the mesh under it. The face and body morphs from MMD are now shape keys on the mesh.</li>
+          </ol>
+
+          <h3 id="pose">Step 2: pick a pose and a face</h3>
+          <ul>
+            <li><strong>Pose.</strong> Select the armature, go to Pose Mode and turn the bones. Have a pose file? File, Import, <em>Vocaloid Pose Data (.vpd)</em> loads it onto the model. For a poseable figure, keep the arms a little away from the body.</li>
+            <li><strong>Face.</strong> Set the morphs (shape keys) you want in the Object Data tab, for example a smile. Then keep that shape: click the small arrow menu next to the shape key list and choose <em>Apply All</em> (in Blender 4.2: <em>Apply All Shape Keys</em>). A print keeps one face.</li>
+          </ul>
+
+          <h3 id="scale">Step 3: scale it to millimetres</h3>
+          <p>Set the scene unit to millimetres (Scene properties, Units: Unit Scale 0.001, Length Millimeters). Select the model, press N and look at <em>Dimensions</em>. Scale it to the height you want, for example 300 mm, and apply the scale (Ctrl A, Scale).</p>
+
+          <h3 id="fix">Step 4: make it printable</h3>
+          <p>An MMD model is built to look good on screen while it dances. Before you print:</p>
+          <ul>
+            <li><strong>Hair, skirts and ribbons are thin sheets.</strong> They have no thickness, so a printer cannot print them. Add a Solidify modifier (1 to 2 mm at 300 mm tall), or remove the layer.</li>
+            <li><strong>Hidden body parts.</strong> Some models have skin under the clothes. In a print it pokes through or adds weight. Delete what sits fully under the clothes.</li>
+            <li><strong>Small floating parts.</strong> Eye highlights, eyelashes and face lines are often separate planes just in front of the face. Delete them; you paint the face after printing.</li>
+            <li><strong>Accessories and extra bones.</strong> Weapons, wings or a second outfit are often separate meshes. Delete or hide what you do not want in the print. Hair and skirts often have extra physics bones; that is fine.</li>
+            <li><strong>One closed mesh.</strong> Join body, hair and clothes (Ctrl J) and fuse them, for example with a Voxel Remesh. Thin cloth without thickness can disappear in that step: check the result.</li>
+            <li><strong>Check for open edges</strong> with the free 3D Print Toolbox before you export.</li>
+          </ul>
+
+          <h3 id="statue">Step 5a: print it as a statue</h3>
+          <p>Pose the model first, apply the Armature modifier, then export the whole mesh as STL or 3MF in millimetres. A statue is the simplest print, but it stays in that one pose forever.</p>
+
+          <h3 id="poseable">Step 5b: print it as a poseable figure</h3>
+          <p>Your MMD model already has a rig: every elbow, knee, shoulder and the neck has a bone. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
+          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. A joint that does not fit is skipped, and the list tells you why. Then you export every part as STL or 3MF.</p>
+          <p><strong>Will it read MMD bones?</strong> Figure from rig reads MMD bone names in Japanese and English. We tested it on a VRoid sample avatar and on our test figures, not yet on an MMD model. If a bone is not recognised, that joint is skipped and the list says so; then you put the 3D cursor on the knee or elbow and click a preset to add the joint by hand.</p>
+        </div>
+
+        <figure class="frame avatar-fig">
+          <span class="frame-media">
+            <img src="/avatar/figuren.jpg" width="1080" height="830" loading="lazy" style="display:block; width:100%; height:auto" alt="Left: a free VRoid sample avatar. Right: the figure Click Joints Pro makes from it, 8 parts with 7 joints, pulled apart." />
+          </span>
+          <figcaption><strong>What we tested.</strong> This is a VRoid avatar, not an MMD model: the free VRoid sample avatar AvatarSample_D at 30 cm. Version 1.2.14 gave 7 joints (both elbows, both knees, both shoulders and the neck) in 8 watertight parts, as in this picture. Since version 1.2.15 its hips get a hinge too, from 0 to 60 degrees. The skirt was lost when the mesh was made watertight. Every model is different: check the list in Pro.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="numbers">Good to know</h3>
+          <ul>
+            <li><strong>Size: about 30 cm.</strong> Anime arms are thin and a hinge needs room. Pro works best on figures of about 200 mm tall or more; on a smaller figure the elbows may be skipped, and the list says so.</li>
+            <li><strong>Clearance: start at 0.20 mm.</strong> Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: every printer is different.</li>
+            <li><strong>Long skirts and coats</strong> cover the legs, so there is no room for a hip joint. Hips are then skipped with a reason; knees still work.</li>
+            <li><strong>Try before you buy:</strong> the free Click Joints on Blender Extensions makes ball and pin joints one at a time. Figure from rig and hinges with end stops are in Pro only.</li>
+          </ul>
+          <p>More about the avatar figure, step by step: <a href="/avatar/">your avatar as a poseable figure</a>.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="/avatar/">Your avatar as a poseable figure <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-mmd&amp;utm_medium=avatar&amp;utm_campaign=gids-mmd" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-mmd">Get Click Joints Pro on Gumroad</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender Foundation.
+        MikuMikuDance, VRoid and other names are trademarks of their owners. Dortus is not affiliated with the Blender Foundation, the makers of MikuMikuDance or MMD Tools, or pixiv (VRoid).
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
