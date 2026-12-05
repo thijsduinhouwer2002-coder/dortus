@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Print-in-place joints for figures: when they work, and when to print separate parts · Dortus</title>
+  <meta name="description" content="What a print-in-place joint is, why it is often loose on a poseable figure, how to model one in Blender, and the other route: separate parts with a clearance you choose in mm." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/gids/print-in-place-joints/" />
+  <meta property="og:title" content="Print-in-place joints for figures: when they work, and when to print separate parts" />
+  <meta property="og:description" content="Why print-in-place joints are often loose on a figure, how to model one in Blender, and when separate parts with a set clearance are the better choice." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-joints/gids/print-in-place-joints/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/gids/ball-joint-3d-print-blender/3-exploded.jpg" />
+  <meta property="og:image:alt" content="A limb in Blender cut into a ball and a socket, shown apart, with a 20 degree bend range drawn on the model." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .compare { width: 100%; border-collapse: collapse; margin: 1.2rem 0 0.6rem; font-size: 0.97rem; }
+    .compare th, .compare td { text-align: left; vertical-align: top; padding: 0.6rem 0.7rem; border-bottom: 1px solid rgba(127,127,127,0.25); }
+    .compare th { font-weight: 600; }
+    @media (max-width: 600px) {
+      .compare thead { display: none; }
+      .compare tr { display: block; padding: 0.5rem 0; border-bottom: 1px solid rgba(127,127,127,0.25); }
+      .compare td { display: block; border: 0; padding: 0.2rem 0; }
+      .compare td::before { content: attr(data-k); display: block; font-weight: 600; font-size: 0.85rem; opacity: 0.75; }
+      .panel-crop img { max-width: 260px; height: auto; margin: 0 auto; display: block; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Print-in-place joints for figures: when they work, and when to print separate parts",
+    "description": "What a print-in-place joint is, why it is often loose on a poseable figure, how to model one in Blender, and when separate parts with a set clearance are the better choice.",
+    "image": "https://dortus.com/click-joints/gids/ball-joint-3d-print-blender/3-exploded.jpg",
+    "datePublished": "2026-12-05",
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-joints/">Click Joints</a>
+        <a href="/click-joints/#pro">Pro</a>
+        <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/">Free download <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Joints for 3D printed figures</p>
+          <h1 style="margin-bottom: 0.9rem">Print-in-place joints for figures: when they work, and when to print separate parts</h1>
+          <p class="lede">
+            A print-in-place joint comes off the printer already put together: the ball sits inside its socket, the hinge pin inside its knuckle, with a gap all the way round so the two never touch.
+            No glue, no pushing parts together. That is great for a hinge or a flexi toy.
+            For a figure that should hold a pose, it often is not. This page explains why, how to model a print-in-place joint in Blender if you still want one, and the other route.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="what">How a print-in-place joint works</h3>
+          <p>Both parts of the joint are printed in one go, in their final position. Between them is an empty gap. The printer lays the outer part around the inner part, and as long as the gap does not fuse, the joint turns once you break it free after printing.</p>
+          <p>That gap is the whole design. It has to be wide enough that the layers on both sides do not stick together, also on the overhangs under the ball where the plastic sags a little. And it stays that wide after printing: you can not tighten it.</p>
+
+          <h3 id="figures">Why it is hard on a poseable figure</h3>
+          <ul>
+            <li><strong>The gap that survives the print is often a loose gap.</strong> A figure holds a pose by friction between ball and socket. A gap wide enough to print in place usually leaves too little friction, so arms drop and the head nods.</li>
+            <li><strong>The ball is printed inside a closed socket.</strong> The underside of the ball and the inside of the socket are overhangs with nothing to rest on. You can not put supports in a gap that has to stay empty.</li>
+            <li><strong>One orientation for the whole figure.</strong> Every joint is printed at the angle the figure lies on the bed. A joint that prints well standing up may sag when it lies flat.</li>
+            <li><strong>One bad joint ruins the whole print.</strong> If the left knee fuses, you print the entire figure again.</li>
+          </ul>
+          <p>That is why many print-in-place figures are small, flat or simple (flexi animals, mannequins with chunky joints), and why many detailed poseable figures are printed as separate parts that you put together afterwards.</p>
+
+          <h3 id="compare">Print-in-place or separate parts?</h3>
+          <table class="compare">
+            <thead><tr><th></th><th>Print-in-place</th><th>Separate parts</th></tr></thead>
+            <tbody>
+              <tr><td data-k="">After printing</td><td data-k="Print-in-place">Ready, nothing to put together</td><td data-k="Separate parts">Push each joint together</td></tr>
+              <tr><td data-k="">Holds a pose</td><td data-k="Print-in-place">Often loose, because the gap must stay wide enough to print</td><td data-k="Separate parts">You pick the gap, so you can make it snug</td></tr>
+              <tr><td data-k="">Supports</td><td data-k="Print-in-place">Not inside the joint</td><td data-k="Separate parts">Each part on its own, best side down</td></tr>
+              <tr><td data-k="">A joint fails</td><td data-k="Print-in-place">Print the whole figure again</td><td data-k="Separate parts">Print that one part again</td></tr>
+              <tr><td data-k="">Good for</td><td data-k="Print-in-place">Hinges, chains, flexi toys, small simple figures</td><td data-k="Separate parts">Figures that should stand and hold a pose</td></tr>
+            </tbody>
+          </table>
+
+          <h3 id="by-hand">Modelling a print-in-place ball joint in Blender by hand</h3>
+          <p>If print-in-place fits your figure, you can build the joint with plain Blender tools. Two separate objects, for example an upper arm and a forearm, that overlap at the elbow:</p>
+          <ol>
+            <li><strong>Add the ball.</strong> Put the 3D cursor in the middle of the joint (Shift + right click), then Shift A, Mesh, UV Sphere. Set its Radius in the Adjust Last Operation panel at the bottom left.</li>
+            <li><strong>Join the ball to one part.</strong> Select the forearm, open the Modifier tab (wrench) in the Properties editor, Add Modifier, Generate, Boolean. Set it to Union, pick the sphere as Object, then apply it from the modifier's drop-down menu.</li>
+            <li><strong>Make the cutter.</strong> Select the sphere, Shift D and right click to keep the copy in place. Press N, tab Item, and make each Dimension larger by twice the gap you want.</li>
+            <li><strong>Cut the socket.</strong> Select the upper arm, add a Boolean modifier set to Difference with the bigger sphere as Object, and apply it. The upper arm now has a hollow around the ball.</li>
+            <li><strong>Free the neck.</strong> Where the forearm leaves the socket, the rim of the socket needs the same gap all round, or the parts fuse there. The size of that opening also decides how far the joint bends.</li>
+            <li><strong>Check that nothing touches.</strong> Hide one part at a time and look into the joint, or use the Measure tool in the toolbar to measure the gap on a few sides.</li>
+          </ol>
+          <p style="margin-top: 1rem">Then export both parts together as one file, so they stay in place on the bed. Print a single test joint first: how wide the gap must be depends on your printer, your material and how the joint lies on the bed.</p>
+        </div>
+
+        <figure class="frame" style="margin: 2rem 0 3rem">
+          <span class="frame-media">
+            <img src="/click-joints/gids/ball-joint-3d-print-blender/3-exploded.jpg" alt="Exploded view: the ball on its neck and the hollow socket shown apart along the joint axis, with the 20 degree bend range drawn on the model." width="1550" height="920" loading="lazy" />
+          </span>
+          <figcaption><strong>The separate-parts route.</strong> A ball joint cut by the free Click Joints, ball and socket shown apart in the viewport. Screenshot from our automatic test in Blender 5.3.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="separate">The other route: separate parts with a gap you choose</h3>
+          <p>For a figure that should hold a pose, you cut each joint into two parts with a small clearance, print the parts and put them together. The clearance can then be tight, because it does not have to survive the print.</p>
+          <p>This is what Click Joints does, a Blender add-on made by us at Dortus. To be clear: <strong>it does not make print-in-place joints.</strong> It cuts a ball joint or a hinge into your model with the clearance you set in millimetres (0.2 mm by default), and shows the wall and the clearance as a number and how far each joint bends, in degrees, before you print.</p>
+          <ul>
+            <li><strong>Free Click Joints</strong> on Blender Extensions makes ball and pin joints, one at a time, and shows how far each ball joint bends. Step by step: <a href="/click-joints/gids/ball-joint-3d-print-blender/">a ball joint in Blender</a>.</li>
+            <li><strong>Click Joints Pro</strong> adds hinges with an end stop, so a knee does not bend backwards, and <em>Figure from rig</em>: one button reads your armature and puts a hinge at every elbow and knee and a ball joint at the shoulders, hips and neck. Rigged your character already? See <a href="/click-joints/gids/articulated-figure-3d-print-blender/">an articulated figure from a rig</a>.</li>
+            <li><strong>Fit test strip</strong> in Pro: five joints from 0.10 to 0.30 mm clearance, each with its number, so you know which gap fits your printer before you print the figure.</li>
+          </ul>
+        </div>
+
+        <figure class="frame" style="margin: 2rem 0 3rem">
+          <span class="frame-media panel-crop">
+            <picture><source media="(max-width: 600px)" srcset="/click-joints/gids/hinge-joint-3d-print-blender/2-hinge-knee.jpg" width="700" height="540" /><img src="/click-joints/gids/hinge-joint-3d-print-blender/2-hinge.jpg" alt="A leg cut into a knee hinge and bent to 60 degrees, with a white protractor from 0 to 115 degrees at the knee and the title Bends 0 to 115 degrees. The panel reads Good fit." width="1600" height="900" loading="lazy" /></picture>
+          </span>
+          <figcaption><strong>A hinge with an end stop</strong> in Click Joints Pro: <em>Good fit</em>, bends 0&deg; to 115&deg;. Screenshot from Click Joints Pro 1.1 in Blender 5.3.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="limits">Good to know</h3>
+          <ul>
+            <li>Click Joints works best on figures with separate arms and legs, at about 200 mm tall or more. On a realistic figure at 150 mm the arms are too thin for a hinge; the list says so.</li>
+            <li>A joint that does not fit is skipped, and the list tells you why and what to try.</li>
+            <li>Every printer is different. Print the fit test strip first.</li>
+          </ul>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-print-in-place&amp;utm_medium=zoek&amp;utm_campaign=gids-print-in-place">Get Click Joints Pro, <span data-intro-until="2026-12-06T22:59:00Z" data-regular="$19"><s>$19</s> $12</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/">Try the free Click Joints first</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="/intro-prijs.js" defer></script>
+</body>
+</html>
