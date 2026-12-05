@@ -38,7 +38,7 @@
       { "@type": "HowToStep", "name": "Find the .vrm", "text": "Your tracking app loads a .vrm from your computer. Use that file, or ask your modeller for the .vrm and the .blend or .fbx it was made from." },
       { "@type": "HowToStep", "name": "Open it in Blender", "text": "Install the free VRM add-on from Blender Extensions and import the .vrm." },
       { "@type": "HowToStep", "name": "Pick a face and clean up", "text": "Set the expression with the shape keys, then apply them. Remove tracking extras, hidden body parts and props you do not want." },
-      { "@type": "HowToStep", "name": "Make it printable", "text": "Scale to millimetres, give hair, ears, tails and accessories thickness, join the parts and make the mesh watertight." },
+      { "@type": "HowToStep", "name": "Make it printable", "text": "Set Unit Scale to 0.001 and Length to millimetres, scale to the height you want, give hair, ears, tails and accessories thickness, join the parts and make the mesh watertight." },
       { "@type": "HowToStep", "name": "Export", "text": "Export as STL or 3MF in millimetres, as one statue or as parts with joints." }
     ],
     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
@@ -99,7 +99,7 @@
             <li><strong>Your modeller.</strong> Ask for the .vrm, and if you can, the .blend or .fbx it was made from. A .blend may have cleaner parts than the .vrm.</li>
             <li><strong>VRoid Studio.</strong> Open the model and export it as VRM. Keep the polygon count high: a print shows every flat edge.</li>
           </ul>
-          <p>Made your model in VRoid Studio? The <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid and VRM guide</a> goes deeper into the import and scale steps.</p>
+          <p>Made your model in VRoid Studio? The <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid and VRM guide</a> goes deeper into the import steps, and <a href="/avatar/gids/vrm-to-stl/#scale">VRM to STL</a> shows the scale step and what goes wrong if you skip the units.</p>
 
           <h3 id="import">Step 2: open it in Blender</h3>
           <p>Blender 4.2 or newer. Install the free <strong>VRM add-on for Blender</strong> from Blender Extensions; then File, Import, VRM. No add-on? A .vrm is a glTF file inside: rename it to <em>.glb</em> and use File, Import, glTF 2.0, with <em>Bone Dir</em> set to <em>Temperance</em> so the bones point the right way.</p>
@@ -116,7 +116,7 @@
           </ul>
 
           <h3 id="statue">Step 4a: print it as a statue</h3>
-          <p>Pose the model with its rig first (Pose Mode), in your signature pose or wave, then apply the Armature modifier. Scale it to the height you want in millimetres, apply the scale (Ctrl A, Scale) and export the whole mesh as STL or 3MF. A statue is the simplest print, but it stays in that one pose.</p>
+          <p>Pose the model with its rig first (Pose Mode), in your signature pose or wave, then apply the Armature modifier. Set the units first: in the Scene tab, under Units, set <em>Unit Scale</em> to 0.001 and <em>Length</em> to Millimeters, so one Blender unit is one millimetre in the STL. Then scale it until <em>Dimensions</em> (press N) shows the height you want, apply the scale (Ctrl A, Scale) and export the whole mesh as STL or 3MF. A statue is the simplest print, but it stays in that one pose.</p>
 
           <h3 id="poseable">Step 4b: print it as a poseable figure</h3>
           <p>A figure that moves fits a VTuber better: wave, sit on the edge of your monitor, strike the pose from your last clip. Your model already has the skeleton for this, because tracking needs it: every elbow, knee, shoulder, hip and the neck has a bone. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
