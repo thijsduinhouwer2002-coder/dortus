@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>3D print connectors in Blender: pins, magnets and the right clearance · Dortus</title>
+  <meta name="description" content="How to add connectors to a split model in Blender: pins, pin holes and magnet holes, how big to make them, how much clearance to give, and how to check the fit with one small test print before you print every part." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-cuts/gids/3d-print-connectors-blender/" />
+  <meta property="og:title" content="3D print connectors in Blender: pins, magnets and the right clearance" />
+  <meta property="og:description" content="Pins or magnets, how big, how loose, and how to make the holes in Blender so split parts line up and stay together." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-cuts/gids/3d-print-connectors-blender/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-cuts/fit-test.jpg" />
+  <meta property="og:image:alt" content="A fit test block with a 5 mm pin at four clearances, 0.15, 0.20, 0.25 and 0.30 mm, and a part lowering onto another with pins and holes." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }
+    .pick { width: 100%; border-collapse: collapse; margin: 0 0 1.4rem; font-size: 0.95rem; }
+    .pick th, .pick td { text-align: left; vertical-align: top; padding: 0.55rem 0.6rem; border-bottom: 1px solid rgba(127,127,127,0.3); }
+    .pick th { font-weight: 600; }
+    .pick-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to add pin and magnet connectors to a split model in Blender",
+    "description": "Choose pins or magnets, make the holes in Blender with a Boolean, give them a clearance from a small fit test print, and export the parts and pins in millimetres.",
+    "tool": [
+      { "@type": "HowToTool", "name": "Blender 4.2 or newer" },
+      { "@type": "HowToTool", "name": "Click Cuts (Blender add-on), optional" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "Choose the connector", "text": "Pins to line parts up for gluing, magnets to take them apart again." },
+      { "@type": "HowToStep", "name": "Print a fit test", "text": "Print one small block with your pin at a few clearances and use the one that fits." },
+      { "@type": "HowToStep", "name": "Make the holes", "text": "Place a cylinder across the cut, make its radius half of the pin plus your clearance, subtract it from both parts with a Boolean Difference, then delete it." },
+      { "@type": "HowToStep", "name": "Make the pin", "text": "Make a separate cylinder at the exact pin size, a little shorter than both holes together." },
+      { "@type": "HowToStep", "name": "Export", "text": "Export the parts and the pins as STL or 3MF in millimetres." }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-cuts/">Click Cuts</a>
+        <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=dortus-connectors&amp;utm_medium=zoek&amp;utm_campaign=connectors" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-connectors">Get it <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Blender for 3D printing</p>
+          <h1 style="margin-bottom: 0.9rem">3D print connectors in Blender: pins, magnets and the right clearance</h1>
+          <p class="lede">
+            You split a model into parts. Now the parts need to line up and stay together.
+            This page shows which connector to pick, how big and how loose to make it,
+            and how to make the pin holes and magnet holes in Blender, by hand or with one button.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="pick">Which connector?</h3>
+        </div>
+        <div class="pick-scroll">
+          <table class="pick">
+            <thead>
+              <tr><th scope="col">Connector</th><th scope="col">Good for</th><th scope="col">Watch out for</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Round pins</strong>, printed separately</td><td>Lining parts up while the glue sets. The cut faces stay flat, so each part can lie on the bed with its cut face down.</td><td>Needs a cut face big enough for the hole plus a wall around it.</td></tr>
+              <tr><td><strong>Disc magnets</strong> in holes on both sides</td><td>Parts you want to take apart: a big statue you move or store, a helmet, a display piece.</td><td>You buy the magnets. Glue them with the right poles facing, or the parts push apart.</td></tr>
+              <tr><td><strong>Pin fused to one part</strong></td><td>Few loose bits to lose.</td><td>The pin sticks out of the cut face, so that part cannot lie on that face for printing.</td></tr>
+              <tr><td><strong>Dovetails and snap keys</strong></td><td>Joints that hold without glue.</td><td>Harder to model by hand, and they need the right clearance just as much.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+
+          <h3 id="size">How big, and how deep</h3>
+          <ul>
+            <li><strong>Pin diameter:</strong> the pictures below use 5 mm round pins on a statue. Smaller cut faces need a smaller pin, or glue only.</li>
+            <li><strong>Wall around the hole:</strong> leave material around every hole, so the wall does not split or show through. For magnets, leave at least about 1.2 mm.</li>
+            <li><strong>Depth:</strong> make each hole a little deeper than half the pin, so the pin bottoms out in neither hole and the cut faces close flat.</li>
+            <li><strong>Magnet holes:</strong> the magnet size plus your clearance on the diameter, and a little extra depth for glue (0.3 mm is a good start).</li>
+          </ul>
+
+          <h3 id="clearance">How loose: the clearance</h3>
+          <p>Clearance is the gap between pin and hole, here counted on the diameter. Too small and the pin does not go in; too big and the parts wobble.</p>
+          <ul>
+            <li><strong>Start points:</strong> about 0.10 mm for resin, 0.20 mm for PLA, up to 0.30 mm for TPU.</li>
+            <li><strong>Every printer is different.</strong> The same file fits on one printer and is stuck on the next. Before you print ten parts, print one small block with your pin at four clearances, try them, and use the one that fits on every cut.</li>
+            <li><strong>Same printer, same material.</strong> Change either and print the test again.</li>
+          </ul>
+
+          <h3 id="hand">Make pin holes by hand in Blender</h3>
+          <p>Start with the parts already cut. Our guide <a href="/click-cuts/gids/split-model-3d-print-blender/">How to split a model for 3D printing in Blender</a> shows the cut itself.</p>
+          <ol>
+            <li>Set the scene unit to millimetres (Scene properties, Units: Unit Scale 0.001, Length Millimeters).</li>
+            <li>Shift A, Mesh, Cylinder. In the panel that opens, set Radius to half of the pin plus the clearance (for a 5 mm pin and 0.20 mm clearance: Radius 2.6 mm) and Depth to two holes. The panel asks for the radius, not the diameter.</li>
+            <li>Move it so it stands across the cut, half in each part, at right angles to the cut face. Snapping to the face helps.</li>
+            <li>On the first part, add a Boolean modifier, set it to Difference, and pick the cylinder. Do the same on the second part. Apply both, then delete the cylinder so it is not exported with the parts.</li>
+            <li>Make the pin: one more cylinder with Radius 2.5 mm (a 5 mm pin), a little shorter than both holes together. Export it with the parts.</li>
+            <li>Repeat for every pin on every cut. Two pins per cut stop the parts from turning.</li>
+          </ol>
+          <p>Fine for a few cuts. For a statue with ten cuts and two or more pins on each, that is many Booleans, and each hole is placed and sized by hand.</p>
+
+          <h3 id="click-cuts">The quick way: Click Cuts</h3>
+          <p>We make <a href="/click-cuts/">Click Cuts</a>, a Blender add-on that cuts the model and adds the connectors in one panel:</p>
+          <ul>
+            <li><strong>Split to fit:</strong> pick your printer (9 printers with their usable bed size, or your own size) and press one button. It plans every cut so each part fits your bed, with pins, pin holes and an engraved part number on the cut faces.</li>
+            <li><strong>Fit test:</strong> print one small block with your own pin at four clearances, pick the one that fits, and Click Cuts keeps it for that printer and material. Until then it starts at a clearance that suits your material, from 0.10 mm for resin to 0.30 mm for TPU.</li>
+            <li><strong>Pins or magnets:</strong> round pins with your clearance, printed separately. Or switch Joint to Magnets: a hole for a disc magnet on both sides of each cut where it fits (5x2, 6x2, 6x3, 8x3 or 10x3 mm), with at least 1.2 mm wall around it and 0.3 mm extra depth for glue. Magnets are not included.</li>
+            <li><strong>Check:</strong> every part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. Some cuts on thin or hollow models have no room for a pin or magnet; Click Cuts tells you which ones to glue.</li>
+            <li><strong>Draw cut:</strong> after Split to fit, click a part and drag a line where you want it cut, for example under the chin. That cut gets pins and numbers like the others.</li>
+            <li><strong>Export:</strong> one 3MF with every part and pin plate laid out on your bed, or one STL or 3MF per part. Always in millimetres.</li>
+          </ul>
+          <p>Click Cuts makes round pins and magnet holes only. No dovetails or snap keys.</p>
+        </div>
+
+        <figure class="frame" style="margin: 2rem 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/fit-test.jpg" alt="The fit test block with a 5 mm pin at four clearances, 0.15, 0.20, 0.25 and 0.30 mm, engraved in front of each hole. Then every cut gets that clearance: part 11 lowers onto part 7 with the pins and holes Click Cuts added." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>The fit test.</strong> Print it once, pick the clearance that fits, and every cut uses it.</figcaption>
+        </figure>
+
+        <figure class="frame" style="margin: 0 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/magnets.jpg" alt="The horse statue in 12 parts with 90 magnet holes. A close-up of the cut face where part 9 sits on part 5: a 6 x 2 mm magnet in a 6.2 mm hole, next to the engraved number 5-9. 5 sizes, 5x2 to 10x3 mm, magnets not included." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>Or magnets.</strong> A 6 x 2 mm magnet in a 6.2 mm hole: the magnet plus 0.2 mm clearance.</figcaption>
+        </figure>
+
+        <figure class="frame" style="margin: 0 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/numbers.jpg" alt="A horse statue split into 12 colored parts with 48 gold pins. A close-up shows part 9 dropping onto part 5: pin holes and the engraved number 5-9 on the cut face, 5 mm pins, 0.2 mm clearance." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>Pins and part numbers.</strong> 5-9 on the cut face marks where part 5 meets part 9.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="faq">Questions</h3>
+          <p><strong>Can my slicer add connectors?</strong> A slicer cuts one plane at a time, and you set every cut and connector yourself. Click Cuts plans all the cuts so every part fits your bed, adds the pins or magnet holes, checks each part and numbers them.</p>
+          <p><strong>How do I glue the magnets?</strong> Stick the new magnet to the one already glued before you press it in. Then the poles always match.</p>
+          <p><strong>Which Blender?</strong> Everything on this page works in Blender 4.2 and newer. Click Cuts is tested in Blender 4.2 and 5.3.</p>
+          <p><strong>Want joints that move, not fixed parts?</strong> Connectors hold parts still. <a href="/click-joints/">Click Joints</a> adds ball joints and hinges so a figure can pose. They work side by side.</p>
+          <p>Step-by-step for every button: <a href="/click-cuts/">the Click Cuts guide</a>.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=dortus-connectors&amp;utm_medium=zoek&amp;utm_campaign=connectors" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-connectors">Get Click Cuts on Gumroad <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="/click-cuts/">See how Click Cuts works</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Cuts is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
