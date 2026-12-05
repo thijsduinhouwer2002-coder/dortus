@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>VRM to STL: convert a VRM avatar so it actually prints · Dortus</title>
+  <meta name="description" content="Converting a .vrm to .stl is quick, but the result often will not print: thin hair, loose pieces, wrong size, T-pose. How to convert VRM to STL in free Blender so it prints, as a statue or a poseable figure." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/avatar/gids/vrm-to-stl/" />
+  <meta property="og:title" content="VRM to STL: how to convert it so it prints" />
+  <meta property="og:description" content="Why a plain VRM to STL conversion fails in the slicer, and six steps in free Blender to get a file that prints." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/avatar/gids/vrm-to-stl/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/avatar/figuren.jpg" />
+  <meta property="og:image:alt" content="A free VRoid sample avatar, and the figure Click Joints Pro makes from it: 8 parts with 7 joints, pulled apart." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>.prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; } .avatar-fig { max-width: 760px; margin: 2rem auto 3rem; } .prose code { font-size: 0.92em; overflow-wrap: anywhere; }</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to convert a VRM file to STL for 3D printing",
+    "description": "Open a .vrm in Blender, pose it, scale it to millimetres, give thin hair and clothes thickness, fuse the parts into one closed mesh, check it and export STL, so the file actually prints.",
+    "tool": [
+      { "@type": "HowToTool", "name": "A .vrm file" },
+      { "@type": "HowToTool", "name": "Blender 4.2 or newer (free), with the free VRM add-on" },
+      { "@type": "HowToTool", "name": "The free 3D Print Toolbox, to check the mesh" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "Import the .vrm", "text": "Install the VRM add-on from Blender Extensions and import the file, or rename it to .glb and use the glTF importer." },
+      { "@type": "HowToStep", "name": "Pose it and keep the pose", "text": "Pose the model in Pose Mode, apply the shape keys you want, then apply the Armature modifier." },
+      { "@type": "HowToStep", "name": "Scale to millimetres", "text": "Set Unit Scale to 0.001 and Length to millimetres, scale the model to the height you want and apply the scale." },
+      { "@type": "HowToStep", "name": "Give it thickness", "text": "Add a Solidify modifier to hair, skirts and other thin sheets." },
+      { "@type": "HowToStep", "name": "Fuse and check", "text": "Join the meshes, fuse them into one closed mesh with a Voxel Remesh, and check for open edges with the 3D Print Toolbox." },
+      { "@type": "HowToStep", "name": "Export STL", "text": "File, Export, STL, with Selection Only on." }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/avatar/">Avatar figure</a>
+        <a class="btn btn-primary" href="/avatar/">See how <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; File formats</p>
+          <h1 style="margin-bottom: 0.9rem">VRM to STL: how to convert it so it prints</h1>
+          <p class="lede">
+            Changing a .vrm into an .stl takes a minute. Getting an .stl that your slicer accepts and your
+            printer can actually print takes a few more steps. This page explains why, and walks you through
+            the conversion in Blender, which is free.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="why">Why a plain conversion is not enough</h3>
+          <p>A .vrm is a game avatar: a glTF file with a mesh, a skeleton, textures, expressions and settings for swaying hair. An .stl is much simpler: only the outside surface of a shape, with no colour, no bones and no unit. A converter copies the mesh as it is. It does not know what a printer needs. The usual results:</p>
+          <ul>
+            <li><strong>Hair, skirts, sleeves and eyelashes are single sheets</strong> with no thickness. A slicer shows them as empty or prints a few loose strings.</li>
+            <li><strong>The model is many separate pieces</strong> that overlap: body, face, eyes, hair, clothes. Some slicers handle that, but hidden skin under clothes and the insides of the eyes print too.</li>
+            <li><strong>The size is wrong.</strong> A VRM is in metres, at life size. An .stl has no unit and slicers read it as millimetres, so a 1.6 metre avatar arrives as a tiny 1.6 mm speck, or at full size if the converter scaled it.</li>
+            <li><strong>It stands in a T-pose</strong> with the arms straight out, which is a hard shape to print and probably not the pose you want.</li>
+            <li><strong>The colours are gone.</strong> The face is mostly texture, so the print shows a smooth face.</li>
+          </ul>
+          <p>So the real work is not the file format. It is turning a screen model into a solid one. Here is how.</p>
+
+          <h3 id="import">Step 1: open the .vrm in Blender</h3>
+          <p>Use Blender 4.2 or newer. Install the free <strong>VRM add-on for Blender</strong> from Blender Extensions, then File, Import, VRM. No add-on? A .vrm is a glTF file inside: rename <em>avatar.vrm</em> to <em>avatar.glb</em> and use File, Import, glTF 2.0, with <em>Bone Dir</em> set to <em>Temperance</em>.</p>
+
+          <h3 id="pose">Step 2: pose it and keep the pose</h3>
+          <ul>
+            <li><strong>Face.</strong> Pick an expression with the shape keys on the face mesh (Object Data tab), then in the small arrow menu next to the list choose <em>Apply All</em> (in Blender 4.2: <em>Apply All Shape Keys</em>).</li>
+            <li><strong>Pose.</strong> Select the skeleton, go to Pose Mode and pose the arms down or in the pose you want. Arms close to the body are easier to print than a T-pose.</li>
+            <li><strong>Keep it.</strong> On every mesh, apply the Armature modifier (Modifier tab, the arrow menu, <em>Apply</em>). Now the pose is in the mesh itself.</li>
+          </ul>
+          <p>Want a figure you can pose after printing instead? Skip this step and see <a href="#poseable">the poseable route</a> below.</p>
+
+          <h3 id="scale">Step 3: scale it to millimetres</h3>
+          <p>In the Scene tab, under Units, set <em>Unit Scale</em> to 0.001 and <em>Length</em> to Millimeters. Now one Blender unit is one millimetre, which is what the STL file and your slicer will use. Select all meshes, press N and scale until <em>Dimensions</em> shows the height you want, for example 150 or 300 mm. Apply the scale (Ctrl A, Scale). At 150 mm, anime fingers and wrists are very thin; 200 to 300 mm is safer.</p>
+
+          <h3 id="thickness">Step 4: give the thin parts thickness</h3>
+          <p>Select the hair and add a Solidify modifier, about 1 mm at 150 mm tall and 1 to 2 mm at 300 mm. Do the same for skirts, sleeves, coat tails and ribbons. Delete eyelashes and the inside of the eyes and mouth if they are separate pieces: they are too small to print and can leave holes.</p>
+
+          <h3 id="fuse">Step 5: fuse it into one closed mesh</h3>
+          <ol>
+            <li>Delete skin that sits fully under clothes.</li>
+            <li>Join all meshes into one (Ctrl J).</li>
+            <li>Add a Remesh modifier set to <em>Voxel</em>. A voxel size of 0.3 to 0.5 mm is a good start at 300 mm tall; smaller is sharper but slower. This makes one closed, solid shape.</li>
+            <li>Look closely at the hair, fingers and skirt. Thin parts can disappear in this step: make them thicker in step 4 and try again.</li>
+            <li>Apply the modifiers and check the mesh with the free <strong>3D Print Toolbox</strong> (on Blender Extensions): no open edges, no intersecting faces.</li>
+          </ol>
+
+          <h3 id="export">Step 6: export STL</h3>
+          <p>Select the mesh and use File, Export, STL (.stl), with <em>Selection Only</em> on. Open it in your slicer and check the height: it should match the millimetres from step 3. Is it 1000 times too small or too big? Then the Unit Scale from step 3 was not set before you scaled. Want colours or several parts in one file? 3MF can do that, but Blender needs an extra add-on to export it.</p>
+
+          <h3 id="poseable">Or: convert it to a poseable figure</h3>
+          <p>A single .stl gives you a statue in one pose. Your .vrm already has a full humanoid skeleton, so it can also become a figure with working joints. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
+          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck (on VRoid avatars the hips get a hinge), with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. A joint that does not fit is skipped, and the list tells you why. Then you export every part as STL or 3MF.</p>
+          <p>For this route, keep the skeleton: do steps 1, 3 and 4, and do not apply the Armature modifier. We tested it on a VRoid sample avatar, not on every VRM. If a bone name is not recognised, that joint is skipped and the list says so; then you put the 3D cursor on the knee or elbow and click a preset to add the joint by hand.</p>
+        </div>
+
+        <figure class="frame avatar-fig">
+          <span class="frame-media">
+            <img src="/avatar/figuren.jpg" width="1080" height="830" loading="lazy" style="display:block; width:100%; height:auto" alt="Left: a free VRoid sample avatar. Right: the figure Click Joints Pro makes from it, 8 parts with 7 joints, pulled apart." />
+          </span>
+          <figcaption><strong>What we tested.</strong> The free VRoid sample avatar AvatarSample_D at 30 cm: version 1.2.14 gave 7 joints (both elbows, both knees, both shoulders and the neck) in 8 watertight parts, as in this picture. Since version 1.2.15 the hips get a hinge too, from 0 to 60 degrees. The skirt was lost when the mesh was made watertight. Every model is different: check the list in Pro.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="numbers">Good to know</h3>
+          <ul>
+            <li><strong>May you print it?</strong> Check the terms of the avatar. A model you made yourself is yours; a bought or commissioned model has its own terms. Never sell prints of an avatar that is not yours.</li>
+            <li><strong>Size for joints: about 30 cm.</strong> Anime arms are thin and a hinge needs room. On a smaller figure the elbows may be skipped; the list says so.</li>
+            <li><strong>Clearance: start at 0.20 mm.</strong> Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: every printer is different.</li>
+            <li><strong>Try before you buy:</strong> the free Click Joints on Blender Extensions makes ball and pin joints one at a time. Figure from rig and hinges with end stops are in Pro only.</li>
+          </ul>
+          <p>More guides: <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid and VRM avatars</a>, <a href="/avatar/gids/vrchat-avatar-3d-print/">VRChat avatars</a>, <a href="/avatar/gids/mmd-model-3d-print/">MMD models</a>. Or see <a href="/avatar/">your avatar as a poseable figure</a>, step by step.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="/avatar/">Your avatar as a poseable figure <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-vrm-stl&amp;utm_medium=avatar&amp;utm_campaign=gids-vrm-stl" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-vrm-stl">Get Click Joints Pro on Gumroad</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender Foundation.
+        VRoid and VRChat are trademarks of their owners. Dortus is not affiliated with the Blender Foundation, pixiv (VRoid) or VRChat.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
