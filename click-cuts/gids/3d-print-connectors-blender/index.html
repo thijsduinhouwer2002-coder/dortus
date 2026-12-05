@@ -41,7 +41,7 @@
     "step": [
       { "@type": "HowToStep", "name": "Choose the connector", "text": "Pins to line parts up for gluing, magnets to take them apart again." },
       { "@type": "HowToStep", "name": "Print a fit test", "text": "Print one small block with your pin at a few clearances and use the one that fits." },
-      { "@type": "HowToStep", "name": "Make the holes", "text": "Place a cylinder across the cut, make it the pin size plus your clearance, and subtract it from both parts with a Boolean Difference." },
+      { "@type": "HowToStep", "name": "Make the holes", "text": "Place a cylinder across the cut, make its radius half of the pin plus your clearance, subtract it from both parts with a Boolean Difference, then delete it." },
       { "@type": "HowToStep", "name": "Make the pin", "text": "Make a separate cylinder at the exact pin size, a little shorter than both holes together." },
       { "@type": "HowToStep", "name": "Export", "text": "Export the parts and the pins as STL or 3MF in millimetres." }
     ],
@@ -121,10 +121,10 @@
           <p>Start with the parts already cut. Our guide <a href="/click-cuts/gids/split-model-3d-print-blender/">How to split a model for 3D printing in Blender</a> shows the cut itself.</p>
           <ol>
             <li>Set the scene unit to millimetres (Scene properties, Units: Unit Scale 0.001, Length Millimeters).</li>
-            <li>Shift A, Mesh, Cylinder. In the panel that opens, set the diameter to your pin plus the clearance (for a 5 mm pin and 0.20 mm: 5.2 mm) and the depth to two holes.</li>
+            <li>Shift A, Mesh, Cylinder. In the panel that opens, set Radius to half of the pin plus the clearance (for a 5 mm pin and 0.20 mm clearance: Radius 2.6 mm) and Depth to two holes. The panel asks for the radius, not the diameter.</li>
             <li>Move it so it stands across the cut, half in each part, at right angles to the cut face. Snapping to the face helps.</li>
-            <li>On the first part, add a Boolean modifier, set it to Difference, and pick the cylinder. Do the same on the second part. Apply both.</li>
-            <li>Make the pin: one more cylinder at exactly 5 mm, a little shorter than both holes together. Export it with the parts.</li>
+            <li>On the first part, add a Boolean modifier, set it to Difference, and pick the cylinder. Do the same on the second part. Apply both, then delete the cylinder so it is not exported with the parts.</li>
+            <li>Make the pin: one more cylinder with Radius 2.5 mm (a 5 mm pin), a little shorter than both holes together. Export it with the parts.</li>
             <li>Repeat for every pin on every cut. Two pins per cut stop the parts from turning.</li>
           </ol>
           <p>Fine for a few cuts. For a statue with ten cuts and two or more pins on each, that is many Booleans, and each hole is placed and sized by hand.</p>
@@ -160,7 +160,7 @@
           <span class="frame-media">
             <img src="/click-cuts/numbers.jpg" alt="A horse statue split into 12 colored parts with 48 gold pins. A close-up shows part 9 dropping onto part 5: pin holes and the engraved number 5-9 on the cut face, 5 mm pins, 0.2 mm clearance." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
           </span>
-          <figcaption><strong>Pins and part numbers.</strong> 5-9 on the cut face means part 9 goes on part 5.</figcaption>
+          <figcaption><strong>Pins and part numbers.</strong> 5-9 on the cut face marks where part 5 meets part 9.</figcaption>
         </figure>
 
         <div class="prose">
