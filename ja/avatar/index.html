@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://app.kit.com; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>VRoid・VRMアバターを3Dプリントできる可動フィギュアに｜Click Joints Pro（Blenderアドオン）</title>
+  <meta name="description" content="VRoid StudioやVRChatのアバター（VRM）を、Blenderで3Dプリント用の可動フィギュアに。Click Joints Pro がリグを読み取り、ひじとひざにストッパー付きヒンジ、肩と首にボールジョイントを入れます。手順、テスト結果、できないことをまとめました。" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/ja/avatar/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/avatar/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/avatar/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/avatar/" />
+  <meta property="og:title" content="あなたのアバターを、机の上で動かせるフィギュアに" />
+  <meta property="og:description" content="Click Joints Pro がVRoidアバターのリグを読み取り、3Dプリントできる可動フィギュアにします。Blenderアドオン。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://dortus.com/ja/avatar/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/avatar/og.jpg" />
+  <meta property="og:image:alt" content="VRoidのサンプルアバターと、Click Joints Pro で作ったフィギュアのパーツを並べた画像。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.3; }
+    html[lang="ja"] .eyebrow { letter-spacing: 0.04em; }
+    .mail-link { display: none; }
+    @media (max-width: 680px) { .mail-link { display: inline-flex; } }
+    p.vat-note { margin: 0.7rem 0 0; }
+    ol.steps { padding-left: 1.5rem; display: grid; gap: 0.9rem; max-width: 46rem; }
+    ol.steps li { line-height: 1.75; }
+    .honest { max-width: 46rem; line-height: 1.8; }
+    ul.plain { max-width: 46rem; padding-left: 1.3rem; display: grid; gap: 0.6rem; line-height: 1.75; }
+    .fit-note { font-weight: 700; margin-top: 1.6rem; }
+    .hero-split { display: grid; grid-template-columns: 1fr; gap: 1.6rem; align-items: center; }
+    @media (min-width: 900px) { .hero-split { grid-template-columns: 1.05fr 1fr; gap: 2.4rem; } }
+    .hero-split h1 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); }
+    .hero-figure { margin: 0; }
+    .price-line { margin-top: 1rem; font-size: 1rem; line-height: 1.7; }
+    .lang-link { font-size: 0.9rem; }
+    code { font-size: 0.92em; }
+  </style>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="メニュー">
+        <a href="#how">手順</a>
+        <a class="nav-hide-sm" href="#tested">テスト結果</a>
+        <a class="nav-hide-sm lang-link" href="/avatar/" hreflang="en" lang="en">English</a>
+        <a class="btn btn-primary" href="https://dortus.booth.pm/items/9296907?utm_source=dortus-ja&amp;utm_medium=avatar&amp;utm_campaign=menu" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-avatar" data-umami-event-plek="menu">BOOTHで見る <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap hero-split">
+        <div class="hero-text">
+          <p class="eyebrow enter enter-1">Click Joints Pro &middot; 3Dプリント用のBlenderアドオン</p>
+          <h1 class="enter enter-1">あなたのアバターを、机の上で動かせるフィギュアに</h1>
+          <p class="lede enter enter-2">
+            VRoid Studioで作ったアバター（VRChatで使っているものも）は、すでにリグを持っています。Click Joints Pro はそのリグを読み取り、ひじとひざはストッパー付きのヒンジ、肩と首はボールジョイントにして、3Dプリントできる可動フィギュアにします。
+          </p>
+          <div class="btns enter enter-2">
+            <a class="btn btn-light" href="https://dortus.booth.pm/items/9296907?utm_source=dortus-ja&amp;utm_medium=avatar&amp;utm_campaign=hero" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-avatar" data-umami-event-plek="hero">BOOTHで購入（¥3,000） <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-ja&amp;utm_medium=avatar&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="ja-avatar" data-umami-event-plek="hero">Gumroadで購入 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-line mail-link" data-umami-event="mail-link" data-umami-event-plek="ja-avatar-hero" href="mailto:?subject=Click%20Joints%20Pro&amp;body=https%3A%2F%2Fdortus.com%2Fja%2Favatar%2F">スマホの方：リンクを自分にメール</a>
+          </div>
+          <p class="lede enter enter-3 price-line">BOOTH：¥3,000。Gumroad：<strong><span data-intro-until="2026-12-06T22:59:00Z" data-regular="$19">12月6日まで <s>$19</s> $12</span></strong>（税抜、必要な地域では購入時に税が加算されます）。どちらも買い切りで、同じアドオンです。</p>
+        </div>
+        <figure class="frame enter hero-figure">
+          <span class="frame-media">
+            <img src="/avatar/figuren.jpg" width="1080" height="830" style="display:block; width:100%; height:auto" alt="左：VRoidの無料サンプルアバター。右：Click Joints Pro で作ったフィギュアのパーツを離して並べたもの。" />
+          </span>
+          <figcaption class="small" style="margin-top:0.5rem">VRoidの無料サンプルアバター（CC0）。アドオンが作った関節をBlenderでレンダリング。画像は Version 1.2.14 の結果です（関節7つ、股関節なし）。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="how">
+      <div class="wrap">
+        <div class="head">
+          <h2>VRMからフィギュアまでの手順</h2>
+        </div>
+        <ol class="steps">
+          <li><strong>BlenderでVRMを開きます。</strong>BlenderのglTFインポーターを使います。インポート画面には <code>.glb</code> と <code>.gltf</code> しか表示されないので、先に拡張子を <code>.vrm</code> から <code>.glb</code> に変えてください。Bone Dir は「Temperance」にします。ボーンが正しい向きになります。</li>
+          <li><strong>高さを約30 cmにします。</strong>アニメ調の細い腕にヒンジを入れるには、ある程度の大きさが必要です。</li>
+          <li><strong>「Figure from rig」を押します。</strong>Pro が VRoid のボーン名を読み取り、関節を配置します。</li>
+          <li><strong>各関節を確認します。</strong>プリントする前に、各関節がどこまで曲がるかを角度で確認できます。入らない関節はスキップされ、その理由が一覧に表示されます。</li>
+          <li><strong>書き出します。</strong>すべてのパーツを STL または 3MF（mm単位）で書き出します。</li>
+        </ol>
+        <p class="honest" style="margin-top:1.2rem">VRoidアバターには Version 1.2.15 以降をお使いください。アドオンの画面表示は英語です。</p>
+      </div>
+    </section>
+
+    <section class="band band-deep" id="tested">
+      <div class="wrap">
+        <div class="head">
+          <h2>テストした結果（正直に）</h2>
+        </div>
+        <p class="honest">Version 1.2.15 で、VRoidのサンプルアバター1体を高さ300 mmにしてテストしました。9つの関節がすべて入り、両方の股関節は0〜60度曲がりました。</p>
+        <ul class="plain">
+          <li>股関節は、脚を前に振るヒンジです（立つ・歩くポーズ向け）。脚を後ろや横には動かせません。</li>
+          <li>スカートのような薄い服は、メッシュを閉じるときに失われます。</li>
+          <li>脚がくっついているアバター（ズボンなど）では、股関節は理由付きでスキップされます。ひざは使えます。</li>
+          <li>アバターごとに結果は違います。Pro が表示する一覧を確認してください。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="good-to-know">
+      <div class="wrap">
+        <div class="head">
+          <h2>知っておいてほしいこと</h2>
+        </div>
+        <ul class="plain">
+          <li>腕と脚が分かれた、高さ約200 mm以上のフィギュアで最もよく機能します。</li>
+          <li>Blender 4.2以降。4.2 LTS、5.2 LTS、5.3でテスト済み。おすすめは Blender 4.5以降です。</li>
+          <li>リグがないモデルでも、3Dカーソルを置いて部位をクリックすれば、その場所に関節を切り出せます。</li>
+          <li>まず試したい方は、無料版 Click Joints をどうぞ（<a href="https://dortus.booth.pm/items/9296940?utm_source=dortus-ja&amp;utm_medium=avatar&amp;utm_campaign=free">BOOTH</a>）。ストッパー付きヒンジ、Figure from rig、Fit test strip は Pro だけの機能です。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="creators">
+      <div class="wrap">
+        <div class="head">
+          <h2>ライセンスについて</h2>
+        </div>
+        <p class="honest">ご自分で作ったアバター、またはライセンスで許可されているアバターにだけ使ってください。購入したアバターは、自分用にプリントしてよいか利用規約を確認してください。</p>
+        <p class="honest">アバター制作者の方へ：ご自分のアバターの購入者に、プリントできる可動フィギュアを特典として用意できます。</p>
+        <p class="fit-note">最初に Fit test strip をプリントしてください。プリンターごとに合う隙間は違います。</p>
+        <div class="btns" style="margin-top: 1.4rem">
+          <a class="btn btn-primary" href="https://dortus.booth.pm/items/9296907?utm_source=dortus-ja&amp;utm_medium=avatar&amp;utm_campaign=onder" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-avatar" data-umami-event-plek="onder">BOOTHで購入（¥3,000） <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-ja&amp;utm_medium=avatar&amp;utm_campaign=onder" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="ja-avatar" data-umami-event-plek="onder">Gumroadで購入 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="/click-joints/fit-test-strip.stl" download>Fit test strip（STL、3 MB） <span class="arrow" aria-hidden="true">&darr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="support">
+      <div class="wrap">
+        <div class="head">
+          <h2>サポート</h2>
+          <p class="lede">Dortus（Thijs）が作っています。ご質問は <a href="mailto:thijs@dortus.com">thijs@dortus.com</a> まで（英語で対応します）。英語のページ：<a href="/avatar/" hreflang="en" lang="en">Your VRoid avatar as a poseable figure</a>。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints は <a href="/">Dortus</a> が作っています。Blender は Blender Foundation の商標です。VRoid と VRChat はそれぞれの所有者の商標です。Dortus は Blender Foundation、pixiv（VRoid）、VRChat とは関係ありません。
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="/intro-prijs.js" defer></script>
+</body>
+</html>
