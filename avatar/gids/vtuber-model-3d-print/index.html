@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>How to 3D print your VTuber model (from VRM to a figure) · Dortus</title>
+  <meta name="description" content="Turn your 3D VTuber model into a figure for your desk or a stream giveaway. Where your .vrm file is, what to ask your modeller, how to open it in Blender, how to fix thin hair, ears and accessories, and how to print a statue or a poseable figure." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/avatar/gids/vtuber-model-3d-print/" />
+  <meta property="og:title" content="How to 3D print your VTuber model" />
+  <meta property="og:description" content="From the .vrm your tracking app loads to a figure: open it in Blender, fix hair, ears and accessories, and print a statue or a poseable figure." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/avatar/gids/vtuber-model-3d-print/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/avatar/figuren.jpg" />
+  <meta property="og:image:alt" content="A free VRoid sample avatar, and the figure Click Joints Pro makes from it: 8 parts with 7 joints, pulled apart." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>.prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; } .avatar-fig { max-width: 760px; margin: 2rem auto 3rem; } .prose code { font-size: 0.92em; overflow-wrap: anywhere; }</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to 3D print a VTuber model",
+    "description": "Find the .vrm file of a 3D VTuber model, check that you may print it, open it in Blender, pick a face and a pose, scale to millimetres, give thin hair, ears and accessories thickness, make it watertight and export STL or 3MF, as a statue or as a poseable figure with joints.",
+    "tool": [
+      { "@type": "HowToTool", "name": "The .vrm file of your VTuber model (or the .blend or .fbx it was made from)" },
+      { "@type": "HowToTool", "name": "Blender 4.2 or newer with the free VRM add-on" },
+      { "@type": "HowToTool", "name": "Click Joints Pro (Blender add-on), for a poseable figure" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "Check that it is a 3D model and that you may print it", "text": "A Live2D model is flat and cannot be printed as it is. For a commissioned 3D model, check that the agreement allows prints, and ask the artist if it says nothing about it." },
+      { "@type": "HowToStep", "name": "Find the .vrm", "text": "Your tracking app loads a .vrm from your computer. Use that file, or ask your modeller for the .vrm and the .blend or .fbx it was made from." },
+      { "@type": "HowToStep", "name": "Open it in Blender", "text": "Install the free VRM add-on from Blender Extensions and import the .vrm." },
+      { "@type": "HowToStep", "name": "Pick a face and clean up", "text": "Set the expression with the shape keys, then apply them. Remove tracking extras, hidden body parts and props you do not want." },
+      { "@type": "HowToStep", "name": "Make it printable", "text": "Scale to millimetres, give hair, ears, tails and accessories thickness, join the parts and make the mesh watertight." },
+      { "@type": "HowToStep", "name": "Export", "text": "Export as STL or 3MF in millimetres, as one statue or as parts with joints." }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/avatar/">Avatar figure</a>
+        <a class="btn btn-primary" href="/avatar/">See how <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; VTuber models in Blender</p>
+          <h1 style="margin-bottom: 0.9rem">How to 3D print your VTuber model</h1>
+          <p class="lede">
+            Your viewers know your model by heart. A figure of it on your desk, on stream or as a
+            prize for a subathon is a lot more fun than another screenshot. If your model is 3D,
+            you already have most of what you need: a .vrm file. This page shows how to get from that
+            file to a print, as a statue or as a figure you can pose.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="2d-or-3d">First: is your model 3D?</h3>
+          <p>Many VTubers use a <strong>Live2D</strong> model. That is a flat drawing cut into layers, made to move on screen. It has no depth, so there is nothing to print. For a figure of a Live2D character, someone has to model it in 3D first.</p>
+          <p>A <strong>3D model</strong> is what VSeeFace, Warudo, VNyan and similar apps load. These almost always use the <strong>VRM</strong> format, which is a 3D mesh with a humanoid skeleton. That is exactly what you need for a print.</p>
+
+          <h3 id="licence">May you print it?</h3>
+          <ul>
+            <li><strong>Made it yourself</strong> (for example in VRoid Studio): it is yours to print.</li>
+            <li><strong>Commissioned:</strong> the model is yours to stream with, but the agreement with your modeller or rigger decides what else you may do. Look for a line about 3D printing or physical merchandise. If it says nothing, ask them.</li>
+            <li><strong>Bought from a store:</strong> read the terms of the model. Some allow a print for yourself; selling prints is often not allowed.</li>
+            <li><strong>Selling figures as merch?</strong> Then you need clear permission in writing for physical goods, also for a model made for you.</li>
+          </ul>
+
+          <h3 id="file">Step 1: find the .vrm</h3>
+          <ul>
+            <li><strong>Your tracking app.</strong> VSeeFace, Warudo and VNyan load the model from a file on your own computer. It is the file you picked when you set up the model. Search your computer for <em>.vrm</em> if you cannot find it.</li>
+            <li><strong>Your modeller.</strong> Ask for the .vrm, and if you can, the .blend or .fbx it was made from. A .blend may have cleaner parts than the .vrm.</li>
+            <li><strong>VRoid Studio.</strong> Open the model and export it as VRM. Keep the polygon count high: a print shows every flat edge.</li>
+          </ul>
+          <p>Made your model in VRoid Studio? The <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid and VRM guide</a> goes deeper into the import and scale steps.</p>
+
+          <h3 id="import">Step 2: open it in Blender</h3>
+          <p>Blender 4.2 or newer. Install the free <strong>VRM add-on for Blender</strong> from Blender Extensions; then File, Import, VRM. No add-on? A .vrm is a glTF file inside: rename it to <em>.glb</em> and use File, Import, glTF 2.0, with <em>Bone Dir</em> set to <em>Temperance</em> so the bones point the right way.</p>
+
+          <h3 id="clean">Step 3: pick a face and clean up</h3>
+          <p>A VTuber model is built to move and react on stream. A print keeps one moment. Before you print:</p>
+          <ul>
+            <li><strong>The face.</strong> Smiles, blinks and mouth shapes are shape keys on the face mesh (Object Data tab). Set the expression you want, then keep it: in the small arrow menu next to the list, choose <em>Apply All</em> (in Blender 4.2: <em>Apply All Shape Keys</em>). Pick a clear expression, because small eyes and a closed mouth are just texture in a print.</li>
+            <li><strong>Extra outfits and toggles.</strong> Alternate outfits, a second hairstyle or a hidden prop are often separate meshes in the file. Delete what you do not want in the print.</li>
+            <li><strong>Hidden body parts.</strong> Skin under the clothes is invisible on stream but pokes through a print. Delete what sits fully under the clothes.</li>
+            <li><strong>Hair, ears, tails and headphones</strong> are often thin sheets with no thickness. Add a Solidify modifier (1 to 2 mm at 300 mm tall), or make them a bit thicker by hand. Very thin hair strands and antennas break first; make them shorter or thicker.</li>
+            <li><strong>Join and close.</strong> Join body, hair and clothes (Ctrl J) and fuse them into one closed mesh, for example with a Voxel Remesh. Thin cloth without thickness can disappear in that step: check the result, and check for open edges with the free 3D Print Toolbox.</li>
+            <li><strong>Colour is texture.</strong> Your model's colours and eye shine are images on the mesh. The print has no colour unless your printer prints colour: plan to paint it.</li>
+          </ul>
+
+          <h3 id="statue">Step 4a: print it as a statue</h3>
+          <p>Pose the model with its rig first (Pose Mode), in your signature pose or wave, then apply the Armature modifier. Scale it to the height you want in millimetres, apply the scale (Ctrl A, Scale) and export the whole mesh as STL or 3MF. A statue is the simplest print, but it stays in that one pose.</p>
+
+          <h3 id="poseable">Step 4b: print it as a poseable figure</h3>
+          <p>A figure that moves fits a VTuber better: wave, sit on the edge of your monitor, strike the pose from your last clip. Your model already has the skeleton for this, because tracking needs it: every elbow, knee, shoulder, hip and the neck has a bone. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
+          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts a hinge at every elbow and knee that stops where your rig stops, and a ball joint at the shoulders, hips and neck (on VRoid avatars the hips get a hinge), with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. A joint that does not fit is skipped, and the list tells you why. Then you export every part as STL or 3MF.</p>
+          <p><strong>Will it read your model's bones?</strong> Pro recognises common bone names: VRoid, MMD names in Japanese and English, plain names like Knee.L, Mixamo, Rigify, Unreal, Character Creator, Auto-Rig Pro, 3ds Max Biped and Daz. We tested it on a VRoid sample avatar, not on a commissioned VTuber model. If a bone name is not recognised, that joint is skipped and the list says so; then you put the 3D cursor on the knee or elbow and click a preset to add the joint by hand.</p>
+        </div>
+
+        <figure class="frame avatar-fig">
+          <span class="frame-media">
+            <img src="/avatar/figuren.jpg" width="1080" height="830" loading="lazy" style="display:block; width:100%; height:auto" alt="Left: a free VRoid sample avatar. Right: the figure Click Joints Pro makes from it, 8 parts with 7 joints, pulled apart." />
+          </span>
+          <figcaption><strong>What we tested.</strong> The free VRoid sample avatar AvatarSample_D at 30 cm: version 1.2.14 gave 7 joints (both elbows, both knees, both shoulders and the neck) in 8 watertight parts, as in this picture. Since version 1.2.15 the hips get a hinge too, from 0 to 60 degrees. The skirt was lost when the mesh was made watertight. Every model is different: check the list in Pro.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="numbers">Good to know</h3>
+          <ul>
+            <li><strong>Size: about 30 cm.</strong> Anime arms are thin and a hinge needs room. On a smaller figure the elbows may be skipped; the list says so.</li>
+            <li><strong>Clearance: start at 0.20 mm.</strong> Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: every printer is different.</li>
+            <li><strong>Big hair, long coats and wide sleeves</strong> cover the joints, so there may be no room for a hip or shoulder joint. Knees and elbows can still work; the list in Pro tells you which joints fit.</li>
+            <li><strong>No printer?</strong> Export the parts as STL and send them to a print service or a friend with a printer.</li>
+            <li><strong>Try before you buy:</strong> the free Click Joints on Blender Extensions makes ball and pin joints one at a time. Figure from rig and hinges with end stops are in Pro only.</li>
+          </ul>
+          <p>Also have a VRChat avatar? See <a href="/avatar/gids/vrchat-avatar-3d-print/">how to 3D print your VRChat avatar</a>. More about the avatar figure, step by step: <a href="/avatar/">your avatar as a poseable figure</a>.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="/avatar/">Your avatar as a poseable figure <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-vtuber&amp;utm_medium=avatar&amp;utm_campaign=gids-vtuber" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-vtuber">Get Click Joints Pro on Gumroad</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender Foundation.
+        VRoid, VSeeFace, Warudo, VNyan, Live2D and VRChat are trademarks of their owners. Dortus is not affiliated with the Blender Foundation or with any of them.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
