@@ -261,6 +261,10 @@
             <summary>The install failed or I got a folder instead of a zip. What now?</summary>
             <p>Safari on a Mac can unzip downloads by itself, and Blender cannot install a folder. Download it again with another browser, such as Chrome or Firefox, and drag the zip into Blender without opening it. Also check your Blender version: click the Blender logo at the top left, then About Blender. Click Cuts needs Blender 4.2 or newer and does not install in older versions. Still stuck? Send a message through the store with your Blender version and a screenshot of the error.</p>
           </details>
+          <details id="faq-cookie">
+            <summary>Blender says "acquire(): cookie doesn't exist! (when it should)" when I install the zip?</summary>
+            <p>Your zip is fine. Blender's temporary folder for this session was removed while Blender was still open, so it cannot install anything until it starts again. Close every Blender window, open Blender again and choose Install from Disk once more. Still there after a restart? Send us your Blender version and system through the store and we will help.</p>
+          </details>
           <details>
             <summary>Why not just use my slicer's cut tool?</summary>
             <p>A slicer cuts one plane at a time, and you set every cut and connector yourself. Click Cuts plans all the cuts so every part fits your bed, checks each part (green fits, orange or red tells you why), numbers the parts, and uses the clearance from your own fit test print.</p>
