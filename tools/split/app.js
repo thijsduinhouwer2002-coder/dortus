@@ -116,6 +116,10 @@ function show(parts) {
   $("empty").hidden = true;
 }
 
+// meten (Amami): alleen tellen, geen bestandsnamen of modeldata
+const track = (name, data) => { try { if (window.umami) window.umami.track(name, data); } catch (e) {} };
+const printerKey = () => $("printer").value;
+
 // split
 let files = [];
 $("form").addEventListener("submit", async (e) => {
@@ -151,6 +155,7 @@ $("form").addEventListener("submit", async (e) => {
     }
     $("result").hidden = false;
     status("Done.");
+    track("split-klaar", { printer: printerKey(), delen: n });
   } catch (err) {
     status(err.message || String(err), true);
   }
@@ -160,6 +165,7 @@ $("zip").addEventListener("click", () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(makeZip(files));
   a.download = `${fileName}_split.zip`;
+  track("split-zip", { printer: printerKey(), delen: files.filter((f) => f.color).length });
   document.body.append(a); a.click(); a.remove();
 });
 function readme(r, b, clearance) {
