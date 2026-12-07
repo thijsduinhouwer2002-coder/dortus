@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Mixamo character to 3D printed action figure in Blender · Dortus</title>
+  <meta name="description" content="Turn a Mixamo character into a poseable 3D printed action figure: download the FBX in T-pose, import it in Blender, scale it to print size, then cut hinges and ball joints at every joint from the Mixamo rig." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/gids/mixamo-character-3d-print/" />
+  <meta property="og:title" content="Mixamo character to 3D printed action figure in Blender" />
+  <meta property="og:description" content="Your Mixamo character already has a skeleton. Use it to place a joint at every elbow, knee, shoulder, hip and the neck, then print a figure that poses." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-joints/gids/mixamo-character-3d-print/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/2-figure.jpg" />
+  <meta property="og:image:alt" content="A grey figure in Blender with a rig that uses Mixamo bone names, cut into nine joints, with the bend range drawn on each joint." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>@media (max-width: 600px) { .panel-crop img { max-width: 300px; height: auto; margin: 0 auto; display: block; } }</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to turn a Mixamo character into a 3D printed action figure",
+    "description": "Download a Mixamo character as FBX in T-pose, import it in Blender, scale it to print size, place hinges and ball joints from the Mixamo rig, and export one STL or 3MF per part.",
+    "tool": [
+      { "@type": "HowToTool", "name": "Mixamo (free with an Adobe ID)" },
+      { "@type": "HowToTool", "name": "Blender 4.2 or newer" },
+      { "@type": "HowToTool", "name": "Click Joints Pro (Blender add-on)" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "Download from Mixamo", "text": "Pick a character, or upload your own humanoid model and let Mixamo rig it. Download it as FBX in T-pose, without an animation." },
+      { "@type": "HowToStep", "name": "Import in Blender", "text": "File, Import, FBX. You get an armature with bones named mixamorig:LeftArm, mixamorig:LeftForeArm and so on, with the mesh on it." },
+      { "@type": "HowToStep", "name": "Scale to print size", "text": "Scale the armature until the figure is as tall as you want to print it, for example 0.25 m for a 250 mm figure. Select armature and mesh and apply All Transforms." },
+      { "@type": "HowToStep", "name": "Check the mesh", "text": "Click Check mesh in the Click Joints panel. Use Make watertight if the panel asks for it." },
+      { "@type": "HowToStep", "name": "Figure from rig", "text": "Select the mesh and click Figure from rig: hinges with an end stop at elbows and knees, ball joints at shoulders, hips and neck." },
+      { "@type": "HowToStep", "name": "Export", "text": "Check the list, then export one STL or 3MF per part." }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-joints/">Click Joints</a>
+        <a href="/click-joints/#pro">Pro</a>
+        <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/">Free download <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Mixamo to 3D print</p>
+          <h1 style="margin-bottom: 0.9rem">Mixamo character to 3D printed action figure</h1>
+          <p class="lede">
+            You found a character on Mixamo, or had Mixamo rig your own model, and you want it on your desk as a figure that poses.
+            The good news: a Mixamo character already has a skeleton, and that skeleton knows where every elbow, knee, shoulder and hip is.
+            This page shows how to get it into Blender at the right size and turn it into printable parts with real joints.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="allowed">Can you 3D print a Mixamo character?</h3>
+          <p>Yes. Adobe's Mixamo FAQ says Mixamo is free for anyone with an Adobe ID, and that you can use its characters royalty free for personal, commercial and non-profit projects, with &ldquo;3D print characters&rdquo; named as one of the uses (<a href="https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html" rel="noopener">Mixamo FAQ</a>, read on 7 Dec 2026). Mixamo's auto-rigger works on two-legged humanoids only.</p>
+
+          <h3 id="why">Why a Mixamo figure is a good start</h3>
+          <p>A statue is easy: export the mesh and print it. A figure that moves is the hard part. By hand you cut the mesh at every joint and model a hinge or a ball and socket for each one, with the right gap. For a full figure that is nine joints, and you only find out after the print that a knee bends the wrong way.</p>
+          <p>The Mixamo skeleton already has a bone for every one of those joints, with fixed Mixamo names: <code>mixamorig:LeftArm</code>, <code>mixamorig:LeftForeArm</code>, <code>mixamorig:LeftUpLeg</code>, <code>mixamorig:LeftLeg</code>, <code>mixamorig:Neck</code>. A tool that reads those names knows where to cut.</p>
+
+          <h3 id="mixamo">1. Get the character out of Mixamo</h3>
+          <ol>
+            <li><strong>Pick a character</strong> on mixamo.com, or click <em>Upload Character</em> to rig your own model. Mixamo takes FBX, OBJ or a ZIP with the OBJ and its textures. This also works for a model you sculpted, scanned, or made in tools like Meshy or Tripo, as long as it is a humanoid with two legs.</li>
+            <li><strong>Do not pick an animation.</strong> You want the character standing still.</li>
+            <li><strong>Download as FBX, in T-pose.</strong> In the download window choose an FBX format, and the T-pose if it offers a choice of pose. Arms straight out from the body are easier to cut than arms that hang against the hips: every limb needs room around it for its joint.</li>
+          </ol>
+
+          <h3 id="blender">2. Bring it into Blender at print size</h3>
+          <ol>
+            <li><strong>Import:</strong> File, Import, FBX (.fbx), and pick the file. You get an armature with the mesh on it. Select a bone in the Outliner and you see the <code>mixamorig:</code> names.</li>
+            <li><strong>Scale to the height you want to print.</strong> The character comes in at its real size. Select the armature and scale it until the figure is as tall as your print: 0.25 m in Blender's default scene is a 250 mm figure. The mesh follows the armature.</li>
+            <li><strong>Apply the scale.</strong> Select the armature and the mesh, press Ctrl+A and choose <em>All Transforms</em>. Now the size you see is the size you print.</li>
+            <li><strong>Pick a size that leaves room for joints.</strong> Arms and legs have to be thick enough to hold a hinge. On the Click Joints Pro page we say it works best at about 200 mm tall or more; on a realistic figure at 150 mm the arms are too thin for a hinge. Slim, realistic Mixamo characters need the bigger end.</li>
+          </ol>
+
+          <h3 id="joints">3. Put a joint at every elbow, knee, shoulder and hip</h3>
+          <p>The steps below use <em>Figure from rig</em> in Click Joints Pro, a Blender add-on made by us at Dortus. It recognises Mixamo bone names, along with Rigify, Auto-Rig Pro, Unreal, Character Creator, VRoid, 3ds Max Biped and Daz.</p>
+          <ol>
+            <li><strong>Install Click Joints Pro</strong> (Blender 4.2 or newer): Edit, Preferences, Get Extensions, then in the menu at the top right Install from Disk, and pick the zip. Press N in the 3D viewport and open the Click Joints tab.</li>
+            <li><strong>Check the mesh.</strong> Select the character mesh and click <em>Check mesh</em>. Each part has to be watertight to print as a solid; if it is not, the panel offers <em>Make watertight</em>.</li>
+            <li><strong>Click Figure from rig.</strong> It reads the Mixamo bones and places a hinge with an end stop at every elbow and knee and a ball joint at the shoulders, hips and neck, with the clearance you set in millimetres (0.20 mm by default).</li>
+            <li><strong>Check the list.</strong> The panel lists every joint with its type, its range in degrees and where the range came from. A joint that does not fit is skipped, and the list tells you why and what to try. Select a hinge part and drag <em>Bend</em> to see it move.</li>
+            <li><strong>Export.</strong> Pick STL or 3MF and export. You get one file per part, in millimetres, ready for your slicer.</li>
+          </ol>
+        </div>
+
+        <figure class="frame" style="margin: 2rem 0 3rem">
+          <span class="frame-media panel-crop">
+            <picture><source media="(max-width: 600px)" srcset="/click-joints/gids/articulated-figure-3d-print-blender/2-figure-phone.jpg" width="500" height="930" /><img src="/click-joints/gids/articulated-figure-3d-print-blender/2-figure.jpg" alt="A grey figure in Blender with a rig that uses Mixamo bone names, after Figure from rig, cut into nine joints. Each joint shows its range in green: 140 degrees at both elbows, 120 degrees at both knees, plus or minus 20 degrees at the shoulders, hips and neck. The right knee is bent to 60 degrees and the title reads Right knee: bends 0 to 120 degrees." width="1600" height="900" loading="lazy" /></picture>
+          </span>
+          <figcaption><strong>After one click.</strong> A MakeHuman figure at 220 mm with a rig that uses Mixamo bone names, cut into nine joints by <em>Figure from rig</em>. Screenshot from Click Joints Pro 1.1 in Blender 5.3. This is not a file downloaded from Mixamo itself.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="range">How far the elbows and knees bend</h3>
+          <p>An FBX from Mixamo has bones but no rotation limits. So Click Joints Pro uses its preset per body part: the elbow and knee hinges stop at 135&deg;, and the list marks them <em>preset</em>. Want a different stop, say 120&deg; on the knee? Give the left lower leg bone (<code>mixamorig:LeftLeg</code>) a Limit Rotation constraint before you click. That angle becomes the end stop, and the right knee gets the same range, marked <em>mirror</em>. The same goes for the forearm and the elbow.</p>
+
+          <h3 id="tips">Things that go wrong with Mixamo characters</h3>
+          <ul>
+            <li><strong>Loose parts.</strong> Many Mixamo characters are several meshes: body, eyes, hair, clothes. Join what belongs together, or remove what you do not want to print, before you start cutting.</li>
+            <li><strong>Legs that touch.</strong> Long coats, skirts and wide trousers join the legs into one shape. Then there is no room for a hip joint; Click Joints Pro skips the hips with a reason, and the knees still work.</li>
+            <li><strong>Thin wrists and fingers.</strong> At 200 to 300 mm, fingers are fragile in any print. Keep the hands as one piece with the forearm.</li>
+            <li><strong>Every printer is different.</strong> The gap that fits your printer is not the gap that fits the next one. Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: five joints from 0.10 to 0.30 mm clearance, each with its number.</li>
+          </ul>
+
+          <h3 id="tested">What we tested</h3>
+          <p>Click Joints Pro is tested in Blender 4.2, 5.2 and 5.3 on a MakeHuman figure, a Rigify metarig and more test figures; the MakeHuman figure above uses Mixamo bone names. We have not yet tested a character downloaded from Mixamo itself. If a bone name is not recognised, that joint is skipped and the list says so; then you put the 3D cursor on the knee or elbow and click a preset (Shoulder, Hip, Neck, Elbow, Knee or Ankle) to add the joint by hand.</p>
+
+          <p>More on the same idea: <a href="/click-joints/gids/articulated-figure-3d-print-blender/">an articulated figure from any rig</a>, <a href="/click-joints/gids/hinge-joint-3d-print-blender/">a hinge with an end stop</a> and <a href="/click-joints/gids/ball-joint-3d-print-blender/">a ball joint</a>. Made your character in VRoid Studio? See <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid to 3D print</a>.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-mixamo&amp;utm_medium=zoek&amp;utm_campaign=gids-mixamo">Click Joints Pro, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/">Click Joints, free on Blender Extensions</a>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem">The free Click Joints makes ball and pin joints, one at a time. Hinges with end stops, Figure from rig and the Fit test strip are in Pro only.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Mixamo is a trademark of Adobe. Dortus is not affiliated with the Blender Foundation or Adobe.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="/intro-prijs.js" defer></script>
+</body>
+</html>
