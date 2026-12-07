@@ -18,6 +18,8 @@ export const PRINTERS = [
 
 export const DEFAULTS = {
   margin: 2.0, pinD: 5.0, clearance: 0.2, pinLength: 12.0, wall: 1.2, maxPins: 4, maxParts: 200,
+  // Split Pro: holes for disc magnets instead of pins, and parts laid on their biggest flat face
+  magnets: false, magD: 6.0, magH: 2.0, flat: false,
 };
 
 const D_FLAT = 0.35; // flat side of a D-pin: 0.35 x diameter from the axis, as in Click Cuts
@@ -207,6 +209,8 @@ function pinSpots(room, islandArea, o) {
   }
   const d = o.pinD;
   let want = islandArea < 36 * d * d ? 1 : Math.min(o.maxPins, Math.max(2, Math.round(islandArea / (100 * d * d)) + 1));
+  // magnets: always try two, one round magnet alone lets the part turn
+  if (o.magnets) want = Math.max(want, 2);
   const minGap = 2 * (d / 2 + o.clearance) + o.wall + 1.0;
   // first spot: deepest point; next spots: farthest from the ones already chosen
   cand.sort((p, q) => q[2] - p[2]);
@@ -234,12 +238,15 @@ function dProfile(CrossSection, r, flat, n = 40) {
   return CrossSection.ofPolygons([pts]);
 }
 
+// Hole depth on each side of a cut: half a pin plus 0.3 mm, or one magnet plus 0.2 mm.
+function holeDepth(o) { return o.magnets ? o.magH + 0.2 : o.pinLength / 2 + 0.3; }
+
 // Hole tool (in the Z frame) for one pin spot at height t: round, or D-shaped when single.
 function holeTool(wasm, spot, t, d, o) {
   const { Manifold, CrossSection } = wasm;
   const rh = d / 2 + o.clearance;
-  const depth = o.pinLength / 2 + 0.3;
-  const prof = spot.single ? dProfile(CrossSection, rh, D_FLAT * d + o.clearance) : CrossSection.circle(rh, 40);
+  const depth = holeDepth(o);
+  const prof = spot.single && !o.magnets ? dProfile(CrossSection, rh, D_FLAT * d + o.clearance) : o.magnets ? CrossSection.circle(rh, 48) : spot.single ? dProfile(CrossSection, rh, D_FLAT * d + o.clearance) : CrossSection.circle(rh, 40);
   return Manifold.extrude(prof, 2 * depth).translate([spot.u, spot.v, t - depth]);
 }
 
@@ -252,32 +259,34 @@ function pinSolid(wasm, d, single, o) {
 // Cut one piece (already in the Z frame) at height t, with pin holes. Returns {lo, hi, pins}.
 function cutWithPins(wasm, m, t, o, note) {
   const { Manifold, CrossSection } = wasm;
-  const depth = o.pinLength / 2 + 0.3;
+  const depth = holeDepth(o);
   const face = m.slice(t);
   const islands = face.decompose();
   const tools = [];
   const pins = [];
   for (const isl of islands) {
     const area = isl.area();
-    let placed = false;
+    let placed = false, got = 0;
     // try the default pin, then smaller pins down to 3 mm (as Click Cuts does on small faces)
-    for (const d of [o.pinD, 4, 3].filter((x, i, a) => x <= o.pinD && a.indexOf(x) === i)) {
+    const sizes = o.magnets ? [o.magD] : [o.pinD, 4, 3].filter((x, i, a) => x <= o.pinD && a.indexOf(x) === i);
+    for (const d of sizes) {
       const inset = d / 2 + o.clearance + o.wall;
       const ends = [-1, -0.66, -0.33, 0.33, 0.66, 1].map((f) => m.slice(t + f * (depth - 0.05)));
       let room = CrossSection.intersection([isl, ...ends]).offset(-inset, "Round");
       if (room.isEmpty()) continue;
       const spots = pinSpots(room, area, { ...o, pinD: d });
       if (!spots.length) continue;
-      const single = spots.length === 1;
+      const single = spots.length === 1 && !o.magnets;
       for (const s of spots) {
         s.single = single;
         tools.push(holeTool(wasm, s, t, d, o));
         pins.push({ d, single, u: s.u, v: s.v, t });
       }
-      placed = true;
+      placed = true; got = spots.length;
       break;
     }
-    if (!placed && area > 1) note.push("A small cut face got no pin (too thin for a 3 mm pin). Glue it flat.");
+    if (placed && o.magnets && got === 1) note.push("A cut face had room for only one magnet: that joint can turn, so line it up by hand when you glue or join it.");
+    if (!placed && area > 1) note.push(o.magnets ? `A small cut face got no magnet hole (too thin for a ${o.magD} mm magnet). Glue it flat.` : "A small cut face got no pin (too thin for a 3 mm pin). Glue it flat.");
   }
   let cut = m;
   if (tools.length) cut = Manifold.difference(m, Manifold.union(tools));
@@ -285,8 +294,29 @@ function cutWithPins(wasm, m, t, o, note) {
   return { lo, hi, pins };
 }
 
+// Split Pro: turn a part so its biggest flat face (after a split that is nearly always a cut face) is on
+// the bed. Tries the six faces of its box, each also turned 90 degrees, and keeps the one with the most
+// area touching the bed that still fits. Returns null when no turn fits.
+function flatTurn(m, use) {
+  let best = null, bestArea = -1;
+  for (const r of [[0, 0, 0], [180, 0, 0], [90, 0, 0], [-90, 0, 0], [0, 90, 0], [0, -90, 0]]) {
+    for (const z of [0, 90]) {
+      const c = m.rotate(r).rotate([0, 0, z]);
+      const b = bbox(c), ce = extents(b);
+      if (!(ce[0] <= use[0] + 1e-6 && ce[1] <= use[1] + 1e-6 && ce[2] <= use[2] + 1e-6)) continue;
+      const area = c.slice(b.min[2] + 0.05).area();
+      if (area > bestArea + 1e-3) { best = c; bestArea = area; }
+    }
+  }
+  return best;
+}
+
 // Lay a part on the bed: turn it 90 degrees where needed so it fits, then put it on the bed centre.
-function layOnBed(m, bedFull, use, margin) {
+function layOnBed(m, bedFull, use, margin, flat = false) {
+  if (flat) {
+    const f = flatTurn(m, use);
+    if (f) { const fb = bbox(f), fe = extents(fb); return f.translate([(bedFull[0] - fe[0]) / 2 - fb.min[0], (bedFull[1] - fe[1]) / 2 - fb.min[1], -fb.min[2]]); }
+  }
   let b = bbox(m), e = extents(b);
   const rots = [
     null,
@@ -352,21 +382,59 @@ export async function splitModel(wasm, model, bedFull, opts = {}, progress = () 
     const a = bbox(p), b = bbox(q);
     return a.min[2] - b.min[2] || a.min[0] - b.min[0] || a.min[1] - b.min[1];
   });
-  const parts = done.map((m) => ({ original: m, onBed: layOnBed(m, bedFull, use, o.margin) }));
+  // which parts a pin joins: test a speck of wall next to each pin, on both sides of the cut
+  const boxes = done.map(bbox);
+  const links = new Map(); // "i-j" -> pin count
+  for (const p of pins) {
+    const lat = [p.axis === 2 ? 1 : 0, p.axis === 0 ? 1 : 0, p.axis === 1 ? 1 : 0];
+    const r = p.d / 2 + o.clearance + o.wall / 2;
+    const side = [];
+    for (const sgn of [-1, 1]) {
+      const q = [0, 1, 2].map((k) => p.at[k] + lat[k] * r + (k === p.axis ? sgn * 2 : 0));
+      const speck = wasm.Manifold.cube([0.3, 0.3, 0.3], true).translate(q);
+      const hit = done.findIndex((m, i) => {
+        const b = boxes[i];
+        if (q.some((v, k) => v < b.min[k] - 0.2 || v > b.max[k] + 0.2)) return false;
+        return wasm.Manifold.intersection(m, speck).volume() > 1e-6;
+      });
+      side.push(hit);
+    }
+    if (side[0] >= 0 && side[1] >= 0 && side[0] !== side[1]) {
+      const k = Math.min(...side) + "-" + Math.max(...side);
+      links.set(k, (links.get(k) || 0) + 1);
+    }
+  }
+  // number the parts so you can build in order: start at the lowest part, each next part joins one you already have
+  const adj = done.map(() => new Set());
+  for (const k of links.keys()) { const [a, b] = k.split("-").map(Number); adj[a].add(b); adj[b].add(a); }
+  const order = [], seen = new Set();
+  for (let s = 0; s < done.length; s++) {
+    if (seen.has(s)) continue;
+    const front = [s]; seen.add(s);
+    while (front.length) {
+      front.sort((a, b) => a - b);
+      const c = front.shift(); order.push(c);
+      for (const nb of adj[c]) if (!seen.has(nb)) { seen.add(nb); front.push(nb); }
+    }
+  }
+  const newNo = new Map(order.map((old, i) => [old, i]));
+  const joins = [...links].map(([k, n]) => { const [a, b] = k.split("-").map((x) => newNo.get(+x)); return { a: Math.min(a, b), b: Math.max(a, b), pins: n }; })
+    .sort((x, y) => x.a - y.a || x.b - y.b);
+  const parts = order.map((i) => ({ original: done[i], onBed: layOnBed(done[i], bedFull, use, o.margin, o.flat) }));
   // pins grouped by size and shape, laid in a row on the bed
   const groups = {};
   for (const p of pins) {
     const k = `${p.d}-${p.single ? "D" : "R"}`;
     (groups[k] = groups[k] || { d: p.d, single: p.single, n: 0 }).n++;
   }
-  const pinFiles = Object.values(groups).map((g) => {
+  const pinFiles = o.magnets ? [] : Object.values(groups).map((g) => {
     const one = pinSolid(wasm, g.d, g.single, o);
     const row = [];
     for (let i = 0; i < g.n; i++) row.push(one.translate([o.margin + g.d / 2 + (i % 20) * (g.d + 3), o.margin + g.d / 2 + Math.floor(i / 20) * (g.d + 3), 0]));
     const name = `${g.single ? "dpins" : "pins"}_${g.d}mm_x${g.n}.stl`;
     return { name, solid: wasm.Manifold.union(row), count: g.n, d: g.d, single: g.single };
   });
-  return { parts, pinFiles, pinCount: pins.length, holes: pins.map((p) => ({ at: p.at, axis: p.axis, d: p.d, single: p.single })), notes: [...new Set(note)], usable: use };
+  return { parts, joins, pinFiles, pinCount: pins.length, holes: pins.map((p) => ({ at: p.at, axis: p.axis, d: p.d, single: p.single })), notes: [...new Set(note)], usable: use };
 }
 
 // ---------- tiny zip (store, no compression) ----------
