@@ -2,6 +2,7 @@
 import Module from "https://cdn.jsdelivr.net/npm/manifold-3d@3.5.4/manifold.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { makeSet, fileTag } from "./pins.js";
 import { meshToSTL, makeZip } from "../split/knip.js";
 
@@ -12,7 +13,7 @@ const shape = () => document.querySelector('input[name="shape"]:checked').value;
 const HINTS = {
   round: "A round pin lines two parts up. Use two per joint so they cannot turn.",
   d: "A D-pin has one flat side, so one pin is enough to stop a part from turning.",
-  square: "A square peg cannot turn and is easy to print on its side.",
+  square: "A square peg cannot turn and can lie on a flat side in your slicer.",
 };
 document.querySelectorAll('input[name="shape"]').forEach((r) => r.addEventListener("change", () => { $("shapehint").textContent = HINTS[shape()]; }));
 
@@ -44,10 +45,11 @@ function geo(m) {
   const mesh = m.getMesh(), np = mesh.numProp, vp = mesh.vertProperties;
   const pos = new Float32Array((vp.length / np) * 3);
   for (let i = 0, j = 0; i < vp.length; i += np, j += 3) { pos[j] = vp[i]; pos[j + 1] = vp[i + 1]; pos[j + 2] = vp[i + 2]; }
-  const g = new THREE.BufferGeometry();
+  let g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   g.setIndex(new THREE.BufferAttribute(mesh.triVerts, 1));
-  g.computeVertexNormals();
+  // keep sharp edges sharp: pins, holes and the test block are straight shapes, not organic models
+  g = toCreasedNormals(g, Math.PI / 6);
   g.computeBoundingBox();
   return g;
 }
@@ -66,7 +68,7 @@ function show(set) {
   const box = new THREE.Box3().setFromObject(group);
   const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
   controls.target.copy(c);
-  camera.position.copy(c.clone().add(new THREE.Vector3(0.7, -1.5, 1.5).normalize().multiplyScalar(r / Math.sin((camera.fov * Math.PI) / 360) * 1.05)));
+  camera.position.copy(c.clone().add(new THREE.Vector3(0.6, -1.2, 1.9).normalize().multiplyScalar(r / Math.sin((camera.fov * Math.PI) / 360) * 0.85)));
   camera.near = r / 100; camera.far = r * 20; camera.updateProjectionMatrix();
   $("empty").hidden = true;
   $("legend").hidden = false;

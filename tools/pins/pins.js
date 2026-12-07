@@ -69,7 +69,7 @@ export function testBlock(wasm, o) {
   const holeW = o.d + 2 * clears[2];
   const pitch = holeW + Math.max(3, o.d * 0.6);
   const wall = Math.max(2.4, o.d * 0.4);
-  const dotR = Math.max(0.5, Math.min(0.9, o.d * 0.1));
+  const dotR = Math.max(0.5, Math.min(1.0, o.d * 0.2));
   const dotRow = 2 * dotR + 1.2;
   const w = 3 * pitch - (pitch - holeW) + 2 * wall;
   const dp = holeW + 2 * wall + dotRow;
