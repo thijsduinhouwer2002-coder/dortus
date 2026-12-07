@@ -7,8 +7,9 @@ import { PRINTERS, parseSTL, toManifold, splitModel, meshToSTL, makeZip } from "
 const $ = (id) => document.getElementById(id);
 const status = (t, err) => { $("status").textContent = t; $("status").classList.toggle("is-error", !!err); };
 
-// printers
-for (const [key, name, [x, y, z]] of PRINTERS) $("printer").add(new Option(`${name} (${x} x ${y} x ${z} mm)`, key, key === "A1", key === "A1"));
+// printers (a printer page sets its own with <body data-printer="...">)
+const start = document.body.dataset.printer || "A1";
+for (const [key, name, [x, y, z]] of PRINTERS) $("printer").add(new Option(`${name} (${x} x ${y} x ${z} mm)`, key, key === start, key === start));
 $("printer").add(new Option("Custom size", "CUSTOM"));
 $("printer").addEventListener("change", () => { $("custom").hidden = $("printer").value !== "CUSTOM"; });
 const bed = () => {
@@ -57,7 +58,7 @@ drop.addEventListener("drop", async (e) => {
 });
 $("example").addEventListener("click", async () => {
   status("Loading the example sword...");
-  const r = await fetch("example-sword.stl");
+  const r = await fetch(new URL("example-sword.stl", import.meta.url));
   setModel(await r.arrayBuffer(), "example-sword.stl");
 });
 
