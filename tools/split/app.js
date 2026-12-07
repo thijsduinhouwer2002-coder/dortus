@@ -155,7 +155,13 @@ $("form").addEventListener("submit", async (e) => {
   try {
     status("Splitting...");
     await new Promise((r) => setTimeout(r, 30));
-    const model = toManifold(wasm, tris, (+$("scale").value || 100) / 100);
+    let model;
+    try { model = toManifold(wasm, tris, (+$("scale").value || 100) / 100); } catch (err) {
+      if (err.refused) track("split-geweigerd", { printer: printerKey() });
+      throw err;
+    }
+    const fixed = repairNote(model.repair);
+    if (model.repair) track("split-hersteld", { gaten: model.repair.gaps, los: model.repair.loose, printer: printerKey() });
     const b = bed();
     const clearance = Math.min(1, Math.max(0, +$("clear").value || 0));
     const r = await splitModel(wasm, model, b, { clearance }, (t) => status(t));
@@ -165,11 +171,13 @@ $("form").addEventListener("submit", async (e) => {
     for (const p of r.pinFiles) all.push({ name: p.name.replace(/\.stl$/, ""), mesh: p.solid.getMesh() });
     const mf = make3MF(all, b, `${fileName} split`, makeZip);
     files.push({ name: `${fileName}_all_parts.3mf`, data: await mf.blob.arrayBuffer(), mime: "model/3mf" });
-    files.push({ name: "README.txt", data: new TextEncoder().encode(readme(r, b, clearance)).buffer, mime: "text/plain" });
+    files.push({ name: "README.txt", data: new TextEncoder().encode(readme(r, b, clearance, fixed)).buffer, mime: "text/plain" });
     show(r.parts);
     const n = r.parts.length;
     $("sum").textContent = n === 1 ? "It already fits: 1 part, no cuts needed." : `${n} numbered parts, all fit the bed`;
     $("sub").textContent = `${r.pinCount} pins, ${clearance.toFixed(2)} mm clearance, bed ${b.join(" x ")} mm.` + (r.notes.length ? " " + r.notes.join(" ") : "");
+    $("fixed").textContent = fixed;
+    $("fixed").hidden = !fixed;
     $("files").innerHTML = "";
     for (const f of files) {
       const li = document.createElement("li");
@@ -222,10 +230,21 @@ function order(r) {
   out.push("");
   return out;
 }
-function readme(r, b, clearance) {
+// Honest line about what the repair changed (the model was not closed when it came in).
+function repairNote(rep) {
+  if (!rep) return "";
+  const pl = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const did = [];
+  if (rep.gaps) did.push(`closed ${pl(rep.gaps, "small gap")}`);
+  if (rep.loose) did.push(`removed ${pl(rep.loose, "loose triangle")}`);
+  if (!did.length) did.push("joined corners that did not quite meet");
+  return `Your model was not watertight. We ${did.join(" and ")} before cutting. Check the parts in your slicer.`;
+}
+function readme(r, b, clearance, fixed) {
   return [
     `${fileName}, split to fit a ${b.join(" x ")} mm printer bed`,
     "",
+    ...(fixed ? [fixed, ""] : []),
     `${r.parts.length} parts (piece_01.stl and up) and ${r.pinCount} pins. Units: millimeters.`,
     `${fileName}_all_parts.3mf has every part and pin in one file, named like the STL files. Open it in your slicer and use Arrange if parts sit outside the plate.`,
     "",

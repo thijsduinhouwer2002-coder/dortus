@@ -80,21 +80,185 @@ export function weld(tris) {
   return { verts: new Float32Array(verts), tris: new Uint32Array(keep) };
 }
 
-export function toManifold(wasm, tris, scale = 1) {
-  const { Manifold, Mesh } = wasm;
-  const w = weld(tris);
-  if (scale !== 1) for (let i = 0; i < w.verts.length; i++) w.verts[i] *= scale;
-  const mesh = new Mesh({ numProp: 3, vertProperties: w.verts, triVerts: w.tris });
+const isOk = (st) => st === "NoError" || st === 0 || (st && st.value === 0);
+
+function build(wasm, verts, tris, scale) {
+  const v = Float32Array.from(verts);
+  if (scale !== 1) for (let i = 0; i < v.length; i++) v[i] *= scale;
+  const mesh = new wasm.Mesh({ numProp: 3, vertProperties: v, triVerts: Uint32Array.from(tris) });
   mesh.merge();
-  const m = new Manifold(mesh);
-  const st = m.status();
-  if (st !== "NoError" && st !== 0 && !(st && st.value === 0)) {
-    throw new Error("The model is not watertight (it has holes or loose edges), so it cannot be cut cleanly. " +
-      "Close it first, for example with Click Cuts in Blender, which does this for you.");
+  let m;
+  try { m = new wasm.Manifold(mesh); } catch (e) { return null; } // manifold-3d throws "Not manifold" on an open model
+  return isOk(m.status()) && !m.isEmpty() ? m : null;
+}
+
+// Bodies that were modelled separately and stick into each other become one solid, so they get cut and pinned together.
+function joinBodies(wasm, m) {
+  const bodies = m.decompose();
+  if (bodies.length < 2 || bodies.length > 500 || bodies.some((b) => b.volume() <= 0)) return m;
+  return wasm.Manifold.union(bodies);
+}
+
+export const REFUSED = "We could not close this model safely: it has holes or loose edges that are too big or too tangled to fix here. " +
+  "Repair it first, for example with the repair option in your slicer, Windows 3D Builder or the 3D Print Toolbox in Blender (Make Manifold), then load it again.";
+
+// Make a model from STL triangles. A model that is not closed gets a repair first (see repairSoup).
+// Returns the Manifold with .repair = {gaps, loose} when something was fixed; throws REFUSED when it cannot be fixed.
+export function toManifold(wasm, tris, scale = 1) {
+  const w = weld(tris);
+  let m = build(wasm, w.verts, w.tris, scale);
+  let repair = null;
+  if (!m) {
+    const r = repairSoup(tris);
+    if (r) {
+      m = build(wasm, r.verts, r.tris, scale);
+      if (!m) m = fromPieces(wasm, r, scale);
+      if (m) repair = { gaps: r.gaps, loose: r.loose + (m.dropped || 0) };
+    }
+    if (!m) { const e = new Error(REFUSED); e.refused = true; throw e; }
   }
+  m = joinBodies(wasm, m);
   if (m.isEmpty()) throw new Error("The model has no volume.");
   // fold away sliver triangles (thinner than 0.01 mm): they make edges that slicers see as not closed
-  return m.simplify(0.01);
+  const out = m.simplify(0.01);
+  out.repair = repair;
+  return out;
+}
+
+// ---------- repair of open models ----------
+// 1. corners closer than 0.01 mm become one point; 2. flat, double and loose triangles go;
+// 3. every open edge loop gets closed with a fan of triangles. Returns null when that is not safe.
+export function repairSoup(tris, tol = 0.01) {
+  const nIn = tris.length / 9;
+  // 1. weld with a tolerance (grid of tol, looking in the neighbour cells too)
+  const cells = new Map(), verts = [];
+  const vid = new Uint32Array(tris.length / 3);
+  const key = (a, b, c) => a + "," + b + "," + c;
+  for (let i = 0; i < tris.length; i += 3) {
+    const x = tris[i], y = tris[i + 1], z = tris[i + 2];
+    const cx = Math.round(x / tol), cy = Math.round(y / tol), cz = Math.round(z / tol);
+    let found = -1;
+    for (let dx = -1; dx <= 1 && found < 0; dx++) for (let dy = -1; dy <= 1 && found < 0; dy++) for (let dz = -1; dz <= 1 && found < 0; dz++) {
+      const list = cells.get(key(cx + dx, cy + dy, cz + dz));
+      if (list) for (const v of list) {
+        if (Math.abs(verts[v * 3] - x) <= tol && Math.abs(verts[v * 3 + 1] - y) <= tol && Math.abs(verts[v * 3 + 2] - z) <= tol) { found = v; break; }
+      }
+    }
+    if (found < 0) {
+      found = verts.length / 3;
+      verts.push(x, y, z);
+      const k = key(cx, cy, cz);
+      (cells.get(k) || cells.set(k, []).get(k)).push(found);
+    }
+    vid[i / 3] = found;
+  }
+  // 2a. flat triangles (two equal corners or no area) and doubles; a triangle with its mirror twin holds no volume
+  const P = (v) => [verts[v * 3], verts[v * 3 + 1], verts[v * 3 + 2]];
+  const area2 = (a, b, c) => {
+    const p = P(a), q = P(b), r = P(c);
+    const u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], w = [r[0] - p[0], r[1] - p[1], r[2] - p[2]];
+    return Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]);
+  };
+  const groups = new Map();
+  for (let t = 0; t < vid.length; t += 3) {
+    const a = vid[t], b = vid[t + 1], c = vid[t + 2];
+    if (a === b || b === c || a === c || area2(a, b, c) < 1e-10) continue;
+    const s = [a, b, c].sort((p, q) => p - q);
+    const k = s.join(",");
+    // orientation: is (a,b,c) an even turn of the sorted order?
+    const even = (a === s[0] && b === s[1]) || (b === s[0] && c === s[1]) || (c === s[0] && a === s[1]);
+    const g = groups.get(k) || groups.set(k, { tri: [a, b, c], plus: 0, minus: 0, triMinus: null }).get(k);
+    if (even) { g.plus++; g.tri = [a, b, c]; } else { g.minus++; g.triMinus = [a, b, c]; }
+  }
+  let faces = [];
+  for (const g of groups.values()) {
+    if (g.plus > g.minus) faces.push(g.plus ? g.tri : g.triMinus);
+    else if (g.minus > g.plus) faces.push(g.triMinus);
+  }
+  // 2b. peel off loose triangles and fins: a triangle with two or three open edges, or hanging on an edge with 3+ faces
+  const ek = (a, b) => (a < b ? a + "," + b : b + "," + a);
+  let loose = 0;
+  for (let round = 0; round < 50; round++) {
+    const cnt = new Map();
+    for (const f of faces) for (let k = 0; k < 3; k++) { const e = ek(f[k], f[(k + 1) % 3]); cnt.set(e, (cnt.get(e) || 0) + 1); }
+    const keep = [];
+    for (const f of faces) {
+      let open = 0, crowded = 0;
+      for (let k = 0; k < 3; k++) { const c = cnt.get(ek(f[k], f[(k + 1) % 3])); if (c === 1) open++; else if (c > 2) crowded++; }
+      if (open >= 2 || (open >= 1 && crowded >= 1)) loose++; else keep.push(f);
+    }
+    if (keep.length === faces.length) break;
+    faces = keep;
+    if (loose > Math.max(20, nIn * 0.05)) return null; // eating away a large part of the model: not a small repair
+  }
+  if (faces.length < 4) return null;
+  // 3. close every open loop. An open half-edge a->b has no twin b->a; the fill must hold b->a.
+  const half = new Set();
+  for (const f of faces) for (let k = 0; k < 3; k++) half.add(f[k] + ">" + f[(k + 1) % 3]);
+  const next = new Map();
+  for (const f of faces) for (let k = 0; k < 3; k++) {
+    const a = f[k], b = f[(k + 1) % 3];
+    if (half.has(b + ">" + a)) continue;
+    if (next.has(a)) return null; // two open edges leave the same corner: a pinched hole, not safe to guess
+    next.set(a, b);
+  }
+  let surface = 0;
+  for (const f of faces) surface += area2(f[0], f[1], f[2]) / 2;
+  let filled = 0;
+  let gaps = 0;
+  const done = new Set();
+  for (const startV of next.keys()) {
+    if (done.has(startV)) continue;
+    const loop = [startV];
+    done.add(startV);
+    let v = next.get(startV);
+    while (v !== startV) {
+      if (v === undefined || done.has(v) || loop.length > 2000) return null;
+      loop.push(v); done.add(v); v = next.get(v);
+    }
+    if (loop.length === 3) faces.push([loop[0], loop[2], loop[1]]);
+    else {
+      const c = [0, 0, 0];
+      for (const u of loop) { const p = P(u); c[0] += p[0] / loop.length; c[1] += p[1] / loop.length; c[2] += p[2] / loop.length; }
+      const ci = verts.length / 3;
+      verts.push(...c);
+      for (let i = 0; i < loop.length; i++) {
+        faces.push([loop[(i + 1) % loop.length], loop[i], ci]);
+        filled += area2(loop[(i + 1) % loop.length], loop[i], ci) / 2;
+      }
+    }
+    if (loop.length === 3) filled += area2(loop[0], loop[1], loop[2]) / 2;
+    gaps++;
+  }
+  // the new patches may be at most 5% of the surface: more would invent a big piece of model that was never there
+  if (filled > 0.05 * surface) return null;
+  return { verts, tris: faces.flat(), gaps, loose };
+}
+
+// Last try: build every connected piece on its own and keep the closed ones (loose bits with no volume go).
+function fromPieces(wasm, r, scale) {
+  const nf = r.tris.length / 3;
+  const parent = Int32Array.from({ length: nf }, (_, i) => i);
+  const find = (i) => { while (parent[i] !== i) i = parent[i] = parent[parent[i]]; return i; };
+  const byV = new Map();
+  for (let f = 0; f < nf; f++) for (let k = 0; k < 3; k++) {
+    const v = r.tris[f * 3 + k];
+    if (byV.has(v)) parent[find(f)] = find(byV.get(v)); else byV.set(v, f);
+  }
+  const pieces = new Map();
+  for (let f = 0; f < nf; f++) { const p = find(f); (pieces.get(p) || pieces.set(p, []).get(p)).push(f); }
+  const good = [];
+  let droppedFaces = 0, dropped = 0;
+  for (const fs of pieces.values()) {
+    const t = [];
+    for (const f of fs) t.push(r.tris[f * 3], r.tris[f * 3 + 1], r.tris[f * 3 + 2]);
+    const m = build(wasm, r.verts, t, scale);
+    if (m && m.volume() > 0) good.push(m); else { dropped++; droppedFaces += fs.length; }
+  }
+  if (!good.length || droppedFaces > Math.max(20, nf * 0.05)) return null;
+  const m = good.length === 1 ? good[0] : wasm.Manifold.union(good);
+  m.dropped = dropped;
+  return m;
 }
 
 export function meshToSTL(m) {

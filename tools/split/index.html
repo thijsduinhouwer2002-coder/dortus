@@ -40,6 +40,7 @@
     .st-go[disabled] { opacity: 0.5; cursor: not-allowed; }
     .st-status { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
     .st-status.is-error { color: #b42318; }
+    .st-fixed { margin: -0.4rem 0 0.9rem; padding: 0.55rem 0.75rem; border-left: 3px solid #e0a526; background: #fff8e6; border-radius: 6px; font-size: 0.93rem; color: var(--ink-2); }
     .st-view { position: relative; background: linear-gradient(#f4f5f7, #e6e8ee); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 4 / 3; overflow: hidden; }
     .st-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
     .st-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; color: var(--ink-3); }
@@ -133,6 +134,7 @@
             <div class="st-result" id="result" hidden>
               <p class="st-sum" id="sum"></p>
               <p id="sub"></p>
+              <p class="st-fixed" id="fixed" role="note" hidden></p>
               <div class="st-dl"><button class="btn btn-primary" id="zip" type="button">Download all parts (.zip)</button> <button class="btn btn-line" id="mf" type="button">One 3MF for your slicer</button></div>
               <ul class="st-files" id="files"></ul>
               <div class="st-pro" id="pro">
