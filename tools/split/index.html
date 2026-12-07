@@ -4,7 +4,6 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-  <meta name="robots" content="noindex" />
   <title>Split an STL for your printer bed, in your browser · Dortus</title>
   <meta name="description" content="Split an STL that is too big for your 3D printer into parts that fit your bed, with pin holes on every cut. Runs in your browser, nothing is uploaded." />
   <meta name="theme-color" content="#13213a" />
@@ -125,7 +124,7 @@
 
         <div class="prose st-more" style="padding-block:0">
           <h2>How it splits</h2>
-          <p>It cuts straight across the longest side until every part fits your bed (2 mm margin on every side), and turns parts 90 degrees where that helps them fit. On each cut face it puts 5 mm pin holes with your clearance, 6.3 mm deep on both sides, and keeps at least 1.2 mm of wall around them. A face with room for one pin gets a D-pin (one flat side), so the part cannot spin. The pins are in the zip as their own STL.</p>
+          <p>It cuts straight across the longest side until every part fits your bed (2 mm margin on every side), and turns parts 90 degrees where that helps them fit. On each cut face it puts 5 mm pin holes (4 or 3 mm on small faces) with your clearance, 6.3 mm deep on both sides, and keeps at least 1.2 mm of wall around them. A face with room for one pin gets a D-pin (one flat side), so the part cannot spin. The pins are in the zip as their own STL.</p>
           <p>Every printer is different, so print a small test first and check that a pin slides into a hole. Too tight? Split again with a larger clearance.</p>
           <h2>Want more control?</h2>
           <p>Click Cuts for Blender does this and more: part numbers engraved on every cut face, holes for disc magnets, your own cut lines, parts laid flat for printing, closing models with holes, and a fit test block for your printer.</p>
