@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="robots" content="noindex" />
+  <title>Add a ball joint to an STL, in your browser · Dortus</title>
+  <meta name="description" content="Cut your STL in two and get a ball joint with the clearance you choose, ready to print. Runs in your browser, nothing is uploaded. No Blender needed." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+  <style>
+    [hidden] { display: none !important; }
+    .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); } }
+    .st-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .st-card h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+    .st-step { margin: 0 0 1.1rem; }
+    .st-step label, .st-step .st-label { display: block; font-weight: 600; margin: 0 0 0.4rem; }
+    .st-step .st-hint { color: var(--ink-3); font-size: 0.88rem; margin: 0.35rem 0 0; }
+    .st-drop { display: block; border: 2px dashed var(--line-strong); border-radius: 12px; padding: 1.1rem; text-align: center; cursor: pointer; background: var(--paper-2); }
+    .st-drop.is-over { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-drop strong { display: block; }
+    .st-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .st-file { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); word-break: break-word; }
+    .st-link { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+    select, .st-num { width: 100%; font: inherit; padding: 0.55rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    .st-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .st-go { width: 100%; justify-content: center; margin-top: 0.3rem; }
+    .st-go[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-status { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
+    .st-status.is-error { color: #b42318; }
+    .st-view { position: relative; background: linear-gradient(#f4f5f7, #e6e8ee); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 4 / 3; overflow: hidden; }
+    .st-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .st-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; color: var(--ink-3); }
+    .st-result { margin-top: 1rem; }
+    .st-sum { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.3rem; }
+    .st-sum + p { margin: 0 0 0.9rem; color: var(--ink-2); }
+    .st-files { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 0.4rem 1rem; font-size: 0.93rem; }
+    .st-files a { text-decoration: underline; }
+    .st-files span { color: var(--ink-3); }
+    .st-dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.4em; vertical-align: 0; }
+    .st-more { margin-top: 2rem; }
+    .st-more ul { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+      .st-range { width: 100%; }
+    .st-check { display: flex; gap: 0.4rem; align-items: center; font-weight: 400; margin-top: 0.4rem; }
+    .st-check input { width: auto; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-joints/">Click Joints for Blender</a>
+        <a class="btn btn-primary" href="#tool">Add a joint <span class="arrow" aria-hidden="true">&darr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow">Free &middot; in your browser &middot; no Blender needed</p>
+        <h1>Add a ball joint to your STL</h1>
+        <p class="lede">Drop in an STL, click where the joint goes and click Make joint. You get two STL files: one with the ball, one with the socket, with the clearance you choose. Your file never leaves your computer: all the cutting happens in this page.</p>
+      </div>
+    </section>
+
+    <section class="band" id="tool">
+      <div class="wrap">
+        <div class="st-grid">
+          <form class="st-card" id="form" novalidate>
+            <h2>Make a joint</h2>
+            <div class="st-step">
+              <span class="st-label">1. Your model (STL, in mm)</span>
+              <label class="st-drop" id="drop">
+                <input type="file" id="file" accept=".stl,model/stl" />
+                <strong>Drop an STL here</strong>
+                <span>or click to choose a file</span>
+              </label>
+              <p class="st-file" id="fileinfo">No model yet. <button type="button" class="st-link" id="example">Try the example arm (95 mm)</button></p>
+            </div>
+            <div class="st-step">
+              <label for="dir">2. Where to cut</label>
+              <select id="dir">
+                <option value="+Z" selected>Across Z, ball on the top part</option>
+                <option value="-Z">Across Z, ball on the bottom part</option>
+                <option value="+X">Across X, ball on the +X part</option>
+                <option value="-X">Across X, ball on the -X part</option>
+                <option value="+Y">Across Y, ball on the +Y part</option>
+                <option value="-Y">Across Y, ball on the -Y part</option>
+              </select>
+              <input class="st-range" id="height" type="range" min="0" max="1000" value="500" aria-label="Cut position" disabled />
+              <p class="st-hint" id="where">Click on the model to put the cut there, or drag the slider.</p>
+            </div>
+            <div class="st-step st-row">
+              <div>
+                <label for="diam">Ball (mm)</label>
+                <input class="st-num" id="diam" type="number" min="3" max="30" step="0.5" value="6" disabled />
+                <label class="st-check"><input type="checkbox" id="auto" checked /> Auto</label>
+              </div>
+              <div>
+                <label for="clear">Clearance (mm)</label>
+                <input class="st-num" id="clear" type="number" min="0.05" max="0.6" step="0.05" value="0.20" />
+              </div>
+            </div>
+            <div class="st-step">
+              <label for="swing">Swing</label>
+              <select id="swing">
+                <option value="30" selected>Loose (about 30°)</option>
+                <option value="25">Medium (about 25°)</option>
+                <option value="20">Stiff (about 20°)</option>
+              </select>
+            </div>
+            <button class="btn btn-primary st-go" id="go" type="submit" disabled>Make joint</button>
+            <p class="st-status" id="status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div>
+            <div class="st-view" id="view">
+              <div class="st-empty" id="empty"><p>Your model shows up here.<br />Click on it to choose the joint spot. Drag to turn, scroll or pinch to zoom.</p></div>
+            </div>
+            <div class="st-result" id="result" hidden>
+              <p class="st-sum" id="sum"></p>
+              <p id="sub"></p>
+              <ul class="st-files" id="files"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose st-more" style="padding-block:0">
+          <h2>How the joint is made</h2>
+          <p>The model is cut straight across where you clicked. The ball goes on one part, on a neck, and sits just below the cut. The other part gets a round socket with your clearance all around the ball and an opening of 0.85 times the ball, so you press the ball in straight after printing. The ball size is 0.6 times the narrowest width of the cut (Auto), the same rule as Click Joints for Blender.</p>
+          <p>Every printer is different, so print one joint first and check the fit. Too tight? Make it again with a larger clearance.</p>
+          <h2>Want more control?</h2>
+          <p>Click Joints Pro for Blender does a whole figure in one click: hips, knees, shoulders and elbows, hinges for knees and elbows, a fit check before you print, and a fit test strip for your printer.</p>
+          <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=webtool&amp;utm_medium=joint-proef">Click Joints Pro for Blender</a> &nbsp; <a href="/click-joints/">Read more</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Geometry by <a href="https://github.com/elalish/manifold">Manifold</a>. Example arm by Dortus, CC0.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
