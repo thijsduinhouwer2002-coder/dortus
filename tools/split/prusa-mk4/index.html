@@ -37,6 +37,7 @@
     select, .st-num { width: 100%; font: inherit; padding: 0.55rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
     .st-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
     .st-go { width: 100%; justify-content: center; margin-top: 0.3rem; }
+    .st-dl { display: flex; flex-wrap: wrap; gap: 0.6rem; }
     .st-go[disabled] { opacity: 0.5; cursor: not-allowed; }
     .st-status { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
     .st-status.is-error { color: #b42318; }
@@ -93,10 +94,10 @@
           <form class="st-card" id="form" novalidate>
             <h2>Split your model</h2>
             <div class="st-step">
-              <span class="st-label">1. Your model (STL, in mm)</span>
+              <span class="st-label">1. Your model (STL, 3MF or OBJ, in mm)</span>
               <label class="st-drop" id="drop">
-                <input type="file" id="file" accept=".stl,model/stl" />
-                <strong>Drop an STL here</strong>
+                <input type="file" id="file" accept=".stl,.3mf,.obj,model/stl,model/3mf,model/obj" />
+                <strong>Drop an STL, 3MF or OBJ here</strong>
                 <span>or click to choose a file</span>
               </label>
               <p class="st-file" id="fileinfo">No model yet. <button type="button" class="st-link" id="example">Try the example sword (1030 mm)</button></p>
@@ -132,16 +133,15 @@
             <div class="st-result" id="result" hidden>
               <p class="st-sum" id="sum"></p>
               <p id="sub"></p>
-              <button class="btn btn-primary" id="zip" type="button">Download all parts (.zip)</button>
+              <div class="st-dl"><button class="btn btn-primary" id="zip" type="button">Download all parts (.zip)</button> <button class="btn btn-line" id="mf" type="button">One 3MF for your slicer</button></div>
               <ul class="st-files" id="files"></ul>
               <div class="st-pro" id="pro">
                 <h3>Not in the web tool yet</h3>
                 <p>These are in Click Cuts, our add-on for Blender. Pick one to see how it works there.</p>
                 <ul>
-                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool-mk4&amp;utm_medium=pro-nummers&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split-mk4" data-umami-event-plek="pro-nummers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Part numbers on every cut face</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
+                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool-mk4&amp;utm_medium=pro-nummers&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split-mk4" data-umami-event-plek="pro-nummers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Part numbers engraved on every cut face</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
                 <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool-mk4&amp;utm_medium=pro-magneten&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split-mk4" data-umami-event-plek="pro-magneten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Holes for disc magnets</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
                 <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool-mk4&amp;utm_medium=pro-plat&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split-mk4" data-umami-event-plek="pro-plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Parts laid flat on a cut face</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
-                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool-mk4&amp;utm_medium=pro-3mf&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split-mk4" data-umami-event-plek="pro-3mf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>One 3MF with every part on your beds</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
                 </ul>
               </div>
             </div>
