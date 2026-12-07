@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>VRChatアバターを可動フィギュアにする3つの方法（Blenderなしでも） · Dortus</title>
+  <meta name="description" content="VRChatで使っているアバターを、ポーズを変えられるフィギュアにしたい方へ。どの方法が合うかは、アバターの入手先（VRoid Studio か BOOTH か）と、Blenderを使うかどうかで決まります。ライセンス、髪や服、自分でやることも正直にまとめました。" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/ja/avatar/gids/vrchat-avatar-figure/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/avatar/gids/vrchat-avatar-figure/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/avatar/gids/vrchat-avatar-figure/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/avatar/gids/vrchat-avatar-figure/" />
+  <meta property="og:title" content="VRChatアバターをフィギュアに：あなたに合う方法" />
+  <meta property="og:description" content="Blenderを使う人も使わない人も。VRoid Studioで作ったアバターも、BOOTHで買ったアバターも。できること、できないこと、自分でやることをまとめました。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://dortus.com/ja/avatar/gids/vrchat-avatar-figure/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/avatar/figuren.jpg" />
+  <meta property="og:image:alt" content="VRoidの無料サンプルアバターと、Click Joints Pro で作ったフィギュア。8つのパーツと7つの関節を離して並べたもの。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.3; }
+    html[lang="ja"] .eyebrow { letter-spacing: 0.04em; }
+    .prose p, .prose li { line-height: 1.8; }
+    .avatar-fig { max-width: 760px; margin: 2rem auto 3rem; }
+    .routes { margin: 1.4rem 0 0.6rem; }
+    .routes .plan p { margin: 0; font-size: 0.97rem; color: var(--ink-2); }
+    .routes .plan li { line-height: 1.7; }
+    .routes .plan .btn { margin-top: auto; align-self: flex-start; }
+    .routes .plan-price small { white-space: nowrap; }
+    .route-who { font-weight: 600; color: var(--ink) !important; }
+    .in-short-card p { margin: 0 0 0.35rem; line-height: 1.7; }
+    .in-short-card p:last-child { margin-bottom: 0; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "VRChatアバターをフィギュアに：あなたに合う方法",
+    "description": "VRChatのアバターを可動フィギュアにする3つの方法。アバターの入手先とBlenderを使うかどうかで選びます：VRoid Studioで作ったアバターからプリント用キットを作るサービス、BlenderでClick Joints Proを使う方法、購入したアバターは利用規約を確認してからBlenderで作る方法。",
+    "url": "https://dortus.com/ja/avatar/gids/vrchat-avatar-figure/",
+    "image": "https://dortus.com/avatar/figuren.jpg",
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "ja"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="メインメニュー">
+        <a href="/ja/avatar/">アバターをフィギュアに</a>
+        <a class="btn btn-primary" href="#ways">方法を選ぶ <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">ガイド &middot; VRChatアバターをフィギュアに</p>
+          <h1 style="margin-bottom: 0.9rem">VRChatアバターを可動フィギュアに：あなたに合う方法</h1>
+          <p class="lede">VRChatで使っているアバターを、机の上に置けて、ポーズも変えられるフィギュアにしたい。方法はひとつではありません。どれが合うかは、2つの質問で決まります。アバターはどこで手に入れたものか。そして、Blenderを使うかどうかです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="in-short">
+      <div class="wrap">
+        <div class="in-short-card">
+          <p class="in-short-label">結論から</p>
+          <p><strong>VRoid Studioで自分で作った。Blenderは使わない。</strong>私たちがプリント用キットを作ります（$29）。</p>
+          <p><strong>Blenderを使う。</strong>Click Joints Pro がリグから関節を作ります。プリントしてよいアバターなら、どれでも使えます。</p>
+          <p><strong>BOOTHで買った。Blenderは使わない。</strong>まず利用規約を読んでください。購入したアバターからはキットを作れないので、ご案内できるのはBlenderを使う方法だけです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h2 id="where">質問1：アバターはどこで手に入れましたか</h2>
+          <ul>
+            <li><strong>VRoid Studioで自分で作った。</strong>.vrm ファイルとして書き出せます。必要なのはそのファイルだけです。いちばん始めやすいケースです。</li>
+            <li><strong>BOOTHやGumroadで買った。</strong>制作者の利用規約がついています。「3Dプリント」や「グッズ化」についての記載を探してください。書いていなければ、制作者に聞くのが確実です。ほとんどの規約では、ほかの人がモデルを編集することは認められていません。そのため、購入したアバターのキットはお受けできません。</li>
+            <li><strong>Blenderなどで自分でモデリングした。</strong>自分のものなのでプリントできます。下のBlenderを使う方法に必要なスキルも、すでにお持ちです。</li>
+          </ul>
+          <p>どの場合でも、自分用にプリントすることと、自分のものではないアバターのプリントを販売することは別の話です。販売は、制作者の書面での許可なしには絶対にしないでください。</p>
+
+          <h2 id="kind">質問2：置物か、可動フィギュアか</h2>
+          <p><strong>置物</strong>は、ひとつのポーズで1つにまとめてプリントするものです。いちばん簡単ですが、ポーズはずっと同じです。<strong>可動フィギュア</strong>はパーツに分けてプリントし、ヒンジやボールジョイントでつなぎます。プリントしたあとで、ひざを曲げたり、腕を振ったり、頭を回したりできます。このページは可動フィギュアについてです。置物の作り方は、<a href="/ja/avatar/gids/vroid-figure-3d-print/">VRoidアバターをフィギュアにして3Dプリントする方法</a>で説明しています。</p>
+
+          <h2 id="ways">可動フィギュアにする3つの方法</h2>
+        </div>
+
+        <div class="plans routes">
+          <div class="plan plan-featured">
+            <h3>Blenderなし</h3>
+            <p class="route-who">VRoid Studioで作ったアバター</p>
+            <div class="plan-price">$29 <small>プリント用キット、私たちが作ります</small></div>
+            <ul>
+              <li>購入時に高さ（約30 cm以上）を入力し、.vrm ファイルを送ると、5日以内にキットが届きます</li>
+              <li>部品ごとのSTL（ミリ単位）</li>
+              <li>肩はボールジョイント、ひじ・股関節・ひざはストッパー付きヒンジ（アバターに入るスペースがある場所のみ）</li>
+              <li>最初に印刷する Fit test ストリップと、分解した状態の画像</li>
+              <li>納得できるキットを作れない場合は、全額返金します</li>
+              <li>ページとやりとりは英語です</li>
+            </ul>
+            <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/yttrsb?utm_source=dortus-ja-vrchat-figure&amp;utm_medium=avatar&amp;utm_campaign=gids-ja-vrchat-figure" data-umami-event="koop-gumroad-kit" data-umami-event-pagina="ja-gids-vrchat-figure" data-umami-event-plek="kaart">キットを作ってもらう <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="plan">
+            <h3>Blenderあり</h3>
+            <p class="route-who">プリントしてよいアバターならどれでも</p>
+            <div class="plan-price">Click Joints Pro <small>Blenderアドオン</small></div>
+            <ul>
+              <li><em>Figure from rig</em> を押すと、ひじとひざにはリグの曲がる範囲で止まるヒンジ、肩と首にはボールジョイントが入ります</li>
+              <li>隙間はmm単位で設定でき、プリントする前に各関節がどこまで曲がるかを角度で確認できます</li>
+              <li>入らない関節はスキップされ、その理由が一覧に表示されます</li>
+              <li>すべてのパーツを STL または 3MF で書き出せます</li>
+            </ul>
+            <a class="btn btn-line" href="https://dortus.booth.pm/items/9296907?utm_source=dortus-ja-vrchat-figure&amp;utm_medium=avatar&amp;utm_campaign=gids-ja-vrchat-figure" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-gids-vrchat-figure" data-umami-event-plek="kaart">BOOTHで Pro を見る</a>
+          </div>
+
+          <div class="plan">
+            <h3>購入したアバター、Blenderなし</h3>
+            <p class="route-who">BOOTHなどのショップで買ったアバター</p>
+            <div class="plan-price">まず確認 <small>キットは作れません</small></div>
+            <ul>
+              <li>利用規約を読んで、自分用の3Dプリントが認められているか確認します</li>
+              <li>はっきりしなければ、制作者に聞いてください。規約のことは制作者がいちばんよく知っています</li>
+              <li>認められていれば、Blenderを使う方法で作れます。Blenderは無料です</li>
+            </ul>
+            <a class="btn btn-line" href="/ja/avatar/gids/vroid-figure-3d-print/">手順のガイドを読む</a>
+          </div>
+        </div>
+
+        <div class="prose">
+          <h2 id="yourself">自分でやること</h2>
+          <p>キットも Click Joints Pro も、届くのはデータです。フィギュアが郵送されるわけではありません。私たちは印刷も発送もしません。そのあとは、ご自身で次のことをします。</p>
+          <ul>
+            <li><strong>パーツをプリントする。</strong>自分の3Dプリンターで、またはSTLファイルをプリントサービスに送って。</li>
+            <li><strong>最初に Fit test ストリップをプリントする。</strong>プリンターごとに合う隙間は違います。ストリップで、ボールとソケットのあいだの隙間がどれくらいだと合うかが分かります。</li>
+            <li><strong>組み立てて、顔を塗る。</strong>VRChatのアバターの顔はテクスチャです。カラープリンターでなければ、目も色も出ません。</li>
+          </ul>
+
+          <h2 id="limits">むずかしいところ</h2>
+          <ul>
+            <li><strong>髪とゆれる服。</strong>VRChatでは、ゆれる薄い1枚の面です。プリンターには厚みが必要なので、キットでもBlenderでも、ここがいちばんむずかしい部分です。</li>
+            <li><strong>細い腕。</strong>アニメ調の腕は細く、ヒンジには場所が必要です。そのためキットは約30 cmからです。小さいフィギュアでは、ひじがスキップされることがあります。</li>
+            <li><strong>長いスカートやコート</strong>は脚を覆うので、股関節を入れる場所がないことがあります。ひざは入る場合があります。</li>
+            <li><strong>すべてのボーンに関節が入るわけではありません。</strong>細い部分はスキップされ、どこがスキップされたかが分かります。</li>
+          </ul>
+        </div>
+
+        <figure class="frame avatar-fig">
+          <span class="frame-media">
+            <img src="/avatar/figuren.jpg" width="1080" height="830" loading="lazy" style="display:block; width:100%; height:auto" alt="左：VRoidの無料サンプルアバター。右：Click Joints Pro で作ったフィギュア。8つのパーツと7つの関節を、離して並べたもの。" />
+          </span>
+          <figcaption><strong>テストした内容。</strong>VRoidの無料サンプルアバター AvatarSample_D を高さ30 cmにしてテストしました。Version 1.2.14 では7つの関節（両ひじ、両ひざ、両肩、首）が入り、8つの閉じたパーツになりました（この画像）。Version 1.2.15 からは股関節にもヒンジが入り、0〜60度曲がります。Version 1.2.16 からは、VRoidアバターの脚は必ず1本ずつ別のパーツになります（VRoidアバター4体を高さ300 mm・Blender 5.2でテスト）。スカートはメッシュを閉じるときに失われました。アバターごとに結果は違います。</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h2 id="try">まず試したい方へ</h2>
+          <p><a href="/ja/avatar/free-kit/?utm_source=dortus-ja-gids-vrchat-figure&amp;utm_medium=avatar&amp;utm_campaign=free-kit-link" data-umami-event="gratis-kit-link" data-umami-event-pagina="ja-gids-vrchat-figure">VRoidサンプルアバターの無料プリントキット</a>をプリントしてみてください（CC0、10パーツ・9関節）。あなたのアバターではありませんが、お金を使う前に、パーツと関節が自分のプリンターでどう仕上がるかを確かめられます。Blenderを使う方は、Blender Extensions の無料版 Click Joints で、ボールジョイントとピンジョイントを1つずつ作れます。Figure from rig とストッパー付きヒンジは Pro だけの機能です。</p>
+          <p>VRoid Studioで作ったアバターを自分でフィギュアにしたい方は、<a href="/ja/avatar/gids/vroid-figure-3d-print/">VRoidアバターをフィギュアにして3Dプリントする方法</a>をどうぞ。</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/yttrsb?utm_source=dortus-ja-vrchat-figure&amp;utm_medium=avatar&amp;utm_campaign=gids-ja-vrchat-figure-onder" data-umami-event="koop-gumroad-kit" data-umami-event-pagina="ja-gids-vrchat-figure" data-umami-event-plek="onder">Blenderなし：キットを作ってもらう（$29） <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="/ja/avatar/">アバターを可動フィギュアに</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints は <a href="/">Dortus</a> が作っています。Blender は Blender Foundation の商標です。VRChat、VRoid、BOOTH はそれぞれの所有者の商標です。Dortus は Blender Foundation、VRChat、pixiv（VRoid、BOOTH）とは関係ありません。
+      </p>
+    </div>
+  </footer>
+  <script src="/site.js" defer></script>
+</body>
+</html>
