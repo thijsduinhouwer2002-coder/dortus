@@ -214,7 +214,7 @@ $("form").addEventListener("submit", async (e) => {
     const mf = make3MF(all, b, `${fileName} split`, makeZip);
     files.push({ name: `${fileName}_all_parts.3mf`, data: await mf.blob.arrayBuffer(), mime: "model/3mf" });
     files.push({ name: "README.txt", data: new TextEncoder().encode(readme(r, b, clearance, po)).buffer, mime: "text/plain" });
-    files.push({ name: "click_cuts_settings.json", data: new TextEncoder().encode(settings(r, b, clearance)).buffer, mime: "application/json" });
+    files.push({ name: "click_cuts_settings.json", data: new TextEncoder().encode(settings(r, b, clearance, po)).buffer, mime: "application/json" });
     show(r.parts);
     const n = r.parts.length;
     $("sum").textContent = n === 1 ? "It already fits: 1 part, no cuts needed." : `${n} numbered parts, all fit the bed`;
@@ -226,7 +226,7 @@ $("form").addEventListener("submit", async (e) => {
       a.href = URL.createObjectURL(new Blob([f.data], { type: f.mime || "model/stl" }));
       a.download = f.name; a.textContent = f.name;
       if (f.color) { const d = document.createElement("span"); d.className = "st-dot"; d.style.background = f.color; li.append(d); }
-      li.append(a, Object.assign(document.createElement("span"), { textContent: ` ${(f.data.byteLength / 1024).toFixed(0)} KB` }));
+      li.append(a, Object.assign(document.createElement("span"), { textContent: f.data.byteLength < 1024 ? ` ${f.data.byteLength} bytes` : ` ${(f.data.byteLength / 1024).toFixed(0)} KB` }));
       $("files").append(li);
     }
     $("result").hidden = false;
@@ -281,7 +281,7 @@ function order(r, po = {}) {
   return out;
 }
 // settings for Click Cuts in Blender (dortus-hq#1094): only numbers you typed or picked, never the file name
-function settings(r, b, clearance) {
+function settings(r, b, clearance, po = {}) {
   const s = (+$("scale").value || 100) / 100;
   const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < tris.length; i++) { const k = i % 3; if (tris[i] < mn[k]) mn[k] = tris[i]; if (tris[i] > mx[k]) mx[k] = tris[i]; }
@@ -291,7 +291,7 @@ function settings(r, b, clearance) {
     printer: printerKey(), bed_mm: b, margin_mm: DEFAULTS.margin,
     scale_percent: Math.round(s * 10000) / 100, size_mm: Math.round(size * 10) / 10,
     clearance_mm: Math.round(clearance * 100) / 100, pin_mm: DEFAULTS.pinD, pin_length_mm: DEFAULTS.pinLength,
-    parts: r.parts.length, pins: r.pinCount,
+    parts: r.parts.length, ...(po.magnets ? { pins: 0, magnet_pairs: r.pinCount, magnet_mm: [po.magD, po.magH] } : { pins: r.pinCount }),
   }, null, 2) + "\n";
 }
 function readme(r, b, clearance, po = {}) {
