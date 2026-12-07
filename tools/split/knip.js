@@ -209,6 +209,8 @@ function pinSpots(room, islandArea, o) {
   }
   const d = o.pinD;
   let want = islandArea < 36 * d * d ? 1 : Math.min(o.maxPins, Math.max(2, Math.round(islandArea / (100 * d * d)) + 1));
+  // magnets: always try two, one round magnet alone lets the part turn
+  if (o.magnets) want = Math.max(want, 2);
   const minGap = 2 * (d / 2 + o.clearance) + o.wall + 1.0;
   // first spot: deepest point; next spots: farthest from the ones already chosen
   cand.sort((p, q) => q[2] - p[2]);
@@ -264,7 +266,7 @@ function cutWithPins(wasm, m, t, o, note) {
   const pins = [];
   for (const isl of islands) {
     const area = isl.area();
-    let placed = false;
+    let placed = false, got = 0;
     // try the default pin, then smaller pins down to 3 mm (as Click Cuts does on small faces)
     const sizes = o.magnets ? [o.magD] : [o.pinD, 4, 3].filter((x, i, a) => x <= o.pinD && a.indexOf(x) === i);
     for (const d of sizes) {
@@ -280,9 +282,10 @@ function cutWithPins(wasm, m, t, o, note) {
         tools.push(holeTool(wasm, s, t, d, o));
         pins.push({ d, single, u: s.u, v: s.v, t });
       }
-      placed = true;
+      placed = true; got = spots.length;
       break;
     }
+    if (placed && o.magnets && got === 1) note.push("A cut face had room for only one magnet: that joint can turn, so line it up by hand when you glue or join it.");
     if (!placed && area > 1) note.push(o.magnets ? `A small cut face got no magnet hole (too thin for a ${o.magD} mm magnet). Glue it flat.` : "A small cut face got no pin (too thin for a 3 mm pin). Glue it flat.");
   }
   let cut = m;

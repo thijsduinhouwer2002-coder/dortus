@@ -264,7 +264,7 @@ function order(r, po = {}) {
   for (let i = 0; i < n; i++) {
     const list = nb[i].map((j) => {
       const o = j.a === i ? j.b : j.a;
-      return `${pn(o)} (${j.pins} ${w}${j.pins === 1 ? "" : "s"})`;
+      return `${pn(o)} (${j.pins} ${w}${j.pins === 1 ? "" : "s"}${po.magnets && j.pins === 1 ? ", can turn: line it up by hand" : ""})`;
     });
     out.push(`${pn(i)}: ${list.length ? "joins " + list.join(", ") : `no ${w}s, glue it to the part it touches`}`);
   }
@@ -290,8 +290,13 @@ function readme(r, b, clearance, po = {}) {
       "Every printer is different: print one pin and two small parts first and check the fit.",
     ]),
     "",
-    "Split with the free split tool by Dortus. Want part numbers engraved on the cut faces, magnets and your own cut lines?",
-    "Click Cuts for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=webtool-zip&utm_medium=split-proef",
+    ...(po.magnets || po.flat ? [
+      "Split with Split Pro by Dortus. Want part numbers engraved on the cut faces and your own cut lines?",
+      "Click Cuts for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=webtool-zip&utm_medium=split-pro",
+    ] : [
+      "Split with the free split tool by Dortus. Want part numbers engraved on the cut faces, magnets and your own cut lines?",
+      "Click Cuts for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=webtool-zip&utm_medium=split-proef",
+    ]),
     "",
   ].join("\r\n");
 }
