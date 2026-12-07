@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev https://api.gumroad.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <title>Free STL Splitter: split an STL, 3MF or OBJ to fit your printer bed (pins included) · Dortus</title>
-  <meta name="description" content="Free STL splitter: split an STL, 3MF or OBJ that is too big for your 3D printer into numbered parts that fit your bed, with pin holes on every cut, the pins to print and one 3MF with every part. Runs in your browser, nothing is uploaded." />
+  <meta name="description" content="Free STL splitter: split an STL, 3MF or OBJ that is too big for your 3D printer into numbered parts that fit your bed, with pin holes where the cut face is big enough, the pins to print and one 3MF with every part. Runs in your browser, nothing is uploaded." />
   <link rel="canonical" href="https://dortus.com/tools/split/" />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
@@ -17,7 +17,7 @@
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
   } }
   </script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free STL Splitter by Dortus","url":"https://dortus.com/tools/split/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript and WebAssembly","description":"Split an STL that is too big for your 3D printer into parts that fit your bed, with pin holes on both sides of every cut. Runs in your browser, nothing is uploaded.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Dortus","url":"https://dortus.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free STL Splitter by Dortus","url":"https://dortus.com/tools/split/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript and WebAssembly","description":"Split an STL that is too big for your 3D printer into parts that fit your bed, with pin holes on both sides of each cut that has room for one. Runs in your browser, nothing is uploaded.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Dortus","url":"https://dortus.com/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I open the parts in Bambu Studio, PrusaSlicer or Cura?","acceptedAnswer":{"@type":"Answer","text":"Unzip the download. In Bambu Studio or PrusaSlicer, drag all the piece files and the pins file onto the plate (or use File, Import). In Cura, use File, Open File(s) and select them all. Every part comes standing on the bed, turned 90 degrees where that helped it fit. If the parts overlap on the plate, press Arrange (A in Bambu Studio and PrusaSlicer, Ctrl+R in Cura) or give big parts a plate of their own. To print a part on its cut face, use Lay on face in Bambu Studio or Place on face in PrusaSlicer (key F)."}},{"@type":"Question","name":"Does my file stay on my computer?","acceptedAnswer":{"@type":"Answer","text":"Yes. The page loads the cutting engine (Manifold) once, and then all the cutting happens in your browser. Your STL is not uploaded anywhere, and the parts are made on your computer."}},{"@type":"Question","name":"Which clearance should I pick?","acceptedAnswer":{"@type":"Answer","text":"Clearance is the gap between a pin and its hole. 0.20 mm is the starting value. Every printer and filament is a little different, so print one pin and two small parts first and check the fit. Pin too tight? Split again with a larger clearance, for example 0.25 or 0.30 mm. Too loose? Go smaller."}},{"@type":"Question","name":"What pins does it make?","acceptedAnswer":{"@type":"Answer","text":"5 mm pins (4 or 3 mm on small cut faces), 12 mm long. The holes are 6.3 mm deep on both sides of a cut, with at least 1.2 mm of wall around them. A face with room for only one pin gets a D-pin with one flat side, so the part cannot spin. The pins are in the zip as their own STL, sorted by size."}},{"@type":"Question","name":"My model shows up tiny. What now?","acceptedAnswer":{"@type":"Answer","text":"The tool reads STL files in millimeters. A model made in meters looks a thousand times too small: set Size to 100000 % and it is back to full size. You can also use Size to scale a model up or down before you split it."}},{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No account, no sign up, no watermark on the parts."}},{"@type":"Question","name":"Can I choose where it cuts, or add magnets?","acceptedAnswer":{"@type":"Answer","text":"Not in this free tool: it cuts straight across the longest side. Click Cuts for Blender lets you draw your own cut lines, adds holes for disc magnets, engraves part numbers on every cut face, lays parts flat for printing and can close models with holes."}}]}</script>
   <style>
     [hidden] { display: none !important; }
@@ -55,6 +55,18 @@
     .st-more h3 { font-size: 1.02rem; margin: 1.3rem 0 0.3rem; }
     .st-presets { margin: 0 0 1.4rem; color: var(--ink-2); font-size: 0.95rem; }
     .st-more ul { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+    .st-prof { border: 1px solid var(--line-strong); border-radius: 12px; padding: 0.8rem 0.95rem 0.9rem; margin: 0 0 1rem; background: var(--paper-2); }
+    .st-prof legend { font-weight: 700; padding: 0 0.35rem; }
+    .st-prof .st-tag { font-size: 0.78rem; font-weight: 600; border-radius: 99px; padding: 0.1rem 0.5rem; margin-left: 0.3rem; background: var(--line); color: var(--ink-2); vertical-align: 0.1em; }
+    .st-prof .st-tag.is-on { background: #2e9e6b; color: #fff; }
+    .st-check { display: flex !important; gap: 0.5rem; align-items: flex-start; font-weight: 500 !important; margin: 0.35rem 0 !important; }
+    .st-check input { margin-top: 0.25rem; }
+    .st-prof.is-locked .st-check { color: var(--ink-3); }
+    .st-key { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .st-key input { flex: 1 1 12rem; min-width: 0; padding: 0.45rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; }
+    .st-prof details { margin-top: 0.6rem; }
+    .st-prof summary { cursor: pointer; font-size: 0.92rem; }
+    .st-buy { margin-top: 0.7rem; }
     .st-pro { margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
     .st-pro h3 { font-size: 1rem; margin: 0 0 0.2rem; }
     .st-pro > p { margin: 0 0 0.8rem; color: var(--ink-2); font-size: 0.93rem; }
@@ -83,7 +95,7 @@
       <div class="wrap">
         <p class="eyebrow">Free &middot; in your browser &middot; pins included &middot; no Blender needed</p>
         <h1>Free STL Splitter: split an STL online to fit your printer bed</h1>
-        <p class="lede">Too big for your printer? Drop in an STL, 3MF or OBJ, pick your printer and click Split. You get numbered parts that fit your bed, with pin holes on both sides of every cut, the pins to print, and one 3MF with everything for your slicer. Your file never leaves your computer: all the cutting happens in this page.</p>
+        <p class="lede">Too big for your printer? Drop in an STL, 3MF or OBJ, pick your printer and click Split. You get numbered parts that fit your bed, with pin holes on both sides of each cut that has room for one, the pins to print, and one 3MF with everything for your slicer. Your file never leaves your computer: all the cutting happens in this page.</p>
       </div>
     </section>
 
@@ -122,6 +134,25 @@
               </div>
             </div>
             <p class="st-hint" id="size">&nbsp;</p>
+            <fieldset class="st-prof is-locked" id="proopts" hidden>
+              <legend>Split Pro <span class="st-tag" id="protag">locked</span></legend>
+              <label class="st-check"><input type="checkbox" id="pmag" disabled /> <span>Holes for disc magnets instead of pins (two per cut where they fit, so parts cannot turn)</span></label>
+              <div class="st-row" id="magsize" hidden style="margin:0.3rem 0 0.5rem 1.6rem">
+                <div><label for="magd">Magnet diameter (mm)</label><input class="st-num" id="magd" type="number" min="2" max="20" step="0.5" value="6" /></div>
+                <div><label for="magh">Magnet height (mm)</label><input class="st-num" id="magh" type="number" min="0.5" max="10" step="0.5" value="2" /></div>
+              </div>
+              <label class="st-check"><input type="checkbox" id="pflat" disabled /> <span>Lay every part on its biggest flat face, ready to print</span></label>
+              <div id="prolock">
+                <p class="st-buy"><a class="btn btn-primary" id="probuy" href="#" data-umami-event="koop-gumroad-split-pro" data-umami-event-pagina="tools-split" data-umami-event-plek="pro-vak">Get Split Pro, $19 once</a></p>
+                <details id="prokeybox">
+                  <summary>I have a license key</summary>
+                  <div class="st-key"><input id="prokey" type="text" autocomplete="off" spellcheck="false" placeholder="Paste your license key" aria-label="License key" /><button class="btn btn-line" id="prounlock" type="button">Unlock</button></div>
+                </details>
+              </div>
+              <p class="st-hint" id="proon" hidden>Split Pro is on in this browser. <button type="button" class="st-link" id="proforget">Remove key</button></p>
+              <p class="st-hint" id="promsg" role="status" aria-live="polite"></p>
+            </fieldset>
+
             <button class="btn btn-primary st-go" id="go" type="submit" disabled>Split to fit</button>
             <p class="st-status" id="status" role="status" aria-live="polite"></p>
           </form>
@@ -136,12 +167,12 @@
               <div class="st-dl"><button class="btn btn-primary" id="zip" type="button">Download all parts (.zip)</button> <button class="btn btn-line" id="mf" type="button">One 3MF for your slicer</button></div>
               <ul class="st-files" id="files"></ul>
               <div class="st-pro" id="pro">
-                <h3>Not in the web tool yet</h3>
+                <h3>Only in Click Cuts for Blender</h3>
                 <p>These are in Click Cuts, our add-on for Blender. Pick one to see how it works there.</p>
                 <ul>
-                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-nummers&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split" data-umami-event-plek="pro-nummers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Part numbers engraved on every cut face</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
-                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-magneten&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split" data-umami-event-plek="pro-magneten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Holes for disc magnets</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
-                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-plat&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split" data-umami-event-plek="pro-plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Parts laid flat on a cut face</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
+                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-nummers&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split" data-umami-event-plek="pro-nummers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Part numbers engraved on every cut face</strong><span>In Click Cuts for Blender</span></div></a></li>
+                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-magneten&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split" data-umami-event-plek="pro-magneten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Holes for disc magnets</strong><span>In Click Cuts for Blender</span></div></a></li>
+                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-plat&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split" data-umami-event-plek="pro-plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Parts laid flat on a cut face</strong><span>In Click Cuts for Blender</span></div></a></li>
                 </ul>
               </div>
             </div>
@@ -150,7 +181,7 @@
 
         <div class="prose st-more" style="padding-block:0">
           <h2>How it splits</h2>
-          <p>It cuts straight across the longest side until every part fits your bed (2 mm margin on every side), and turns parts 90 degrees where that helps them fit. On each cut face it puts 5 mm pin holes (4 or 3 mm on small faces) with your clearance, 6.3 mm deep on both sides, and keeps at least 1.2 mm of wall around them. A face with room for one pin gets a D-pin (one flat side), so the part cannot spin. The pins are in the zip as their own STL.</p>
+          <p>It cuts straight across the longest side until every part fits your bed (2 mm margin on every side), and turns parts 90 degrees where that helps them fit. On each cut face it puts 5 mm pin holes (4 or 3 mm on small faces) with your clearance, 6.3 mm deep on both sides, and keeps at least 1.2 mm of wall around them. A face with room for one pin gets a D-pin (one flat side), so the part cannot spin. A face too thin for a 3 mm pin gets none: the page tells you, and you glue that cut flat. The pins are in the zip as their own STL.</p>
           <p>The parts are numbered in build order: piece_01 is the lowest part, and where pins join the parts, every next number fits onto a part you already have. The numbers show in the 3D view, in the file names and in the 3MF, and README.txt lists which pieces each part joins and with how many pins.</p>
           <p>A 3MF from Bambu Studio, PrusaSlicer or OrcaSlicer works too: the tool reads every object in it, in the place your slicer put it, and splits them together. Colors and print settings in the 3MF are not kept.</p>
           <p>Every printer is different, so print a small test first and check that a pin slides into a hole. Too tight? Split again with a larger clearance.</p>

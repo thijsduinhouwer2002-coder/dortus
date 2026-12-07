@@ -50,7 +50,20 @@ function setEnabled(on) { ["x", "y", "z", "pct", "dl", "lock"].forEach((i) => ($
 setEnabled(false);
 
 // the size fields: X, Y, Z in mm and one percentage
+const FIELDS = ["x", "y", "z", "pct"], BAD = "Type a size above 0.";
+function markBad(id, bad) {
+  $(id).classList.toggle("is-bad", bad);
+  $(id).setAttribute("aria-invalid", bad ? "true" : "false");
+  const any = FIELDS.some((i) => $(i).classList.contains("is-bad"));
+  $("dl").disabled = any || !tris;
+  $("split").disabled = any;
+  if (any) status(BAD, true);
+  else if ($("status").textContent === BAD) status("");
+}
+// leaving a field with a wrong value puts the last good size back
+FIELDS.forEach((id) => $(id).addEventListener("change", () => { if ($(id).classList.contains("is-bad")) setFactors(factors); }));
 function setFactors(f, skip) {
+  FIELDS.forEach((i) => markBad(i, false));
   factors = f.map((v) => Math.min(100000, Math.max(1e-4, v)));
   ["x", "y", "z"].forEach((id, k) => { if (id !== skip) $(id).value = num(ext0[k] * factors[k]); });
   if (skip !== "pct") $("pct").value = factors.every((v) => Math.abs(v - factors[0]) < 1e-9) ? num(factors[0] * 100) : "";
@@ -58,11 +71,15 @@ function setFactors(f, skip) {
 }
 ["x", "y", "z"].forEach((id, k) => $(id).addEventListener("input", () => {
   const v = +$(id).value;
-  if (!(v > 0)) return;
+  if (!($(id).value.trim() && v > 0)) { markBad(id, true); return; }
   const s = v / ext0[k];
   setFactors($("lock").checked ? [s, s, s] : factors.map((f, j) => (j === k ? s : f)), id);
 }));
-$("pct").addEventListener("input", () => { const v = +$("pct").value; if (v > 0) setFactors([v / 100, v / 100, v / 100], "pct"); });
+$("pct").addEventListener("input", () => {
+  const v = +$("pct").value;
+  if (!($("pct").value.trim() && v > 0)) { markBad("pct", true); return; }
+  setFactors([v / 100, v / 100, v / 100], "pct");
+});
 $("lock").addEventListener("change", () => { if ($("lock").checked) setFactors([factors[0], factors[0], factors[0]]); });
 document.querySelectorAll("[data-mul]").forEach((b) => b.addEventListener("click", () => {
   const m = +b.dataset.mul;
@@ -81,7 +98,8 @@ function update() {
   const s = size.map(fmt).join(" x ");
   if (fit.fits && !fit.turned) v.innerHTML = `<strong>Fits ${esc(printerName())}</strong><span>${s} mm, with at least ${MARGIN} mm to spare on every side.</span>`;
   else if (fit.fits) v.innerHTML = `<strong>Fits ${esc(printerName())} ${fit.turned === "flat" ? "if you lay it on its side" : "if you turn it 90 degrees"}</strong><span>${s} mm. ${fit.turned === "flat" ? "Use Lay on face in your slicer" : "Turn it on the plate in your slicer"}.</span>`;
-  else v.innerHTML = `<strong>Too big for ${esc(printerName())}</strong><span>${s} mm does not fit a ${bed().join(" x ")} mm bed, even turned. Split it into parts that fit, with pin holes on every cut.</span>`;
+  else v.innerHTML = `<strong>Too big for ${esc(printerName())}</strong><span>${s} mm does not fit a ${bed().join(" x ")} mm bed, even turned. Split it into parts that fit, with pin holes where the cut face is big enough (thin cuts get glued).</span>`;
+  if (Math.max(...size) < 5) v.insertAdjacentHTML("beforeend", `<span class="sc-warn">That is under 5 mm. Is this the size you meant? If the model was made in meters or inches, use the buttons above.</span>`);
   $("split").hidden = fit.fits;
   $("splitnote").hidden = fit.fits;
   drawBed();
