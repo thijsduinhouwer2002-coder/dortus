@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="robots" content="noindex" />
+  <title>Split an STL for your printer bed, in your browser · Dortus</title>
+  <meta name="description" content="Split an STL that is too big for your 3D printer into parts that fit your bed, with pin holes on every cut. Runs in your browser, nothing is uploaded." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+  <style>
+    [hidden] { display: none !important; }
+    .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); } }
+    .st-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .st-card h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+    .st-step { margin: 0 0 1.1rem; }
+    .st-step label, .st-step .st-label { display: block; font-weight: 600; margin: 0 0 0.4rem; }
+    .st-step .st-hint { color: var(--ink-3); font-size: 0.88rem; margin: 0.35rem 0 0; }
+    .st-drop { display: block; border: 2px dashed var(--line-strong); border-radius: 12px; padding: 1.1rem; text-align: center; cursor: pointer; background: var(--paper-2); }
+    .st-drop.is-over { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-drop strong { display: block; }
+    .st-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .st-file { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); word-break: break-word; }
+    .st-link { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+    select, .st-num { width: 100%; font: inherit; padding: 0.55rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    .st-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .st-go { width: 100%; justify-content: center; margin-top: 0.3rem; }
+    .st-go[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-status { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
+    .st-status.is-error { color: #b42318; }
+    .st-view { position: relative; background: linear-gradient(#f4f5f7, #e6e8ee); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 4 / 3; overflow: hidden; }
+    .st-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .st-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; color: var(--ink-3); }
+    .st-result { margin-top: 1rem; }
+    .st-sum { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.3rem; }
+    .st-sum + p { margin: 0 0 0.9rem; color: var(--ink-2); }
+    .st-files { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 0.4rem 1rem; font-size: 0.93rem; }
+    .st-files a { text-decoration: underline; }
+    .st-files span { color: var(--ink-3); }
+    .st-dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.4em; vertical-align: 0; }
+    .st-more { margin-top: 2rem; }
+    .st-more ul { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-cuts/">Click Cuts guide</a>
+        <a class="btn btn-primary" href="#tool">Split a model <span class="arrow" aria-hidden="true">&darr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow">Free &middot; in your browser &middot; no Blender needed</p>
+        <h1>Split an STL to fit your printer bed</h1>
+        <p class="lede">Too big for your printer? Drop in an STL, pick your printer and click Split. You get parts that fit your bed, with pin holes on both sides of every cut and the pins to print. Your file never leaves your computer: all the cutting happens in this page.</p>
+      </div>
+    </section>
+
+    <section class="band" id="tool">
+      <div class="wrap">
+        <div class="st-grid">
+          <form class="st-card" id="form" novalidate>
+            <h2>Split your model</h2>
+            <div class="st-step">
+              <span class="st-label">1. Your model (STL, in mm)</span>
+              <label class="st-drop" id="drop">
+                <input type="file" id="file" accept=".stl,model/stl" />
+                <strong>Drop an STL here</strong>
+                <span>or click to choose a file</span>
+              </label>
+              <p class="st-file" id="fileinfo">No model yet. <button type="button" class="st-link" id="example">Try the example sword (1030 mm)</button></p>
+            </div>
+            <div class="st-step">
+              <label for="printer">2. Your printer</label>
+              <select id="printer"></select>
+              <div class="st-row" id="custom" hidden style="margin-top:0.6rem">
+                <div><label for="cx">X (mm)</label><input class="st-num" id="cx" type="number" min="20" max="2000" value="200" /></div>
+                <div><label for="cy">Y (mm)</label><input class="st-num" id="cy" type="number" min="20" max="2000" value="200" /></div>
+                <div><label for="cz">Z (mm)</label><input class="st-num" id="cz" type="number" min="20" max="2000" value="200" /></div>
+              </div>
+            </div>
+            <div class="st-step st-row">
+              <div>
+                <label for="scale">Size (%)</label>
+                <input class="st-num" id="scale" type="number" min="1" max="10000" step="1" value="100" />
+              </div>
+              <div>
+                <label for="clear">Clearance (mm)</label>
+                <input class="st-num" id="clear" type="number" min="0" max="1" step="0.05" value="0.20" />
+              </div>
+            </div>
+            <p class="st-hint" id="size">&nbsp;</p>
+            <button class="btn btn-primary st-go" id="go" type="submit" disabled>Split to fit</button>
+            <p class="st-status" id="status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div>
+            <div class="st-view" id="view">
+              <div class="st-empty" id="empty"><p>Your parts show up here, each in its own color.<br />Drag to turn, scroll or pinch to zoom.</p></div>
+            </div>
+            <div class="st-result" id="result" hidden>
+              <p class="st-sum" id="sum"></p>
+              <p id="sub"></p>
+              <button class="btn btn-primary" id="zip" type="button">Download all parts (.zip)</button>
+              <ul class="st-files" id="files"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose st-more" style="padding-block:0">
+          <h2>How it splits</h2>
+          <p>It cuts straight across the longest side until every part fits your bed (2 mm margin on every side), and turns parts 90 degrees where that helps them fit. On each cut face it puts 5 mm pin holes with your clearance, 6.3 mm deep on both sides, and keeps at least 1.2 mm of wall around them. A face with room for one pin gets a D-pin (one flat side), so the part cannot spin. The pins are in the zip as their own STL.</p>
+          <p>Every printer is different, so print a small test first and check that a pin slides into a hole. Too tight? Split again with a larger clearance.</p>
+          <h2>Want more control?</h2>
+          <p>Click Cuts for Blender does this and more: part numbers engraved on every cut face, holes for disc magnets, your own cut lines, parts laid flat for printing, closing models with holes, and a fit test block for your printer.</p>
+          <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=webtool&amp;utm_medium=split-proef">Click Cuts for Blender</a> &nbsp; <a href="/click-cuts/">Read the guide</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Geometry by <a href="https://github.com/elalish/manifold">Manifold</a>. Example sword by Dortus, CC BY 4.0.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
