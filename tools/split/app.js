@@ -161,7 +161,7 @@ if (proBox && proVisible()) {
   proBox.hidden = false;
   $("probuy").href = PRO.buyUrl;
   $("probuy").textContent = `Get Split Pro, ${PRO.price} once`;
-  // magnets and laying flat are now in Split Pro: drop those two "not in the web tool yet" cards
+  // magnets and laying flat are now in Split Pro: drop those two "only in Click Cuts" cards
   for (const plek of ["pro-magneten", "pro-plat"]) document.querySelector(`[data-umami-event-plek="${plek}"]`)?.closest("li")?.remove();
   $("pmag").addEventListener("change", () => { $("magsize").hidden = !$("pmag").checked; });
   const msg = (t) => { $("promsg").textContent = t; };
