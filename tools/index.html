@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Free 3D printing tools in your browser · Dortus</title>
-  <meta name="description" content="Free 3D printing tools that run in your browser. Split an STL that is too big for your printer into parts that fit your bed, with pin holes on every cut. No account, nothing is uploaded." />
+  <meta name="description" content="Free 3D printing tools that run in your browser. Split an STL that is too big for your printer into parts that fit your bed, with pin holes on every cut, or make alignment pins with matching holes and a fit test block. No account, nothing is uploaded." />
   <link rel="canonical" href="https://dortus.com/tools/" />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
@@ -84,6 +84,35 @@
               </ul>
               <p class="tl-printers">Printer already filled in: <a href="/tools/split/bambu-lab-a1-mini/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools" data-umami-event-plek="kaart-a1-mini">Bambu Lab A1 mini</a> &middot; <a href="/tools/split/creality-ender-3/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools" data-umami-event-plek="kaart-ender-3">Creality Ender 3</a> &middot; <a href="/tools/split/prusa-mk4/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools" data-umami-event-plek="kaart-mk4">Prusa MK4</a></p>
               <p class="tl-go"><a class="btn btn-primary" href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools" data-umami-event-plek="kaart-knop">Open the splitter <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+            </div>
+          </article>
+          <article class="tl-card">
+            <a class="tl-art" href="/tools/pins/" aria-hidden="true" tabindex="-1" data-umami-event="naar-tools-pins" data-umami-event-pagina="tools" data-umami-event-plek="kaart-beeld">
+              <svg viewBox="0 0 400 200" role="img">
+                <rect x="20" y="150" width="360" height="12" rx="3" fill="#cfd3dd" />
+                <g stroke="#13213a" stroke-width="2" stroke-linejoin="round">
+                  <rect x="50" y="92" width="80" height="58" rx="4" fill="#5847d4" />
+                  <circle cx="90" cy="121" r="12" fill="#cfd3dd" />
+                  <rect x="160" y="112" width="22" height="38" rx="11" fill="#2f9e8f" />
+                  <path d="M206 150 v-38 h22 v38 z" fill="#2f9e8f" />
+                  <path d="M206 112 h14 a8 8 0 0 1 8 8" fill="none" />
+                  <rect x="252" y="114" width="36" height="36" rx="3" fill="#e0a526" />
+                  <rect x="310" y="104" width="46" height="46" rx="4" fill="#5847d4" />
+                  <rect x="322" y="116" width="22" height="22" rx="2" fill="#cfd3dd" />
+                </g>
+                <text x="200" y="52" text-anchor="middle" font-size="15" fill="#3a4152" font-family="system-ui, sans-serif">pins + matching holes + fit test</text>
+              </svg>
+            </a>
+            <div class="tl-body">
+              <h2><a href="/tools/pins/" data-umami-event="naar-tools-pins" data-umami-event-pagina="tools" data-umami-event-plek="kaart-titel">Pin and connector maker</a></h2>
+              <p>Pick a pin shape, its size and your clearance. You get the pins as an STL, the matching hole shape to cut into your own parts, and a small test block that shows which clearance fits your printer.</p>
+              <ul class="tl-facts">
+                <li>Round pins, D-pins, square pegs</li>
+                <li>Matching hole shape</li>
+                <li>Fit test block</li>
+                <li>Nothing uploaded</li>
+              </ul>
+              <p class="tl-go"><a class="btn btn-primary" href="/tools/pins/" data-umami-event="naar-tools-pins" data-umami-event-pagina="tools" data-umami-event-plek="kaart-knop">Open the pin maker <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
             </div>
           </article>
         </div>
