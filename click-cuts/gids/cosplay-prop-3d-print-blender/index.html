@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>How to split a cosplay prop for 3D printing in Blender · Dortus</title>
+  <meta name="description" content="A full-size helmet, sword or armor piece does not fit your printer bed. Where to cut it in Blender, pins or magnets, how much clearance, how to number the parts and how to glue them." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-cuts/gids/cosplay-prop-3d-print-blender/" />
+  <meta property="og:title" content="How to split a cosplay prop for 3D printing in Blender" />
+  <meta property="og:description" content="Helmet, sword or armor at full size: where to cut, pins or magnets, clearance, part numbers and glue." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-cuts/gids/cosplay-prop-3d-print-blender/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-cuts/hero.jpg" />
+  <meta property="og:image:alt" content="A horse statue of 520 mm next to a 256 mm printer bed, and the same statue split into 12 parts with 48 pins, every part fits the bed." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>.prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to split a cosplay prop for 3D printing in Blender",
+    "description": "Set a helmet, sword or armor piece to its real size in Blender, cut it on its design lines into parts that fit your printer bed, add pins or magnet holes with a tested clearance, number the parts and glue them in order.",
+    "tool": [
+      { "@type": "HowToTool", "name": "Blender 4.2 or newer" },
+      { "@type": "HowToTool", "name": "Click Cuts (Blender add-on), optional" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "Set the real size", "text": "Work in millimetres, scale the prop to the size you will wear or hold, and apply the scale. Give a surface without thickness a Solidify modifier." },
+      { "@type": "HowToStep", "name": "Choose the cuts", "text": "Cut on design lines, panel lines and edges you will sand and paint anyway, so every part fits the usable size of your bed and has a flat face to lie on." },
+      { "@type": "HowToStep", "name": "Pins or magnets", "text": "Use pins for parts you glue for good, and magnet holes for parts you want to take off, such as a visor or a piece for transport." },
+      { "@type": "HowToStep", "name": "Clearance", "text": "Give each pin hole a small clearance and print a small test block first to find the one that fits your printer." },
+      { "@type": "HowToStep", "name": "Number and glue", "text": "Mark every cut face with the numbers of the two parts it joins, dry fit, then glue in number order." }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-cuts/?utm_source=gids-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-cosplay">Click Cuts</a>
+        <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=gids-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-cosplay">Get it <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Blender for 3D printing</p>
+          <h1 style="margin-bottom: 0.9rem">How to split a cosplay prop for 3D printing in Blender</h1>
+          <p class="lede">
+            A helmet, a sword or a chest plate at full size is bigger than almost any printer bed.
+            This page shows how to cut it into parts in Blender so the seams sit where you sand and paint anyway,
+            when to use pins and when magnets, how loose the holes should be, and how to number and glue the parts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="size">Step 1: set the real size before you cut</h3>
+          <p>Every cut depends on the size, so fix that first. A prop you wear has to fit you, not the file.</p>
+          <ol>
+            <li>In the Scene properties, under Units, set Unit Scale to 0.001 and Length to Millimeters, so 1 unit is 1 mm.</li>
+            <li>Measure yourself: around your head and from chin to crown for a helmet, your arm for a bracer, your height for a sword or staff. Leave room for padding inside a helmet.</li>
+            <li>Press N, open Item, and type the size under Dimensions. Scale all three axes together so the prop keeps its shape.</li>
+            <li>Press Ctrl A, Scale, so the size is applied to the mesh.</li>
+            <li><strong>No thickness?</strong> Many helmet and armor models are a single surface. Add a Solidify modifier to give the shell a wall, then apply it. A surface without a wall cannot be cut into closed parts.</li>
+          </ol>
+
+          <h3 id="where">Step 2: where to cut a prop</h3>
+          <p>The rule is the same for every prop: cut where there is already a line, and where you will fill, sand and paint anyway.</p>
+          <ul>
+            <li><strong>Helmet.</strong> Cut along the edge of the visor, the brow, the line between face plate and dome, or a ridge down the middle. Avoid a cut across a smooth curve on the front; that seam is the hardest to hide.</li>
+            <li><strong>Sword, axe or staff.</strong> Cut at the guard, the pommel and the ends of the grip first. A long blade or staff needs more cuts; put them at a change in shape, such as a fuller or a ring. For strength, many makers run a metal rod or wooden dowel through the parts. Pins only line the parts up; the rod takes the load.</li>
+            <li><strong>Armor.</strong> Cut along panel lines, raised trim and the edges where straps go. Trim hides a seam better than a flat area.</li>
+            <li><strong>Keep every part on the bed.</strong> Use the usable bed size, a few millimetres smaller than the number on the box, so there is room for a brim.</li>
+            <li><strong>Give each part a flat face.</strong> A flat cut face down on the bed often means fewer supports and a cleaner outside.</li>
+            <li><strong>Leave room for the joint.</strong> A thin shell has little cut face. If there is no room for a pin or magnet hole, glue that joint and back it with a strip on the inside.</li>
+          </ul>
+          <p>By hand, you make each cut with Bisect or a Boolean with a cube. Our guide <a href="/click-cuts/gids/split-model-3d-print-blender/">How to split a model for 3D printing in Blender</a> shows both, step by step.</p>
+
+          <h3 id="pins-magnets">Step 3: pins or magnets</h3>
+          <ul>
+            <li><strong>Pins</strong> for parts you glue for good: the dome of a helmet, the parts of a blade, the halves of a chest plate. The pins hold the parts in line while the glue sets, so the seam does not step.</li>
+            <li><strong>Magnets</strong> for parts you want to take off: a visor that opens, a crest, a blade that comes off the hilt for travel, armor pieces you put on one by one. Glue them with matching poles: stick a new magnet to the one already glued before you press it in, so the pair attracts.</li>
+            <li><strong>Mix them.</strong> A helmet can have pins in the shell and magnets on the visor.</li>
+          </ul>
+          <p>More about pin shapes, magnet sizes and how deep a hole should be: <a href="/click-cuts/gids/3d-print-connectors-blender/">3D print connectors in Blender</a>.</p>
+
+          <h3 id="clearance">Step 4: clearance, so the pins go in</h3>
+          <ul>
+            <li><strong>Clearance</strong> is the gap between pin and hole. Too small and the pin does not go in; too big and the parts shift while the glue sets.</li>
+            <li><strong>Start values</strong> that suit the material: about 0.10 mm for resin, 0.20 mm for PLA, 0.30 mm for TPU.</li>
+            <li><strong>Print a test first.</strong> Every printer and filament is a little different. A small block with the same pin at a few clearances tells you which one fits, before you print a whole helmet.</li>
+            <li><strong>Magnet holes</strong> get the clearance on the diameter and a little extra depth for glue.</li>
+          </ul>
+
+          <h3 id="glue">Step 5: number the parts and glue them</h3>
+          <ul>
+            <li><strong>Number every cut face</strong> with the two parts it joins, for example 5-9 for part 9 on part 5. A prop made of many look-alike shell parts is a puzzle without them. In Blender you can add a Text object, turn it into a mesh and press it into the cut face with a Boolean.</li>
+            <li><strong>Glue in number order,</strong> so each next part fits onto one you already have.</li>
+            <li><strong>Dry fit first.</strong> Put the parts together without glue and sand any spot that catches.</li>
+            <li><strong>Glue.</strong> Thin super glue (CA) sets fast for small parts; slow epoxy gives you time to line up a big seam. Fill the seam afterwards, sand, prime and paint.</li>
+          </ul>
+
+          <h3 id="click-cuts">The quick way: Click Cuts</h3>
+          <p>We make <a href="/click-cuts/?utm_source=gids-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-cosplay">Click Cuts</a>, a Blender add-on made for busts, cosplay props, terrain and statues that are too big for one print. It does steps 2 to 5 in one panel:</p>
+          <ul>
+            <li><strong>Split to fit:</strong> pick your printer (9 printers with their usable bed size, or type your own size) and press one button. It plans every cut so each part fits your bed, with pins, pin holes and an engraved part number on the cut faces.</li>
+            <li><strong>Draw cut:</strong> Split to fit cuts along the X, Y and Z axes. After that, click a part, press Draw cut and drag a line where you want it cut, for example along the edge of a visor. The part that comes off lights up white before you cut, and it gets pins and numbers like the other cuts. Click Cuts does not find those places by itself.</li>
+            <li><strong>Pins or magnets:</strong> round pins with your own clearance, printed separately, or switch Joint to Magnets for a hole for a disc magnet on both sides of each cut where it fits (5x2, 6x2, 6x3, 8x3 or 10x3 mm), with at least 1.2 mm wall around it. Magnets are not included.</li>
+            <li><strong>Fit test:</strong> print one small block with your own pin at four clearances, pick the one that fits, and Click Cuts keeps it for that printer and material.</li>
+            <li><strong>Check:</strong> every part is green (fits, watertight, enough wall around the holes), orange or red, with the reason. On a thin shell, some joints have no room for a pin or magnet; Click Cuts tells you which ones to glue.</li>
+            <li><strong>Export:</strong> one 3MF file with every part and pin plate already laid out on the bed of your printer, or one STL or 3MF per part. Lay parts flat (on by default) turns every part so a flat face lies on the bed, if it still fits. Always in millimetres.</li>
+          </ul>
+        </div>
+
+        <figure class="frame" style="margin: 2rem 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/draw-cut.jpg" alt="Draw your own cut. A horse statue split into 12 parts in Blender. An orange line is drawn under the chin, and the part that comes off lights up white with an arrow that says comes off. The Click Cuts panel shows 12 parts, all fit the bed, 48 pins, 0.20 mm clearance, and the buttons Draw cut, Cut piece and Flip side." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>Cut on your own line.</strong> Drag a line where the seam should go. The part that comes off lights up white before you cut.</figcaption>
+        </figure>
+
+        <figure class="frame" style="margin: 0 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/magnets.jpg" alt="Magnet holes or pins. The horse statue in 12 parts with 90 magnet holes. A close-up of the cut face where part 9 sits on part 5: a 6 x 2 mm magnet in a 6.2 mm hole, next to the engraved number 5-9. 5 sizes, 5x2 to 10x3 mm, magnets not included." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>Pins or magnets.</strong> Holes for disc magnets on both sides where they fit, with at least 1.2 mm wall around them.</figcaption>
+        </figure>
+
+        <figure class="frame" style="margin: 0 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/fit-test.jpg" alt="Pins that fit your printer. The fit test block with your 5 mm pin at four clearances, 0.15, 0.20, 0.25 and 0.30 mm, engraved in front of each hole. Then every cut gets that clearance: part 11 lowers onto part 7 with the pins and holes Click Cuts added." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>Test the fit once.</strong> Your own pin at four clearances. Pick the one that fits, and every cut gets it.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="faq">Questions</h3>
+          <p><strong>Why not use the cut tool in my slicer?</strong> A slicer cuts one plane at a time, and you set every cut and connector yourself. That is fine for a sword in three parts. For a helmet in many parts, Click Cuts plans all the cuts so every part fits your bed, checks each part, numbers them and uses the clearance from your own fit test.</p>
+          <p><strong>Does it work on a model from Meshy or Tripo?</strong> Yes, on the GLB or OBJ file you download from them. Click Cuts is tested on two Meshy models and one Tripo model in Blender 4.2 and 5.3.</p>
+          <p><strong>Does it fix a broken mesh?</strong> Make watertight makes a closed copy (voxel remesh). Very large or detailed models may need to be cleaned first. A surface without thickness needs a Solidify modifier before you split it.</p>
+          <p><strong>Which Blender?</strong> Everything on this page works in Blender 4.2 and newer. Click Cuts is tested in Blender 4.2 and 5.3 on every change.</p>
+          <p><strong>A figure that moves?</strong> Splitting makes a prop fit on the bed. <a href="/click-joints/">Click Joints</a> adds ball joints and hinges so a figure can pose. They work side by side.</p>
+          <p>Step-by-step for every button: <a href="/click-cuts/?utm_source=gids-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-cosplay">the Click Cuts guide</a>.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=gids-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-cosplay">Get Click Cuts on Gumroad <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="/click-cuts/?utm_source=gids-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-cosplay">See how Click Cuts works</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Cuts is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation. Meshy and Tripo are names of their owners;
+        Dortus is not affiliated with them.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
