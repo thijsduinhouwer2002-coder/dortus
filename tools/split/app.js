@@ -5,6 +5,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { PRINTERS, DEFAULTS, toManifold, splitModel, meshToSTL, makeZip } from "./knip.js";
 import { PRO, proVisible, storedKey, storeKey, checkKey } from "./pro.js";
 import { readModel, make3MF } from "./formats.js";
+import { takeHandoff } from "./handoff.js";
 
 const $ = (id) => document.getElementById(id);
 const status = (t, err) => { $("status").textContent = t; $("status").classList.toggle("is-error", !!err); };
@@ -70,6 +71,23 @@ $("example").addEventListener("click", async () => {
   const r = await fetch(new URL("example-sword.stl", import.meta.url));
   setModel(await r.arrayBuffer(), "example-sword.stl");
 });
+
+// coming from the scale tool (/tools/scale/): the scaled model waits in this browser, it was never uploaded
+{
+  const q = new URLSearchParams(location.search);
+  const pk = q.get("printer");
+  if (pk && PRINTERS.some((p) => p[0] === pk)) $("printer").value = pk;
+  if (pk === "CUSTOM") {
+    $("printer").value = "CUSTOM"; $("custom").hidden = false;
+    for (const k of ["cx", "cy", "cz"]) if (+q.get(k) >= 20) $(k).value = Math.min(2000, +q.get(k));
+  }
+  if (q.get("from") === "scale") takeHandoff().then((m) => {
+    if (!m) { status("The scaled model was not found in this browser. Drop it in here, or go back to the scale tool."); return; }
+    setModel(m.buffer, m.name);
+    track("split-van-schaal", { printer: printerKey() });
+    document.getElementById("tool").scrollIntoView();
+  });
+}
 
 // 3D view
 const view = $("view");
