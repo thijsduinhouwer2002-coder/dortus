@@ -2,7 +2,7 @@
 import Module from "https://cdn.jsdelivr.net/npm/manifold-3d@3.5.4/manifold.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { PRINTERS, toManifold, splitModel, meshToSTL, makeZip } from "./knip.js";
+import { PRINTERS, DEFAULTS, toManifold, splitModel, meshToSTL, makeZip } from "./knip.js";
 import { PRO, proVisible, storedKey, storeKey, checkKey } from "./pro.js";
 import { readModel, make3MF } from "./formats.js";
 
@@ -214,6 +214,7 @@ $("form").addEventListener("submit", async (e) => {
     const mf = make3MF(all, b, `${fileName} split`, makeZip);
     files.push({ name: `${fileName}_all_parts.3mf`, data: await mf.blob.arrayBuffer(), mime: "model/3mf" });
     files.push({ name: "README.txt", data: new TextEncoder().encode(readme(r, b, clearance, po)).buffer, mime: "text/plain" });
+    files.push({ name: "click_cuts_settings.json", data: new TextEncoder().encode(settings(r, b, clearance)).buffer, mime: "application/json" });
     show(r.parts);
     const n = r.parts.length;
     $("sum").textContent = n === 1 ? "It already fits: 1 part, no cuts needed." : `${n} numbered parts, all fit the bed`;
@@ -279,6 +280,20 @@ function order(r, po = {}) {
   out.push("");
   return out;
 }
+// settings for Click Cuts in Blender (dortus-hq#1094): only numbers you typed or picked, never the file name
+function settings(r, b, clearance) {
+  const s = (+$("scale").value || 100) / 100;
+  const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < tris.length; i++) { const k = i % 3; if (tris[i] < mn[k]) mn[k] = tris[i]; if (tris[i] > mx[k]) mx[k] = tris[i]; }
+  const size = Math.max(...mn.map((v, k) => (mx[k] - v) * s));
+  return JSON.stringify({
+    format: "click_cuts_settings", version: 1, made_with: "https://dortus.com/tools/split/",
+    printer: printerKey(), bed_mm: b, margin_mm: DEFAULTS.margin,
+    scale_percent: Math.round(s * 10000) / 100, size_mm: Math.round(size * 10) / 10,
+    clearance_mm: Math.round(clearance * 100) / 100, pin_mm: DEFAULTS.pinD, pin_length_mm: DEFAULTS.pinLength,
+    parts: r.parts.length, pins: r.pinCount,
+  }, null, 2) + "\n";
+}
 function readme(r, b, clearance, po = {}) {
   return [
     `${fileName}, split to fit a ${b.join(" x ")} mm printer bed`,
@@ -305,6 +320,7 @@ function readme(r, b, clearance, po = {}) {
       "Split with the free split tool by Dortus. Want part numbers engraved on the cut faces, magnets and your own cut lines?",
       "Click Cuts for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=webtool-zip&utm_medium=split-proef",
     ]),
+    "Going on in Blender? click_cuts_settings.json holds your printer, size and clearance. In Click Cuts, open More settings and press Load web tool settings, pick this zip or the file, then Split to fit: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool-zip",
     "",
   ].join("\r\n");
 }
