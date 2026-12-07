@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-  <title>Split an STL for your printer bed, in your browser · Dortus</title>
-  <meta name="description" content="Split an STL that is too big for your 3D printer into parts that fit your bed, with pin holes on every cut. Runs in your browser, nothing is uploaded." />
+  <title>Split an STL, 3MF or OBJ for your printer bed, in your browser · Dortus</title>
+  <meta name="description" content="Split an STL, 3MF or OBJ that is too big for your 3D printer into numbered parts that fit your bed, with pin holes on every cut and one 3MF with every part. Runs in your browser, nothing is uploaded." />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
@@ -46,6 +46,7 @@
     .st-files a { text-decoration: underline; }
     .st-files span { color: var(--ink-3); }
     .st-dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.4em; vertical-align: 0; }
+    .st-dl { display: flex; flex-wrap: wrap; gap: 0.6rem; }
     .st-more { margin-top: 2rem; }
     .st-more ul { margin: 0.6rem 0 0; padding-left: 1.2rem; }
     .st-pro { margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
@@ -75,8 +76,8 @@
     <section class="world-hero world-hero-blue">
       <div class="wrap">
         <p class="eyebrow">Free &middot; in your browser &middot; no Blender needed</p>
-        <h1>Split an STL to fit your printer bed</h1>
-        <p class="lede">Too big for your printer? Drop in an STL, pick your printer and click Split. You get parts that fit your bed, with pin holes on both sides of every cut and the pins to print. Your file never leaves your computer: all the cutting happens in this page.</p>
+        <h1>Split a 3D model to fit your printer bed</h1>
+        <p class="lede">Too big for your printer? Drop in an STL, 3MF or OBJ, pick your printer and click Split. You get numbered parts that fit your bed, with pin holes on both sides of every cut, the pins to print, and one 3MF with everything for your slicer. Your file never leaves your computer: all the cutting happens in this page.</p>
       </div>
     </section>
 
@@ -86,10 +87,10 @@
           <form class="st-card" id="form" novalidate>
             <h2>Split your model</h2>
             <div class="st-step">
-              <span class="st-label">1. Your model (STL, in mm)</span>
+              <span class="st-label">1. Your model (STL, 3MF or OBJ, in mm)</span>
               <label class="st-drop" id="drop">
-                <input type="file" id="file" accept=".stl,model/stl" />
-                <strong>Drop an STL here</strong>
+                <input type="file" id="file" accept=".stl,.3mf,.obj,model/stl,model/3mf,model/obj" />
+                <strong>Drop an STL, 3MF or OBJ here</strong>
                 <span>or click to choose a file</span>
               </label>
               <p class="st-file" id="fileinfo">No model yet. <button type="button" class="st-link" id="example">Try the example sword (1030 mm)</button></p>
@@ -125,16 +126,15 @@
             <div class="st-result" id="result" hidden>
               <p class="st-sum" id="sum"></p>
               <p id="sub"></p>
-              <button class="btn btn-primary" id="zip" type="button">Download all parts (.zip)</button>
+              <div class="st-dl"><button class="btn btn-primary" id="zip" type="button">Download all parts (.zip)</button> <button class="btn btn-line" id="mf" type="button">One 3MF for your slicer</button></div>
               <ul class="st-files" id="files"></ul>
               <div class="st-pro" id="pro">
                 <h3>Not in the web tool yet</h3>
                 <p>These are in Click Cuts, our add-on for Blender. Pick one to see how it works there.</p>
                 <ul>
-                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-knop&amp;utm_content=nummers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Part numbers on every cut face</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
+                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-knop&amp;utm_content=nummers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Part numbers engraved on every cut face</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
                 <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-knop&amp;utm_content=magneten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Holes for disc magnets</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
                 <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-knop&amp;utm_content=plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Parts laid flat on a cut face</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
-                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-knop&amp;utm_content=3mf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>One 3MF with every part on your beds</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
                 </ul>
               </div>
             </div>
@@ -144,6 +144,8 @@
         <div class="prose st-more" style="padding-block:0">
           <h2>How it splits</h2>
           <p>It cuts straight across the longest side until every part fits your bed (2 mm margin on every side), and turns parts 90 degrees where that helps them fit. On each cut face it puts 5 mm pin holes (4 or 3 mm on small faces) with your clearance, 6.3 mm deep on both sides, and keeps at least 1.2 mm of wall around them. A face with room for one pin gets a D-pin (one flat side), so the part cannot spin. The pins are in the zip as their own STL.</p>
+          <p>The parts are numbered in build order: piece_01 is the lowest part, and where pins join the parts, every next number fits onto a part you already have. The numbers show in the 3D view, in the file names and in the 3MF, and README.txt lists which pieces each part joins and with how many pins.</p>
+          <p>A 3MF from Bambu Studio, PrusaSlicer or OrcaSlicer works too: the tool reads every object in it, in the place your slicer put it, and splits them together. Colors and print settings in the 3MF are not kept.</p>
           <p>Every printer is different, so print a small test first and check that a pin slides into a hole. Too tight? Split again with a larger clearance.</p>
           <h2>Want more control?</h2>
           <p>Click Cuts for Blender does this and more: part numbers engraved on every cut face, holes for disc magnets, your own cut lines, parts laid flat for printing, closing models with holes, and a fit test block for your printer.</p>

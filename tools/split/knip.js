@@ -352,7 +352,45 @@ export async function splitModel(wasm, model, bedFull, opts = {}, progress = () 
     const a = bbox(p), b = bbox(q);
     return a.min[2] - b.min[2] || a.min[0] - b.min[0] || a.min[1] - b.min[1];
   });
-  const parts = done.map((m) => ({ original: m, onBed: layOnBed(m, bedFull, use, o.margin) }));
+  // which parts a pin joins: test a speck of wall next to each pin, on both sides of the cut
+  const boxes = done.map(bbox);
+  const links = new Map(); // "i-j" -> pin count
+  for (const p of pins) {
+    const lat = [p.axis === 2 ? 1 : 0, p.axis === 0 ? 1 : 0, p.axis === 1 ? 1 : 0];
+    const r = p.d / 2 + o.clearance + o.wall / 2;
+    const side = [];
+    for (const sgn of [-1, 1]) {
+      const q = [0, 1, 2].map((k) => p.at[k] + lat[k] * r + (k === p.axis ? sgn * 2 : 0));
+      const speck = wasm.Manifold.cube([0.3, 0.3, 0.3], true).translate(q);
+      const hit = done.findIndex((m, i) => {
+        const b = boxes[i];
+        if (q.some((v, k) => v < b.min[k] - 0.2 || v > b.max[k] + 0.2)) return false;
+        return wasm.Manifold.intersection(m, speck).volume() > 1e-6;
+      });
+      side.push(hit);
+    }
+    if (side[0] >= 0 && side[1] >= 0 && side[0] !== side[1]) {
+      const k = Math.min(...side) + "-" + Math.max(...side);
+      links.set(k, (links.get(k) || 0) + 1);
+    }
+  }
+  // number the parts so you can build in order: start at the lowest part, each next part joins one you already have
+  const adj = done.map(() => new Set());
+  for (const k of links.keys()) { const [a, b] = k.split("-").map(Number); adj[a].add(b); adj[b].add(a); }
+  const order = [], seen = new Set();
+  for (let s = 0; s < done.length; s++) {
+    if (seen.has(s)) continue;
+    const front = [s]; seen.add(s);
+    while (front.length) {
+      front.sort((a, b) => a - b);
+      const c = front.shift(); order.push(c);
+      for (const nb of adj[c]) if (!seen.has(nb)) { seen.add(nb); front.push(nb); }
+    }
+  }
+  const newNo = new Map(order.map((old, i) => [old, i]));
+  const joins = [...links].map(([k, n]) => { const [a, b] = k.split("-").map((x) => newNo.get(+x)); return { a: Math.min(a, b), b: Math.max(a, b), pins: n }; })
+    .sort((x, y) => x.a - y.a || x.b - y.b);
+  const parts = order.map((i) => ({ original: done[i], onBed: layOnBed(done[i], bedFull, use, o.margin) }));
   // pins grouped by size and shape, laid in a row on the bed
   const groups = {};
   for (const p of pins) {
@@ -366,7 +404,7 @@ export async function splitModel(wasm, model, bedFull, opts = {}, progress = () 
     const name = `${g.single ? "dpins" : "pins"}_${g.d}mm_x${g.n}.stl`;
     return { name, solid: wasm.Manifold.union(row), count: g.n, d: g.d, single: g.single };
   });
-  return { parts, pinFiles, pinCount: pins.length, holes: pins.map((p) => ({ at: p.at, axis: p.axis, d: p.d, single: p.single })), notes: [...new Set(note)], usable: use };
+  return { parts, joins, pinFiles, pinCount: pins.length, holes: pins.map((p) => ({ at: p.at, axis: p.axis, d: p.d, single: p.single })), notes: [...new Set(note)], usable: use };
 }
 
 // ---------- tiny zip (store, no compression) ----------

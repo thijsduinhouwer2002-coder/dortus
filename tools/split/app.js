@@ -2,7 +2,8 @@
 import Module from "https://cdn.jsdelivr.net/npm/manifold-3d@3.5.4/manifold.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { PRINTERS, parseSTL, toManifold, splitModel, meshToSTL, makeZip } from "./knip.js";
+import { PRINTERS, toManifold, splitModel, meshToSTL, makeZip } from "./knip.js";
+import { readModel, make3MF } from "./formats.js";
 
 const $ = (id) => document.getElementById(id);
 const status = (t, err) => { $("status").textContent = t; $("status").classList.toggle("is-error", !!err); };
@@ -22,12 +23,13 @@ const ready = Module().then((w) => { w.setup(); wasm = w; }).catch(() => status(
 
 // model
 let tris = null, fileName = "model";
-function setModel(buffer, name) {
+async function setModel(buffer, name) {
+  let kind;
   try {
-    tris = parseSTL(buffer);
-  } catch (e) { tris = null; status(e.message, true); return; }
-  fileName = name.replace(/\.stl$/i, "").replace(/[^A-Za-z0-9 _.-]/g, "").trim() || "model";
-  $("fileinfo").textContent = `${name}: ${(tris.length / 9).toLocaleString("en-US")} triangles`;
+    ({ tris, kind } = await readModel(buffer, name));
+  } catch (e) { tris = null; $("go").disabled = true; status(e.message || String(e), true); return; }
+  fileName = name.replace(/\.(stl|3mf|obj)$/i, "").replace(/[^A-Za-z0-9 _.-]/g, "").trim() || "model";
+  $("fileinfo").textContent = `${name} (${kind}): ${(tris.length / 9).toLocaleString("en-US")} triangles`;
   showSize();
   $("go").disabled = false;
   status("");
@@ -92,6 +94,17 @@ function geo(m) {
   g.computeVertexNormals();
   return g;
 }
+function label(text, color) {
+  const c = document.createElement("canvas"); c.width = 128; c.height = 128;
+  const x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.strokeStyle = color; x.lineWidth = 10;
+  x.beginPath(); x.arc(64, 64, 54, 0, Math.PI * 2); x.fill(); x.stroke();
+  x.fillStyle = "#13213a"; x.font = "bold 62px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillText(text, 64, 68);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+  s.renderOrder = 10;
+  return s;
+}
 function show(parts) {
   group.clear();
   const box = new THREE.Box3();
@@ -108,6 +121,13 @@ function show(parts) {
     group.add(mesh);
   }
   const b2 = new THREE.Box3().setFromObject(group);
+  const tag = b2.getSize(new THREE.Vector3()).length() * 0.075;
+  if (items.length > 1) items.forEach((it, i) => {
+    const s = label(String(i + 1), it.color);
+    s.position.copy(it.c.clone().add(it.c.clone().sub(mid).multiplyScalar(0.12)));
+    s.scale.set(tag, tag, 1);
+    group.add(s);
+  });
   const c2 = b2.getCenter(new THREE.Vector3()), r = b2.getSize(new THREE.Vector3()).length() / 2;
   controls.target.copy(c2);
   camera.position.copy(c2.clone().add(new THREE.Vector3(1.1, -1.6, 0.8).normalize().multiplyScalar(r / Math.sin((camera.fov * Math.PI) / 360) * 1.05)));
@@ -131,18 +151,22 @@ $("form").addEventListener("submit", async (e) => {
     const b = bed();
     const clearance = Math.min(1, Math.max(0, +$("clear").value || 0));
     const r = await splitModel(wasm, model, b, { clearance }, (t) => status(t));
-    files = r.parts.map((p, i) => ({ name: `piece_${String(i + 1).padStart(2, "0")}.stl`, data: meshToSTL(p.onBed), color: COLORS[i % COLORS.length] }));
+    files = r.parts.map((p, i) => ({ name: `${pn(i)}.stl`, data: meshToSTL(p.onBed), color: COLORS[i % COLORS.length] }));
     for (const p of r.pinFiles) files.push({ name: p.name, data: meshToSTL(p.solid) });
-    files.push({ name: "README.txt", data: new TextEncoder().encode(readme(r, b, clearance)).buffer });
+    const all = r.parts.map((p, i) => ({ name: pn(i), mesh: p.onBed.getMesh() }));
+    for (const p of r.pinFiles) all.push({ name: p.name.replace(/\.stl$/, ""), mesh: p.solid.getMesh() });
+    const mf = make3MF(all, b, `${fileName} split`, makeZip);
+    files.push({ name: `${fileName}_all_parts.3mf`, data: await mf.blob.arrayBuffer(), mime: "model/3mf" });
+    files.push({ name: "README.txt", data: new TextEncoder().encode(readme(r, b, clearance)).buffer, mime: "text/plain" });
     show(r.parts);
     const n = r.parts.length;
-    $("sum").textContent = n === 1 ? "It already fits: 1 part, no cuts needed." : `${n} parts, all fit the bed`;
+    $("sum").textContent = n === 1 ? "It already fits: 1 part, no cuts needed." : `${n} numbered parts, all fit the bed`;
     $("sub").textContent = `${r.pinCount} pins, ${clearance.toFixed(2)} mm clearance, bed ${b.join(" x ")} mm.` + (r.notes.length ? " " + r.notes.join(" ") : "");
     $("files").innerHTML = "";
     for (const f of files) {
       const li = document.createElement("li");
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([f.data], { type: "model/stl" }));
+      a.href = URL.createObjectURL(new Blob([f.data], { type: f.mime || "model/stl" }));
       a.download = f.name; a.textContent = f.name;
       if (f.color) { const d = document.createElement("span"); d.className = "st-dot"; d.style.background = f.color; li.append(d); }
       li.append(a, Object.assign(document.createElement("span"), { textContent: ` ${(f.data.byteLength / 1024).toFixed(0)} KB` }));
@@ -155,22 +179,51 @@ $("form").addEventListener("submit", async (e) => {
   }
   $("go").disabled = false;
 });
+$("mf").addEventListener("click", () => {
+  const f = files.find((x) => x.name.endsWith(".3mf"));
+  if (!f) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([f.data], { type: "model/3mf" }));
+  a.download = f.name;
+  document.body.append(a); a.click(); a.remove();
+});
 $("zip").addEventListener("click", () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(makeZip(files));
   a.download = `${fileName}_split.zip`;
   document.body.append(a); a.click(); a.remove();
 });
+const pn = (i) => `piece_${String(i + 1).padStart(2, "0")}`;
+function order(r) {
+  const n = r.parts.length;
+  if (n < 2) return [];
+  const nb = r.parts.map(() => []);
+  for (const j of r.joins) { nb[j.a].push(j); nb[j.b].push(j); }
+  const inOrder = r.parts.every((_, i) => i === 0 || nb[i].some((j) => j.a < i));
+  const out = ["BUILD ORDER", inOrder ? "Start with piece_01. Every next piece joins one you already have, so you can put them together in number order." : "Start with piece_01 and go up. The list shows which pieces each part joins.", ""];
+  for (let i = 0; i < n; i++) {
+    const list = nb[i].map((j) => {
+      const o = j.a === i ? j.b : j.a;
+      return `${pn(o)} (${j.pins} pin${j.pins === 1 ? "" : "s"})`;
+    });
+    out.push(`${pn(i)}: ${list.length ? "joins " + list.join(", ") : "no pins, glue it to the part it touches"}`);
+  }
+  out.push("");
+  return out;
+}
 function readme(r, b, clearance) {
   return [
     `${fileName}, split to fit a ${b.join(" x ")} mm printer bed`,
     "",
     `${r.parts.length} parts (piece_01.stl and up) and ${r.pinCount} pins. Units: millimeters.`,
+    `${fileName}_all_parts.3mf has every part and pin in one file, named like the STL files. Open it in your slicer and use Arrange if parts sit outside the plate.`,
+    "",
+    ...order(r),
     `Pins: 5 mm (smaller on small faces, see the file names), 12 mm long. Holes: ${clearance.toFixed(2)} mm clearance, 6.3 mm deep on each side of a cut.`,
     "Files named dpins have one flat side: they go in the D-shaped holes.",
     "Every printer is different: print one pin and two small parts first and check the fit.",
     "",
-    "Split with the free split tool by Dortus. Want part numbers, magnets and your own cut lines?",
+    "Split with the free split tool by Dortus. Want part numbers engraved on the cut faces, magnets and your own cut lines?",
     "Click Cuts for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=webtool-zip&utm_medium=split-proef",
     "",
   ].join("\r\n");
