@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>How to split a cosplay helmet STL to fit your printer · Dortus</title>
+  <meta name="description" content="A full-size helmet is bigger than most printer beds. How many parts you get on an A1 mini, Ender 3, MK4 or A1, why a thin helmet wall has no room for pins, and how to glue the parts. With a free splitter that runs in your browser." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-cuts/gids/split-cosplay-helmet-stl/" />
+  <meta property="og:title" content="How to split a cosplay helmet STL to fit your printer" />
+  <meta property="og:description" content="Parts per printer, why thin helmet walls get no pins, and how to glue the parts. Free splitter in your browser." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-cuts/gids/split-cosplay-helmet-stl/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-cuts/gids/split-cosplay-helmet-stl/thin-wall-a1-mini.jpg" />
+  <meta property="og:image:alt" content="The free Dortus splitter with a 250 x 289 x 245 mm helmet shell split into 8 numbered parts for a Bambu Lab A1 mini." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }
+    .hl-table { width: 100%; border-collapse: collapse; margin: 0.6rem 0 0.4rem; font-size: 0.95rem; }
+    .hl-table th, .hl-table td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .hl-table th { font-weight: 700; }
+    .hl-scroll { overflow-x: auto; }
+    .hl-key { border: 1px solid var(--line-strong); border-radius: 12px; background: var(--paper-2); padding: 0.9rem 1.1rem; margin: 0 0 1.4rem; }
+    .hl-key p { margin: 0; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How many parts does a cosplay helmet need?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on the bed. Our own test helmet of 250 x 289 x 245 mm split into 8 parts on a Bambu Lab A1 mini (180 mm), 6 parts on a Creality Ender 3 or Prusa MK4, and 2 parts on a Bambu Lab A1 (256 mm), with the free splitter on dortus.com." } },
+      { "@type": "Question", "name": "Why did my helmet get no pins?", "acceptedAnswer": { "@type": "Answer", "text": "A helmet is a thin shell, so each cut face is a thin ring. The smallest pin the free splitter makes is 3 mm, and the hole needs clearance and 1.2 mm of wall on both sides, so the wall has to be about 6 mm thick. On our test helmet with a 3 mm wall, no cut face had room for a pin. Glue those joints and back them with a strip on the inside." } },
+      { "@type": "Question", "name": "Can I use magnets on a helmet?", "acceptedAnswer": { "@type": "Answer", "text": "Only where the wall is thick enough. A 5 mm magnet hole needs a wall of about 8 mm. On our test helmet with a 3 mm or 6 mm wall, no cut face had room for one. Put magnets in a thicker part, such as a visor mount, or glue a printed magnet holder on the inside." } },
+      { "@type": "Question", "name": "Is my helmet file uploaded?", "acceptedAnswer": { "@type": "Answer", "text": "No. The free splitter on dortus.com/tools/split/ cuts the model in your browser. The file stays on your computer." } },
+      { "@type": "Question", "name": "Can I choose where the seams go?", "acceptedAnswer": { "@type": "Answer", "text": "Not in the free splitter: it cuts straight across the longest side. Click Cuts for Blender lets you draw your own cut line, for example along the edge of a visor, and engraves part numbers on the cut faces." } }
+    ]
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-cuts/?utm_source=gids-helm&amp;utm_medium=gids&amp;utm_campaign=helm" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-helm">Click Cuts</a>
+        <a class="btn btn-primary" href="/tools/split/?utm_source=gids-helm&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-helm-nav">Split a helmet, free <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; cosplay &middot; 3D printing</p>
+          <h1 style="margin-bottom: 0.9rem">How to split a cosplay helmet STL to fit your printer</h1>
+          <p class="lede">
+            A full-size helmet is wider and deeper than most printer beds. This page shows how many parts to expect on your printer,
+            why a thin helmet wall has no room for pins, and how to join the parts so the seams stay hidden.
+            You can do every step in your browser, without Blender.
+          </p>
+          <p class="note tool-note"><a href="/tools/split/?utm_source=gids-helm&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-helm-top">Open the free splitter</a>: drop in your helmet STL, 3MF or OBJ, pick your printer and click Split. Your file is not uploaded.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <div class="hl-key">
+            <p><strong>The short answer.</strong> Pick your printer in the splitter, check the wall of your helmet, and expect to glue. On a helmet with a wall thinner than about 6 mm, there is no room for pins, so the splitter cuts it into parts that fit and tells you to glue those joints.</p>
+          </div>
+
+          <h3 id="test">What we saw on our own test helmet</h3>
+          <p>We made a simple helmet shell ourselves (250 x 289 x 245 mm, open at the bottom, with a face opening) in two versions: a 3 mm wall and a 6 mm wall. Then we split both in the free splitter for four printers. Every part fit the bed and every part file was closed (watertight). These are the results of that one test; your helmet will give other numbers.</p>
+          <div class="hl-scroll">
+            <table class="hl-table">
+              <thead><tr><th>Printer (bed)</th><th>Parts</th><th>Pins, 3 mm wall</th><th>Pins, 6 mm wall</th></tr></thead>
+              <tbody>
+                <tr><td>Bambu Lab A1 mini (180 x 180 x 180 mm)</td><td>8</td><td>0</td><td>3</td></tr>
+                <tr><td>Creality Ender 3 (220 x 220 x 250 mm)</td><td>6</td><td>0</td><td>3</td></tr>
+                <tr><td>Prusa MK4 (250 x 210 x 220 mm)</td><td>6</td><td>0</td><td>6</td></tr>
+                <tr><td>Bambu Lab A1 (256 x 256 x 256 mm)</td><td>2</td><td>0</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Two things stand out. A bigger bed means far fewer seams to fill and sand. And a thin wall gets no pins at all, on any printer.</p>
+        </div>
+
+        <figure class="frame" style="margin: 2rem 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/gids/split-cosplay-helmet-stl/thin-wall-a1-mini.jpg" alt="The free Dortus splitter in the browser. A helmet shell of 250 x 289 x 245 mm with a 3 mm wall is split for a Bambu Lab A1 mini into 8 numbered parts, all fit the bed. The result line says 0 pins, and a note says a small cut face got no pin, too thin for a 3 mm pin, glue it flat." width="1100" height="1028" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>3 mm wall on an A1 mini:</strong> 8 parts that fit, and no room for pins. Screenshot of the real splitter.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="size">Step 1: get the size right</h3>
+          <ol>
+            <li>Measure around your head and from chin to crown, and leave room for padding inside.</li>
+            <li>Drop the helmet into the <a href="/tools/split/?utm_source=gids-helm&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-helm-stap1">splitter</a>. Under the settings it shows the size of the model in millimetres.</li>
+            <li>Too small or too big? Change <strong>Size (%)</strong> before you split. A file made in metres shows up tiny: set Size to 100000 %.</li>
+          </ol>
+
+          <h3 id="wall">Step 2: check the wall</h3>
+          <p>A helmet is a shell, so every cut face is a thin ring. A pin needs a hole, a little clearance, and some wall around the hole on both sides:</p>
+          <ul>
+            <li><strong>Pins:</strong> the smallest pin is 3 mm. With 0.20 mm clearance and 1.2 mm wall on each side, the wall has to be about 6 mm thick.</li>
+            <li><strong>Magnets:</strong> a 5 mm magnet hole needs a wall of about 8 mm. On our test helmet, neither the 3 mm nor the 6 mm wall had room for one.</li>
+            <li><strong>How to measure:</strong> in your slicer, cut the helmet with the cut tool and look at the edge, or measure a cross-section in any 3D viewer.</li>
+            <li><strong>A thicker wall is heavier.</strong> Many cosplay helmets are printed with a thin wall on purpose. Gluing is normal for helmets.</li>
+          </ul>
+
+          <h3 id="split">Step 3: split for your printer</h3>
+          <ol>
+            <li>Pick your printer in the list, or type your own bed size.</li>
+            <li>Leave Clearance at 0.20 mm unless you know your printer needs more.</li>
+            <li>Click <strong>Split to fit</strong>. The splitter cuts straight across the longest side until every part fits, with 2 mm margin on every side, and puts pin holes where there is room.</li>
+            <li>Read the line under the result. It says how many pins it added and which joints to glue.</li>
+            <li>Download the zip, or one 3MF with every part for your slicer.</li>
+          </ol>
+          <p>The parts are numbered in build order, and README.txt in the zip lists which parts each part joins. Write the numbers on the inside of each part as soon as it comes off the printer.</p>
+        </div>
+
+        <figure class="frame" style="margin: 2rem 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/gids/split-cosplay-helmet-stl/thick-wall-a1.jpg" alt="The same helmet shell with a 6 mm wall, split for a Bambu Lab A1 with a 256 mm bed: 2 numbered parts, all fit the bed, 1 pin, a D-pin of 3 mm in its own STL file." width="1100" height="940" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>6 mm wall on an A1:</strong> 2 parts and one 3 mm D-pin. A bigger bed means one seam instead of seven.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="glue">Step 4: join the parts</h3>
+          <ul>
+            <li><strong>Dry fit first.</strong> Hold the parts together in number order and sand any spot that catches.</li>
+            <li><strong>Where there are pins,</strong> print one pin and test it in a hole first. Too tight? Split again with 0.25 or 0.30 mm clearance.</li>
+            <li><strong>Where there are no pins,</strong> glue the cut faces and back the seam on the inside with a strip: a thin printed strip, or a piece of fibreglass cloth with resin. The strip takes the load, so the seam does not crack when you put the helmet on.</li>
+            <li><strong>Glue:</strong> thin super glue (CA) sets fast for short seams; slow epoxy gives you time to line up a long one.</li>
+            <li><strong>Hide the seam:</strong> fill, sand, prime and paint. A seam along a ridge or panel line is the easiest to hide.</li>
+          </ul>
+
+          <h3 id="seams">Where the cuts land</h3>
+          <p>The free splitter cuts straight, so a cut can cross the smooth front of the helmet. If you would rather put the seams on design lines, such as the edge of the visor or a ridge over the top, you need a tool where you draw the cut yourself.</p>
+
+          <h3 id="click-cuts">When Click Cuts helps</h3>
+          <p>We make <a href="/click-cuts/?utm_source=gids-helm&amp;utm_medium=gids&amp;utm_campaign=helm" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-helm">Click Cuts</a>, an add-on for Blender. For a helmet it adds:</p>
+          <ul>
+            <li><strong>Draw cut:</strong> click a part, drag a line where you want the seam, for example along the edge of a visor. The part that comes off lights up white before you cut. Click Cuts does not find those places by itself.</li>
+            <li><strong>Part numbers engraved</strong> on the cut faces, so a helmet of many look-alike shell parts is not a puzzle.</li>
+            <li><strong>Pins or magnets</strong> (5x2, 6x2, 6x3, 8x3 or 10x3 mm, magnets not included) where they fit, and a fit test block to find the clearance for your printer.</li>
+            <li><strong>Check:</strong> every part green, orange or red, with the reason. On a thin shell some joints still have no room for a pin or magnet; Click Cuts tells you which ones to glue.</li>
+          </ul>
+          <p>It does not make a thin wall thicker by itself. In Blender, a Solidify modifier can do that before you split, if you want pins in a helmet.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.6rem 0 2.4rem">
+          <a class="btn btn-primary" href="/tools/split/?utm_source=gids-helm&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-helm-cta">Split your helmet, free <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=gids-helm&amp;utm_medium=gids&amp;utm_campaign=helm" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-helm">Click Cuts for Blender, $19</a>
+          <p class="small" style="margin: 0; align-self: center">$19 once &middot; 14-day money back guarantee on Gumroad</p>
+        </div>
+
+        <div class="prose">
+          <h3 id="faq">Questions</h3>
+          <p><strong>How many parts does a cosplay helmet need?</strong> It depends on the bed. Our own test helmet of 250 x 289 x 245 mm split into 8 parts on a Bambu Lab A1 mini (180 mm), 6 parts on a Creality Ender 3 or Prusa MK4, and 2 parts on a Bambu Lab A1 (256 mm).</p>
+          <p><strong>Why did my helmet get no pins?</strong> Each cut face of a shell is a thin ring. The smallest pin is 3 mm, and with clearance and 1.2 mm of wall on both sides the wall has to be about 6 mm thick. On our 3 mm test helmet, no cut face had room. Glue those joints and back them on the inside.</p>
+          <p><strong>Can I use magnets on a helmet?</strong> Only where the wall is thick enough: about 8 mm for a 5 mm magnet. On our test helmet with a 3 mm or 6 mm wall, no cut face had room for one. Put magnets in a thicker part, such as a visor mount, or glue a printed magnet holder on the inside.</p>
+          <p><strong>Is my helmet file uploaded?</strong> No. The splitter cuts the model in your browser. The file stays on your computer.</p>
+          <p><strong>Can I choose where the seams go?</strong> Not in the free splitter: it cuts straight across the longest side. <a href="/click-cuts/?utm_source=gids-helm&amp;utm_medium=gids&amp;utm_campaign=helm" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-helm-faq">Click Cuts for Blender</a> lets you draw your own cut line and engraves part numbers on the cut faces.</p>
+          <p>More on swords, armor and props in Blender: <a href="/click-cuts/gids/cosplay-prop-3d-print-blender/">How to split a cosplay prop for 3D printing in Blender</a>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Test helmet made by Dortus for this guide. Screenshots of the free splitter on dortus.com.</p>
+      <p class="footer-legal">
+        Click Cuts is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender Foundation. Dortus is not affiliated with the Blender Foundation.
+        Bambu Lab, Creality and Prusa are names of their owners; Dortus is not affiliated with them.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
