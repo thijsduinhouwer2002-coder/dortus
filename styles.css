@@ -1934,3 +1934,14 @@ body:not([data-world="shopify"]) .page-head {
   margin: 0;
   color: var(--ink-2);
 }
+
+/* Verwijzing naar de gratis knip-webtool (/tools/split/) bovenaan Click Cuts
+   en de gidsen: zelfde vak als .note, even breed als de lede. */
+.tool-note {
+  max-width: 46rem;
+  margin: 1.4rem 0 1.6rem;
+}
+
+.tool-note a {
+  font-weight: 600;
+}
