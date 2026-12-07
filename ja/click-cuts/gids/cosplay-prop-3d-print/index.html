@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>コスプレ小道具を分割して3Dプリントする方法（Blender） · Dortus</title>
+  <meta name="description" content="原寸のヘルメット、剣、アーマーはプリンターのベッドに収まりません。Blenderでどこを切るか、ピンかマグネットか、クリアランスはどのくらいか、パーツ番号と接着の順番までまとめました。" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/ja/click-cuts/gids/cosplay-prop-3d-print/" />
+  <meta property="og:title" content="コスプレ小道具を分割して3Dプリントする方法（Blender）" />
+  <meta property="og:description" content="原寸のヘルメット、剣、アーマー：切る場所、ピンかマグネットか、クリアランス、パーツ番号と接着。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://dortus.com/ja/click-cuts/gids/cosplay-prop-3d-print/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-cuts/hero.jpg" />
+  <meta property="og:image:alt" content="520 mmの馬の像と256 mmのプリンターベッド。同じ像を12パーツ、48本のピンに分割すると、すべてのパーツがベッドに収まる。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.3; }
+    html[lang="ja"] .eyebrow { letter-spacing: 0.04em; }
+    .prose p, .prose li { line-height: 1.8; }
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "コスプレ小道具を分割して3Dプリントする方法（Blender）",
+    "description": "Blenderでヘルメット、剣、アーマーを実際の大きさにし、デザインの線に沿ってプリンターのベッドに収まるパーツに切り、テストしたクリアランスでピンかマグネットの穴を付け、パーツに番号を付けて順番に接着します。",
+    "tool": [
+      { "@type": "HowToTool", "name": "Blender 4.2以降" },
+      { "@type": "HowToTool", "name": "Click Cuts（Blenderアドオン、なくても可）" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "実際の大きさにする", "text": "単位をmmにし、身につける大きさ、持つ大きさに合わせてスケールを適用します。厚みのない面にはソリッド化モディファイアーを付けます。" },
+      { "@type": "HowToStep", "name": "切る場所を決める", "text": "デザインの線、パネルライン、どうせ削って塗る角で切り、どのパーツもベッドに収まり、平らな面を下にして置けるようにします。" },
+      { "@type": "HowToStep", "name": "ピンかマグネットか", "text": "ずっと接着するパーツにはピン、外したいパーツ（バイザーや持ち運び用のパーツ）にはマグネットの穴を使います。" },
+      { "@type": "HowToStep", "name": "クリアランス", "text": "ピン穴に少しすき間をつけ、先に小さなテストブロックをプリントして、自分のプリンターに合う値を見つけます。" },
+      { "@type": "HowToStep", "name": "番号を付けて接着する", "text": "切断面に、つなぐ2つのパーツの番号を入れ、仮組みしてから番号順に接着します。" }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "ja"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="メインメニュー">
+        <a href="#click-cuts">Click Cuts</a>
+        <a class="btn btn-primary" href="https://dortus.booth.pm/items/9304014?utm_source=gids-ja-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="koop-booth-click-cuts" data-umami-event-pagina="gids-ja-cosplay">BOOTHで見る <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">ガイド &middot; Blender で3Dプリント</p>
+          <h1 style="margin-bottom: 0.9rem">コスプレ小道具を分割して3Dプリントする方法（Blender）</h1>
+          <p class="lede">原寸のヘルメットや剣、胸アーマーは、たいていのプリンターのベッドより大きくなります。このページでは、継ぎ目がどうせ削って塗る場所に来るようにBlenderでパーツに切る方法、ピンとマグネットの使い分け、穴のすき間の目安、パーツ番号と接着の順番を説明します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="size">手順1：切る前に、実際の大きさにする</h3>
+          <p>どこで切るかは大きさで決まるので、まず大きさを決めます。身につける小道具は、データではなく自分の体に合わせます。</p>
+          <ol>
+            <li>シーンプロパティの「単位」で、単位スケールを0.001、長さをミリメートルにします。これで1単位が1&nbsp;mmになります。</li>
+            <li>自分の体を測ります。ヘルメットなら頭まわりと、あごから頭のてっぺんまで。ブレーサーなら腕、剣や杖なら身長。ヘルメットは内側にクッションを入れる分の余裕を残します。</li>
+            <li>Nキーでサイドバーを開き、「アイテム」の「寸法」に大きさを入力します。形が崩れないよう、3つの軸をそろえてスケールします。</li>
+            <li>Ctrl Aで「スケール」を適用し、大きさをメッシュに反映させます。</li>
+            <li><strong>厚みがないモデルは？</strong>ヘルメットやアーマーのモデルには、1枚の面だけのものがよくあります。ソリッド化モディファイアーで壁の厚みをつけてから適用してください。厚みのない面は、閉じたパーツに切ることができません。</li>
+          </ol>
+
+          <h3 id="where">手順2：どこで切るか</h3>
+          <p>どの小道具でも考え方は同じです。もともと線がある場所、どうせパテを盛って削って塗る場所で切ります。</p>
+          <ul>
+            <li><strong>ヘルメット。</strong>バイザーのふち、眉の線、フェイスプレートと頭頂部の境目、中央の稜線で切ります。正面のなめらかな曲面を横切る切り方は避けます。そこの継ぎ目がいちばん消しにくいからです。</li>
+            <li><strong>剣、斧、杖。</strong>まず鍔、柄頭、握りの両端で切ります。長い刀身や杖はさらに切る必要があるので、樋やリングなど形が変わる場所を選びます。強度のために、金属の棒や木のダボを中に通す人が多くいます。ピンはパーツの位置を合わせるだけで、力を受けるのは棒です。</li>
+            <li><strong>アーマー。</strong>パネルライン、盛り上がった縁取り、ベルトが通る縁で切ります。平らな面より縁取りのほうが継ぎ目を隠せます。</li>
+            <li><strong>どのパーツもベッドに収める。</strong>箱に書いてある数字ではなく、ブリムの分だけ数ミリ小さい「使える」大きさで考えます。</li>
+            <li><strong>パーツごとに平らな面をつくる。</strong>平らな切断面を下にして置けると、サポートが少なくなり、表側がきれいに仕上がることが多くなります。</li>
+            <li><strong>接合部の場所を残す。</strong>薄い殻のようなモデルは切断面が小さくなります。ピンやマグネットの穴を入れる余地がなければ、そこは接着し、内側に細い板を貼って補強します。</li>
+          </ul>
+          <p>手作業なら、1回ずつ「二等分」（Bisect）か、立方体とのブーリアンで切ります。</p>
+
+          <h3 id="pins-magnets">手順3：ピンかマグネットか</h3>
+          <ul>
+            <li><strong>ピン</strong>は、ずっと接着するパーツに使います。ヘルメットの頭頂部、刀身のパーツ、胸アーマーの左右など。接着剤が固まるまでピンが位置を保つので、継ぎ目に段差ができません。</li>
+            <li><strong>マグネット</strong>は、外したいパーツに使います。開くバイザー、とさか、持ち運びのために柄から外す刀身、1つずつ身につけるアーマーなど。極をそろえて接着します。新しいマグネットを、すでに接着したマグネットにくっつけてから押し込むと、引き合う向きになります。</li>
+            <li><strong>組み合わせてもかまいません。</strong>ヘルメットの殻はピン、バイザーはマグネット、という使い方もできます。</li>
+          </ul>
+
+          <h3 id="clearance">手順4：クリアランス（ピンがちゃんと入るように）</h3>
+          <ul>
+            <li><strong>クリアランス</strong>は、ピンと穴のすき間です。小さすぎるとピンが入らず、大きすぎると接着剤が固まるまでにパーツがずれます。</li>
+            <li><strong>素材ごとの目安</strong>は、レジンで約0.10&nbsp;mm、PLAで約0.20&nbsp;mm、TPUで約0.30&nbsp;mmです。</li>
+            <li><strong>先にテストをプリントする。</strong>プリンターやフィラメントごとに少しずつ違います。同じピンをいくつかのすき間で入れた小さなブロックをプリントすれば、ヘルメット全体をプリントする前に合う値がわかります。</li>
+            <li><strong>マグネットの穴</strong>は、直径にクリアランスを足し、接着剤の分だけ少し深くします。</li>
+          </ul>
+
+          <h3 id="glue">手順5：パーツに番号を付けて接着する</h3>
+          <ul>
+            <li><strong>切断面に番号を入れます。</strong>つなぐ2つのパーツの番号、たとえばパーツ5にパーツ9が付くなら「5-9」。似た形の殻がたくさんある小道具は、番号がないとパズルになります。Blenderでは、テキストオブジェクトをメッシュに変換し、ブーリアンで切断面に刻めます。</li>
+            <li><strong>番号順に接着します。</strong>そうすると、次のパーツがいつもすでにあるパーツに付きます。</li>
+            <li><strong>先に仮組み。</strong>接着剤なしで組んでみて、引っかかるところを削ります。</li>
+            <li><strong>接着。</strong>小さなパーツには速く固まる瞬間接着剤、大きな継ぎ目には位置を合わせる時間がとれる遅硬化のエポキシが向いています。そのあと継ぎ目を埋め、削って、サーフェイサーを吹いて塗装します。</li>
+          </ul>
+
+          <h3 id="click-cuts">手早くやるなら：Click Cuts</h3>
+          <p>Dortus は Click Cuts を作っています。1回でプリントするには大きすぎる胸像、コスプレ小道具、テレイン、スタチューのためのBlenderアドオンです。手順2から5を1つのパネルでできます。</p>
+          <ul>
+            <li><strong>Split to fit（ベッドに合わせて分割）：</strong>プリンターを選び（使えるベッドサイズ入りの9機種から選ぶか、サイズを自分で入力）、ボタンを1回押すだけ。各パーツがベッドに収まるように切断位置を計画し、切断面にピン、ピン穴、刻印されたパーツ番号を付けます。</li>
+            <li><strong>Draw cut（線で切断）：</strong>Split to fit はX・Y・Z軸に沿って切ります。そのあと、パーツをクリックして「Draw cut」を押し、切りたい場所に線をドラッグします。バイザーのふちに沿って、といった使い方です。切り離される部分は切る前に白く光り、ほかの切断と同じようにピンと番号が付きます。Click Cuts がそうした場所を自動で見つけることはありません。</li>
+            <li><strong>ピンまたはマグネット：</strong>自分のクリアランスに合わせた丸ピン（別にプリントします）。または Joint を Magnets に切り替えると、各切断面の両側の入る場所に円形マグネット用の穴（5x2、6x2、6x3、8x3、10x3&nbsp;mm）を開け、まわりに1.2&nbsp;mm以上の壁を残します。マグネットは付属しません。</li>
+            <li><strong>Fit test（フィットテスト）：</strong>自分のピンを4つのクリアランスで入れた小さなブロックを1つプリントし、合うものを選ぶと、そのプリンターと素材用に記憶します。</li>
+            <li><strong>Check（チェック）：</strong>すべてのパーツが緑（収まる、ウォータータイト、穴のまわりの壁が十分）、オレンジ、赤のどれかで表示され、理由もわかります。薄いモデルでピンやマグネットの余地がない接合部は、どこを接着すればよいかを表示します。</li>
+            <li><strong>Export（書き出し）：</strong>すべてのパーツとピンのプレートをベッドに並べた3MFファイルを1つ、またはパーツごとにSTLか3MFを1つずつ。Lay parts flat（パーツを平らに置く、初期設定でオン）は、プリンターに収まる場合、平らな面がベッドに接するように向きを変えます。単位は常にmmです。</li>
+            <li><strong>日本語の画面：</strong>Blender の表示言語を日本語にすると、パネルのボタン、説明、メッセージも日本語になります。</li>
+          </ul>
+        </div>
+
+        <figure class="frame" style="margin: 2rem 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/draw-cut.jpg" alt="自分の線で切る。Blenderで12パーツに分割した馬の像。あごの下にオレンジの線が引かれ、切り離される部分が白く光っている。Click Cuts のパネルには12パーツ、すべてベッドに収まる、ピン48本、クリアランス0.20&nbsp;mm、Draw cut などのボタン。画像内の文字は英語です。" width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>継ぎ目を自分の線で。</strong>切りたい場所に線をドラッグすると、切り離される部分が切る前に白く光ります。</figcaption>
+        </figure>
+
+        <figure class="frame" style="margin: 0 0 3rem">
+          <span class="frame-media">
+            <img src="/click-cuts/magnets.jpg" alt="マグネットの穴かピンか。90個のマグネット穴を開けた12パーツの馬の像。パーツ9がパーツ5に付く切断面のアップ：6.2&nbsp;mmの穴に6 x 2&nbsp;mmのマグネット、その横に刻印された番号5-9。サイズは5x2から10x3&nbsp;mmの5種類、マグネットは付属しません。画像内の文字は英語です。" width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>ピンかマグネットか。</strong>入る場所には両側に円形マグネット用の穴を開け、まわりに1.2&nbsp;mm以上の壁を残します。</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="faq">よくある質問</h3>
+          <p><strong>スライサーのカット機能ではだめですか？</strong>スライサーは一度に1つの平面で切り、切断位置もコネクターもすべて自分で決めます。3つに分ける剣ならそれで十分です。たくさんのパーツに分けるヘルメットなら、Click Cuts がすべてのパーツがベッドに収まるように切断をまとめて計画し、各パーツをチェックし、番号を付け、フィットテストで決めたクリアランスを使います。</p>
+          <p><strong>壊れたメッシュは直せますか？</strong>Make watertight（ウォータータイトにする）で閉じたコピーを作ります（ボクセルリメッシュ）。とても大きいモデルや細かいモデルは、先にきれいにする必要がある場合があります。厚みのない面は、分割の前にソリッド化モディファイアーが必要です。</p>
+          <p><strong>対応する Blender は？</strong>このページの手順はすべて Blender 4.2以降でできます。Click Cuts は変更のたびに Blender 4.2 と 5.3 でテストしています。</p>
+          <p><strong>説明書は日本語ですか？</strong>使い方ガイドとサポートは英語です。パネルは、Blender を日本語にすれば日本語で表示されます。</p>
+          <p><strong>動くフィギュアにしたいときは？</strong>分割はベッドに収めるためのものです。<a href="https://dortus.booth.pm/items/9296907?utm_source=gids-ja-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="naar-booth-pro" data-umami-event-pagina="gids-ja-cosplay">Click Joints Pro</a> は関節を付けてポーズを変えられるようにします。2つは並べて使えます。</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="https://dortus.booth.pm/items/9304014?utm_source=gids-ja-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="koop-booth-click-cuts" data-umami-event-pagina="gids-ja-cosplay">BOOTHで Click Cuts を見る <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="/click-cuts/?utm_source=gids-ja-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-ja-cosplay">使い方ガイド（英語）</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Cuts は <a href="/">Dortus</a> が作っています。Blender は Blender Foundation の商標です。Dortus は Blender Foundation とは関係ありません。
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
