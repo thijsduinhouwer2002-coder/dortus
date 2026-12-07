@@ -48,6 +48,15 @@
     .st-dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.4em; vertical-align: 0; }
     .st-more { margin-top: 2rem; }
     .st-more ul { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+    .st-pro { margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
+    .st-pro h3 { font-size: 1rem; margin: 0 0 0.2rem; }
+    .st-pro > p { margin: 0 0 0.8rem; color: var(--ink-2); font-size: 0.93rem; }
+    .st-pro ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0.6rem; }
+    .st-lock { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.75rem 0.85rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper-2); color: var(--ink); text-decoration: none; height: 100%; box-sizing: border-box; }
+    .st-lock:hover, .st-lock:focus-visible { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-lock svg { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.1rem; color: var(--ink-3); }
+    .st-lock strong { display: block; font-size: 0.97rem; }
+    .st-lock span { display: block; font-size: 0.85rem; color: var(--ink-3); margin-top: 0.15rem; }
   </style>
 </head>
 <body>
@@ -118,6 +127,16 @@
               <p id="sub"></p>
               <button class="btn btn-primary" id="zip" type="button">Download all parts (.zip)</button>
               <ul class="st-files" id="files"></ul>
+              <div class="st-pro" id="pro">
+                <h3>Not in the web tool yet</h3>
+                <p>These are in Click Cuts, our add-on for Blender. Pick one to see how it works there.</p>
+                <ul>
+                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-knop&amp;utm_content=nummers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Part numbers on every cut face</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
+                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-knop&amp;utm_content=magneten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Holes for disc magnets</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
+                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-knop&amp;utm_content=plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Parts laid flat on a cut face</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
+                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool&amp;utm_medium=pro-knop&amp;utm_content=3mf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>One 3MF with every part on your beds</strong><span>In Click Cuts for Blender now, coming to the web tool</span></div></a></li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
