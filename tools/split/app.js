@@ -217,7 +217,7 @@ $("form").addEventListener("submit", async (e) => {
     show(r.parts);
     const n = r.parts.length;
     $("sum").textContent = n === 1 ? "It already fits: 1 part, no cuts needed." : `${n} numbered parts, all fit the bed`;
-    $("sub").textContent = (po.magnets ? `${r.pinCount} magnet hole pairs (${2 * r.pinCount} magnets of ${po.magD} x ${po.magH} mm)` : `${r.pinCount} pins`) + (po.flat ? ", parts laid flat" : "") + `, ${clearance.toFixed(2)} mm clearance, bed ${b.join(" x ")} mm.` + (r.notes.length ? " " + r.notes.join(" ") : "");
+    $("sub").textContent = (po.magnets ? `${r.pinCount} magnet hole pairs (${2 * r.pinCount} magnets of ${po.magD} x ${po.magH} mm)` : `${r.pinCount} pins`) + (po.flat ? ", parts laid flat" : "") + `, ${clearance.toFixed(2)} mm clearance, bed ${b.join(" x ")} mm.` + (pageNotes(r, po).length ? " " + pageNotes(r, po).join(" ") : "");
     $("files").innerHTML = "";
     for (const f of files) {
       const li = document.createElement("li");
@@ -252,6 +252,14 @@ $("zip").addEventListener("click", () => {
   track("split-zip", { printer: printerKey(), delen: files.filter((f) => f.color).length });
   document.body.append(a); a.click(); a.remove();
 });
+// page notes: the "can turn" warning is counted per joint after splitting, so page and README say the same
+function pageNotes(r, po = {}) {
+  const notes = r.notes.filter((x) => !x.startsWith("A cut face had room for only one magnet"));
+  if (!po.magnets) return notes;
+  const one = r.joins.filter((j) => j.pins === 1).length;
+  if (one) notes.unshift(`${one} of ${r.joins.length} joint${r.joins.length === 1 ? "" : "s"} ${one === 1 ? "has" : "have"} room for only one magnet: ${one === 1 ? "that joint" : "those joints"} can turn, so line ${one === 1 ? "it" : "them"} up by hand (see README).`);
+  return notes;
+}
 const pn = (i) => `piece_${String(i + 1).padStart(2, "0")}`;
 function order(r, po = {}) {
   const w = po.magnets ? "magnet pair" : "pin";
