@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>VRChat avatar figure: three ways to get yours as a poseable figure · Dortus</title>
+  <meta name="description" content="Want your VRChat avatar as a figure you can pose? Which way works depends on two things: where your avatar comes from (VRoid Studio or BOOTH) and whether you use Blender. Honest about licences, thin hair and clothes, and what you still do yourself." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/avatar/gids/vrchat-avatar-figure/" />
+  <meta property="og:title" content="Your VRChat avatar as a figure: which way fits you" />
+  <meta property="og:description" content="With or without Blender, made in VRoid Studio or bought on BOOTH: what works, what does not, and what you still do yourself." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/avatar/gids/vrchat-avatar-figure/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/avatar/figuren.jpg" />
+  <meta property="og:image:alt" content="A free VRoid sample avatar, and the figure Click Joints Pro makes from it: 8 parts with 7 joints, pulled apart." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .avatar-fig { max-width: 760px; margin: 2rem auto 3rem; }
+    .routes { margin: 1.4rem 0 0.6rem; }
+    .routes .plan p { margin: 0; font-size: 0.97rem; color: var(--ink-2); }
+    .routes .plan .btn { margin-top: auto; align-self: flex-start; }
+    .routes .plan-price small { white-space: nowrap; }
+    .route-who { font-weight: 600; color: var(--ink) !important; }
+    .in-short-card p { margin: 0 0 0.35rem; }
+    .in-short-card p:last-child { margin-bottom: 0; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Your VRChat avatar as a figure: which way fits you",
+    "description": "Three ways to get a VRChat avatar as a poseable figure, depending on where the avatar comes from and whether you use Blender: a print kit made for you from a VRoid Studio avatar, Click Joints Pro in Blender, or the Blender route after checking the licence of a bought avatar.",
+    "url": "https://dortus.com/avatar/gids/vrchat-avatar-figure/",
+    "image": "https://dortus.com/avatar/figuren.jpg",
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/avatar/">Avatar figure</a>
+        <a class="btn btn-primary" href="#ways">Pick your way <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; VRChat avatar figures</p>
+          <h1 style="margin-bottom: 0.9rem">Your VRChat avatar as a figure: which way fits you</h1>
+          <p class="lede">
+            You want the avatar you wear in VRChat as a figure on your desk, one you can pose.
+            There is more than one way to get there, and which one works for you comes down to two questions:
+            where does your avatar come from, and do you use Blender?
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="in-short">
+      <div class="wrap">
+        <div class="in-short-card">
+          <p class="in-short-label">The short answer</p>
+          <p><strong>Made it yourself in VRoid Studio, no Blender?</strong> We make the print kit for you ($29).</p>
+          <p><strong>You use Blender?</strong> Click Joints Pro turns the rig into joints, for any avatar you are allowed to print.</p>
+          <p><strong>Bought it on BOOTH, no Blender?</strong> Read its terms first. We can't make a kit from it; the Blender way is the only one we can point you to.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h2 id="where">Question 1: where does your avatar come from?</h2>
+          <ul>
+            <li><strong>You made it in VRoid Studio.</strong> Then you can export it as a .vrm file, and that file is all anyone needs. This is the easiest start.</li>
+            <li><strong>You bought it, for example on BOOTH or Gumroad.</strong> It comes with terms of use from the creator. Look for a line about 3D printing or physical goods; if there is none, ask the creator. Most terms do not let someone else edit the model for you, which is why we cannot take bought avatars for the kit.</li>
+            <li><strong>You modelled it yourself in Blender or another program.</strong> It is yours to print, and you already have the skills for the Blender way below.</li>
+          </ul>
+          <p>Whatever the source: a print for yourself is one thing, selling prints of an avatar that is not yours is another. Never do that without the creator's written yes.</p>
+
+          <h2 id="kind">Question 2: statue or poseable?</h2>
+          <p>A <strong>statue</strong> is one solid print in one pose. It is the simplest, but it stays that way. A <strong>poseable figure</strong> is printed in parts that join with hinges and ball joints, so you can bend the knees, swing the arms and turn the head after printing. This page is about the poseable kind. For a statue, the step by step guide <a href="/avatar/gids/vrchat-avatar-3d-print/">how to 3D print your VRChat avatar</a> covers it.</p>
+
+          <h2 id="ways">Three ways to a poseable figure</h2>
+        </div>
+
+        <div class="plans routes">
+          <div class="plan plan-featured">
+            <h3>No Blender</h3>
+            <p class="route-who">Your avatar is made in VRoid Studio</p>
+            <div class="plan-price">$29 <small>print kit, made for you</small></div>
+            <ul>
+              <li>You send your .vrm file, we send the kit within 5 days</li>
+              <li>STL files for every part, in millimetres, at the height you choose (about 30 cm or more)</li>
+              <li>Ball joints at the shoulders, hinges with an end stop at the elbows, hips and knees, where your avatar has room for them</li>
+              <li>A Fit test strip to print first, and a picture of your figure pulled apart</li>
+              <li>No kit we are happy with: your money back</li>
+            </ul>
+            <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/yttrsb?utm_source=dortus-vrchat-figure&amp;utm_medium=avatar&amp;utm_campaign=gids-vrchat-figure" data-umami-event="koop-gumroad-kit" data-umami-event-pagina="gids-vrchat-figure" data-umami-event-plek="kaart">Get the kit made <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="plan">
+            <h3>With Blender</h3>
+            <p class="route-who">Any avatar you are allowed to print</p>
+            <div class="plan-price">Click Joints Pro <small>Blender add-on</small></div>
+            <ul>
+              <li>Press <em>Figure from rig</em>: a hinge at every elbow and knee that stops where your rig stops, a ball joint at the shoulders, hips and neck</li>
+              <li>You set the clearance in millimetres and see how far each joint bends, in degrees, before you print</li>
+              <li>A joint that does not fit is skipped, and the list tells you why</li>
+              <li>Export every part as STL or 3MF</li>
+            </ul>
+            <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-vrchat-figure&amp;utm_medium=avatar&amp;utm_campaign=gids-vrchat-figure" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-vrchat-figure" data-umami-event-plek="kaart">Get Click Joints Pro</a>
+          </div>
+
+          <div class="plan">
+            <h3>Bought, no Blender</h3>
+            <p class="route-who">Your avatar comes from BOOTH or another shop</p>
+            <div class="plan-price">Check first <small>no kit from us</small></div>
+            <ul>
+              <li>Read the terms of use: do they allow a 3D print for yourself?</li>
+              <li>Not clear? Ask the creator. They know their own terms best.</li>
+              <li>Allowed: the Blender way is open to you. Blender is free, and the guide walks you from the BOOTH files to a figure.</li>
+            </ul>
+            <a class="btn btn-line" href="/avatar/gids/vrchat-avatar-3d-print/">Read the step by step guide</a>
+          </div>
+        </div>
+
+        <div class="prose">
+          <h2 id="yourself">What you still do yourself</h2>
+          <p>Both the kit and Click Joints Pro give you files, not a figure in the mail. We don't print or ship anything. After that it is up to you:</p>
+          <ul>
+            <li><strong>Print the parts</strong> on your own printer, or upload the STL files to a print service.</li>
+            <li><strong>Print the Fit test strip first.</strong> Every printer is different, and the strip shows which gap between ball and socket fits yours.</li>
+            <li><strong>Put it together</strong> and paint the face. A VRChat face is a texture, so a print has no eyes or colour unless your printer prints colour.</li>
+          </ul>
+
+          <h2 id="limits">What makes it hard</h2>
+          <ul>
+            <li><strong>Hair and loose clothing.</strong> In VRChat they are thin sheets that wave around. A printer needs thickness, so they are the hard part, in the kit and in Blender alike.</li>
+            <li><strong>Thin arms.</strong> Anime arms are thin and a hinge needs room. That is why the kit starts at about 30 cm: on a smaller figure, elbows may be skipped.</li>
+            <li><strong>Long skirts and coats</strong> cover the legs, so a hip joint may not fit. Knees still can.</li>
+            <li><strong>Not every bone gets a joint.</strong> Thin parts are skipped, and you are told which ones.</li>
+          </ul>
+        </div>
+
+        <figure class="frame avatar-fig">
+          <span class="frame-media">
+            <img src="/avatar/figuren.jpg" width="1080" height="830" loading="lazy" style="display:block; width:100%; height:auto" alt="Left: a free VRoid sample avatar. Right: the figure Click Joints Pro makes from it, 8 parts with 7 joints, pulled apart." />
+          </span>
+          <figcaption><strong>What we tested.</strong> The free VRoid sample avatar AvatarSample_D at 30 cm: version 1.2.14 gave 7 joints (both elbows, both knees, both shoulders and the neck) in 8 watertight parts, as in this picture. Since version 1.2.15 the hips get a hinge too, from 0 to 60 degrees. Since version 1.2.16 each leg is always its own part: tested on four VRoid avatars at 300 mm in Blender 5.2. The skirt was lost when the mesh was made watertight. Every avatar is different.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h2 id="try">Want to try first?</h2>
+          <p>Print our <a href="/avatar/free-kit/?utm_source=dortus-gids-vrchat-avatar-figure&amp;utm_medium=avatar&amp;utm_campaign=free-kit-link" data-umami-event="gratis-kit-link" data-umami-event-pagina="gids-vrchat-avatar-figure">free print kit of a VRoid sample figure</a> (CC0, 10 parts, 9 joints). It is not your avatar, but you see how the parts and joints come out on your own printer before you spend anything. With Blender, the free Click Joints on Blender Extensions makes ball and pin joints one at a time; Figure from rig and hinges with end stops are in Pro only.</p>
+          <p>Made your avatar in VRoid Studio and want to do it yourself? See <a href="/avatar/gids/vroid-vrm-to-3d-print/">how to 3D print your VRoid or VRM avatar</a>.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/yttrsb?utm_source=dortus-vrchat-figure&amp;utm_medium=avatar&amp;utm_campaign=gids-vrchat-figure-onder" data-umami-event="koop-gumroad-kit" data-umami-event-pagina="gids-vrchat-figure" data-umami-event-plek="onder">No Blender: get the kit made ($29) <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="/avatar/">Your avatar as a poseable figure</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender Foundation.
+        VRChat, VRoid, Unity and BOOTH are trademarks of their owners. Dortus is not affiliated with the Blender Foundation, VRChat, pixiv (VRoid, BOOTH) or Unity.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
