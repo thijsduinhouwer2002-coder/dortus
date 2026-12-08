@@ -27,10 +27,17 @@ export function mirrorInPlace(tris, k) {
   return mirrorAt(tris, k, (min[k] + max[k]) / 2);
 }
 
-// Left and right: the model plus its mirror image next to it, `gap` mm apart along the same axis, in one file.
+// Left and right: the model plus its mirror image next to it, `gap` mm apart, in one file.
+// X and Y: the mirror image sits next to the model along that axis. Z: the mirror image is upside down by nature,
+// so it goes next to the model along X, on the same bed level (same lowest point), not floating above it.
 export function mirrorPair(tris, k, gap) {
-  const { max } = extents(tris);
-  const m = mirrorAt(tris, k, max[k] + gap / 2);
+  const { min, max } = extents(tris);
+  let m;
+  if (k === 2) {
+    m = mirrorAt(tris, 2, (min[2] + max[2]) / 2); // same box, so the same lowest point
+    const dx = max[0] - min[0] + gap;
+    for (let i = 0; i < m.length; i += 3) m[i] += dx;
+  } else m = mirrorAt(tris, k, max[k] + gap / 2);
   const out = new Float32Array(tris.length * 2);
   out.set(tris, 0); out.set(m, tris.length);
   return out;
@@ -55,10 +62,48 @@ export function flatSide(tris, k, tol = 0.01) {
   return { side: high > low ? "high" : "low", low, high };
 }
 
+// Is the flat side on axis k small next to the model itself? Where a model was cut in half, the cut is about as big as
+// the widest slice of the model along that axis. A small flat spot (the flat top of a dome, say) is not a cut, and
+// mirroring across it gives an odd shape. Small = under `ratio` of the widest of 15 slices along axis k.
+// `man` is the model as a Manifold. Returns { small, widest } (mm2).
+export function smallCut(man, k, area, ratio = 0.25) {
+  const r = k === 2 ? man : man.rotate(k === 0 ? [0, -90, 0] : [90, 0, 0]); // turn axis k to Z, low stays low
+  const bb = r.boundingBox(), lo = bb.min[2], hi = bb.max[2], n = 15;
+  let widest = 0;
+  for (let i = 0; i < n; i++) {
+    const cs = r.slice(lo + ((i + 0.5) / n) * (hi - lo));
+    widest = Math.max(widest, cs.area());
+    cs.delete();
+  }
+  if (r !== man) r.delete();
+  return { small: widest > 0 && area < ratio * widest, widest };
+}
+
 // The mirror image for "make a half whole": mirrored across the flat side, so the two halves touch there.
 export function mirrorHalf(tris, k, side) {
   const { min, max } = extents(tris);
   return mirrorAt(tris, k, side === "high" ? max[k] : min[k]);
+}
+
+// "Make a half whole" without a boolean: drop the triangles that lie in the cut plane, add the mirror image without
+// them too. Points on the cut plane mirror onto themselves exactly, so the two open edges meet and close the model.
+// (A Manifold union of two halves that touch exactly can leave a pinch where they meet; this way it cannot.)
+export function joinHalf(tris, k, side, tol = 0.01) {
+  const { min, max, size } = extents(tris);
+  const plane = side === "high" ? max[k] : min[k], eps = Math.max(tol, size[k] * 1e-5);
+  const keep = [];
+  for (let t = 0; t < tris.length; t += 9) {
+    if (Math.abs(tris[t + k] - plane) <= eps && Math.abs(tris[t + 3 + k] - plane) <= eps && Math.abs(tris[t + 6 + k] - plane) <= eps) continue;
+    for (let j = 0; j < 9; j++) keep.push(tris[t + j]);
+  }
+  const a = new Float32Array(keep);
+  // snap points that sit on the cut plane exactly onto it, so they mirror onto themselves
+  for (let i = k; i < a.length; i += 3) if (Math.abs(a[i] - plane) <= eps) a[i] = plane;
+  const b = mirrorAt(a, k, plane);
+  for (let i = k; i < b.length; i += 3) if (Math.abs(b[i] - plane) <= eps) b[i] = plane;
+  const out = new Float32Array(a.length * 2);
+  out.set(a, 0); out.set(b, a.length);
+  return out;
 }
 
 // Signed volume (mm3) straight from the triangles: positive when the model faces outwards, negative when inside out.

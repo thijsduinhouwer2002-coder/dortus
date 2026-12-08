@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { toManifold } from "../split/knip.js";
 import { readModel, ACCEPT } from "../split/formats.js";
-import { AXES, extents, mirrorInPlace, mirrorPair, flatSide, mirrorHalf, manifoldToTris, trisToSTL } from "./spiegel.js";
+import { AXES, extents, mirrorInPlace, mirrorPair, flatSide, smallCut, joinHalf, manifoldToTris, trisToSTL } from "./spiegel.js";
 
 const $ = (id) => document.getElementById(id);
 const status = (t, err) => { $("status").textContent = t; $("status").classList.toggle("is-error", !!err); };
@@ -69,7 +69,7 @@ async function update() {
   const v = $("verdict");
   $("torepair").hidden = true;
   status("Mirroring...");
-  let out = null, closed = false, note = "";
+  let out = null, closed = false, note = "", warn = "";
   let wasm = null;
   try { wasm = await engine(); } catch (e) { wasm = null; }
   if (my !== run) return;
@@ -77,7 +77,8 @@ async function update() {
     const g = m === "pair" ? gap() : 0;
     if (g === null) { result = null; $("dl").disabled = true; status("Type a gap from 0 to 500 mm.", true); return; }
     out = m === "flip" ? mirrorInPlace(tris, axis) : mirrorPair(tris, axis, g);
-    try { const s = toManifold(wasm, out); closed = true; result = { tris: out, closed, volume: s.volume() }; s.delete(); }
+    if (!wasm) result = { tris: out, closed: false, volume: null, unchecked: true };
+    else try { const s = toManifold(wasm, out); closed = true; result = { tris: out, closed, volume: s.volume() }; s.delete(); }
     catch (e) { result = { tris: out, closed: false, volume: null }; }
   } else {
     const fs = flatSide(tris, axis);
@@ -94,13 +95,15 @@ async function update() {
     }
     try {
       if (!wasm) throw new Error("The geometry engine did not load. Check your connection and reload the page.");
-      const a = toManifold(wasm, tris), b = toManifold(wasm, mirrorHalf(tris, axis, side));
-      const u = a.add(b);
+      const a = toManifold(wasm, tris), u = toManifold(wasm, joinHalf(tris, axis, side));
       const parts = u.decompose().length;
       out = manifoldToTris(u); closed = true;
       result = { tris: out, closed, volume: u.volume() };
       if (parts > 1) note = ` The two halves only touch in a few spots, so they stay ${parts} loose parts. Is this the cut side?`;
-      a.delete(); b.delete(); u.delete();
+      const sc = smallCut(a, axis, area);
+      if (sc.small) $("sidehint").textContent += " That is small for a cut: check the warning below.";
+      if (sc.small) warn = `This flat side is only ${f0(area)} mm², while a slice through your model along ${AXES[axis]} is up to ${f0(sc.widest)} mm², so this is probably not where your model was cut in half. Look at the 3D view before you print, or try another axis.`;
+      a.delete(); u.delete();
     } catch (e) {
       result = null; $("dl").disabled = true; draw(null);
       v.className = "sc-verdict is-big";
@@ -114,7 +117,13 @@ async function update() {
   result.size = extents(out).size;
   $("dl").disabled = false;
   const size = `${result.size.map(f1).join(" x ")} mm`;
-  if (result.closed) {
+  if (result.closed && warn) {
+    v.className = "sc-verdict is-big";
+    v.innerHTML = `<strong>Joined, but check the shape</strong><span>${esc(warn)} ${size}, ${f1(result.volume / 1000)} cm³, watertight (checked with Manifold).</span>`;
+  } else if (result.unchecked) {
+    v.className = "sc-verdict is-big";
+    v.innerHTML = `<strong>Mirrored, but not checked</strong><span>${size}. The geometry engine did not load, so the watertight check did not run. The mirror itself is fine to download; reload the page to run the check.</span>`;
+  } else if (result.closed) {
     v.className = "sc-verdict is-ok";
     v.innerHTML = `<strong>Watertight, ready for your slicer</strong><span>${size}, ${f1(result.volume / 1000)} cm³, ${f0(out.length / 9)} triangles. Checked with Manifold.${esc(note)}</span>`;
   } else {
