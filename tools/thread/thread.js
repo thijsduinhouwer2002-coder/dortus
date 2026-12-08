@@ -34,13 +34,21 @@ export function cleanOptions(o) {
     p = clamp(num(o.p, 1.25), [LIMITS.p[0], Math.min(LIMITS.p[1], d / 4)]);
     s = r2(1.5 * d + 1); m = r2(0.85 * d); k = r2(0.62 * d);
   } else ({ d, p, s, m, k } = SIZES[size]);
-  const length = clamp(num(o.length, 20), LIMITS.length);
-  const clearance = clamp(num(o.clearance, 0.2), LIMITS.clearance);
+  // the chamfers need room: at least 3 pitches of thread (and 4 mm)
+  const length = clamp(num(o.length, 20), [Math.max(LIMITS.length[0], Math.ceil(3 * p)), LIMITS.length[1]]);
+  // the clearance moves the nut thread outward; past half the thread depth the nut has too little left to grip
+  const maxClear = maxClearance(p);
+  const asked = clamp(num(o.clearance, 0.2), LIMITS.clearance);
+  const clearance = Math.min(asked, maxClear);
   const head = o.head === "none" ? "none" : "hex";
-  return { size, d, p, s, m, k, length, clearance, head };
+  return { size, d, p, s, m, k, length, clearance, head, maxClear, capped: asked > maxClear };
 }
 
 export const minorDia = (d, p) => d - 1.0825 * p;
+// thread depth is 0.5413 x pitch; the clearance may use at most half of it (M3: 0.13 mm, M6: 0.27 mm)
+export const maxClearance = (p) => Math.floor(0.5413 * p * 50) / 100;
+// fit test step: 0.1 mm, smaller for fine threads so all three nuts still grip
+export const fitStep = (p) => Math.min(0.1, Math.floor((maxClearance(p) / 3) * 100) / 100);
 export const name = (o) => (o.size === "custom" ? `M${r2(o.d)}x${r2(o.p)}` : o.size);
 
 // Radius of the thread surface at axial position u (one pitch long, periodic).
@@ -103,15 +111,16 @@ export function bolt(wasm, o) {
   const top = base + o.length;
   const ch = R - rIn + 0.1; // chamfer height: from a little past the crest down to just under the root
   const wide = R + 1;
-  const keep = [Manifold.cylinder(top - ch - base, wide, wide, 32).translate([0, 0, base]),
-    Manifold.cylinder(ch, rIn + ch, rIn, 96).translate([0, 0, top - ch])];
+  // the straight part overlaps the chamfer cones by 0.01 mm, so they join into one solid (no face-to-face touch)
+  const e = 0.01;
+  const keep = [null, Manifold.cylinder(ch, rIn + ch, rIn, 96).translate([0, 0, top - ch])];
   if (o.head === "none") {
-    keep[0] = Manifold.cylinder(o.length - 2 * ch, wide, wide, 32).translate([0, 0, ch]);
+    keep[0] = Manifold.cylinder(o.length - 2 * ch + 2 * e, wide, wide, 32).translate([0, 0, ch - e]);
     keep.push(Manifold.cylinder(ch, rIn, rIn + ch, 96));
   }
   // with a head the thread starts half a pitch inside it, so head and thread are one solid
   const sunk = o.head === "hex" ? o.p / 2 : 0;
-  if (sunk) keep[0] = Manifold.cylinder(top - ch - base + sunk, wide, wide, 32).translate([0, 0, base - sunk]);
+  if (sunk) keep[0] = Manifold.cylinder(top - ch - base + sunk + e, wide, wide, 32).translate([0, 0, base - sunk]);
   const th = threadSolid(wasm, o.d, o.p, o.length + sunk).translate([0, 0, base - sunk]).intersect(Manifold.union(keep));
   if (o.head === "none") return th;
   return Manifold.union([hexPrism(wasm, o.s, o.k), th]);
@@ -129,12 +138,17 @@ export function nut(wasm, o, clearance = o.clearance, height = o.m) {
   return body.subtract(Manifold.union([cutter, sinkB, sinkT]));
 }
 
-// Fit test: three short nuts side by side on one strip, with clearance 0.1 tighter, yours, 0.1 looser
-// (yours, +0.1, +0.2 when yours is under 0.1). Dots on the strip count from tight (1) to loose (3).
+// Fit test: three short nuts side by side on one strip: one step tighter, yours, one step looser, kept between
+// 0 and the largest clearance for this pitch (then yours sits at one end). Dots on the strip count from tight (1) to loose (3).
 export function fitTest(wasm, o) {
   const { Manifold } = wasm;
   const c = o.clearance;
-  const clears = (c < 0.1 ? [c, c + 0.1, c + 0.2] : [c - 0.1, c, c + 0.1]).map((v) => Math.round(v * 1000) / 1000);
+  const st = fitStep(o.p);
+  // yours in the middle; shift up near 0, shift down near the cap (st is at most a third of the cap, so it fits)
+  let steps = [-1, 0, 1];
+  if (c - st < 0) steps = [0, 1, 2];
+  else if (c + st > o.maxClear + 1e-9) steps = [-2, -1, 0];
+  const clears = steps.map((k) => Math.round((c + k * st) * 1000) / 1000);
   const h = Math.max(3 * o.p, Math.min(o.m, 4 * o.p + 1)); // a few turns is enough to feel the fit
   const pitch = o.s + 3;
   const parts = [];

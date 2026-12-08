@@ -3,7 +3,7 @@ import Module from "https://cdn.jsdelivr.net/npm/manifold-3d@3.5.4/manifold.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
-import { makeSet, fileTag, name, minorDia } from "./thread.js";
+import { makeSet, fileTag, name, minorDia, fitStep } from "./thread.js";
 import { meshToSTL, makeZip } from "../split/knip.js";
 
 const $ = (id) => document.getElementById(id);
@@ -16,7 +16,7 @@ const sizeHint = () => {
 $("size").addEventListener("change", sizeHint); sizeHint();
 
 // geometry engine
-let wasm = null;
+let wasm = null, built = false;
 const ready = Module().then((w) => { w.setup(); wasm = w; }).catch(() => status("Could not load the geometry engine. Check your connection and reload the page.", true));
 
 // 3D view
@@ -81,6 +81,10 @@ async function build(e) {
   status("Making the thread...");
   await new Promise((r) => setTimeout(r, 30)); // let the status show before the work starts
   try {
+    // a fresh engine for every build: the old one, with all its shapes, is freed as a whole,
+    // so making many big threads in a row cannot run the page out of memory
+    if (built) { const w = await Module(); w.setup(); wasm = w; }
+    built = true;
     const set = makeSet(wasm, { size: $("size").value, d: $("d").value, p: $("p").value, length: $("length").value, clearance: $("clear").value, head: $("head").value });
     const o = set.o;
     // show the values that were used, after limits
@@ -97,6 +101,7 @@ async function build(e) {
     ];
     show(set);
     $("sum").textContent = `${name(o)} ${o.head === "hex" ? "bolt" : "threaded rod"}, ${o.length} mm of thread, and a nut`;
+    $("clearhint").textContent = `Up to ${o.maxClear.toFixed(2)} mm for this pitch. The fit test has nuts ${fitStep(o.p).toFixed(2)} mm apart, so one print tells you what your printer needs.`;
     $("sub").textContent = `Pitch ${o.p} mm, outside ${o.d} mm, core ${minorDia(o.d, o.p).toFixed(2)} mm. Nut ${o.s} mm across flats, ${o.m} mm high, thread ${c} mm wider all around.`;
     $("files").innerHTML = "";
     for (const f of files) {
@@ -111,7 +116,7 @@ async function build(e) {
     const rows = set.test.clears.map((v, i) => `<tr><td>${"&#9679;".repeat(i + 1)}</td><td>${v.toFixed(2)} mm</td><td>${i === set.test.yours ? "your clearance" : i < set.test.yours ? "tighter" : "looser"}</td></tr>`);
     $("fit").innerHTML = `<tr><th>Fit test dots</th><th>Clearance</th><th></th></tr>${rows.join("")}`;
     $("result").hidden = false;
-    status("Done.");
+    status(o.capped ? `Done. Clearance set to ${c} mm: that is the most for a ${o.p} mm pitch, more and the nut has too little thread left to grip.` : "Done.");
   } catch (err) {
     status(err.message || String(err), true);
   }

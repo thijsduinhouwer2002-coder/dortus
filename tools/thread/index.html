@@ -117,7 +117,7 @@
             <div class="st-step">
               <label for="clear">3. Clearance (mm)</label>
               <input class="st-num" id="clear" type="number" min="0" max="1" step="0.05" value="0.20" />
-              <p class="st-hint">How much bigger the nut thread is than the bolt, all around. 0.20 mm is a good place to start. The fit test has nuts 0.1 mm tighter and looser, so one print tells you what your printer needs.</p>
+              <p class="st-hint">How far the nut thread sits outward from the bolt thread, all around. 0.20 mm is a good place to start for M6 and up; fine threads get less. <span id="clearhint"></span></p>
             </div>
             <button class="btn btn-primary st-go" id="go" type="submit">Make thread</button>
             <p class="st-status" id="status" role="status" aria-live="polite"></p>
@@ -144,7 +144,7 @@
           <ul>
             <li><strong>Bolt</strong>, standing on its hex head, or a <strong>threaded rod</strong>. The tip has a chamfer so the nut starts easily.</li>
             <li><strong>Nut</strong>: hex, standard height for the size, the thread wider by your clearance and a chamfer on both faces.</li>
-            <li><strong>Fit test</strong>: three short nuts on one strip, with 1, 2 and 3 dots. One dot is the tightest. Print it with the bolt and keep the clearance that turns the way you want.</li>
+            <li><strong>Fit test</strong>: three short nuts on one strip, with 1, 2 and 3 dots. One dot is the tightest. Print it with the bolt and keep the clearance that turns the way you want. Fine threads get smaller steps, so every nut still grips.</li>
             <li><strong>Threaded hole shape</strong>: the nut thread at your clearance, as long as the bolt thread. Subtract it from your own part in a CAD program to get a threaded hole.</li>
           </ul>
           <h2>Sizes and thread shape</h2>
