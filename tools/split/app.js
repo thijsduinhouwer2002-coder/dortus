@@ -175,7 +175,7 @@ function setPro(on) {
   proBox.classList.toggle("is-locked", !on);
   $("protag").textContent = on ? "on" : "locked";
   $("protag").classList.toggle("is-on", on);
-  for (const id of ["pmag", "pflat"]) { $(id).disabled = !on; if (!on) $(id).checked = false; }
+  for (const id of ["pmag", "plabel", "pflat"]) { $(id).disabled = !on; if (!on) $(id).checked = false; }
   $("magsize").hidden = !(on && $("pmag").checked);
   $("prolock").hidden = on;
   $("proon").hidden = !on;
@@ -186,8 +186,8 @@ if (proBox && proVisible()) {
   if ($("probuy").dataset.utmSource) buy.searchParams.set("utm_source", $("probuy").dataset.utmSource);
   $("probuy").href = buy.href;
   $("probuy").textContent = `Get Split Pro, ${PRO.price} once`;
-  // magnets and laying flat are now in Split Pro: drop those two "only in Click Cuts" cards
-  for (const plek of ["pro-magneten", "pro-plat"]) document.querySelector(`[data-umami-event-plek="${plek}"]`)?.closest("li")?.remove();
+  // magnets, engraved numbers and laying flat are now in Split Pro: drop those "only in Click Cuts" cards
+  for (const plek of ["pro-magneten", "pro-nummers", "pro-plat"]) document.querySelector(`[data-umami-event-plek="${plek}"]`)?.closest("li")?.remove();
   $("pmag").addEventListener("change", () => { $("magsize").hidden = !$("pmag").checked; });
   const msg = (t) => { $("promsg").textContent = t; };
   $("prounlock").addEventListener("click", async () => {
@@ -210,7 +210,7 @@ if (proBox && proVisible()) {
 }
 const proOpts = () => {
   if (!proOn) return {};
-  const o = { flat: $("pflat").checked };
+  const o = { flat: $("pflat").checked, labels: $("plabel").checked };
   if ($("pmag").checked) Object.assign(o, { magnets: true, magD: Math.min(20, Math.max(2, +$("magd").value || 6)), magH: Math.min(10, Math.max(0.5, +$("magh").value || 2)) });
   return o;
 };
@@ -243,7 +243,7 @@ $("form").addEventListener("submit", async (e) => {
     show(r.parts);
     const n = r.parts.length;
     $("sum").textContent = n === 1 ? "It already fits: 1 part, no cuts needed." : `${n} numbered parts, all fit the bed`;
-    $("sub").textContent = (po.magnets ? `${r.pinCount} magnet hole pairs (${2 * r.pinCount} magnets of ${po.magD} x ${po.magH} mm)` : `${r.pinCount} pins`) + (po.flat ? ", parts laid flat" : "") + `, ${clearance.toFixed(2)} mm clearance, bed ${b.join(" x ")} mm.` + (pageNotes(r, po).length ? " " + pageNotes(r, po).join(" ") : "");
+    $("sub").textContent = (po.magnets ? `${r.pinCount} magnet hole pairs (${2 * r.pinCount} magnets of ${po.magD} x ${po.magH} mm)` : `${r.pinCount} pins`) + (po.labels ? `, ${r.labelCount} of ${r.joins.length} joint${r.joins.length === 1 ? "" : "s"} labelled on both cut faces` + (r.unlabelled.length ? ` (no room for a number on ${noLabel(r)})` : "") : "") + (po.flat ? ", parts laid flat" : "") + `, ${clearance.toFixed(2)} mm clearance, bed ${b.join(" x ")} mm.` + (pageNotes(r, po).length ? " " + pageNotes(r, po).join(" ") : "");
     $("files").innerHTML = "";
     for (const f of files) {
       const li = document.createElement("li");
@@ -256,7 +256,7 @@ $("form").addEventListener("submit", async (e) => {
     }
     $("result").hidden = false;
     status("Done.");
-    track("split-klaar", { printer: printerKey(), delen: n, pro: proOn ? (po.magnets ? "magneet" : "") + (po.flat ? "plat" : "") || "aan" : "uit" });
+    track("split-klaar", { printer: printerKey(), delen: n, pro: proOn ? (po.magnets ? "magneet" : "") + (po.labels ? "label" : "") + (po.flat ? "plat" : "") || "aan" : "uit" });
   } catch (err) {
     status(err.message || String(err), true);
     // an open model: one click to the free repair tool
@@ -315,6 +315,8 @@ function pageNotes(r, po = {}) {
   return notes;
 }
 const pn = (i) => `piece_${String(i + 1).padStart(2, "0")}`;
+// joints without an engraved number, named by their pieces: "joint 3-4 (piece_03 and piece_04)"
+const noLabel = (r) => r.unlabelled.map((t) => { const [a, b] = t.split("-").map(Number); return `joint ${t} (${pn(a - 1)} and ${pn(b - 1)})`; }).join(", ");
 function order(r, po = {}) {
   const w = po.magnets ? "magnet pair" : "pin";
   const n = r.parts.length;
@@ -353,6 +355,7 @@ function readme(r, b, clearance, po = {}) {
     "",
     po.magnets ? `${r.parts.length} parts (piece_01.stl and up) with ${r.pinCount} pairs of magnet holes: you need ${2 * r.pinCount} disc magnets of ${po.magD} x ${po.magH} mm. Units: millimeters.` : `${r.parts.length} parts (piece_01.stl and up) and ${r.pinCount} pins. Units: millimeters.`,
     ...(po.flat ? ["Every part lies on its biggest flat face (after a cut that is nearly always the cut face)."] : []),
+    ...(po.labels ? [`Labels: ${r.labelCount} of ${r.joins.length} joints have the same label engraved 0.6 mm deep on both cut faces, for example 2-3 on the faces where piece_02 and piece_03 meet.` + (r.unlabelled.length ? ` No room for a number on ${noLabel(r)}: that cut face is too small, so check the build order below for it.` : "")] : []),
     `${fileName}_all_parts.3mf has every part${po.magnets ? "" : " and pin"} in one file, named like the STL files. Open it in your slicer and use Arrange if parts sit outside the plate.`,
     "",
     ...order(r, po),
@@ -366,12 +369,14 @@ function readme(r, b, clearance, po = {}) {
       "Every printer is different: print one pin and two small parts first and check the fit.",
     ]),
     "",
-    ...(po.magnets || po.flat ? [
-      "Split with Split Pro by Dortus. Want part numbers engraved on the cut faces and your own cut lines?",
+    ...(po.magnets || po.flat || po.labels ? [
+      "Split with Split Pro by Dortus. Want your own cut lines?",
       "Click Cuts for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=webtool-zip&utm_medium=split-pro",
     ] : [
-      "Split with the free split tool by Dortus. Want part numbers engraved on the cut faces, magnets and your own cut lines?",
-      "Click Cuts for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=webtool-zip&utm_medium=split-proef",
+      "Split with the free split tool by Dortus. Want matching numbers engraved on both cut faces, magnet holes and parts laid flat? Split Pro adds them to this tool:",
+      "https://duinhouwer8.gumroad.com/l/split-pro?utm_source=webtool-zip&utm_medium=split-gratis",
+      "Want your own cut lines? Click Cuts for Blender:",
+      "https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=webtool-zip&utm_medium=split-proef",
     ]),
     "Going on in Blender? click_cuts_settings.json holds your printer, size and clearance. In Click Cuts, open More settings and press Load web tool settings, pick this zip or the file, then Split to fit: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool-zip",
     "",
