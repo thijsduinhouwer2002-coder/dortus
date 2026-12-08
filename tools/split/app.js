@@ -265,7 +265,7 @@ function showMail(soort) {
   const box = document.createElement("div");
   box.className = "st-mail";
   box.id = "mailbox";
-  box.innerHTML = `<h3>Got your parts? Hear about the next free tool</h3>
+  box.innerHTML = `<h3>Got your parts? Hear about the next tool</h3>
 <p>One short email when Dortus releases a new tool or a big update. Nothing else, and you can unsubscribe in one click.</p>
 <form class="signup" action="https://app.kit.com/forms/10210621/subscriptions" method="post" target="_blank" rel="noopener">
 <label class="visually-hidden" for="mail-email">Email address</label>
