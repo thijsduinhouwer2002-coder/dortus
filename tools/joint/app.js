@@ -3,6 +3,7 @@ import Module from "https://cdn.jsdelivr.net/npm/manifold-3d@3.5.4/manifold.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { parseSTL, toManifold, makeJoint, meshToSTL, range, heightOf, rotTo, autoDiameter, spot } from "./gewricht.js";
+const track = (name, data) => { try { if (window.umami) window.umami.track(name, data); } catch (e) {} };
 
 const $ = (id) => document.getElementById(id);
 const status = (t, err) => { $("status").textContent = t; $("status").classList.toggle("is-error", !!err); };
@@ -179,18 +180,20 @@ $("form").addEventListener("submit", async (e) => {
       { name: `${fileName}_socket.stl`, data: meshToSTL(r.socketPart), color: "#e0a526" },
     ];
     $("sum").textContent = `Ball joint: ${r.diameter.toFixed(1)} mm ball, ${clearance.toFixed(2)} mm clearance`;
-    $("sub").textContent = `Swing about ${r.swing} degrees, socket opening ${(r.sizes.op * 2).toFixed(1)} mm. Print both parts, then press the ball straight into the socket.` + (r.notes.length ? " " + r.notes.join(" ") : "");
+    $("sub").textContent = `Room to tilt ${r.swing} degrees in every direction before the parts meet (that is the stop). Socket opening ${(r.sizes.op * 2).toFixed(1)} mm. Print both parts, then press the ball straight into the socket.` + (r.notes.length ? " " + r.notes.join(" ") : "");
     $("files").innerHTML = "";
     for (const f of files) {
       const li = document.createElement("li");
       const link = document.createElement("a");
       link.href = URL.createObjectURL(new Blob([f.data], { type: "model/stl" }));
       link.download = f.name; link.textContent = f.name;
+      link.addEventListener("click", () => track("joint-download", { deel: f.name.endsWith("_ball.stl") ? "kogel" : "kom" }));
       const d = document.createElement("span"); d.className = "st-dot"; d.style.background = f.color;
       li.append(d, link, Object.assign(document.createElement("span"), { textContent: ` ${(f.data.byteLength / 1024).toFixed(0)} KB` }));
       $("files").append(li);
     }
     $("result").hidden = false;
+    track("joint-klaar", { kogel: r.diameter, stand: r.swing, richting: dir() });
     status("Done. Want another spot? Click on the model or move the slider and make it again.");
   } catch (err) {
     status(err.message || String(err), true);

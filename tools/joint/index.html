@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-  <meta name="robots" content="noindex" />
-  <title>Add a ball joint to an STL, in your browser · Dortus</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Ball joint generator: add a ball joint to any STL, free in your browser · Dortus</title>
   <meta name="description" content="Cut your STL in two and get a ball joint with the clearance you choose, ready to print. Runs in your browser, nothing is uploaded. No Blender needed." />
+  <link rel="canonical" href="https://dortus.com/tools/joint/" />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
   <script type="importmap">
   { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -19,7 +20,7 @@
   <style>
     [hidden] { display: none !important; }
     .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
-    @media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); } .st-grid > form { order: 2; } }
     .st-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
     .st-card h2 { font-size: 1.15rem; margin: 0 0 1rem; }
     .st-step { margin: 0 0 1.1rem; }
@@ -114,11 +115,11 @@
               </div>
             </div>
             <div class="st-step">
-              <label for="swing">Swing</label>
+              <label for="swing">How far it tilts</label>
               <select id="swing">
-                <option value="30" selected>Loose (about 30°)</option>
-                <option value="25">Medium (about 25°)</option>
-                <option value="20">Stiff (about 20°)</option>
+                <option value="30" selected>30° each way</option>
+                <option value="25">25° each way</option>
+                <option value="20">20° each way</option>
               </select>
             </div>
             <button class="btn btn-primary st-go" id="go" type="submit" disabled>Make joint</button>
@@ -140,10 +141,11 @@
         <div class="prose st-more" style="padding-block:0">
           <h2>How the joint is made</h2>
           <p>The model is cut straight across where you clicked. The ball goes on one part, on a neck, and sits just below the cut. The other part gets a round socket with your clearance all around the ball and an opening of 0.85 times the ball, so you press the ball in straight after printing. The ball size is 0.6 times the narrowest width of the cut (Auto), the same rule as Click Joints for Blender.</p>
-          <p>Every printer is different, so print one joint first and check the fit. Too tight? Make it again with a larger clearance.</p>
+          <p>The socket side is cut back as a shallow cone around the joint, so the ball side can tilt as far as you chose in every direction. Past that angle the two parts meet, which works as a stop. A wider tilt needs a longer neck, so the ball sits a little deeper below the cut.</p>
+          <p>The ball sticks out past the cut face, so the ball part cannot stand on that face. Print it on another flat side, or let your slicer add support under the ball. Every printer is different, so print one joint first and check the fit. Too tight? Make it again with a larger clearance.</p>
           <h2>Want more control?</h2>
           <p>Click Joints Pro for Blender does a whole figure in one click: hips, knees, shoulders and elbows, hinges for knees and elbows, a fit check before you print, and a fit test strip for your printer.</p>
-          <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=webtool&amp;utm_medium=joint-proef">Click Joints Pro for Blender</a> &nbsp; <a href="/click-joints/">Read more</a></p>
+          <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=jointtool&amp;utm_medium=meer-controle&amp;utm_campaign=tools-joint" data-umami-event="koop-gumroad-click-joints-pro" data-umami-event-pagina="tools-joint" data-umami-event-plek="meer-controle">Click Joints Pro for Blender</a> &nbsp; <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="tools-joint">Read more</a></p>
         </div>
       </div>
     </section>

@@ -1,7 +1,9 @@
 // Click Joints web: cut a model in two and give it a ball joint, fully in the browser (and in Node for the test).
 // Geometry by manifold-3d (WASM). Joint sizes follow Click Joints Pro (maat.py) and the MakerWorld generator:
 // socket opening 0.85 x ball radius, neck from the swing (20/25/30 degrees, +0.5 margin), funnel 3 degrees wider,
-// rim 0.25 r above the lip, Auto ball = 0.6 x the narrowest width of the cut, rounded to 0.5 mm.
+// Auto ball = 0.6 x the narrowest width of the cut, rounded to 0.5 mm.
+// Swing room: the socket side is cut back as a cone, so the ball side can tilt up to the swing in every direction
+// without touching it. The cut sits far enough from the ball centre that the cone stays above the lip (the ball stays held).
 
 export const DEFAULTS = { clearance: 0.2, swing: 30, segments: 96 };
 
@@ -17,7 +19,8 @@ export function sizes(d, s, t) {
   const a = Math.atan2(lip, op) / DEG;
   const neck = rk * Math.cos((t + MARGE_STAND + a) * DEG);
   const limit = Math.acos(Math.min(neck / rk, 1)) / DEG - a;
-  const top = lip + 0.25 * r; // socket rim (the cut) above the ball centre
+  // the cut above the ball centre: the swing cone (slope = swing) must pass the lip edge with 0.25 r to spare
+  const top = lip * Math.cos(t * DEG) + op * Math.sin(t * DEG) + 0.25 * r;
   return { r, rk, op, lip, neck, limit, funnel: limit + MARGE_HOEK, top, wall: Math.max(1.6, 0.3 * r) };
 }
 
@@ -71,7 +74,10 @@ export function spot(model, h, hint) {
     }
   } else for (const c of islands) if (c.area() > best.area()) best = c;
   const ins = inscribed(best);
-  return { centre: ins.centre, width: 2 * ins.radius, islands: islands.length };
+  const bb = best.bounds();
+  const reach = Math.max(...[[bb.min[0], bb.min[1]], [bb.max[0], bb.min[1]], [bb.min[0], bb.max[1]], [bb.max[0], bb.max[1]]]
+    .map(([x, y]) => Math.hypot(x - ins.centre[0], y - ins.centre[1])));
+  return { centre: ins.centre, width: 2 * ins.radius, islands: islands.length, reach };
 }
 
 export const autoDiameter = (width) => Math.max(3, Math.min(30, Math.floor((0.6 * width) / 0.5) * 0.5));
@@ -100,6 +106,7 @@ export function makeJoint(wasm, model, opts) {
   if (wall < 0.8) throw new Error(`Too thin here for a ${d.toFixed(1)} mm ball (wall ${Math.max(wall, 0).toFixed(1)} mm). Try a thicker spot or a smaller ball.`);
   if (wall < z.wall) notes.push(`Thin wall around the socket: ${wall.toFixed(1)} mm.`);
   if (cz - z.rk < bb.min[2] + 0.8) throw new Error("Too close to the end of the model for the socket. Move the cut up.");
+  if (sp.reach > 2.5 * (sp.width / 2)) notes.push("This cut is much wider than the joint, so the socket side is cut back a lot to make room to tilt. A narrower spot works better.");
   if (sp.islands > 1) notes.push(`The cut goes through ${sp.islands} separate pieces; the joint is on the one you picked, the others are cut flat.`);
 
   const below = m.trimByPlane([0, 0, -1], -h); // z < h
@@ -114,8 +121,18 @@ export function makeJoint(wasm, model, opts) {
   const fh = h - cz + 0.6;
   const funnel = Manifold.cylinder(fh, Math.max(z.op - z.lip * tf, 0.05), z.op + (fh - z.lip) * tf, seg).translate([cx, cy, cz]);
   let b = below.subtract(cav.add(funnel));
+  // swing room: keep the socket side under every plane that the ball side's cut face reaches when it tilts up to
+  // the swing (+1 degree) around the ball centre, with the clearance as gap. That is a cone with a flat top.
+  const ts = (o.swing + 1) * DEG, T = z.top - o.clearance;
+  const r0 = T * Math.tan(ts / 2);
+  const isl = sp.reach + 1; // only around the joint's own piece
+  const deep = isl * Math.tan(ts) + 1;
+  const cone = Manifold.cylinder(deep + 1, r0 + (deep + 1) / Math.tan(ts), r0, seg).translate([cx, cy, cz + T - deep - 1]);
+  const room = Manifold.cylinder(deep + 2, isl, isl, seg).translate([cx, cy, cz + T - deep - 1]).subtract(cone);
+  b = b.subtract(room);
   const back = mat(inv(R));
-  a = a.transform(back); b = b.transform(back);
+  // fold away sliver edges from the cone cut (thinner than 0.01 mm), so the STL stays closed after float rounding
+  a = a.transform(back).simplify(0.01); b = b.transform(back).simplify(0.01);
   const centre = apply(inv(R), [cx, cy, cz]);
   return {
     ballPart: a, socketPart: b, diameter: d, clearance: o.clearance, swing: o.swing, sizes: z,
@@ -208,22 +225,28 @@ export function toManifold(wasm, tris, scale = 1) {
 export function meshToSTL(m) {
   const mesh = m.getMesh();
   const np = mesh.numProp, vp = mesh.vertProperties, tv = mesh.triVerts;
-  const n = tv.length / 3;
+  const f = Math.fround;
+  // skip zero-area triangles (cuts that graze an edge leave flat pairs of them; slicers count those as open edges)
+  const keep = [];
+  for (let t = 0; t < tv.length / 3; t++) {
+    const p = [0, 1, 2].map((k) => [f(vp[tv[t * 3 + k] * np]), f(vp[tv[t * 3 + k] * np + 1]), f(vp[tv[t * 3 + k] * np + 2])]);
+    const u = [p[1][0] - p[0][0], p[1][1] - p[0][1], p[1][2] - p[0][2]];
+    const v = [p[2][0] - p[0][0], p[2][1] - p[0][1], p[2][2] - p[0][2]];
+    const nx = u[1] * v[2] - u[2] * v[1], ny = u[2] * v[0] - u[0] * v[2], nz = u[0] * v[1] - u[1] * v[0];
+    const l = Math.hypot(nx, ny, nz);
+    if (l > 2e-9) keep.push([p, nx / l, ny / l, nz / l]);
+  }
+  const n = keep.length;
   const buf = new ArrayBuffer(84 + 50 * n);
   const dv = new DataView(buf);
   const head = "Click Joints web, units mm";
   for (let i = 0; i < head.length; i++) dv.setUint8(i, head.charCodeAt(i));
   dv.setUint32(80, n, true);
-  for (let t = 0; t < n; t++) {
+  keep.forEach(([p, nx, ny, nz], t) => {
     const o = 84 + t * 50;
-    const p = [0, 1, 2].map((k) => [vp[tv[t * 3 + k] * np], vp[tv[t * 3 + k] * np + 1], vp[tv[t * 3 + k] * np + 2]]);
-    const u = [p[1][0] - p[0][0], p[1][1] - p[0][1], p[1][2] - p[0][2]];
-    const v = [p[2][0] - p[0][0], p[2][1] - p[0][1], p[2][2] - p[0][2]];
-    let nx = u[1] * v[2] - u[2] * v[1], ny = u[2] * v[0] - u[0] * v[2], nz = u[0] * v[1] - u[1] * v[0];
-    const l = Math.hypot(nx, ny, nz) || 1;
-    dv.setFloat32(o, nx / l, true); dv.setFloat32(o + 4, ny / l, true); dv.setFloat32(o + 8, nz / l, true);
+    dv.setFloat32(o, nx, true); dv.setFloat32(o + 4, ny, true); dv.setFloat32(o + 8, nz, true);
     for (let k = 0; k < 3; k++) for (let c = 0; c < 3; c++) dv.setFloat32(o + 12 + k * 12 + c * 4, p[k][c], true);
-  }
+  });
   return buf;
 }
 
