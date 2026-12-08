@@ -137,8 +137,8 @@ function showPreview(r2, po) {
   row.append(buyLink("protrybuy", "proberen", "proberen"), back);
   const note = document.createElement("p");
   note.className = "st-trynote";
-  const what = [r2.labelCount ? `${r2.labelCount} of ${r2.joins.length} joints numbered` : "", po.magnets ? `${r2.pinCount} magnet hole pairs` : ""].filter(Boolean).join(", ");
-  note.textContent = (what ? what[0].toUpperCase() + what.slice(1) + ". " : "") + "This is the real output of the tool for your model, shown in place so you can see the numbers. " + (po.magnets ? "The numbers are white and the magnet holes orange here so they stand out." : "The numbers are white here so they stand out.");
+  const what = [r2.labelCount ? `${r2.labelCount} of ${r2.joins.length} joints numbered` : "", po.magnets ? `${r2.pinCount} magnet hole pair${r2.pinCount === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ");
+  note.textContent = (what ? what[0].toUpperCase() + what.slice(1) + ". " : "") + "This is the real output of the tool for your model, shown in place so you can see the numbers. " + (po.magnets ? "The numbers are white and the magnet holes orange here so they stand out." : "The numbers are white here so they stand out.") + (focus && r2.parts.length === r0.parts.length ? " The part on top of this face is hidden, so you can see the number." : "");
   bar.append(row, note);
   dl.after(bar);
   const line = document.createElement("p");
