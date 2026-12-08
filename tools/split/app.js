@@ -75,6 +75,9 @@ $("example").addEventListener("click", async () => {
 // coming from the scale tool (/tools/scale/): the scaled model waits in this browser, it was never uploaded
 {
   const q = new URLSearchParams(location.search);
+  // coming from the fit test in the pin maker (/tools/pins/): ?clearance=0.25 (0 to 1 mm, anything else is ignored)
+  const qc = q.get("clearance");
+  if (qc !== null && qc.trim() !== "" && Number.isFinite(+qc) && +qc >= 0 && +qc <= 1) $("clear").value = (Math.round(+qc * 100) / 100).toFixed(2);
   const pk = q.get("printer");
   if (pk && PRINTERS.some((p) => p[0] === pk)) $("printer").value = pk;
   if (pk === "CUSTOM") {

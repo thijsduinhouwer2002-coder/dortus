@@ -60,6 +60,7 @@
     #files { grid-template-columns: minmax(0, 1fr); }
     #files a { word-break: break-all; }
     .st-table { width: 100%; border-collapse: collapse; margin: 0.6rem 0 0; font-size: 0.93rem; }
+    .st-note { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--ink-2); }
     .st-table td, .st-table th { text-align: left; padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--line); }
   </style>
 </head>
@@ -126,6 +127,7 @@
               <button class="btn btn-primary" id="zip" type="button">Download all (.zip)</button>
               <ul class="st-files" id="files"></ul>
               <table class="st-table" id="fit"></table>
+              <p class="st-note" id="fitnote" hidden>The split tool makes round 5 mm pins. For a clearance you can use there, print the test block with the round 5 mm pin.</p>
             </div>
           </div>
         </div>
