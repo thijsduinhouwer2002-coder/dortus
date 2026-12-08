@@ -88,11 +88,12 @@ export function toManifold(wasm, tris, scale = 1) {
   if (scale !== 1) for (let i = 0; i < w.verts.length; i++) w.verts[i] *= scale;
   const mesh = new Mesh({ numProp: 3, vertProperties: w.verts, triVerts: w.tris });
   mesh.merge();
-  const m = new Manifold(mesh);
-  const st = m.status();
-  if (st !== "NoError" && st !== 0 && !(st && st.value === 0)) {
+  let m = null;
+  try { m = new Manifold(mesh); } catch (e) { m = null; } // manifold-3d throws "Not manifold" on an open model
+  const st = m && m.status();
+  if (!m || (st !== "NoError" && st !== 0 && !(st && st.value === 0))) {
     throw new Error("The model is not watertight (it has holes or loose edges), so it cannot be cut cleanly. " +
-      "Close it first, for example with Click Cuts in Blender, which does this for you.");
+      "Close it first with the free repair tool, or with Click Cuts in Blender, which does this for you.");
   }
   if (m.isEmpty()) throw new Error("The model has no volume.");
   // fold away sliver triangles (thinner than 0.01 mm): they make edges that slicers see as not closed

@@ -84,10 +84,12 @@ $("example").addEventListener("click", async () => {
     $("printer").value = "CUSTOM"; $("custom").hidden = false;
     for (const k of ["cx", "cy", "cz"]) if (+q.get(k) >= 20) $(k).value = Math.min(2000, +q.get(k));
   }
-  if (q.get("from") === "scale") takeHandoff().then((m) => {
-    if (!m) { status("The scaled model was not found in this browser. Drop it in here, or go back to the scale tool."); return; }
+  // from=scale (scale tool) or from=repair (repair tool): the model waits in this browser, never uploaded
+  const from = q.get("from");
+  if (from === "scale" || from === "repair") takeHandoff().then((m) => {
+    if (!m) { status(`The model was not found in this browser. Drop it in here, or go back to the ${from} tool.`); return; }
     setModel(m.buffer, m.name);
-    track("split-van-schaal", { printer: printerKey() });
+    track(from === "scale" ? "split-van-schaal" : "split-van-repair", { printer: printerKey() });
     document.getElementById("tool").scrollIntoView();
   });
 }
@@ -257,6 +259,12 @@ $("form").addEventListener("submit", async (e) => {
     track("split-klaar", { printer: printerKey(), delen: n, pro: proOn ? (po.magnets ? "magneet" : "") + (po.flat ? "plat" : "") || "aan" : "uit" });
   } catch (err) {
     status(err.message || String(err), true);
+    // an open model: one click to the free repair tool
+    if (/not watertight/.test(err.message || "")) {
+      const a = Object.assign(document.createElement("a"), { href: "/tools/repair/?utm_source=split-error", textContent: " Open the free repair tool" });
+      a.dataset.umamiEvent = "split-naar-repair";
+      $("status").append(a);
+    }
   }
   $("go").disabled = false;
 });
