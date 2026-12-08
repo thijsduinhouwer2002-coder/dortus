@@ -1,7 +1,7 @@
 /* Pass the visitor's own source on to Gumroad, so a sale shows where the visitor came from.
    A visitor who arrives with utm_source (a post, a mail, a video) keeps it for this visit, also on the next page.
-   Every link to gumroad.com then gets that utm_source, utm_medium and utm_campaign; the link's own values move to
-   utm_content (unless the link already has one), so we still see which button it was.
+   Every link to gumroad.com then gets that utm_source, utm_medium and utm_campaign; the link's own three values move
+   to utm_content (unless the link already has one), so we still see which button it was.
    No utm on arrival: the links keep their own values. Nothing is stored after the tab closes (sessionStorage). */
 (function () {
   "use strict";
@@ -32,7 +32,7 @@
     // already done (a script may set the link again later; then it no longer matches and is fixed again)
     if (KEYS.every(function (k) { return (p.get(k) || "") === (got[k] || ""); })) return;
     if (!p.get("utm_content")) {
-      var mine = [p.get("utm_source"), p.get("utm_medium")].filter(Boolean).join("-");
+      var mine = [p.get("utm_source"), p.get("utm_medium"), p.get("utm_campaign")].filter(Boolean).join("-");
       if (mine) p.set("utm_content", mine);
     }
     KEYS.forEach(function (k) { if (got[k]) p.set(k, got[k]); else p.delete(k); });
