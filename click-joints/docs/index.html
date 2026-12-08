@@ -321,7 +321,7 @@
             <li><strong>Position along the limb is the 3D cursor.</strong> The cut goes through the cursor, across the limb. To move the hinge up or down the limb, move the cursor and place it again.</li>
             <li><strong>The hinge axis sits behind the middle.</strong> It always sits 15% of the limb thickness behind the cursor, away from the bend side. This leaves room in front for the end stop. You cannot change that ratio; to move the hinge axis forward, move the cursor forward (towards the side it bends to). The thickness is then measured from the new cursor position, so the hinge also gets a bit smaller.</li>
             <li><strong>A higher end stop cuts deeper.</strong> The stop faces are angled at about half the stop angle, so 135&deg; cuts further into both parts along the limb than 115&deg;, and 90&deg; the least. Pick the lowest stop the pose needs.</li>
-            <li><strong>Extra cut-out where the parts would hit.</strong> If the flesh of part B hits part A before the end stop, Pro removes that swing space from part A so the hinge can reach its stop. The knuckle and stop around the hinge axis are kept. On a thick limb with a high stop, this is often the part that looks like too much was cut away. A lower stop removes less.</li>
+            <li><strong>Extra cut-out where the parts would hit.</strong> If the flesh of part B hits part A before the end stop, Pro removes that swing space from part A so the hinge can bend further towards its stop. The knuckle and stop around the hinge axis are kept. If that cut would break part A, Pro keeps A as it was and shows the measured range instead. On a thick limb with a high stop, this is often the part that looks like too much was cut away. A lower stop removes less.</li>
             <li><strong>Wrong side?</strong> If the stop and cut-out are on the wrong side, use <a href="#flip">Flip bend</a>.</li>
           </ul>
           <p>Always check with the <em>Bend</em> slider before you export, and undo (Ctrl + Z) and try again with the cursor or stop changed.</p>
@@ -405,10 +405,10 @@
           <h2 id="other" style="margin-top: 2.5rem">Other buttons</h2>
           <dl class="opt" style="display: block">
             <dt>Report a problem</dt><dd>Opens a bug report on GitHub with the add-on, Blender and system versions filled in.</dd>
-            <dt>Leave a rating</dt><dd>Links to the store page. Shown after a good joint (Pro: after an export).</dd>
+            <dt>Leave a rating</dt><dd>Pro only: after a Good fit and an export, a line links to the store where you bought it (Superhive or Gumroad). The X hides it for good.</dd>
             <dt>Free and Pro together</dt><dd>Enabling Pro turns the free Click Joints off for you and removes nothing; your settings stay in the .blend file.</dd>
           </dl>
-          <p>Click Joints works in Blender 4.2 or newer.</p>
+          <p>Click Joints works in Blender 4.2 or newer. Pro works best on figures of about 200 mm or taller with separate arms and legs, in Blender 4.5 or newer.</p>
         </div>
 
         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
