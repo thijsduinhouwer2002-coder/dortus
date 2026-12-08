@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Thread maker for 3D printing: bolt, nut and fit test (free) · Dortus</title>
+  <meta name="description" content="Make a printable metric bolt, threaded rod and nut (M3 to M30 or your own size) with your clearance, plus a fit test with three nuts. Free, in your browser." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="canonical" href="https://dortus.com/tools/thread/" />
+  <meta property="og:title" content="Thread maker for 3D printing: bolt, nut and fit test (free)" />
+  <meta property="og:description" content="Make a printable metric bolt, threaded rod and nut (M3 to M30 or your own size) with your clearance, plus a fit test with three nuts. Free, in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/tools/thread/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/assets/logo-dortus-d-1024.png" />
+  <meta property="og:image:alt" content="Dortus logo" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+  <style>
+    [hidden] { display: none !important; }
+    .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); } }
+    .st-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .st-card h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+    .st-step { margin: 0 0 1.1rem; }
+    .st-step label, .st-step .st-label { display: block; font-weight: 600; margin: 0 0 0.4rem; }
+    .st-step .st-hint { color: var(--ink-3); font-size: 0.88rem; margin: 0.35rem 0 0; }
+    .st-drop { display: block; border: 2px dashed var(--line-strong); border-radius: 12px; padding: 1.1rem; text-align: center; cursor: pointer; background: var(--paper-2); }
+    .st-drop.is-over { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-drop strong { display: block; }
+    .st-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .st-file { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); word-break: break-word; }
+    .st-link { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+    select, .st-num { width: 100%; font: inherit; padding: 0.55rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    .st-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .st-go { width: 100%; justify-content: center; margin-top: 0.3rem; }
+    .st-go[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-status { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
+    .st-status.is-error { color: #b42318; }
+    .st-view { position: relative; background: linear-gradient(#f4f5f7, #e6e8ee); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 4 / 3; overflow: hidden; }
+    .st-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .st-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; color: var(--ink-3); }
+    .st-result { margin-top: 1rem; }
+    .st-sum { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.3rem; }
+    .st-sum + p { margin: 0 0 0.9rem; color: var(--ink-2); }
+    .st-files { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 0.4rem 1rem; font-size: 0.93rem; }
+    .st-files a { text-decoration: underline; }
+    .st-files span { color: var(--ink-3); }
+    .st-dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.4em; vertical-align: 0; }
+    .st-more { margin-top: 2rem; }
+    .st-more ul { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+    .st-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem; }
+    .st-shapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .st-shapes label { display: block; margin: 0; font-weight: 600; text-align: center; border: 1px solid var(--line-strong); border-radius: 10px; padding: 0.55rem 0.3rem; cursor: pointer; background: #fff; }
+    .st-shapes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .st-shapes svg { display: block; margin: 0 auto 0.3rem; width: 34px; height: 34px; }
+    .st-shapes label:has(input:checked) { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-shapes label:has(input:focus-visible) { outline: 2px solid var(--violet, #5847d4); outline-offset: 2px; }
+    .st-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--ink-2); }
+    #files { grid-template-columns: minmax(0, 1fr); }
+    #files a { word-break: break-all; }
+    .st-table { width: 100%; border-collapse: collapse; margin: 0.6rem 0 0; font-size: 0.93rem; }
+    .st-note { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--ink-2); }
+    .st-table td, .st-table th { text-align: left; padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools-thread" data-umami-event-plek="nav">Split tool</a>
+        <a class="btn btn-primary" href="#tool">Make a thread <span class="arrow" aria-hidden="true">&darr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow">Free &middot; in your browser &middot; no CAD needed</p>
+        <h1>Thread maker: printable bolt, nut and fit test</h1>
+        <p class="lede">Pick a metric size, a length and your clearance. You get a bolt or threaded rod, a nut that fits it, a small fit test with three nuts and a threaded hole shape for your own parts, all as STL. Everything is made in this page, nothing is uploaded.</p>
+      </div>
+    </section>
+
+    <section class="band" id="tool">
+      <div class="wrap">
+        <div class="st-grid">
+          <form class="st-card" id="form" novalidate>
+            <h2>Your thread</h2>
+            <div class="st-step">
+              <label for="size">1. Size</label>
+              <select id="size"><option value="M3">M3</option><option value="M4">M4</option><option value="M5">M5</option><option value="M6">M6</option><option value="M8" selected>M8</option><option value="M10">M10</option><option value="M12">M12</option><option value="M16">M16</option><option value="M20">M20</option><option value="M24">M24</option><option value="M30">M30</option><option value="custom">Own size</option></select>
+              <div class="st-row" id="custom" hidden style="margin-top:0.6rem">
+                <div><label for="d">Diameter (mm)</label><input class="st-num" id="d" type="number" min="3" max="60" step="0.5" value="8" /></div>
+                <div><label for="p">Pitch (mm)</label><input class="st-num" id="p" type="number" min="0.5" max="6" step="0.05" value="1.25" /></div>
+              </div>
+              <p class="st-hint" id="sizehint"></p>
+            </div>
+            <div class="st-step">
+              <span class="st-label">2. Bolt</span>
+              <div class="st-row">
+                <div><label for="head">Head</label><select id="head"><option value="hex">Hex head</option><option value="none">No head (threaded rod)</option></select></div>
+                <div><label for="length">Thread length (mm)</label><input class="st-num" id="length" type="number" min="4" max="150" step="1" value="20" /></div>
+              </div>
+            </div>
+            <div class="st-step">
+              <label for="clear">3. Clearance (mm)</label>
+              <input class="st-num" id="clear" type="number" min="0" max="1" step="0.05" value="0.20" />
+              <p class="st-hint">How much bigger the nut thread is than the bolt, all around. 0.20 mm is a good place to start. The fit test has nuts 0.1 mm tighter and looser, so one print tells you what your printer needs.</p>
+            </div>
+            <button class="btn btn-primary st-go" id="go" type="submit">Make thread</button>
+            <p class="st-status" id="status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div>
+            <div class="st-view" id="view">
+              <div class="st-empty" id="empty"><p>Your bolt, nut and fit test show up here.<br />Drag to turn, scroll or pinch to zoom.</p></div>
+            </div>
+            <p class="st-legend" id="legend" hidden><span><span class="st-dot" style="background:#5847d4"></span>Bolt</span><span><span class="st-dot" style="background:#e0a526"></span>Nut</span><span><span class="st-dot" style="background:#2e9e6b"></span>Fit test</span></p>
+            <div class="st-result" id="result" hidden>
+              <p class="st-sum" id="sum"></p>
+              <p id="sub"></p>
+              <button class="btn btn-primary" id="zip" type="button">Download all (.zip)</button>
+              <ul class="st-files" id="files"></ul>
+              <table class="st-table" id="fit"></table>
+              
+            </div>
+          </div>
+        </div>
+
+        <div class="prose st-more" style="padding-block:0">
+          <h2>What you get</h2>
+          <ul>
+            <li><strong>Bolt</strong>, standing on its hex head, or a <strong>threaded rod</strong>. The tip has a chamfer so the nut starts easily.</li>
+            <li><strong>Nut</strong>: hex, standard height for the size, the thread wider by your clearance and a chamfer on both faces.</li>
+            <li><strong>Fit test</strong>: three short nuts on one strip, with 1, 2 and 3 dots. One dot is the tightest. Print it with the bolt and keep the clearance that turns the way you want.</li>
+            <li><strong>Threaded hole shape</strong>: the nut thread at your clearance, as long as the bolt thread. Subtract it from your own part in a CAD program to get a threaded hole.</li>
+          </ul>
+          <h2>Sizes and thread shape</h2>
+          <p>The sizes use metric coarse pitch (M8 has 1.25 mm) and standard hex sizes (M8: 13 mm across flats, nut 6.8 mm high). The thread has 60 degree flanks with a flat top and bottom, the basic metric shape, right-handed. "Own size" takes any diameter from 3 to 60 mm with a pitch up to a quarter of the diameter, for jar lids, knobs or big bolts.</p>
+          <p>Small threads (M3 to M5) have very small teeth. They are hard to print well with a 0.4 mm nozzle, so start with M6 or larger if you can. Print the bolt standing up and the nut flat, and print the fit test first: every printer is different.</p>
+          <h2>Joining parts without screws</h2>
+          <p>For parts that only need to line up, the free <a href="/tools/pins/" data-umami-event="naar-tools-pins" data-umami-event-pagina="tools-thread" data-umami-event-plek="meer">pin maker</a> is quicker to print. Model too big for your bed? The free <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools-thread" data-umami-event-plek="meer">split tool</a> cuts it and adds pin holes. Click Cuts for Blender goes further: your own cut lines, holes for disc magnets, part numbers on every cut face.</p>
+          <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=tool-thread&amp;utm_medium=webtool">Click Cuts for Blender</a> &nbsp; <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="tools-thread">Read the guide</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Geometry by <a href="https://github.com/elalish/manifold">Manifold</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
