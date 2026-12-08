@@ -258,21 +258,22 @@ $("form").addEventListener("submit", async (e) => {
   $("go").disabled = false;
 });
 // after the first download: one small box to get an email when there is a new free tool (Kit form, same as /click-joints/)
-const pagina = "tools-split" + (location.pathname.split("/").filter(Boolean)[2] ? "-" + location.pathname.split("/").filter(Boolean)[2] : "");
+// same page label as the buy links on this page (tools-split, tools-split-mk4, tools-split-a1-mini, tools-split-ender-3)
+const pagina = (document.getElementById("probuy") && document.getElementById("probuy").dataset.umamiEventPagina) || "tools-split";
 function showMail(soort) {
   if ($("mailbox")) return;
   const box = document.createElement("div");
   box.className = "st-mail";
   box.id = "mailbox";
   box.innerHTML = `<h3>Got your parts? Hear about the next free tool</h3>
-<p>One short email when we release a new free print tool or improve this one. Nothing else, and you can unsubscribe in one click.</p>
+<p>One short email when Dortus releases a new tool or a big update. Nothing else, and you can unsubscribe in one click.</p>
 <form class="signup" action="https://app.kit.com/forms/10210621/subscriptions" method="post" target="_blank" rel="noopener">
 <label class="visually-hidden" for="mail-email">Email address</label>
 <input id="mail-email" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email" />
-<button class="btn btn-primary" type="submit">Keep me posted</button>
+<button class="btn btn-line" type="submit">Keep me posted</button>
 </form>
 <p class="signup-note">You will get one email to confirm. Your address is kept by Kit, our mail service, and only used for these emails.</p>`;
-  document.querySelector(".st-dl").after(box);
+  (document.getElementById("pro") || document.querySelector(".st-dl")).after(box);
   box.querySelector("form").addEventListener("submit", () => track("mail-aanmelding", { pagina, plek: "na-download" }));
   track("mail-vak-getoond", { pagina, na: soort });
 }
