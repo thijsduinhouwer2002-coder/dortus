@@ -108,8 +108,11 @@ async function build(e) {
       li.append(a, Object.assign(document.createElement("span"), { textContent: ` ${Math.max(1, Math.round(f.data.byteLength / 1024))} KB` }));
       $("files").append(li);
     }
-    const rows = set.block.clears.map((c, i) => `<tr><td>${"&#9679;".repeat(i + 1)}</td><td>${c.toFixed(2)} mm</td><td>${i === set.block.yours ? "your clearance" : i < set.block.yours ? "tighter" : "looser"}</td></tr>`);
-    $("fit").innerHTML = `<tr><th>Test block dots</th><th>Clearance</th><th></th></tr>${rows.join("")}`;
+    // one click per clearance to the split tool, with that clearance filled in (/tools/split/ reads ?clearance=)
+    const toSplit = (c) => `<a href="/tools/split/?clearance=${c.toFixed(2)}&amp;utm_source=tool-pins-fit" data-umami-event="pins-naar-split" data-umami-event-speling="${c.toFixed(2)}">Use in split tool</a>`;
+    const rows = set.block.clears.map((c, i) => `<tr><td>${"&#9679;".repeat(i + 1)}</td><td>${c.toFixed(2)} mm</td><td>${i === set.block.yours ? "your clearance" : i < set.block.yours ? "tighter" : "looser"}</td><td>${toSplit(c)}</td></tr>`);
+    $("fit").innerHTML = `<tr><th>Test block dots</th><th>Clearance</th><th></th><th></th></tr>${rows.join("")}`;
+    $("fitnote").hidden = o.shape === "round" && o.d === 5;
     $("result").hidden = false;
     status("Done.");
   } catch (err) {
