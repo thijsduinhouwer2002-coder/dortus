@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev https://api.gumroad.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <title>Split an STL for the Prusa MK4 (250 x 210 mm bed), free, pins included · Dortus</title>
   <meta name="description" content="Free STL splitter set for the Prusa MK4: split a model that is too big for the 250 x 210 x 220 mm build volume into parts that fit, with pin holes where the cut face is big enough (thin cuts get glued). Runs in your browser, nothing is uploaded." />
   <link rel="canonical" href="https://dortus.com/tools/split/prusa-mk4/" />
@@ -18,7 +18,7 @@
   } }
   </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free STL Splitter for the Prusa MK4 by Dortus","url":"https://dortus.com/tools/split/prusa-mk4/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript and WebAssembly","description":"Split an STL that is too big for your 3D printer into parts that fit your bed, with pin holes on both sides of each cut that has room for one. Runs in your browser, nothing is uploaded.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Dortus","url":"https://dortus.com/"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How big can one part be on the MK4?","acceptedAnswer":{"@type":"Answer","text":"The Prusa MK4 prints up to 250 x 210 x 220 mm. The splitter keeps 2 mm free on every side, so every part is at most 246 x 206 x 216 mm. It turns a part 90 degrees when it fits better that way."}},{"@type":"Question","name":"How do I open the parts in PrusaSlicer?","acceptedAnswer":{"@type":"Answer","text":"Unzip the download and drag all the piece files and the pins file into PrusaSlicer (or use File, Import, Import STL). Press A to arrange them and give big parts a plate of their own. Place on face (key F) puts a part on its flat cut face."}},{"@type":"Question","name":"Does my file stay on my computer?","acceptedAnswer":{"@type":"Answer","text":"Yes. The page loads the cutting engine (Manifold) once, and then all the cutting happens in your browser. Your STL is not uploaded anywhere, and the parts are made on your computer."}},{"@type":"Question","name":"Which clearance should I pick?","acceptedAnswer":{"@type":"Answer","text":"Clearance is the gap between a pin and its hole. 0.20 mm is the starting value. Every printer and filament is a little different, so print one pin and two small parts first and check the fit. Pin too tight? Split again with a larger clearance, for example 0.25 or 0.30 mm. Too loose? Go smaller."}},{"@type":"Question","name":"What pins does it make?","acceptedAnswer":{"@type":"Answer","text":"5 mm pins (4 or 3 mm on small cut faces), 12 mm long. The holes are 6.3 mm deep on both sides of a cut, with at least 1.2 mm of wall around them. A face with room for only one pin gets a D-pin with one flat side, so the part cannot spin. The pins are in the zip as their own STL, sorted by size."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How big can one part be on the MK4?","acceptedAnswer":{"@type":"Answer","text":"The Prusa MK4 prints up to 250 x 210 x 220 mm. The splitter keeps 2 mm free on every side, so every part is at most 246 x 206 x 216 mm. It turns a part 90 degrees when it fits better that way."}},{"@type":"Question","name":"How do I open the parts in PrusaSlicer?","acceptedAnswer":{"@type":"Answer","text":"Unzip the download and drag all the piece files and the pins file into PrusaSlicer (or use File, Import, Import STL). Press A to arrange them and give big parts a plate of their own. Place on face (key F) puts a part on its flat cut face."}},{"@type":"Question","name":"Does my file stay on my computer?","acceptedAnswer":{"@type":"Answer","text":"Yes. The page loads the cutting engine (Manifold) once, and then all the cutting happens in your browser. Your STL is not uploaded anywhere, and the parts are made on your computer."}},{"@type":"Question","name":"Which clearance should I pick?","acceptedAnswer":{"@type":"Answer","text":"Clearance is the gap between a pin and its hole. 0.20 mm is the starting value. Every printer and filament is a little different, so print one pin and two small parts first and check the fit. Pin too tight? Split again with a larger clearance, for example 0.25 or 0.30 mm. Too loose? Go smaller."}},{"@type":"Question","name":"What pins does it make?","acceptedAnswer":{"@type":"Answer","text":"5 mm pins (4 or 3 mm on small cut faces), 12 mm long. The holes are 6.3 mm deep on both sides of a cut, with at least 1.2 mm of wall around them. A face with room for only one pin gets a D-pin with one flat side, so the part cannot spin. The pins are in the zip as their own STL, sorted by size."}},{"@type":"Question","name":"Can I choose where it cuts, or add magnets?","acceptedAnswer":{"@type":"Answer","text":"The free tool cuts straight across the longest side. Split Pro ($19 once) adds holes for disc magnets in this tool, two per cut where they fit, and can lay every part on its biggest flat face. To draw your own cut lines and engrave part numbers on every cut face, use Click Cuts for Blender."}}]}</script>
   <style>
     [hidden] { display: none !important; }
     .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
@@ -64,6 +64,18 @@
     .st-lock svg { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.1rem; color: var(--ink-3); }
     .st-lock strong { display: block; font-size: 0.97rem; }
     .st-lock span { display: block; font-size: 0.85rem; color: var(--ink-3); margin-top: 0.15rem; }
+    .st-prof { border: 1px solid var(--line-strong); border-radius: 12px; padding: 0.8rem 0.95rem 0.9rem; margin: 0 0 1rem; background: var(--paper-2); }
+    .st-prof legend { font-weight: 700; padding: 0 0.35rem; }
+    .st-prof .st-tag { font-size: 0.78rem; font-weight: 600; border-radius: 99px; padding: 0.1rem 0.5rem; margin-left: 0.3rem; background: var(--line); color: var(--ink-2); vertical-align: 0.1em; }
+    .st-prof .st-tag.is-on { background: #2e9e6b; color: #fff; }
+    .st-check { display: flex !important; gap: 0.5rem; align-items: flex-start; font-weight: 500 !important; margin: 0.35rem 0 !important; }
+    .st-check input { margin-top: 0.25rem; }
+    .st-prof.is-locked .st-check { color: var(--ink-3); }
+    .st-key { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .st-key input { flex: 1 1 12rem; min-width: 0; padding: 0.45rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; }
+    .st-prof details { margin-top: 0.6rem; }
+    .st-prof summary { cursor: pointer; font-size: 0.92rem; }
+    .st-buy { margin-top: 0.7rem; }
   </style>
 </head>
 <body data-printer="MK4">
@@ -122,6 +134,25 @@
               </div>
             </div>
             <p class="st-hint" id="size">&nbsp;</p>
+            <fieldset class="st-prof is-locked" id="proopts" hidden>
+              <legend>Split Pro <span class="st-tag" id="protag">locked</span></legend>
+              <label class="st-check"><input type="checkbox" id="pmag" disabled /> <span>Holes for disc magnets instead of pins (two per cut where they fit, so parts cannot turn)</span></label>
+              <div class="st-row" id="magsize" hidden style="margin:0.3rem 0 0.5rem 1.6rem">
+                <div><label for="magd">Magnet diameter (mm)</label><input class="st-num" id="magd" type="number" min="2" max="20" step="0.5" value="6" /></div>
+                <div><label for="magh">Magnet height (mm)</label><input class="st-num" id="magh" type="number" min="0.5" max="10" step="0.5" value="2" /></div>
+              </div>
+              <label class="st-check"><input type="checkbox" id="pflat" disabled /> <span>Lay every part on its biggest flat face, ready to print</span></label>
+              <div id="prolock">
+                <p class="st-buy"><a class="btn btn-primary" id="probuy" href="#" data-umami-event="koop-gumroad-split-pro" data-umami-event-pagina="tools-split-mk4" data-utm-source="splittool-mk4" data-umami-event-plek="pro-vak">Get Split Pro, $19 once</a></p>
+                <details id="prokeybox">
+                  <summary>I have a license key</summary>
+                  <div class="st-key"><input id="prokey" type="text" autocomplete="off" spellcheck="false" placeholder="Paste your license key" aria-label="License key" /><button class="btn btn-line" id="prounlock" type="button">Unlock</button></div>
+                </details>
+              </div>
+              <p class="st-hint" id="proon" hidden>Split Pro is on in this browser. <button type="button" class="st-link" id="proforget">Remove key</button></p>
+              <p class="st-hint" id="promsg" role="status" aria-live="polite"></p>
+            </fieldset>
+
             <button class="btn btn-primary st-go" id="go" type="submit" disabled>Split to fit</button>
             <p class="st-status" id="status" role="status" aria-live="polite"></p>
           </form>
@@ -166,6 +197,8 @@
           <p>Clearance is the gap between a pin and its hole. 0.20 mm is the starting value. Every printer and filament is a little different, so print one pin and two small parts first and check the fit. Pin too tight? Split again with a larger clearance, for example 0.25 or 0.30 mm. Too loose? Go smaller.</p>
           <h3>What pins does it make?</h3>
           <p>5 mm pins (4 or 3 mm on small cut faces), 12 mm long. The holes are 6.3 mm deep on both sides of a cut, with at least 1.2 mm of wall around them. A face with room for only one pin gets a D-pin with one flat side, so the part cannot spin. The pins are in the zip as their own STL, sorted by size.</p>
+          <h3>Can I choose where it cuts, or add magnets?</h3>
+          <p>The free tool cuts straight across the longest side. Split Pro ($19 once) adds holes for disc magnets in this tool, two per cut where they fit, and can lay every part on its biggest flat face. To draw your own cut lines and engrave part numbers on every cut face, use Click Cuts for Blender.</p>
         </div>
       </div>
     </section>

@@ -162,7 +162,7 @@ function show(parts) {
 }
 
 
-// Split Pro (only on the main page; printer pages have no Pro box yet)
+// Split Pro (main page and printer pages; each page sends its own utm_source to Gumroad)
 let proOn = false;
 const proBox = $("proopts");
 function setPro(on) {
@@ -177,7 +177,9 @@ function setPro(on) {
 }
 if (proBox && proVisible()) {
   proBox.hidden = false;
-  $("probuy").href = PRO.buyUrl;
+  const buy = new URL(PRO.buyUrl);
+  if ($("probuy").dataset.utmSource) buy.searchParams.set("utm_source", $("probuy").dataset.utmSource);
+  $("probuy").href = buy.href;
   $("probuy").textContent = `Get Split Pro, ${PRO.price} once`;
   // magnets and laying flat are now in Split Pro: drop those two "only in Click Cuts" cards
   for (const plek of ["pro-magneten", "pro-plat"]) document.querySelector(`[data-umami-event-plek="${plek}"]`)?.closest("li")?.remove();
