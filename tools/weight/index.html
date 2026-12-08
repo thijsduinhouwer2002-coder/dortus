@@ -4,9 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-  <title>STL Weight and Filament Cost Calculator, free in your browser · Dortus</title>
-  <meta name="description" content="Free STL weight calculator: drop in an STL, 3MF or OBJ and get the real volume, the weight in grams, meters of filament and the cost per print, for PLA, PETG, ABS, TPU and more. Runs in your browser, nothing is uploaded." />
+  <title>STL Weight Calculator: grams and filament cost · Dortus</title>
+  <meta name="description" content="Drop in an STL, 3MF or OBJ and get its volume, weight in grams, meters of filament and cost per print for PLA, PETG and more. Free, nothing uploaded." />
   <link rel="canonical" href="https://dortus.com/tools/weight/" />
+  <meta property="og:title" content="STL Weight Calculator: grams and filament cost" />
+  <meta property="og:description" content="Drop in an STL, 3MF or OBJ and get its volume, weight in grams, meters of filament and cost per print for PLA, PETG and more. Free, nothing uploaded." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/tools/weight/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/assets/logo-dortus-d-1024.png" />
+  <meta property="og:image:alt" content="Dortus logo" />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
@@ -189,10 +197,10 @@
                 <div><span>Volume</span><b id="volume"></b></div>
                 <div><span>Surface</span><b id="area"></b></div>
               </div>
-              <p class="st-hint" id="repairhint" hidden>Not closed? <a href="/tools/repair/?utm_source=tool-weight" data-umami-event="naar-tools-repair" data-umami-event-pagina="tools-weight" data-umami-event-plek="resultaat">Close it with the free repair tool</a> for an exact volume.</p>
+              <p class="st-hint" id="repairhint" hidden>Not closed? <a href="/tools/repair/" data-umami-event="naar-tools-repair" data-umami-event-pagina="tools-weight" data-umami-event-plek="resultaat">Close it with the free repair tool</a> for an exact volume.</p>
               <div class="sc-actions">
-                <a class="btn btn-line" id="tosplit" href="/tools/split/?utm_source=tool-weight" data-umami-event="naar-tools-split" data-umami-event-pagina="tools-weight" data-umami-event-plek="resultaat">Too big for your printer? Split it</a>
-                <a class="btn btn-line" href="/tools/fit/?utm_source=tool-weight" data-umami-event="naar-tools-fit" data-umami-event-pagina="tools-weight" data-umami-event-plek="resultaat">Will it fit my printer?</a>
+                <a class="btn btn-line" id="tosplit" href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools-weight" data-umami-event-plek="resultaat">Too big for your printer? Split it</a>
+                <a class="btn btn-line" href="/tools/fit/" data-umami-event="naar-tools-fit" data-umami-event-pagina="tools-weight" data-umami-event-plek="resultaat">Will it fit my printer?</a>
               </div>
             </div>
           </div>
@@ -219,7 +227,7 @@
           <h3>Which density should I use?</h3>
           <p>The list has typical values from filament makers&rsquo; data sheets. Brands differ a little, and fillers like wood, carbon or glow powder change it. If your spool or its data sheet gives a density, type that in.</p>
           <h3>My model says it is not closed. What now?</h3>
-          <p>A model with holes or loose edges has no clear inside, so its volume is only a rough number. Close it with the <a href="/tools/repair/?utm_source=tool-weight" data-umami-event="naar-tools-repair" data-umami-event-pagina="tools-weight" data-umami-event-plek="faq">free repair tool</a> and drop it in again.</p>
+          <p>A model with holes or loose edges has no clear inside, so its volume is only a rough number. Close it with the <a href="/tools/repair/" data-umami-event="naar-tools-repair" data-umami-event-pagina="tools-weight" data-umami-event-plek="faq">free repair tool</a> and drop it in again.</p>
           <h3>Does my file stay on my computer?</h3>
           <p>Yes. Everything runs in your browser. The page loads the geometry engine (Manifold) once, and your file is not uploaded anywhere.</p>
           <h3>Is it really free?</h3>

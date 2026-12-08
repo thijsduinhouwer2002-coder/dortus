@@ -4,9 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-  <title>Free STL Repair: close holes and lay your model flat for printing · Dortus</title>
-  <meta name="description" content="Free STL repair in your browser: close holes, fix flipped and double triangles, check that the model is watertight, and lay it flat on the side that touches the plate most. STL, 3MF or OBJ. Nothing is uploaded." />
+  <title>Free STL Repair: close holes, lay it flat · Dortus</title>
+  <meta name="description" content="Close holes, fix flipped and double triangles, check that your STL is watertight and lay it flat on its best side. STL, 3MF or OBJ, nothing uploaded." />
   <link rel="canonical" href="https://dortus.com/tools/repair/" />
+  <meta property="og:title" content="Free STL Repair: close holes, lay it flat" />
+  <meta property="og:description" content="Close holes, fix flipped and double triangles, check that your STL is watertight and lay it flat on its best side. STL, 3MF or OBJ, nothing uploaded." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/tools/repair/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/assets/logo-dortus-d-1024.png" />
+  <meta property="og:image:alt" content="Dortus logo" />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
@@ -131,7 +139,7 @@
           <h2>What it does not fix</h2>
           <p>A patch closes a hole, it does not bring back a missing shape: a missing ear gets a flat or fan-shaped lid, not an ear. Parts that cut through each other and edges shared by more than two faces are not solved here; the page tells you when it finds them. Thin walls and overhangs are up to your slicer.</p>
           <h2>Model too big for your printer?</h2>
-          <p>Click Split it to fit and the <a href="/tools/split/?utm_source=tool-repair" data-umami-event="naar-tools-split" data-umami-event-pagina="tools-repair" data-umami-event-plek="uitleg">free splitter</a> cuts the repaired model into parts that fit, with pin holes where the cut face is big enough. Want to choose where it cuts, add holes for disc magnets and engrave part numbers on every cut face? That is Click Cuts, our add-on for Blender. It also closes models before it cuts them.</p>
+          <p>Click Split it to fit and the <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools-repair" data-umami-event-plek="uitleg">free splitter</a> cuts the repaired model into parts that fit, with pin holes where the cut face is big enough. Want to choose where it cuts, add holes for disc magnets and engrave part numbers on every cut face? That is Click Cuts, our add-on for Blender. It also closes models before it cuts them.</p>
           <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=tool-repair&amp;utm_medium=webtool" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-repair" data-umami-event-plek="uitleg">Click Cuts for Blender</a> &nbsp; <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="tools-repair">Read the guide</a></p>
           <h2 id="faq">Questions</h2>
           <h3>What does not watertight mean?</h3>

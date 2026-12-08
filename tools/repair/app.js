@@ -116,7 +116,7 @@ $("split").addEventListener("click", async () => {
   try { await putHandoff(outName(), trisToSTL(placed)); }
   catch (e) { status("Your browser blocked local storage, so the model cannot be handed over. Download it and drop it into the splitter.", true); return; }
   track("repair-naar-split", { dicht: closed ? "ja" : "nee" });
-  location.href = "/tools/split/?from=repair&utm_source=tool-repair";
+  location.href = "/tools/split/?from=repair";
 });
 
 // file in

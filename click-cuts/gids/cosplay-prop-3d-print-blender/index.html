@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>How to split a cosplay prop for 3D printing in Blender · Dortus</title>
-  <meta name="description" content="A full-size helmet, sword or armor piece does not fit your printer bed. Where to cut it in Blender, pins or magnets, how much clearance, how to number the parts and how to glue them." />
+  <title>How to split a cosplay prop for 3D printing · Dortus</title>
+  <meta name="description" content="A full-size helmet, sword or armor piece does not fit your bed. Where to cut it in Blender, pins or magnets, which clearance, how to number and glue parts." />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/assets/app-icon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://dortus.com/click-cuts/gids/cosplay-prop-3d-print-blender/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/click-cuts/gids/cosplay-prop-3d-print-blender/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/click-cuts/gids/cosplay-prop-3d-print/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-cuts/gids/cosplay-prop-3d-print-blender/" />
   <meta property="og:title" content="How to split a cosplay prop for 3D printing in Blender" />
   <meta property="og:description" content="Helmet, sword or armor at full size: where to cut, pins or magnets, clearance, part numbers and glue." />
   <meta property="og:type" content="article" />
@@ -52,8 +55,8 @@
     <div class="wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
       <nav class="nav" aria-label="Primary">
-        <a href="/click-cuts/?utm_source=gids-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-cosplay">Click Cuts</a>
-        <a href="/tools/split/?utm_source=site-gids-cosplay-nav&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-cosplay-nav">Free tool</a>
+        <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-cosplay">Click Cuts</a>
+        <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-cosplay-nav">Free tool</a>
         <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=gids-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-cosplay">Get it <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </nav>
     </div>
@@ -71,7 +74,7 @@
             This page shows how to cut it into parts in Blender so the seams sit where you sand and paint anyway,
             when to use pins and when magnets, how loose the holes should be, and how to number and glue the parts.
           </p>
-          <p class="note tool-note">No Blender? <a href="/tools/split/?utm_source=site-gids-cosplay&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-cosplay">Split your STL in the browser, free</a>: pick your printer, click Split and get parts that fit your bed, with pin holes on both sides of every cut. Your file is not uploaded.</p>
+          <p class="note tool-note">No Blender? <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-cosplay">Split your STL in the browser, free</a>: pick your printer, click Split and get parts that fit your bed, with pin holes on both sides of every cut. Your file is not uploaded.</p>
         </div>
       </div>
     </section>
@@ -127,7 +130,7 @@
           </ul>
 
           <h3 id="click-cuts">The quick way: Click Cuts</h3>
-          <p>We make <a href="/click-cuts/?utm_source=gids-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-cosplay">Click Cuts</a>, a Blender add-on made for busts, cosplay props, terrain and statues that are too big for one print. It does steps 2 to 5 in one panel:</p>
+          <p>We make <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-cosplay">Click Cuts</a>, a Blender add-on made for busts, cosplay props, terrain and statues that are too big for one print. It does steps 2 to 5 in one panel:</p>
           <ul>
             <li><strong>Split to fit:</strong> pick your printer (9 printers with their usable bed size, or type your own size) and press one button. It plans every cut so each part fits your bed, with pins, pin holes and an engraved part number on the cut faces.</li>
             <li><strong>Draw cut:</strong> Split to fit cuts along the X, Y and Z axes. After that, click a part, press Draw cut and drag a line where you want it cut, for example along the edge of a visor. The part that comes off lights up white before you cut, and it gets pins and numbers like the other cuts. Click Cuts does not find those places by itself.</li>
@@ -166,12 +169,12 @@
           <p><strong>Does it fix a broken mesh?</strong> Make watertight makes a closed copy (voxel remesh). Very large or detailed models may need to be cleaned first. A surface without thickness needs a Solidify modifier before you split it.</p>
           <p><strong>Which Blender?</strong> Everything on this page works in Blender 4.2 and newer. Click Cuts is tested in Blender 4.2 and 5.3 on every change.</p>
           <p><strong>A figure that moves?</strong> Splitting makes a prop fit on the bed. <a href="/click-joints/">Click Joints</a> adds ball joints and hinges so a figure can pose. They work side by side.</p>
-          <p>Step-by-step for every button: <a href="/click-cuts/?utm_source=gids-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-cosplay">the Click Cuts guide</a>.</p>
+          <p>Step-by-step for every button: <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-cosplay">the Click Cuts guide</a>.</p>
         </div>
 
         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
           <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=gids-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-cosplay">Get Click Cuts on Gumroad <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-line" href="/click-cuts/?utm_source=gids-cosplay&amp;utm_medium=zoek&amp;utm_campaign=cosplay" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-cosplay">See how Click Cuts works</a>
+          <a class="btn btn-line" href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-cosplay">See how Click Cuts works</a>
         </div>
       </div>
     </section>
@@ -180,7 +183,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-rule">
-      <p class="footer-legal">No Blender? <a href="/tools/split/?utm_source=site-gids-cosplay-footer&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-cosplay-footer">Split an STL for your printer bed in your browser, free</a>.</p>
+      <p class="footer-legal">No Blender? <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-cosplay-footer">Split an STL for your printer bed in your browser, free</a>.</p>
       <p class="footer-legal">
         Click Cuts is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
         Foundation. Dortus is not affiliated with the Blender Foundation. Meshy and Tripo are names of their owners;

@@ -109,7 +109,7 @@ async function build(e) {
       $("files").append(li);
     }
     // one click per clearance to the split tool, with that clearance filled in (/tools/split/ reads ?clearance=)
-    const toSplit = (c) => `<a href="/tools/split/?clearance=${c.toFixed(2)}&amp;utm_source=tool-pins-fit" data-umami-event="pins-naar-split" data-umami-event-speling="${c.toFixed(2)}">Use in split tool</a>`;
+    const toSplit = (c) => `<a href="/tools/split/?clearance=${c.toFixed(2)}" data-umami-event="pins-naar-split" data-umami-event-speling="${c.toFixed(2)}">Use in split tool</a>`;
     // the split tool only makes round 5 mm pins and takes 0 to 1 mm, so only those rows get a link
     const linkable = o.shape === "round" && o.d === 5;
     const rows = set.block.clears.map((c, i) => `<tr><td>${"&#9679;".repeat(i + 1)}</td><td>${c.toFixed(2)} mm</td><td>${i === set.block.yours ? "your clearance" : i < set.block.yours ? "tighter" : "looser"}</td><td>${linkable && c <= 1 ? toSplit(c) : ""}</td></tr>`);

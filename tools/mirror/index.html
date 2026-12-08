@@ -4,9 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-  <title>Free STL Mirror: flip an STL, make a left and right part, or turn a half into a whole · Dortus</title>
-  <meta name="description" content="Free STL mirror tool: flip an STL, 3MF or OBJ in X, Y or Z without turning it inside out, put the left and right part in one file, or mirror a half model and join it into one closed whole. Runs in your browser, nothing is uploaded." />
+  <title>Mirror STL online: flip, left and right, free · Dortus</title>
+  <meta name="description" content="Flip an STL, 3MF or OBJ in X, Y or Z without turning it inside out, put left and right in one file, or mirror a half into a whole. Free, in your browser." />
   <link rel="canonical" href="https://dortus.com/tools/mirror/" />
+  <meta property="og:title" content="Mirror STL online: flip, left and right, free" />
+  <meta property="og:description" content="Flip an STL, 3MF or OBJ in X, Y or Z without turning it inside out, put left and right in one file, or mirror a half into a whole. Free, in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/tools/mirror/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/assets/logo-dortus-d-1024.png" />
+  <meta property="og:image:alt" content="Dortus logo" />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
@@ -151,7 +159,7 @@
           <p><b>Mirrored copy</b> flips the model through its own middle, so it stays in the same spot. <b>Left and right</b> puts the model and its mirror image side by side with the gap you choose, in one STL. <b>Make a half whole</b> looks for the side where the model is cut flat, mirrors the half across that side and joins both into one closed model. That only works when the half really is cut flat; a half with a ragged or open cut needs closing first.</p>
           <h2>Making figures and characters?</h2>
           <p>Left and right arms and legs are where mirrors help most. If you want those limbs to move, <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mirrortool&amp;utm_medium=uitleg&amp;utm_campaign=tools-mirror" data-umami-event="koop-gumroad-click-joints" data-umami-event-pagina="tools-mirror" data-umami-event-plek="uitleg">Click Joints Pro</a>, our add-on for Blender, cuts a figure at the joints and builds ball and hinge joints into the parts. The free <a href="/tools/joint/" data-umami-event="naar-tools-joint" data-umami-event-pagina="tools-mirror">joint maker</a> makes single joints in your browser.</p>
-          <p>Too big for your printer once it is whole? The <a href="/tools/split/?utm_source=mirrortool" data-umami-event="naar-tools-split" data-umami-event-pagina="tools-mirror" data-umami-event-plek="uitleg">free splitter</a> cuts it into parts that fit.</p>
+          <p>Too big for your printer once it is whole? The <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools-mirror" data-umami-event-plek="uitleg">free splitter</a> cuts it into parts that fit.</p>
           <h2 id="faq">Questions</h2>
           <h3>How do I mirror an STL?</h3>
           <p>Drop in your file, pick Mirrored copy and the axis (X is left and right), and download. The tool also swaps the corner order of every triangle, so the model is not inside out in your slicer.</p>
