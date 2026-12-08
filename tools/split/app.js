@@ -84,12 +84,12 @@ $("example").addEventListener("click", async () => {
     $("printer").value = "CUSTOM"; $("custom").hidden = false;
     for (const k of ["cx", "cy", "cz"]) if (+q.get(k) >= 20) $(k).value = Math.min(2000, +q.get(k));
   }
-  // from=scale (scale tool) or from=repair (repair tool): the model waits in this browser, never uploaded
+  // from=scale (scale tool), from=repair (repair tool) or from=fit (fit check): the model waits in this browser, never uploaded
   const from = q.get("from");
-  if (from === "scale" || from === "repair") takeHandoff().then((m) => {
+  if (from === "scale" || from === "repair" || from === "fit") takeHandoff().then((m) => {
     if (!m) { status(`The model was not found in this browser. Drop it in here, or go back to the ${from} tool.`); return; }
     setModel(m.buffer, m.name);
-    track(from === "scale" ? "split-van-schaal" : "split-van-repair", { printer: printerKey() });
+    track({ scale: "split-van-schaal", repair: "split-van-repair", fit: "split-van-fit" }[from], { printer: printerKey() });
     document.getElementById("tool").scrollIntoView();
   });
 }

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Will It Fit My Printer? Free STL size checker for 3D printing · Dortus</title>
+  <meta name="description" content="Free STL size checker: drop in an STL, 3MF or OBJ and see its size in mm, and for every common 3D printer whether it fits, fits when turned, or in how many parts the free splitter cuts it. Runs in your browser, nothing is uploaded." />
+  <link rel="canonical" href="https://dortus.com/tools/fit/" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Will It Fit My Printer? by Dortus", "url": "https://dortus.com/tools/fit/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript", "description": "Check if an STL, 3MF or OBJ fits your 3D printer: size in mm, and for every common printer whether it fits, fits turned, or in how many parts the free splitter cuts it. Runs in your browser, nothing is uploaded.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Dortus", "url": "https://dortus.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will my STL fit my 3D printer?", "acceptedAnswer": {"@type": "Answer", "text": "Drop the file in. The page measures it in millimeters and checks it against every printer in the list, with 2 mm free on each side, the same rule the free splitter uses. It also tries the model turned and laid on its side."}}, {"@type": "Question", "name": "What does fits when turned mean?", "acceptedAnswer": {"@type": "Answer", "text": "The model does not fit the way it stands in the file, but it does fit after turning it on the plate or laying it on a side. Your slicer can do that; the splitter does it for you."}}, {"@type": "Question", "name": "How is the number of parts worked out?", "acceptedAnswer": {"@type": "Answer", "text": "For every printer where it does not fit, the page runs the free splitter itself on your model, with its default settings (pin holes on, 0.2 mm clearance). So the number is what the splitter makes, not a guess from the box size."}}, {"@type": "Question", "name": "My model shows up tiny or huge. Why?", "acceptedAnswer": {"@type": "Answer", "text": "STL files have no unit. Slicers read them as millimeters, so a model made in inches looks 25.4 times too small and one made in meters 1000 times too big. Fix it with the free scale tool."}}, {"@type": "Question", "name": "Does my file stay on my computer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everything runs in your browser. The page loads the geometry engine (Manifold) once, and your file is not uploaded anywhere."}}, {"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No account, no sign up, no watermark."}}]}</script>
+  <style>
+    [hidden] { display: none !important; }
+    .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); } }
+    .st-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .st-card h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+    .st-step { margin: 0 0 1.1rem; }
+    .st-step label, .st-step .st-label { display: block; font-weight: 600; margin: 0 0 0.4rem; }
+    .st-hint { color: var(--ink-3); font-size: 0.88rem; margin: 0.35rem 0 0; }
+    .st-drop { display: block; border: 2px dashed var(--line-strong); border-radius: 12px; padding: 1.1rem; text-align: center; cursor: pointer; background: var(--paper-2); }
+    .st-drop.is-over { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-drop strong { display: block; }
+    .st-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .st-file { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); word-break: break-word; }
+    .st-link { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+    select, .st-num { width: 100%; font: inherit; padding: 0.55rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    .st-num[disabled] { background: var(--paper-2); }
+    .st-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .sc-xyz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+    .sc-xyz label { font-weight: 600; font-size: 0.92rem; margin: 0 0 0.25rem; display: block; }
+    .sc-check { display: flex; gap: 0.5rem; align-items: center; margin: 0.7rem 0 0; font-size: 0.95rem; }
+    .sc-check input { width: 1.1rem; height: 1.1rem; }
+    .sc-units { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0; }
+    .sc-units button { font: inherit; font-size: 0.85rem; padding: 0.3rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+    .sc-units button[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-go { width: 100%; justify-content: center; margin-top: 0.3rem; }
+    .st-go[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-status { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
+    .st-status.is-error { color: #b42318; }
+    input.is-bad { border-color: #b42318; outline: 2px solid #b42318; outline-offset: 0; background: #fdf0ef; }
+    .sc-verdict .sc-warn { display: block; margin-top: 0.4rem; color: #8a5a00; }
+    .st-view { position: relative; background: linear-gradient(#f4f5f7, #e6e8ee); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 4 / 3; overflow: hidden; }
+    .st-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .st-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; color: var(--ink-3); }
+    .sc-verdict { margin: 1rem 0 0; padding: 0.9rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+    .sc-verdict strong { display: block; font-size: 1.08rem; }
+    .sc-verdict span { color: var(--ink-2); }
+    .sc-verdict.is-ok { border-color: #2e9e6b; background: #eef8f2; }
+    .sc-verdict.is-big { border-color: #d9534f; background: #fdf0ef; }
+    .sc-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.9rem 0 0; }
+    .st-more { margin-top: 2rem; }
+    .st-more h3 { font-size: 1.02rem; margin: 1.3rem 0 0.3rem; }
+    .ft-list { list-style: none; margin: 0.9rem 0 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+    .ft-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: center; padding: 0.7rem 0.9rem; border-top: 1px solid var(--line); }
+    .ft-row:first-child { border-top: 0; }
+    .ft-name { font-weight: 600; }
+    .ft-bed { display: block; color: var(--ink-3); font-size: 0.85rem; font-weight: 400; }
+    .ft-res { font-size: 0.95rem; text-align: right; }
+    .ft-res .ft-tag { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-weight: 600; font-size: 0.88rem; }
+    .ft-ok .ft-tag { background: #e3f4ea; color: #1d6b47; }
+    .ft-turn .ft-tag { background: #eef1fb; color: #3a3f8f; }
+    .ft-cut .ft-tag { background: #fdf0ef; color: #9b2c22; }
+    .ft-wait .ft-tag { background: var(--paper-2); color: var(--ink-3); }
+    .ft-res a { display: block; font-size: 0.85rem; margin-top: 0.2rem; }
+    .ft-own { margin: 1rem 0 0; }
+    .ft-own .sc-xyz { margin: 0.4rem 0 0.6rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="tools-fit">Free tools</a>
+        <a class="btn btn-primary" href="#tool">Check a model <span class="arrow" aria-hidden="true">&darr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow">Free &middot; in your browser &middot; nothing uploaded &middot; no Blender needed</p>
+        <h1>Will it fit my printer?</h1>
+        <p class="lede">Drop in an STL and see its size in millimeters, and for every common printer whether it fits, fits when you turn it, or in how many parts the free splitter cuts it. One click opens the splitter with that printer filled in. Your file never leaves your computer.</p>
+      </div>
+    </section>
+
+    <section class="band" id="tool">
+      <div class="wrap">
+        <div class="st-grid">
+          <form class="st-card" id="form" novalidate>
+            <h2>Check your model</h2>
+            <div class="st-step">
+              <span class="st-label">Your model (STL, 3MF or OBJ)</span>
+              <label class="st-drop" id="drop">
+                <input type="file" id="file" />
+                <strong>Drop a file here</strong>
+                <span>or click to choose a file</span>
+              </label>
+              <p class="st-file" id="fileinfo">No model yet. <button type="button" class="st-link" id="example">Try the example sword</button></p>
+            </div>
+            <div class="sc-verdict" id="verdict" aria-live="polite"><strong>Drop in a model</strong><span>to see its size and which printers it fits.</span></div>
+            <div class="ft-own">
+              <span class="st-label">Printer not in the list?</span>
+              <div class="sc-xyz">
+                <div><label for="cx">X (mm)</label><input class="st-num" id="cx" type="number" min="20" max="2000" step="1" value="300" inputmode="numeric" /></div>
+                <div><label for="cy">Y (mm)</label><input class="st-num" id="cy" type="number" min="20" max="2000" step="1" value="300" inputmode="numeric" /></div>
+                <div><label for="cz">Z (mm)</label><input class="st-num" id="cz" type="number" min="20" max="2000" step="1" value="300" inputmode="numeric" /></div>
+              </div>
+              <button class="btn btn-line st-go" id="own" type="button" disabled>Check this bed size</button>
+            </div>
+            <p class="st-status" id="status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div>
+            <div class="st-view" id="view">
+              <div class="st-empty" id="empty"><p>Your model shows up here,<br />inside the build space of the printer you pick.</p></div>
+            </div>
+            <ul class="ft-list" id="list" aria-live="polite"></ul>
+            <p class="st-hint">Click a printer to see the model in its build space. &ldquo;Split it&rdquo; opens the free splitter with that printer filled in; the model is passed inside your browser, not uploaded.</p>
+          </div>
+        </div>
+
+        <div class="prose st-more" style="padding-block:0">
+          <h2>How it checks</h2>
+          <ul>
+            <li><strong>Size</strong>: the outer box of the model in millimeters, the way it stands in the file.</li>
+            <li><strong>Fits</strong>: it fits as it stands, with 2 mm free on every side of the bed.</li>
+            <li><strong>Fits when turned</strong>: it fits after turning it on the plate or laying it on a side.</li>
+            <li><strong>Split it</strong>: too big in every direction. The page runs the free splitter on your model for that printer and tells you how many parts and pins it makes with the default settings.</li>
+          </ul>
+          <p>Your slicer can turn and lay down a model too, but a model that is too big in every direction has to be cut. Is the model not closed (holes or loose edges)? Then the page can still say if it fits, but it cannot count parts: close it first with the <a href="/tools/repair/?utm_source=tool-fit" data-umami-event="naar-tools-repair" data-umami-event-pagina="tools-fit" data-umami-event-plek="uitleg">free repair tool</a>.</p>
+          <h2>Want to choose where it cuts?</h2>
+          <p>The free splitter cuts straight through the middle. Click Cuts, our add-on for Blender, lets you place each cut yourself, adds holes for disc magnets and engraves a part number on every cut face.</p>
+          <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=tool-fit&amp;utm_medium=webtool" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-fit" data-umami-event-plek="uitleg">Click Cuts for Blender</a> &nbsp; <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="tools-fit">Read the guide</a></p>
+          <h2 id="faq">Questions</h2>
+          <h3>Will my STL fit my 3D printer?</h3>
+          <p>Drop the file in. The page measures it in millimeters and checks it against every printer in the list, with 2 mm free on each side, the same rule the free splitter uses. It also tries the model turned and laid on its side.</p>
+          <h3>What does fits when turned mean?</h3>
+          <p>The model does not fit the way it stands in the file, but it does fit after turning it on the plate or laying it on a side. Your slicer can do that; the splitter does it for you.</p>
+          <h3>How is the number of parts worked out?</h3>
+          <p>For every printer where it does not fit, the page runs the free splitter itself on your model, with its default settings (pin holes on, 0.2 mm clearance). So the number is what the splitter makes, not a guess from the box size.</p>
+          <h3>My model shows up tiny or huge. Why?</h3>
+          <p>STL files have no unit. Slicers read them as millimeters, so a model made in inches looks 25.4 times too small and one made in meters 1000 times too big. Fix it with the free scale tool.</p>
+          <h3>Does my file stay on my computer?</h3>
+          <p>Yes. Everything runs in your browser. The page loads the geometry engine (Manifold) once, and your file is not uploaded anywhere.</p>
+          <h3>Is it really free?</h3>
+          <p>Yes. No account, no sign up, no watermark.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Geometry by <a href="https://github.com/elalish/manifold">Manifold</a>. Example sword by Dortus, CC BY 4.0. Bed sizes as in the free splitter. <a href="/tools/">More free tools</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
