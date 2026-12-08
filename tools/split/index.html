@@ -96,6 +96,22 @@
     .st-lock svg { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.1rem; color: var(--ink-3); }
     .st-lock strong { display: block; font-size: 0.97rem; }
     .st-lock span { display: block; font-size: 0.85rem; color: var(--ink-3); margin-top: 0.15rem; }
+    /* compact hero: the tool starts in the first screen */
+    .st-hero { padding-block: 1.4rem 1.3rem; }
+    .st-hero .eyebrow { margin-bottom: 0.5rem; }
+    .st-hero h1 { font-size: clamp(1.55rem, 1.05rem + 1.9vw, 2.6rem); margin-bottom: 0.5rem; }
+    .st-hero .lede { font-size: 1.02rem; margin-bottom: 0; max-width: 88ch; }
+    #tool #size { margin: 0 0 0.7rem; }
+    #tool.band { padding-top: 1.2rem; }
+    #tool .st-presets { margin-bottom: 0.9rem; font-size: 0.9rem; }
+    #tool .st-card h2 { margin-bottom: 0.7rem; }
+    #tool .st-step { margin-bottom: 0.9rem; }
+    .st-drop { padding: 0.8rem; }
+    #proopts { margin: 1rem 0 0; padding: 0.55rem 0.85rem; }
+    #prodetails { margin-top: 0; }
+    #prodetails > summary { font-size: 0.93rem; line-height: 1.45; color: var(--ink-2); }
+    #prodetails > summary strong { color: var(--ink); }
+    #prodetails[open] > summary { margin-bottom: 0.4rem; }
   </style>
 </head>
 <body>
@@ -111,11 +127,11 @@
   </header>
 
   <main id="main">
-    <section class="world-hero world-hero-blue">
+    <section class="world-hero world-hero-blue st-hero">
       <div class="wrap">
         <p class="eyebrow">Free &middot; in your browser &middot; pins included &middot; no Blender needed</p>
         <h1>Free STL Splitter: split an STL online to fit your printer bed</h1>
-        <p class="lede">Too big for your printer? Drop in an STL, 3MF or OBJ, pick your printer and click Split. You get numbered parts that fit your bed, with pin holes on both sides of each cut that has room for one, the pins to print, and one 3MF with everything for your slicer. Your file never leaves your computer: all the cutting happens in this page.</p>
+        <p class="lede">Drop in an STL, 3MF or OBJ, pick your printer and click Split. Free, and your file never leaves your computer.</p>
       </div>
     </section>
 
@@ -154,29 +170,31 @@
               </div>
             </div>
             <p class="st-hint" id="size">&nbsp;</p>
-            <fieldset class="st-prof is-locked" id="proopts" hidden>
-              <legend>Split Pro <span class="st-tag" id="protag">locked</span></legend>
-              <label class="st-check"><input type="checkbox" id="pmag" disabled /> <span>Holes for disc magnets instead of pins (two per cut where they fit, so parts cannot turn)</span></label>
-              <div class="st-row" id="magsize" hidden style="margin:0.3rem 0 0.5rem 1.6rem">
-                <div><label for="magd">Magnet diameter (mm)</label><input class="st-num" id="magd" type="number" min="2" max="20" step="0.5" value="6" /></div>
-                <div><label for="magh">Magnet height (mm)</label><input class="st-num" id="magh" type="number" min="0.5" max="10" step="0.5" value="2" /></div>
-              </div>
-              <label class="st-check"><input type="checkbox" id="plabel" disabled /> <span>Engrave matching numbers on both cut faces of every joint (like 2-3), so you know which part goes where</span></label>
-              <figure class="st-profig" style="margin:0.2rem 0 0.6rem 1.6rem"><img src="/tools/split/pro-labels.png" width="640" height="300" loading="lazy" style="width:100%;height:auto;border-radius:6px" alt="Two matching cut faces from the example sword, each with the number 1-2 engraved next to the pin holes" /></figure>
-              <label class="st-check"><input type="checkbox" id="pflat" disabled /> <span>Lay every part on its biggest flat face, ready to print</span></label>
-              <div id="prolock">
-                <p class="st-buy"><a class="btn btn-primary" id="probuy" href="https://duinhouwer8.gumroad.com/l/split-pro?utm_source=site&amp;utm_medium=split-pro" data-umami-event="koop-gumroad-split-pro" data-umami-event-pagina="tools-split" data-umami-event-plek="pro-vak">Get Split Pro, $19 once</a></p>
-                <details id="prokeybox">
-                  <summary>I have a license key</summary>
-                  <div class="st-key"><input id="prokey" type="text" autocomplete="off" spellcheck="false" placeholder="Paste your license key" aria-label="License key" /><button class="btn btn-line" id="prounlock" type="button">Unlock</button></div>
-                </details>
-              </div>
-              <p class="st-hint" id="proon" hidden>Split Pro is on in this browser. <button type="button" class="st-link" id="proforget">Remove key</button></p>
-              <p class="st-hint" id="promsg" role="status" aria-live="polite"></p>
-            </fieldset>
 
             <button class="btn btn-primary st-go" id="go" type="submit" disabled>Split to fit</button>
             <p class="st-status" id="status" role="status" aria-live="polite"></p>
+            <fieldset class="st-prof is-locked" id="proopts" hidden>
+              <details id="prodetails">
+                <summary data-umami-event="split-pro-vak-open" data-umami-event-pagina="tools-split"><strong>Split Pro</strong> <span class="st-tag" id="protag">locked</span> engraved joint numbers, magnet holes, parts laid flat<span id="proprice">. $19 once</span></summary>
+                <label class="st-check"><input type="checkbox" id="pmag" disabled /> <span>Holes for disc magnets instead of pins (two per cut where they fit, so parts cannot turn)</span></label>
+                <div class="st-row" id="magsize" hidden style="margin:0.3rem 0 0.5rem 1.6rem">
+                  <div><label for="magd">Magnet diameter (mm)</label><input class="st-num" id="magd" type="number" min="2" max="20" step="0.5" value="6" /></div>
+                  <div><label for="magh">Magnet height (mm)</label><input class="st-num" id="magh" type="number" min="0.5" max="10" step="0.5" value="2" /></div>
+                </div>
+                <label class="st-check"><input type="checkbox" id="plabel" disabled /> <span>Engrave matching numbers on both cut faces of every joint (like 2-3), so you know which part goes where</span></label>
+                <figure class="st-profig" style="margin:0.2rem 0 0.6rem 1.6rem"><img src="/tools/split/pro-labels.png" width="640" height="300" loading="lazy" style="width:100%;height:auto;border-radius:6px" alt="Two matching cut faces from the example sword, each with the number 1-2 engraved next to the pin holes" /></figure>
+                <label class="st-check"><input type="checkbox" id="pflat" disabled /> <span>Lay every part on its biggest flat face, ready to print</span></label>
+                <div id="prolock">
+                  <p class="st-buy"><a class="btn btn-primary" id="probuy" href="https://duinhouwer8.gumroad.com/l/split-pro?utm_source=site&amp;utm_medium=split-pro" data-umami-event="koop-gumroad-split-pro" data-umami-event-pagina="tools-split" data-umami-event-plek="pro-vak">Get Split Pro, $19 once</a></p>
+                  <details id="prokeybox">
+                    <summary>I have a license key</summary>
+                    <div class="st-key"><input id="prokey" type="text" autocomplete="off" spellcheck="false" placeholder="Paste your license key" aria-label="License key" /><button class="btn btn-line" id="prounlock" type="button">Unlock</button></div>
+                  </details>
+                </div>
+                <p class="st-hint" id="proon" hidden>Split Pro is on in this browser. <button type="button" class="st-link" id="proforget">Remove key</button></p>
+                <p class="st-hint" id="promsg" role="status" aria-live="polite"></p>
+              </details>
+            </fieldset>
           </form>
 
           <div>
@@ -203,6 +221,7 @@
 
         <div class="prose st-more" style="padding-block:0">
           <h2>How it splits</h2>
+          <p>Too big for your printer? Drop in an STL, 3MF or OBJ, pick your printer and click Split. You get numbered parts that fit your bed, with pin holes on both sides of each cut that has room for one, the pins to print, and one 3MF with everything for your slicer. Your file never leaves your computer: all the cutting happens in this page.</p>
           <p>It cuts straight across the longest side until every part fits your bed (2 mm margin on every side), and turns parts 90 degrees where that helps them fit. On each cut face it puts 5 mm pin holes (4 or 3 mm on small faces) with your clearance, 6.3 mm deep on both sides, and keeps at least 1.2 mm of wall around them. A face with room for one pin gets a D-pin (one flat side), so the part cannot spin. A face too thin for a 3 mm pin gets none: the page tells you, and you glue that cut flat. The pins are in the zip as their own STL.</p>
           <p>The parts are numbered in build order: piece_01 is the lowest part, and where pins join the parts, every next number fits onto a part you already have. The numbers show in the 3D view, in the file names and in the 3MF, and README.txt lists which pieces each part joins and with how many pins.</p>
           <p>A 3MF from Bambu Studio, PrusaSlicer or OrcaSlicer works too: the tool reads every object in it, in the place your slicer put it, and splits them together. Colors and print settings in the 3MF are not kept.</p>
