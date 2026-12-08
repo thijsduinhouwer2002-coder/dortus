@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>How to split an STL in Bambu Studio, PrusaSlicer or OrcaSlicer (and when you need more) · Dortus</title>
+  <meta name="description" content="Step by step: the Cut tool (key C) in Bambu Studio, PrusaSlicer and OrcaSlicer, with plug, dowel, snap and dovetail connectors. What it does well, and what to use when a model needs many cuts to fit your bed." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/tools/split/split-stl-in-slicer/" />
+  <meta property="og:title" content="How to split an STL in Bambu Studio, PrusaSlicer or OrcaSlicer" />
+  <meta property="og:description" content="The Cut tool in your slicer, step by step, with connectors. And the free next step when a model needs many cuts to fit your bed." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/tools/split/split-stl-in-slicer/" />
+  <meta property="og:site_name" content="Dortus" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+    .prose ol li { margin-bottom: 0.35rem; }
+    .sl-toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+    .sl-toc a { display: inline-block; padding: 0.35rem 0.75rem; border: 1px solid var(--line-strong); border-radius: 99px; text-decoration: none; font-size: 0.93rem; background: #fff; color: var(--ink); }
+    .sl-toc a:hover, .sl-toc a:focus-visible { border-color: var(--ink); }
+    .sl-table-wrap { overflow-x: auto; margin: 1rem 0 1.4rem; }
+    .sl-table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.95rem; }
+    .sl-table th, .sl-table td { text-align: left; vertical-align: top; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--line); }
+    .sl-table thead th { border-bottom: 2px solid var(--line-strong); }
+    .sl-table tbody th { font-weight: 600; width: 34%; }
+    .sl-src { font-size: 0.88rem; color: var(--ink-3); }
+    .sl-next { background: #fff; border: 1px solid var(--line-strong); border-radius: 14px; padding: 1.2rem 1.3rem; margin: 1.6rem 0; }
+    .sl-next h3 { margin-top: 0; }
+    .sl-next .btns { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.9rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Where is the cut tool in Bambu Studio, PrusaSlicer and OrcaSlicer?", "acceptedAnswer": { "@type": "Answer", "text": "Select the model and press C, or click the Cut tool in the toolbar. The key is C in all three slicers." } },
+      { "@type": "Question", "name": "Can the slicer add pins or connectors when it cuts?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Bambu Studio and PrusaSlicer can add Plug, Dowel and Snap connectors, and both have a Dovetail mode. A Dowel is cut out of both sides and printed as an extra part. You click to place each connector yourself." } },
+      { "@type": "Question", "name": "How do I split a model into many parts that all fit my bed?", "acceptedAnswer": { "@type": "Answer", "text": "In the slicer you make one cut at a time and repeat it for every part, then check in the preview that each part fits the bed. If a model needs many cuts, the free Dortus STL Splitter makes all the cuts at once so every part fits your printer, with pin holes where the cut face is big enough. It also reads a 3MF saved from Bambu Studio, PrusaSlicer or OrcaSlicer." } },
+      { "@type": "Question", "name": "Is the Dortus splitter really free, and is my file uploaded?", "acceptedAnswer": { "@type": "Answer", "text": "It is free, with no account. The cutting happens in your browser, so your file is not uploaded." } }
+    ]
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/tools/">Free tools</a>
+        <a class="btn btn-primary" href="/tools/split/?utm_source=gids-slicer-cut&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-slicer-cut" data-umami-event-plek="nav">Free splitter <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Split an STL for 3D printing</p>
+          <h1 style="margin-bottom: 0.9rem">How to split an STL in Bambu Studio, PrusaSlicer or OrcaSlicer</h1>
+          <p class="lede">Your model is too big for the bed, and the slicer is already open. Good news: all three slicers have a Cut tool, and it can add connectors. Here are the steps in each, what the tool does well, and what to use when one cut is not enough.</p>
+          <ul class="sl-toc" aria-label="On this page">
+            <li><a href="#bambu">Bambu Studio</a></li>
+            <li><a href="#prusa">PrusaSlicer</a></li>
+            <li><a href="#orca">OrcaSlicer</a></li>
+            <li><a href="#connectors">Which connector?</a></li>
+            <li><a href="#many">Many cuts</a></li>
+          </ul>
+          <p class="note tool-note">Model needs many cuts? <a href="/tools/split/?utm_source=gids-slicer-cut&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-slicer-cut" data-umami-event-plek="kop">The free splitter</a> makes them all at once, so every part fits your bed. In your browser, nothing uploaded.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h2 id="bambu">Bambu Studio</h2>
+          <ol>
+            <li>Select the model. Press <strong>C</strong>, or click the Cut tool in the toolbar.</li>
+            <li>Pick the axis to cut along (X, Y or Z). Drag the cutting plane, or type a value. <em>Height</em> sets the exact height of a flat cut; the rotation handles tilt the plane.</li>
+            <li>Choose <strong>Planar</strong> for a straight cut, or <strong>Dovetail</strong> for a cut that locks together. Dovetail has settings for depth, width, flap angle and groove angle.</li>
+            <li>Want pins? Add connectors: <strong>Plug</strong>, <strong>Dowel</strong> or <strong>Snap</strong>.</li>
+            <li>Choose what stays: by default you keep both halves (Object A and Object B). Pick the orientation: <em>Keep orientation</em>, <em>Place on cut</em> or <em>Flip</em>. Then make the cut.</li>
+            <li>Rename or group the parts so you can keep track of them, and check in the preview that every part fits the bed.</li>
+          </ol>
+          <p class="sl-src">Source: <a href="https://wiki.bambulab.com/en/software/bambu-studio/cut-tool" rel="noopener">Bambu Lab Wiki, Cut tool</a>.</p>
+
+          <h2 id="prusa">PrusaSlicer</h2>
+          <ol>
+            <li>Select the model. Press <strong>C</strong>, or pick the Cut tool from the left toolbar.</li>
+            <li>Choose <strong>Planar</strong> or <strong>Dovetail</strong> mode.</li>
+            <li>Place the plane: type the height in mm, or drag it. The arrows on top of the widget turn the plane. Shift and click two points to set a plane straight from your view.</li>
+            <li>Add connectors under the axes info: left click to place one, right click to remove it. Choose <strong>Plug</strong>, <strong>Dowel</strong> or <strong>Snap</strong>, and set the style, shape, depth, size and rotation. <em>Flip cut plane</em> moves plugs and snaps to the other side.</li>
+            <li>Choose the result: two objects, or one object in two parts. For each half you can keep the orientation, put it on the cut face, or flip it.</li>
+            <li>Does the plane go through the model in more than one place? Right click a piece to choose whether it gets cut or stays connected.</li>
+          </ol>
+          <p class="sl-src">Source: <a href="https://help.prusa3d.com/article/cut-tool_1779" rel="noopener">Prusa Knowledge Base, Cut tool</a> (written for PrusaSlicer 2.9 and the 3.0 preview).</p>
+
+          <h2 id="orca">OrcaSlicer</h2>
+          <p>Here too the Cut tool is under <strong>C</strong> in the Prepare view. OrcaSlicer draws on Bambu Studio and PrusaSlicer, so you will find the same kind of tool: a cutting plane you move and turn, and the choice of what to keep. The OrcaSlicer wiki has only a one-line page on the Cut tool, so we can't list its exact options here. Check the menu in your own version; the Bambu Studio steps above are the closest guide.</p>
+          <p class="sl-src">Sources: <a href="https://www.orcaslicer.com/wiki/general_settings/keyboard_shortcuts" rel="noopener">OrcaSlicer wiki, keyboard shortcuts</a> (C is the cut tool in Prepare) and the <a href="https://github.com/OrcaSlicer/OrcaSlicer" rel="noopener">OrcaSlicer README</a>.</p>
+
+          <h2 id="connectors">Which connector?</h2>
+          <p>These are the words the slicers use. In plain terms:</p>
+          <div class="sl-table-wrap">
+            <table class="sl-table">
+              <thead><tr><th scope="col">Connector</th><th scope="col">What it makes</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Plug</th><td>A peg on one half and a matching hole in the other. Nothing extra to print.</td></tr>
+                <tr><th scope="row">Dowel</th><td>A hole in both halves, and a separate pin to print and push in.</td></tr>
+                <tr><th scope="row">Snap</th><td>A snap-fit on one half and the space for it on the other.</td></tr>
+                <tr><th scope="row">Dovetail</th><td>Not a pin but the cut itself: a trapezoid tongue and groove that slide together.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Whatever you pick, print one small test first. Every printer and filament fits a little differently, and you only want to find out on a big part once.</p>
+
+          <h2 id="good">What the slicer does well</h2>
+          <ul>
+            <li><strong>One or two cuts.</strong> A bust that needs its base cut off, a sword cut in half: it is quick, and you never leave the slicer.</li>
+            <li><strong>Any angle.</strong> You can tilt the plane, so a cut can follow a collar or a belt line.</li>
+            <li><strong>Connectors and dovetails built in.</strong> No extra program for a simple pin.</li>
+          </ul>
+
+          <h2 id="many">When one cut is not enough</h2>
+          <p>The Cut tool makes one cut at a time. A helmet, a statue or a cosplay prop can need eight or twelve parts to fit a small bed. Then you repeat the cut for every part, place every connector by hand, and keep track of which parts already fit. The Bambu Lab wiki itself tells you to name the parts and check each one in the preview. With many parts, that is the slow bit.</p>
+
+          <div class="sl-next">
+            <h3>Free next step: let it plan all the cuts</h3>
+            <p>The <a href="/tools/split/?utm_source=gids-slicer-cut&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-slicer-cut" data-umami-event-plek="vak-tekst">Dortus STL Splitter</a> runs in your browser. Pick your printer and click Split: it cuts straight across the longest side until every part fits your bed (2 mm margin on every side), and puts pin holes on both sides of each cut where the cut face is big enough. The pins come as their own STL. A cut too thin for a pin gets none, and the page tells you to glue that one.</p>
+            <p>Already set up in your slicer? Save it as a 3MF and drop that in: the splitter reads every object in it. You get one 3MF back for your slicer, or a zip with an STL per part. Free, no account, and your file is not uploaded.</p>
+            <div class="btns">
+              <a class="btn btn-primary" href="/tools/split/?utm_source=gids-slicer-cut&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-slicer-cut" data-umami-event-plek="vak-knop">Open the free splitter <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+
+          <h3>Want magnets, or your own cut lines?</h3>
+          <ul>
+            <li><strong>Split Pro</strong> ($19 once) adds holes for disc magnets in the same browser tool, two per cut where they fit, and can lay every part on its biggest flat face.</li>
+            <li><strong>Click Cuts</strong> is our add-on for Blender (4.2 and newer). Split to fit plans every cut for you, with pins, pin holes and an engraved part number on the cut faces. You can draw your own cut lines, and each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason.</li>
+          </ul>
+          <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=gids-slicer-cut&amp;utm_medium=zoek&amp;utm_campaign=slicer-cut" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-slicer-cut" data-umami-event-plek="slot">Click Cuts for Blender</a> &nbsp; <a href="/click-cuts/gids/split-model-3d-print-blender/">How to split a model in Blender</a></p>
+
+          <h2 id="faq">Questions</h2>
+          <h3>Where is the cut tool in Bambu Studio, PrusaSlicer and OrcaSlicer?</h3>
+          <p>Select the model and press C, or click the Cut tool in the toolbar. The key is C in all three slicers.</p>
+          <h3>Can the slicer add pins or connectors when it cuts?</h3>
+          <p>Yes. Bambu Studio and PrusaSlicer can add Plug, Dowel and Snap connectors, and both have a Dovetail mode. A Dowel is cut out of both sides and printed as an extra part. You click to place each connector yourself.</p>
+          <h3>How do I split a model into many parts that all fit my bed?</h3>
+          <p>In the slicer you make one cut at a time and repeat it for every part, then check in the preview that each part fits the bed. If a model needs many cuts, the free Dortus STL Splitter makes all the cuts at once so every part fits your printer, with pin holes where the cut face is big enough. It also reads a 3MF saved from Bambu Studio, PrusaSlicer or OrcaSlicer.</p>
+          <h3>Is the Dortus splitter really free, and is my file uploaded?</h3>
+          <p>It is free, with no account. The cutting happens in your browser, so your file is not uploaded.</p>
+
+          <p class="sl-src">Slicer steps checked against the official pages linked above on 8 December 2026. Menus can move between versions.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Bambu Studio, PrusaSlicer and OrcaSlicer belong to their makers; Dortus is not affiliated with them. Blender is a trademark of the Blender Foundation.</p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
