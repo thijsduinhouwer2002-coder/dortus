@@ -394,9 +394,10 @@ function boxRoom(CrossSection, face, w, h, pad) {
 // (they show as holes in the slices). Tries 8 mm text down to 3.5 mm, straight and a quarter turned.
 // The bottom part gets the text as is, the top part mirrored, so both read right seen from outside.
 // Returns [newA, newB] or null when no spot is big enough.
-function engraveJoint(wasm, done, a, b, c, text, o) {
-  const { Manifold, CrossSection } = wasm;
-  const za = tf(done[a], toZ(c.axis)), zb = tf(done[b], toZ(c.axis));
+// Where the label goes on the joint between parts ma and mb: {aLow, lo, hi, face, h, turn, spot} or null.
+function labelSpot(wasm, ma, mb, c, text, o) {
+  const { CrossSection } = wasm;
+  const za = tf(ma, toZ(c.axis)), zb = tf(mb, toZ(c.axis));
   const ba = bbox(za), bb = bbox(zb);
   const aLow = (ba.min[2] + ba.max[2]) / 2 < (bb.min[2] + bb.max[2]) / 2;
   const lo = aLow ? za : zb, hi = aLow ? zb : za;
@@ -411,14 +412,42 @@ function engraveJoint(wasm, done, a, b, c, text, o) {
       if (room.isEmpty() || room.area() < 1e-4) continue;
       const spot = pinSpots(room, 1, { ...o, pinD: 1, magnets: false, maxPins: 1 })[0];
       if (!spot) continue;
-      const up = Manifold.extrude(labelShape(CrossSection, text, h, spot.u, spot.v, false, turn), dp + 0.5).translate([0, 0, t - dp]);
-      const down = Manifold.extrude(labelShape(CrossSection, text, h, spot.u, spot.v, true, turn), dp + 0.5).translate([0, 0, t - 0.5]);
-      const nlo = Manifold.difference(lo, up), nhi = Manifold.difference(hi, down);
-      const back = (m) => tf(m, fromZ(c.axis));
-      return aLow ? [back(nlo), back(nhi)] : [back(nhi), back(nlo)];
+      return { aLow, lo, hi, face, h, turn, spot };
     }
   }
   return null;
+}
+
+function engraveJoint(wasm, done, a, b, c, text, o) {
+  const { Manifold, CrossSection } = wasm;
+  const s = labelSpot(wasm, done[a], done[b], c, text, o);
+  if (!s) return null;
+  const { aLow, lo, hi, h, turn, spot } = s;
+  const dp = o.labelDepth, t = c.t;
+  const up = Manifold.extrude(labelShape(CrossSection, text, h, spot.u, spot.v, false, turn), dp + 0.5).translate([0, 0, t - dp]);
+  const down = Manifold.extrude(labelShape(CrossSection, text, h, spot.u, spot.v, true, turn), dp + 0.5).translate([0, 0, t - 0.5]);
+  const nlo = Manifold.difference(lo, up), nhi = Manifold.difference(hi, down);
+  const back = (m) => tf(m, fromZ(c.axis));
+  return aLow ? [back(nlo), back(nhi)] : [back(nhi), back(nlo)];
+}
+
+// After a split without labels: which joints would get a label with the same pins and clearance,
+// found the same way as the real engraving but without cutting anything. For each joint in r.joins:
+// {text, fits, face?, rects?} with face = polygons of the lower cut face and rects = the label on it
+// (both in mm, seen from outside), for a small drawing on the page.
+export function planLabels(wasm, r, opts = {}) {
+  const o = { ...DEFAULTS, ...opts };
+  return r.joins.map((j) => {
+    const text = `${j.a + 1}-${j.b + 1}`;
+    if (!j.cut) return { text, fits: false };
+    const s = labelSpot(wasm, r.parts[j.a].original, r.parts[j.b].original, j.cut, text, o);
+    if (!s) return { text, fits: false };
+    const rects = labelRects(text, s.h).rects.map(([x0, y0, x1, y1]) => {
+      if (s.turn) [x0, y0, x1, y1] = [-y1, x0, -y0, x1];
+      return [s.spot.u + x0, s.spot.v + y0, s.spot.u + x1, s.spot.v + y1];
+    });
+    return { text, fits: true, face: s.face.toPolygons(), rects };
+  });
 }
 
 // ---------- main ----------
@@ -501,7 +530,7 @@ export async function splitModel(wasm, model, bedFull, opts = {}, progress = () 
     }
   }
   const newNo = new Map(order.map((old, i) => [old, i]));
-  const joins = [...links].map(([k, n]) => { const [a, b] = k.split("-").map((x) => newNo.get(+x)); return { a: Math.min(a, b), b: Math.max(a, b), pins: n }; })
+  const joins = [...links].map(([k, n]) => { const [a, b] = k.split("-").map((x) => newNo.get(+x)); return { a: Math.min(a, b), b: Math.max(a, b), pins: n, cut: linkCut.get(k) }; })
     .sort((x, y) => x.a - y.a || x.b - y.b);
   let labelCount = 0;
   const unlabelled = []; // joints (like "3-4") whose cut face had no room for a label
