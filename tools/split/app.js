@@ -318,7 +318,7 @@ function proCard(r, clearance) {
   const hint = document.createElement("p");
   hint.className = "st-hint";
   const k = Object.assign(document.createElement("button"), { type: "button", className: "st-link", textContent: "paste your license key" });
-  k.addEventListener("click", () => { $("prokeybox").open = true; proBox.scrollIntoView({ behavior: "smooth", block: "center" }); $("prokey").focus({ preventScroll: true }); });
+  k.addEventListener("click", () => { if ($("prodetails")) $("prodetails").open = true; $("prokeybox").open = true; proBox.scrollIntoView({ behavior: "smooth", block: "center" }); $("prokey").focus({ preventScroll: true }); });
   hint.append("Bought it already? ", k, " and split again.");
   box.append(a, hint);
   $("files").after(box);
