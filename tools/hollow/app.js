@@ -34,7 +34,7 @@ async function setModel(buf, name) {
   } catch (e) { tris = null; result = null; setEnabled(false); status(e.message || String(e), true); bring("status"); return; }
   if (my !== run) return;
   fileName = name.replace(/\.(stl|3mf|obj)$/i, "").replace(/[^A-Za-z0-9 _.-]/g, "").trim() || "model";
-  src = name === "example-arm.stl" ? "voorbeeld" : "eigen";
+  src = name === "example-pawn.stl" ? "voorbeeld" : "eigen";
   $("fileinfo").textContent = `${name}: ${f0(tris.length / 9)} triangles, ${extents(tris).size.map(f1).join(" x ")} mm`;
   result = null; $("dl").disabled = true; syncDl2();
   setEnabled(true);
@@ -144,9 +144,9 @@ const drop = $("drop");
 ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove("is-over")));
 drop.addEventListener("drop", async (e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) setModel(await f.arrayBuffer(), f.name); });
 $("example").addEventListener("click", async () => {
-  status("Loading the example arm...");
-  const r = await fetch(new URL("../joint/example-arm.stl", import.meta.url));
-  setModel(await r.arrayBuffer(), "example-arm.stl");
+  status("Loading the example pawn...");
+  const r = await fetch(new URL("./example-pawn.stl", import.meta.url));
+  setModel(await r.arrayBuffer(), "example-pawn.stl");
 });
 
 // 3D view: the hollow model in purple, cut through the middle so you see the wall
