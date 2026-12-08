@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Free STL Hollow Tool: hollow a model with a set wall and drain holes · Dortus</title>
+  <meta name="description" content="Free online STL hollowing tool for resin printing: pick a wall thickness and drain holes, see how much resin you save, and download a watertight hollow STL. Runs in your browser, nothing is uploaded." />
+  <link rel="canonical" href="https://dortus.com/tools/hollow/" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free STL Hollow Tool by Dortus","url":"https://dortus.com/tools/hollow/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","description":"Hollow an STL, 3MF or OBJ with a wall thickness you choose and drain holes, for resin printing. Runs in your browser, nothing is uploaded.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Dortus","url":"https://dortus.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I hollow an STL?","acceptedAnswer":{"@type":"Answer","text":"Drop in your file, pick a wall thickness and how many drain holes you want, and download. The tool shows a cut through the model so you can see the wall before you print."}},{"@type":"Question","name":"Why does a hollow resin print need holes?","acceptedAnswer":{"@type":"Answer","text":"Liquid resin stays trapped inside a closed hollow model. Holes let it drain and let air in, so the inside can be washed and cured. Two holes, one for the resin and one for air, drain better than one."}},{"@type":"Question","name":"How thick should the wall be?","acceptedAnswer":{"@type":"Answer","text":"That depends on your resin, the size of the model and how strong it needs to be. Check what your resin maker advises and print a small test first. The tool makes the wall at least as thick as you set it."}},{"@type":"Question","name":"Does my file stay on my computer?","acceptedAnswer":{"@type":"Answer","text":"Yes. The hollowing happens in your browser. Your file is not uploaded anywhere."}},{"@type":"Question","name":"How exact is the wall?","acceptedAnswer":{"@type":"Answer","text":"The tool works on a fine 3D grid. The wall comes out at least as thick as you set it and at most about one grid step thicker. The page tells you the grid step for your model."}}]}</script>
+  <style>
+    [hidden] { display: none !important; }
+    .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); } }
+    .st-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .st-card h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+    .st-step { margin: 0 0 1.1rem; }
+    .st-step label, .st-step .st-label { display: block; font-weight: 600; margin: 0 0 0.4rem; }
+    .st-hint { color: var(--ink-3); font-size: 0.88rem; margin: 0.35rem 0 0; }
+    .st-drop { display: block; border: 2px dashed var(--line-strong); border-radius: 12px; padding: 1.1rem; text-align: center; cursor: pointer; background: var(--paper-2); }
+    .st-drop.is-over { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-drop strong { display: block; }
+    .st-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .st-file { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); word-break: break-word; }
+    .st-link { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+    select, .st-num { width: 100%; font: inherit; padding: 0.55rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    .hl-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; }
+    .hl-check { display: flex; gap: 0.5rem; align-items: center; font-weight: 400 !important; margin-top: 0.6rem; }
+    .hl-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 1rem 0 0; }
+    .hl-nums div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 0.8rem; }
+    .hl-nums b { display: block; font-size: 1.2rem; }
+    .hl-nums small { color: var(--ink-3); }
+    @media (max-width: 480px) { .hl-nums { grid-template-columns: minmax(0, 1fr); } }
+    .mr-modes { display: grid; gap: 0.45rem; }
+    .mr-modes label { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; margin: 0; padding: 0.6rem 0.7rem; border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; }
+    .mr-modes label:has(input:checked) { border-color: var(--violet, #5847d4); background: #f3f2ff; }
+    .mr-modes input { margin-top: 0.25rem; width: 1rem; height: 1rem; flex: none; }
+    .mr-modes b { display: block; }
+    .mr-modes small { color: var(--ink-3); }
+    .mr-axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+    .mr-axes button { font: inherit; padding: 0.55rem 0.4rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+    .mr-axes button[aria-pressed="true"] { border-color: var(--violet, #5847d4); background: #5847d4; color: #fff; font-weight: 600; }
+    .mr-axes button[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-go { width: 100%; justify-content: center; margin-top: 0.3rem; }
+    .st-go[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-status { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
+    .st-status.is-error { color: #b42318; }
+    input.is-bad { border-color: #b42318; outline: 2px solid #b42318; outline-offset: 0; background: #fdf0ef; }
+    .st-view { position: relative; background: linear-gradient(#f4f5f7, #e6e8ee); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 4 / 3; overflow: hidden; }
+    .st-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .st-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; color: var(--ink-3); }
+    .mr-legend { position: absolute; left: 0.7rem; bottom: 0.6rem; font-size: 0.82rem; color: var(--ink-2); background: rgba(255,255,255,0.85); border-radius: 8px; padding: 0.25rem 0.55rem; }
+    .mr-legend i { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 3px; vertical-align: -1px; margin: 0 0.25rem 0 0.5rem; }
+    .sc-verdict { margin: 1rem 0 0; padding: 0.9rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+    .sc-verdict strong { display: block; font-size: 1.08rem; }
+    .sc-verdict span { color: var(--ink-2); display: block; }
+    .sc-verdict.is-ok { border-color: #2e9e6b; background: #eef8f2; }
+    .sc-verdict.is-big { border-color: #d9534f; background: #fdf0ef; }
+    .sc-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.9rem 0 0; }
+    .mr-dl2 { width: 100%; justify-content: center; }
+    @media (min-width: 861px) { .mr-dl2 { display: none !important; } }
+    .st-more { margin-top: 2rem; }
+    .st-more h3 { font-size: 1.02rem; margin: 1.3rem 0 0.3rem; }
+  </style>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="tools-hollow">Free tools</a>
+        <a class="btn btn-primary" href="#tool">Hollow a model <span class="arrow" aria-hidden="true">&darr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow">Free &middot; in your browser &middot; watertight check &middot; no Blender needed</p>
+        <h1>Free STL Hollow Tool: a set wall, drain holes, less resin</h1>
+        <p class="lede">A solid resin print uses a lot of resin. Drop in your model, pick how thick the wall should be and how many drain holes you want, and download a hollow STL. You see a cut through the model and how much resin you save. Your file never leaves your computer.</p>
+      </div>
+    </section>
+
+    <section class="band" id="tool">
+      <div class="wrap">
+        <div class="st-grid">
+          <form class="st-card" id="form" novalidate>
+            <h2>Hollow your model</h2>
+            <div class="st-step">
+              <span class="st-label">1. Your model (STL, 3MF or OBJ)</span>
+              <label class="st-drop" id="drop">
+                <input type="file" id="file" />
+                <strong>Drop a file here</strong>
+                <span>or click to choose a file</span>
+              </label>
+              <p class="st-file" id="fileinfo">No model yet. <button type="button" class="st-link" id="example">Try the example arm</button></p>
+            </div>
+            <div class="st-step">
+              <label for="wall">2. Wall thickness (mm)</label>
+              <input class="st-num" id="wall" type="number" min="0.5" max="20" step="any" value="2" inputmode="decimal" />
+              <p class="st-hint">The wall comes out at least this thick. Check what your resin maker advises.</p>
+            </div>
+            <div class="st-step">
+              <span class="st-label">3. Drain holes</span>
+              <div class="hl-row">
+                <div>
+                  <label for="holes" style="font-size:0.92rem;font-weight:400">How many</label>
+                  <select id="holes"><option value="0">None</option><option value="1">1</option><option value="2" selected>2</option></select>
+                </div>
+                <div>
+                  <label for="holed" style="font-size:0.92rem;font-weight:400">Size (mm)</label>
+                  <input class="st-num" id="holed" type="number" min="1" max="20" step="any" value="4" inputmode="decimal" />
+                </div>
+              </div>
+              <p class="st-hint">Two holes drain best: one lets resin out, one lets air in. Holes go in from the bottom, as the model sits in the file. Turn the model first in your slicer or 3D app if the holes should go elsewhere.</p>
+            </div>
+            <button class="btn btn-primary st-go" id="go" type="button" disabled>Hollow it</button>
+            <button class="btn btn-line st-go" id="dl" type="button" disabled style="margin-top:0.5rem">Download hollow STL</button>
+            <p class="st-status" id="status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div id="results">
+            <div class="st-view" id="view">
+              <div class="st-empty" id="empty"><p>A cut through your hollow model shows up here.</p></div>
+              <div class="mr-legend" id="legend" hidden><i style="background:#5847d4"></i>wall (cut open) <i style="background:#dbdde6"></i>empty inside</div>
+            </div>
+            <label class="hl-check"><input type="checkbox" id="cut" checked /> Show the cut through the middle</label>
+            <div class="sc-verdict" id="verdict" aria-live="polite"><strong>Drop in a model</strong><span>to hollow it and see the wall.</span></div>
+            <div class="hl-nums" id="nums" hidden>
+              <div><small>Solid</small><b id="n-before"></b><small>cm³</small></div>
+              <div><small>Hollow</small><b id="n-after"></b><small>cm³</small></div>
+              <div><small>You save</small><b id="n-saved"></b><small id="n-pct"></small></div>
+            </div>
+            <div class="sc-actions">
+              <button class="btn btn-primary mr-dl2" id="dl2" type="button" hidden>Download hollow STL</button>
+              <a class="btn btn-line" id="toweight" href="/tools/weight/" hidden data-umami-event="naar-tools-weight" data-umami-event-pagina="tools-hollow">Weight and cost of the hollow model <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-line" id="torepair" href="/tools/repair/" hidden data-umami-event="naar-tools-repair" data-umami-event-pagina="tools-hollow">Close the holes first <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose st-more" style="padding-block:0">
+          <h2>How it hollows</h2>
+          <p>The tool lays a fine 3D grid over your model and works out, for every point inside, how far it is from the outside. Everything deeper than the wall you set becomes the empty space inside. The model minus that space is your hollow model, and Manifold, the same geometry engine our splitter uses, checks that it is watertight. The wall comes out at least as thick as you set it, and at most about one grid step thicker; the page tells you the grid step for your model.</p>
+          <p>Drain holes go straight up from the underside of the model into the empty space: the first where the inside is lowest, the second as far from it as it can. One lets resin out, the other lets air in. Without holes, liquid resin stays trapped inside.</p>
+          <p>Hollowing mostly helps resin prints. On a filament printer your slicer already fills the inside with infill, which you set there.</p>
+          <h2>Model too big for your printer?</h2>
+          <p>Cut it into parts that fit with the <a href="/tools/split/?utm_source=hollowtool" data-umami-event="naar-tools-split" data-umami-event-pagina="tools-hollow" data-umami-event-plek="uitleg">free splitter</a>. Want to choose your own cuts in Blender, with numbered parts and pins? That is <a href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=hollowtool&amp;utm_medium=uitleg&amp;utm_campaign=tools-hollow" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-hollow" data-umami-event-plek="uitleg">Click Cuts</a>, our add-on for Blender.</p>
+          <h2 id="faq">Questions</h2>
+          <h3>How do I hollow an STL?</h3>
+          <p>Drop in your file, pick a wall thickness and how many drain holes you want, and download. The tool shows a cut through the model so you can see the wall before you print.</p>
+          <h3>Why does a hollow resin print need holes?</h3>
+          <p>Liquid resin stays trapped inside a closed hollow model. Holes let it drain and let air in, so the inside can be washed and cured. Two holes, one for the resin and one for air, drain better than one.</p>
+          <h3>How thick should the wall be?</h3>
+          <p>That depends on your resin, the size of the model and how strong it needs to be. Check what your resin maker advises and print a small test first. The tool makes the wall at least as thick as you set it.</p>
+          <h3>Does my file stay on my computer?</h3>
+          <p>Yes. The hollowing happens in your browser. Your file is not uploaded anywhere.</p>
+          <h3>How exact is the wall?</h3>
+          <p>The tool works on a fine 3D grid. The wall comes out at least as thick as you set it and at most about one grid step thicker. The page tells you the grid step for your model.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Example arm by Dortus, CC0. Geometry check by <a href="https://github.com/elalish/manifold">Manifold</a>. <a href="/tools/">More free tools</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
