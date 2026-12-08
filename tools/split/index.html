@@ -106,6 +106,8 @@
     #tool.band { padding-top: 1.2rem; }
     /* phone: the Split button in the first screen (390 x 844); the lede already says free and local */
     @media (max-width: 600px) { .st-hero { padding-block: 1rem 1rem; } .st-hero .eyebrow { display: none; } #tool.band { padding-top: 0.9rem; } .st-presets { margin-bottom: 0.6rem; } #tool #size { margin: 0 0 0.4rem; } }
+    /* small phones (360 x 740): printer shortcuts are also in the printer list; the steps say what to do */
+    @media (max-width: 400px) { #tool .st-presets { display: none; } #form > h2 { display: none; } .st-hero .lede { font-size: 0.95rem; } .st-drop { padding: 0.75rem; } .st-card { padding: 1rem 0.9rem; } #tool #size { margin: 0; font-size: 0.82rem; } }
     #tool .st-presets { margin-bottom: 0.9rem; font-size: 0.9rem; }
     #tool .st-card h2 { margin-bottom: 0.7rem; }
     #tool .st-step { margin-bottom: 0.9rem; }
