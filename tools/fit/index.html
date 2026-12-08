@@ -50,6 +50,7 @@
     .st-status.is-error { color: #b42318; }
     input.is-bad { border-color: #b42318; outline: 2px solid #b42318; outline-offset: 0; background: #fdf0ef; }
     .sc-verdict .sc-warn { display: block; margin-top: 0.4rem; color: #8a5a00; }
+    .sc-verdict .sc-tip { display: block; margin-top: 0.4rem; }
     .st-view { position: relative; background: linear-gradient(#f4f5f7, #e6e8ee); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 4 / 3; overflow: hidden; }
     .st-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
     .st-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; color: var(--ink-3); }
@@ -143,8 +144,10 @@
             <li><strong>Split it</strong>: too big in every direction. The page runs the free splitter on your model for that printer and tells you how many parts and pins it makes with the default settings.</li>
           </ul>
           <p>Your slicer can turn and lay down a model too, but a model that is too big in every direction has to be cut. Is the model not closed (holes or loose edges)? Then the page can still say if it fits, but it cannot count parts: close it first with the <a href="/tools/repair/?utm_source=tool-fit" data-umami-event="naar-tools-repair" data-umami-event-pagina="tools-fit" data-umami-event-plek="uitleg">free repair tool</a>.</p>
-          <h2>Want to choose where it cuts?</h2>
-          <p>The free splitter cuts straight through the middle. Click Cuts, our add-on for Blender, lets you place each cut yourself, adds holes for disc magnets and engraves a part number on every cut face.</p>
+          <h2>Want magnets, or to choose where it cuts?</h2>
+          <p>The free splitter cuts straight across the longest side and joins the parts with pins. Split Pro ($19 once) adds holes for disc magnets in the same splitter, two per cut where they fit, and can lay every part on its biggest flat face.</p>
+          <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/split-pro?utm_source=tool-fit&amp;utm_medium=webtool" data-umami-event="koop-gumroad-split-pro" data-umami-event-pagina="tools-fit" data-umami-event-plek="uitleg">Split Pro, $19 once</a></p>
+          <p>Click Cuts, our add-on for Blender, lets you place each cut yourself, adds holes for disc magnets and engraves a part number on every cut face.</p>
           <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=tool-fit&amp;utm_medium=webtool" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-fit" data-umami-event-plek="uitleg">Click Cuts for Blender</a> &nbsp; <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="tools-fit">Read the guide</a></p>
           <h2 id="faq">Questions</h2>
           <h3>Will my STL fit my 3D printer?</h3>
@@ -154,7 +157,7 @@
           <h3>How is the number of parts worked out?</h3>
           <p>For every printer where it does not fit, the page runs the free splitter itself on your model, with its default settings (pin holes on, 0.2 mm clearance). So the number is what the splitter makes, not a guess from the box size.</p>
           <h3>My model shows up tiny or huge. Why?</h3>
-          <p>STL files have no unit. Slicers read them as millimeters, so a model made in inches looks 25.4 times too small and one made in meters 1000 times too big. Fix it with the free scale tool.</p>
+          <p>STL files have no unit. Slicers read them as millimeters, so a model made in inches looks 25.4 times too small and one made in meters 1000 times too big. Fix it with the <a href="/tools/scale/?utm_source=tool-fit" data-umami-event="naar-tools-scale" data-umami-event-pagina="tools-fit" data-umami-event-plek="faq">free scale tool</a>.</p>
           <h3>Does my file stay on my computer?</h3>
           <p>Yes. Everything runs in your browser. The page loads the geometry engine (Manifold) once, and your file is not uploaded anywhere.</p>
           <h3>Is it really free?</h3>

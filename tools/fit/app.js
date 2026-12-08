@@ -3,7 +3,7 @@
 import Module from "https://cdn.jsdelivr.net/npm/manifold-3d@3.5.4/manifold.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { PRINTERS, toManifold } from "../split/knip.js";
+import { PRINTERS, toManifold, usable, DEFAULTS } from "../split/knip.js";
 import { readModel, ACCEPT } from "../split/formats.js";
 import { putHandoff } from "../split/handoff.js";
 import { extents } from "../scale/schaal.js";
@@ -43,7 +43,8 @@ async function setModel(buf, name) {
   v.className = "sc-verdict";
   v.innerHTML = `<strong>${size.map(fmt).join(" x ")} mm</strong><span>X x Y x Z, the way it stands in the file.</span>` +
     (hint === "small" ? `<span class="sc-warn">That is very small. Was it made in inches or meters? <a href="/tools/scale/?utm_source=tool-fit" data-umami-event="naar-tools-scale" data-umami-event-pagina="tools-fit">Fix the size with the free scale tool</a>.</span>` : "") +
-    (hint === "huge" ? `<span class="sc-warn">That is over 3 meters. Was it made in cm or meters while your slicer reads mm? <a href="/tools/scale/?utm_source=tool-fit" data-umami-event="naar-tools-scale" data-umami-event-pagina="tools-fit">Fix the size with the free scale tool</a>.</span>` : "");
+    (hint === "huge" ? `<span class="sc-warn">That is over 3 meters. Was it made in cm or meters while your slicer reads mm? <a href="/tools/scale/?utm_source=tool-fit" data-umami-event="naar-tools-scale" data-umami-event-pagina="tools-fit">Fix the size with the free scale tool</a>.</span>` : "") +
+    (name === "example-sword.stl" ? `<span class="sc-tip">The example sword is 1 meter long, so it fits no printer in one piece. The list shows how many parts it takes on each one. Drop in your own file to check it.</span>` : "");
   rows.length = 0;
   $("list").innerHTML = "";
   for (const [key, pname, bed] of PRINTERS) addRow(key, pname, bed);
@@ -110,7 +111,7 @@ async function countAll(my) {
     if (my !== run) return;
     rows.filter((x) => x.bed.join(",") === k).forEach(paint);
   }
-  status(model === "open" ? "The model is not closed (holes or loose edges), so parts cannot be counted. The size check above is still right." : "");
+  status(model === "open" ? "The model is not closed (holes or loose edges), so parts cannot be counted. The fits and fits when turned results are still right." : "");
 }
 
 $("own").addEventListener("click", async () => {
@@ -172,15 +173,19 @@ function show(key, row) {
   pick = r.key === "CUSTOM" ? pick : r.key;
   rows.forEach((x) => (x.el.style.background = x === r ? "#f3f2ff" : ""));
   holder.clear();
-  const { min } = extents(tris);
-  const g = new THREE.BufferGeometry();
+  // "fits when turned": show it turned the way it fits (axes swapped; one axis flipped on odd swaps so the faces keep pointing out)
+  const turn = r.st === "turned" ? turnFor(size, usable(r.bed, DEFAULTS.margin)) : { p: [0, 1, 2], s: [1, 1, 1] };
   const pos = new Float32Array(tris.length);
-  for (let i = 0; i < tris.length; i++) pos[i] = tris[i] - min[i % 3];
+  for (let i = 0; i < tris.length; i += 3) for (let a = 0; a < 3; a++) pos[i + a] = turn.s[a] * tris[i + turn.p[a]];
+  const vsize = turn.p.map((a) => size[a]);
+  const vmin = [0, 1, 2].map((a) => { let m = Infinity; for (let i = a; i < pos.length; i += 3) m = Math.min(m, pos[i]); return m; });
+  for (let i = 0; i < pos.length; i++) pos[i] -= vmin[i % 3];
+  const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   g.computeVertexNormals();
   const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: "#5847d4", roughness: 0.6, metalness: 0.05, side: THREE.DoubleSide }));
   // model in the middle of the bed, standing on it
-  mesh.position.set((r.bed[0] - size[0]) / 2, (r.bed[1] - size[1]) / 2, 0);
+  mesh.position.set((r.bed[0] - vsize[0]) / 2, (r.bed[1] - vsize[1]) / 2, 0);
   holder.add(mesh);
   const col = r.st === "fits" ? "#2e9e6b" : r.st === "turned" ? "#3a3f8f" : "#d9534f";
   const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(...r.bed)), new THREE.LineBasicMaterial({ color: col }));
@@ -191,11 +196,18 @@ function show(key, row) {
   holder.add(plate);
   $("empty").hidden = true;
   label.hidden = false;
-  label.textContent = `${r.name}: ${r.st === "fits" ? "fits" : r.st === "turned" ? "fits when turned" : "too big"}`;
-  const ext = [0, 1, 2].map((i) => Math.max(r.bed[i], i < 2 ? (r.bed[i] + size[i]) / 2 + Math.abs(r.bed[i] - size[i]) / 2 : size[i]));
+  label.textContent = `${r.name}: ${r.st === "fits" ? "fits" : r.st === "turned" ? "fits when turned (shown turned)" : "too big"}`;
+  const ext = [0, 1, 2].map((i) => Math.max(r.bed[i], i < 2 ? (r.bed[i] + vsize[i]) / 2 + Math.abs(r.bed[i] - vsize[i]) / 2 : vsize[i]));
   const c = new THREE.Vector3(r.bed[0] / 2, r.bed[1] / 2, ext[2] / 2);
   const rad = Math.hypot(...ext) / 2;
   controls.target.copy(c);
   camera.position.copy(c.clone().add(new THREE.Vector3(1.1, -1.6, 0.9).normalize().multiplyScalar(rad / Math.sin((camera.fov * Math.PI) / 360) * 1.05)));
   camera.near = rad / 100; camera.far = rad * 20; camera.updateProjectionMatrix();
+}
+
+// Which way to turn the model so it fits: new axis a takes old axis p[a]. Odd swaps get one flipped axis (a turn, not a mirror).
+const TURNS = [[[0, 1, 2], 1], [[1, 0, 2], -1], [[0, 2, 1], -1], [[2, 1, 0], -1], [[1, 2, 0], 1], [[2, 0, 1], 1]];
+function turnFor(sz, use) {
+  for (const [p, par] of TURNS) if (p.every((o, a) => sz[o] <= use[a] + 1e-6)) return { p, s: [1, 1, par] };
+  return { p: [0, 1, 2], s: [1, 1, 1] };
 }
