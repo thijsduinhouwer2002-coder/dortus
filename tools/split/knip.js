@@ -7,14 +7,14 @@
 // printable_area and printable_height, the same list as Click Cuts (printers.py). Checked 8 Dec 2026.
 // O = https://github.com/SoftFever/OrcaSlicer/tree/main/resources/profiles
 // B = https://github.com/bambulab/BambuStudio/tree/master/resources/profiles/BBL/machine
-// X1 / P1: Bambu sells them as 256 x 256 x 256 mm, but their profiles (in O and B) set no own height,
+// X1 / P1: Bambu sells them as 256 x 256 x 256 mm (https://us.store.bambulab.com/products/x1-carbon, /p1s), but their profiles (in O and B) set no own height,
 // so they take printable_height 250 from fdm_machine_common.json. The slicer stops at 250, so do we.
 // The A1 profile sets printable_height 256 itself.
 export const PRINTERS = [
   ["A1MINI", "Bambu Lab A1 mini", [180, 180, 180]],         // O+B: BBL/machine/Bambu Lab A1 mini 0.4 nozzle.json
   ["A1", "Bambu Lab A1", [256, 256, 256]],                  // O+B: BBL/machine/Bambu Lab A1 0.4 nozzle.json
   ["X1P1", "Bambu Lab X1 / P1 series", [256, 256, 250]],    // O+B: BBL/machine/fdm_bbl_3dp_001_common.json + fdm_machine_common.json
-  ["H2D", "Bambu Lab H2D", [350, 320, 325]],                // O: BBL/machine/Bambu Lab H2D 0.4 nozzle.json (both nozzles together)
+  ["H2D", "Bambu Lab H2D", [350, 320, 325]],                // O: BBL/machine/Bambu Lab H2D 0.4 nozzle.json + fdm_bbl_3dp_002_common.json (height 325, both nozzles together)
   ["MK4", "Prusa MK4", [250, 210, 220]],                    // O: Prusa/machine/Prusa MK4 0.4 nozzle.json
   ["COREONE", "Prusa Core One", [250, 220, 270]],           // O: Prusa/machine/Prusa CORE One HF 0.4 nozzle.json
   ["MINI", "Prusa MINI", [180, 180, 180]],                  // O: Prusa/machine/Prusa MINI 0.4 nozzle.json
