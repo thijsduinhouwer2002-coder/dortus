@@ -193,6 +193,11 @@ $("form").addEventListener("submit", async (e) => {
       $("files").append(li);
     }
     $("result").hidden = false;
+    const box = $("result").getBoundingClientRect();
+    if (box.top < 0 || box.bottom > window.innerHeight) {
+      const stacked = $("form").getBoundingClientRect().top > box.top; // smal scherm: beeld en uitslag boven het formulier
+      $("result").scrollIntoView({ behavior: "smooth", block: stacked ? "center" : "nearest" });
+    }
     track("joint-klaar", { kogel: r.diameter, stand: r.swing, richting: dir() });
     status("Done. Want another spot? Click on the model or move the slider and make it again.");
   } catch (err) {
