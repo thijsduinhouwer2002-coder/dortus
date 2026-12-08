@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Free STL Mirror: flip an STL, make a left and right part, or turn a half into a whole · Dortus</title>
+  <meta name="description" content="Free STL mirror tool: flip an STL, 3MF or OBJ in X, Y or Z without turning it inside out, put the left and right part in one file, or mirror a half model and join it into one closed whole. Runs in your browser, nothing is uploaded." />
+  <link rel="canonical" href="https://dortus.com/tools/mirror/" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free STL Mirror by Dortus","url":"https://dortus.com/tools/mirror/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","description":"Mirror an STL, 3MF or OBJ in X, Y or Z, make a left and right part, or turn a half model into a closed whole. Runs in your browser, nothing is uploaded.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Dortus","url":"https://dortus.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I mirror an STL?","acceptedAnswer":{"@type":"Answer","text":"Drop in your file, pick Mirrored copy and the axis (X is left and right), and download. The tool also swaps the corner order of every triangle, so the model is not inside out in your slicer."}},{"@type":"Question","name":"How do I make a left and a right part?","acceptedAnswer":{"@type":"Answer","text":"Pick Left and right. You get your model plus its mirror image next to it, with a gap you choose, in one STL. Handy for a left and right glove, shoe sole, armor piece or bracket."}},{"@type":"Question","name":"I only have half a model. Can I make it whole?","acceptedAnswer":{"@type":"Answer","text":"Yes, if the half is cut flat where the middle should be. Pick Make a half whole: the tool finds the flat side, mirrors the half across it and joins both halves into one closed model."}},{"@type":"Question","name":"Does my file stay on my computer?","acceptedAnswer":{"@type":"Answer","text":"Yes. The mirroring and the watertight check happen in your browser. Your file is not uploaded anywhere."}},{"@type":"Question","name":"Is the mirrored file watertight?","acceptedAnswer":{"@type":"Answer","text":"The tool checks the result with the Manifold geometry engine and tells you. A mirror keeps a closed model closed. If your model had holes to begin with, the mirror has them too: close it first with the free repair tool."}}]}</script>
+  <style>
+    [hidden] { display: none !important; }
+    .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); } }
+    .st-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .st-card h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+    .st-step { margin: 0 0 1.1rem; }
+    .st-step label, .st-step .st-label { display: block; font-weight: 600; margin: 0 0 0.4rem; }
+    .st-hint { color: var(--ink-3); font-size: 0.88rem; margin: 0.35rem 0 0; }
+    .st-drop { display: block; border: 2px dashed var(--line-strong); border-radius: 12px; padding: 1.1rem; text-align: center; cursor: pointer; background: var(--paper-2); }
+    .st-drop.is-over { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-drop strong { display: block; }
+    .st-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .st-file { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); word-break: break-word; }
+    .st-link { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+    select, .st-num { width: 100%; font: inherit; padding: 0.55rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    .mr-modes { display: grid; gap: 0.45rem; }
+    .mr-modes label { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; margin: 0; padding: 0.6rem 0.7rem; border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; }
+    .mr-modes label:has(input:checked) { border-color: var(--violet, #5847d4); background: #f3f2ff; }
+    .mr-modes input { margin-top: 0.25rem; width: 1rem; height: 1rem; flex: none; }
+    .mr-modes b { display: block; }
+    .mr-modes small { color: var(--ink-3); }
+    .mr-axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+    .mr-axes button { font: inherit; padding: 0.55rem 0.4rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+    .mr-axes button[aria-pressed="true"] { border-color: var(--violet, #5847d4); background: #5847d4; color: #fff; font-weight: 600; }
+    .mr-axes button[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-go { width: 100%; justify-content: center; margin-top: 0.3rem; }
+    .st-go[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-status { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
+    .st-status.is-error { color: #b42318; }
+    input.is-bad { border-color: #b42318; outline: 2px solid #b42318; outline-offset: 0; background: #fdf0ef; }
+    .st-view { position: relative; background: linear-gradient(#f4f5f7, #e6e8ee); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 4 / 3; overflow: hidden; }
+    .st-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .st-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; color: var(--ink-3); }
+    .mr-legend { position: absolute; left: 0.7rem; bottom: 0.6rem; font-size: 0.82rem; color: var(--ink-2); background: rgba(255,255,255,0.85); border-radius: 8px; padding: 0.25rem 0.55rem; }
+    .mr-legend i { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 3px; vertical-align: -1px; margin: 0 0.25rem 0 0.5rem; }
+    .sc-verdict { margin: 1rem 0 0; padding: 0.9rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+    .sc-verdict strong { display: block; font-size: 1.08rem; }
+    .sc-verdict span { color: var(--ink-2); display: block; }
+    .sc-verdict.is-ok { border-color: #2e9e6b; background: #eef8f2; }
+    .sc-verdict.is-big { border-color: #d9534f; background: #fdf0ef; }
+    .sc-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.9rem 0 0; }
+    .mr-dl2 { width: 100%; justify-content: center; }
+    @media (min-width: 861px) { .mr-dl2 { display: none !important; } }
+    .st-more { margin-top: 2rem; }
+    .st-more h3 { font-size: 1.02rem; margin: 1.3rem 0 0.3rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="tools-mirror">Free tools</a>
+        <a class="btn btn-primary" href="#tool">Mirror a model <span class="arrow" aria-hidden="true">&darr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow">Free &middot; in your browser &middot; watertight check &middot; no Blender needed</p>
+        <h1>Free STL Mirror: flip it, make left and right, or turn a half into a whole</h1>
+        <p class="lede">You have the left glove and need the right one. Or only half a helmet. Drop in the file, pick what you need, and download an STL that is not inside out and is checked for holes. Your file never leaves your computer.</p>
+      </div>
+    </section>
+
+    <section class="band" id="tool">
+      <div class="wrap">
+        <div class="st-grid">
+          <form class="st-card" id="form" novalidate>
+            <h2>Mirror your model</h2>
+            <div class="st-step">
+              <span class="st-label">1. Your model (STL, 3MF or OBJ)</span>
+              <label class="st-drop" id="drop">
+                <input type="file" id="file" />
+                <strong>Drop a file here</strong>
+                <span>or click to choose a file</span>
+              </label>
+              <p class="st-file" id="fileinfo">No model yet. <button type="button" class="st-link" id="example">Try the example half shield</button></p>
+            </div>
+            <div class="st-step">
+              <span class="st-label">2. What do you need?</span>
+              <div class="mr-modes" role="radiogroup">
+                <label><input type="radio" name="mode" value="flip" checked /><span><b>Mirrored copy</b><small>Only the mirror image, in the same spot.</small></span></label>
+                <label><input type="radio" name="mode" value="pair" /><span><b>Left and right</b><small>Your model plus its mirror image next to it, in one file.</small></span></label>
+                <label><input type="radio" name="mode" value="whole" /><span><b>Make a half whole</b><small>Mirror across the flat cut side and join both halves.</small></span></label>
+              </div>
+            </div>
+            <div class="st-step">
+              <span class="st-label">3. Mirror along</span>
+              <div class="mr-axes" id="axes">
+                <button type="button" data-k="0" aria-pressed="true">X</button>
+                <button type="button" data-k="1" aria-pressed="false">Y</button>
+                <button type="button" data-k="2" aria-pressed="false">Z</button>
+              </div>
+              <p class="st-hint">X is left and right, Y is front and back, Z is up and down.</p>
+              <div id="gapbox" hidden style="margin-top:0.7rem">
+                <label for="gap" style="font-size:0.92rem">Gap between the two (mm)</label>
+                <input class="st-num" id="gap" type="number" min="0" max="500" step="any" value="10" inputmode="decimal" />
+              </div>
+              <div id="sidebox" hidden style="margin-top:0.7rem">
+                <label for="side" style="font-size:0.92rem">Flat side to mirror across</label>
+                <select id="side"><option value="auto">Find it for me</option><option value="low">Low side</option><option value="high">High side</option></select>
+                <p class="st-hint" id="sidehint"></p>
+              </div>
+            </div>
+            <button class="btn btn-primary st-go" id="dl" type="button" disabled>Download mirrored STL</button>
+            <p class="st-status" id="status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div id="results">
+            <div class="st-view" id="view">
+              <div class="st-empty" id="empty"><p>Your model and its mirror image show up here.</p></div>
+              <div class="mr-legend" id="legend" hidden><i style="background:#5847d4"></i>download <span id="ghostkey"><i style="background:#b9bdc9"></i>your model</span></div>
+            </div>
+            <div class="sc-verdict" id="verdict" aria-live="polite"><strong>Drop in a model</strong><span>to mirror it and check it for holes.</span></div>
+            <div class="sc-actions">
+              <button class="btn btn-primary mr-dl2" id="dl2" type="button" hidden>Download mirrored STL</button>
+              <a class="btn btn-line" id="torepair" href="/tools/repair/" hidden data-umami-event="naar-tools-repair" data-umami-event-pagina="tools-mirror">Close the holes first <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose st-more" style="padding-block:0">
+          <h2>How it mirrors</h2>
+          <p>A mirror flips every point to the other side of a plane. If only the points move, every triangle ends up facing inwards and your slicer sees the model as inside out. This tool also swaps the corner order of every triangle, so the outside stays the outside. Then it checks the result with Manifold, the same geometry engine our splitter uses, and tells you if it is watertight.</p>
+          <p><b>Mirrored copy</b> flips the model through its own middle, so it stays in the same spot. <b>Left and right</b> puts the model and its mirror image side by side with the gap you choose, in one STL. <b>Make a half whole</b> looks for the side where the model is cut flat, mirrors the half across that side and joins both into one closed model. That only works when the half really is cut flat; a half with a ragged or open cut needs closing first.</p>
+          <h2>Making figures and characters?</h2>
+          <p>Left and right arms and legs are where mirrors help most. If you want those limbs to move, <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=mirrortool&amp;utm_medium=uitleg&amp;utm_campaign=tools-mirror" data-umami-event="koop-gumroad-click-joints" data-umami-event-pagina="tools-mirror" data-umami-event-plek="uitleg">Click Joints Pro</a>, our add-on for Blender, cuts a figure at the joints and builds ball and hinge joints into the parts. The free <a href="/tools/joint/" data-umami-event="naar-tools-joint" data-umami-event-pagina="tools-mirror">joint maker</a> makes single joints in your browser.</p>
+          <p>Too big for your printer once it is whole? The <a href="/tools/split/?utm_source=mirrortool" data-umami-event="naar-tools-split" data-umami-event-pagina="tools-mirror" data-umami-event-plek="uitleg">free splitter</a> cuts it into parts that fit.</p>
+          <h2 id="faq">Questions</h2>
+          <h3>How do I mirror an STL?</h3>
+          <p>Drop in your file, pick Mirrored copy and the axis (X is left and right), and download. The tool also swaps the corner order of every triangle, so the model is not inside out in your slicer.</p>
+          <h3>How do I make a left and a right part?</h3>
+          <p>Pick Left and right. You get your model plus its mirror image next to it, with a gap you choose, in one STL. Handy for a left and right glove, shoe sole, armor piece or bracket.</p>
+          <h3>I only have half a model. Can I make it whole?</h3>
+          <p>Yes, if the half is cut flat where the middle should be. Pick Make a half whole: the tool finds the flat side, mirrors the half across it and joins both halves into one closed model.</p>
+          <h3>Does my file stay on my computer?</h3>
+          <p>Yes. The mirroring and the watertight check happen in your browser. Your file is not uploaded anywhere.</p>
+          <h3>Is the mirrored file watertight?</h3>
+          <p>The tool checks the result with the Manifold geometry engine and tells you. A mirror keeps a closed model closed. If your model had holes to begin with, the mirror has them too: close it first with the <a href="/tools/repair/" data-umami-event="naar-tools-repair" data-umami-event-pagina="tools-mirror" data-umami-event-plek="faq">free repair tool</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Example half shield by Dortus, CC BY 4.0. <a href="/tools/">More free tools</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
