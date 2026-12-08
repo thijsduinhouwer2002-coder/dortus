@@ -190,9 +190,12 @@ function earClip(P) {
   return out;
 }
 
-// Lay flat: the biggest flat side of the convex hull goes down. hull = { verts, tris } (flat arrays).
-// Returns a 3x3 rotation (rows) and how big that side is in mm².
-export function flatRotation(hull) {
+// Lay flat. Candidates are the biggest flat sides of the convex hull (hull = { verts, tris }, flat arrays)
+// plus the way the model stands now. For each, we measure how much of the real model would touch the plate
+// and keep the one that touches most; the current stand wins a tie, so a figure on its own foot stays upright.
+// Returns { R (3x3 rows), contact (mm² on the plate), kept (true if the current stand won) }.
+export function flatRotation(tris, hull, maxCandidates = 8) {
+  const I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
   const groups = new Map();
   const { verts: hv, tris: ht } = hull;
   for (let t = 0; t < ht.length; t += 3) {
@@ -204,11 +207,30 @@ export function flatRotation(hull) {
     const g = groups.get(key) || groups.set(key, { n: [0, 0, 0], area: 0 }).get(key);
     g.area += l / 2; g.n = g.n.map((x, k) => x + u[k] * l);
   }
-  let best = null;
-  for (const g of groups.values()) if (!best || g.area > best.area) best = g;
-  if (!best) return { R: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], area: 0, normal: [0, 0, -1] };
-  const l = Math.hypot(...best.n), n = best.n.map((x) => x / l);
-  return { R: rotTo(n, [0, 0, -1]), area: best.area, normal: n };
+  const sides = [...groups.values()].sort((p, q) => q.area - p.area).slice(0, maxCandidates);
+  let best = { R: I, contact: contactFor(tris, I), kept: true };
+  for (const g of sides) {
+    const l = Math.hypot(...g.n), n = g.n.map((x) => x / l);
+    const R = rotTo(n, [0, 0, -1]), contact = contactFor(tris, R);
+    if (contact > best.contact * 1.02 + 1) best = { R, contact, kept: false };
+  }
+  return best;
+}
+
+// contactArea of the model after turning it with R and putting it on the plate, without making a copy.
+export function contactFor(tris, R, tol = 0.05) {
+  let mn = Infinity;
+  const z = (i) => R[2][0] * tris[i] + R[2][1] * tris[i + 1] + R[2][2] * tris[i + 2];
+  for (let i = 0; i < tris.length; i += 3) { const v = z(i); if (v < mn) mn = v; }
+  let a = 0;
+  for (let t = 0; t < tris.length; t += 9) {
+    if (z(t) - mn > tol || z(t + 3) - mn > tol || z(t + 6) - mn > tol) continue;
+    const u = [tris[t + 3] - tris[t], tris[t + 4] - tris[t + 1], tris[t + 5] - tris[t + 2]];
+    const v = [tris[t + 6] - tris[t], tris[t + 7] - tris[t + 1], tris[t + 8] - tris[t + 2]];
+    const n = cross(u, v);
+    if (R[2][0] * n[0] + R[2][1] * n[1] + R[2][2] * n[2] < 0) a += Math.hypot(...n) / 2;
+  }
+  return a;
 }
 
 // rotation that turns unit vector a onto unit vector b

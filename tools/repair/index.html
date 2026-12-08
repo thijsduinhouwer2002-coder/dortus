@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <title>Free STL Repair: close holes and lay your model flat for printing · Dortus</title>
-  <meta name="description" content="Free STL repair in your browser: close holes, fix flipped and double triangles, check that the model is watertight, and lay it flat on its biggest flat side. STL, 3MF or OBJ. Nothing is uploaded." />
+  <meta name="description" content="Free STL repair in your browser: close holes, fix flipped and double triangles, check that the model is watertight, and lay it flat on the side that touches the plate most. STL, 3MF or OBJ. Nothing is uploaded." />
   <link rel="canonical" href="https://dortus.com/tools/repair/" />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
@@ -17,8 +17,8 @@
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
   } }
   </script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free STL Repair by Dortus","url":"https://dortus.com/tools/repair/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","description":"Close holes in an STL, 3MF or OBJ, fix flipped and double triangles, check that it is watertight and lay it flat on its biggest flat side. Runs in your browser, nothing is uploaded.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Dortus","url":"https://dortus.com/"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does not watertight mean?", "acceptedAnswer": {"@type": "Answer", "text": "A watertight (closed) model has no holes: every edge of every triangle is shared by exactly two triangles. Slicers and the splitter need that to know what is inside and what is outside. A model with holes can print with gaps or not slice at all."}}, {"@type": "Question", "name": "Does my file stay on my computer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The repair happens in your browser. The page loads the geometry engine (Manifold) once, and your file is not uploaded anywhere."}}, {"@type": "Question", "name": "Why is part of my model orange?", "acceptedAnswer": {"@type": "Answer", "text": "Orange triangles are the new patches that close a hole. Check them before you print: a patch is flat or a fan of triangles, not the shape that was missing."}}, {"@type": "Question", "name": "It says the model is not fully closed. What now?", "acceptedAnswer": {"@type": "Answer", "text": "The page found edges shared by more than two faces, often two parts that touch at an edge or cut through each other. Most slicers can still print the download. To split it, close it in a 3D program first; Click Cuts in Blender does this for you before it cuts."}}, {"@type": "Question", "name": "Which side does it lay flat on?", "acceptedAnswer": {"@type": "Answer", "text": "The biggest flat side of the outer shape of the model (its convex hull). The page tells you how much of the model really touches the plate. If nothing flat touches, use a brim or supports."}}, {"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No account, no sign up, no watermark."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free STL Repair by Dortus","url":"https://dortus.com/tools/repair/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","description":"Close holes in an STL, 3MF or OBJ, fix flipped and double triangles, check that it is watertight and lay it flat on the side that touches the plate most. Runs in your browser, nothing is uploaded.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Dortus","url":"https://dortus.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does not watertight mean?", "acceptedAnswer": {"@type": "Answer", "text": "A watertight (closed) model has no holes: every edge of every triangle is shared by exactly two triangles. Slicers and the splitter need that to know what is inside and what is outside. A model with holes can print with gaps or not slice at all."}}, {"@type": "Question", "name": "Does my file stay on my computer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The repair happens in your browser. The page loads the geometry engine (Manifold) once, and your file is not uploaded anywhere."}}, {"@type": "Question", "name": "Why is part of my model orange?", "acceptedAnswer": {"@type": "Answer", "text": "Orange triangles are the new patches that close a hole. Check them before you print: a patch is flat or a fan of triangles, not the shape that was missing."}}, {"@type": "Question", "name": "It says the model is not fully closed. What now?", "acceptedAnswer": {"@type": "Answer", "text": "The page found edges shared by more than two faces, often two parts that touch at an edge or cut through each other. Most slicers can still print the download. To split it, close it in a 3D program first; Click Cuts in Blender does this for you before it cuts."}}, {"@type": "Question", "name": "Which side does it lay flat on?", "acceptedAnswer": {"@type": "Answer", "text": "The side where most of the model really touches the plate. The page tries the biggest flat sides of the outer shape (its convex hull) and the way the model stands now; if it already stands on its flattest side, it stays that way. The page tells you how much touches. If nothing flat touches, use a brim or supports."}}, {"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No account, no sign up, no watermark."}}]}</script>
   <style>
     [hidden] { display: none !important; }
     .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
@@ -80,7 +80,7 @@
       <div class="wrap">
         <p class="eyebrow">Free &middot; in your browser &middot; nothing uploaded &middot; no Blender needed</p>
         <h1>Free STL Repair: close the holes and lay it flat</h1>
-        <p class="lede">Your slicer or the splitter says the model is not watertight? Drop it in. This page closes open holes, turns flipped triangles the right way round, removes doubles, checks that the model is closed, and lays it on its biggest flat side. Your file never leaves your computer.</p>
+        <p class="lede">Your slicer or the splitter says the model is not watertight? Drop it in. This page closes open holes, turns flipped triangles the right way round, removes doubles, checks that the model is closed, and lays it on the side that touches the plate most. Your file never leaves your computer.</p>
       </div>
     </section>
 
@@ -100,7 +100,7 @@
             </div>
             <div class="st-step">
               <span class="st-label">2. Position</span>
-              <label class="sc-check"><input type="checkbox" id="flat" checked /> Lay it flat on its biggest flat side</label>
+              <label class="sc-check"><input type="checkbox" id="flat" checked /> Lay it flat (the side that touches the plate most)</label>
               <p class="st-hint" id="sizeinfo">&nbsp;</p>
             </div>
             <button class="btn btn-primary st-go" id="dl" type="button" disabled>Download repaired STL</button>
@@ -125,7 +125,7 @@
             <li><strong>Holes</strong>: every open edge loop gets new triangles. A flat hole is filled flat, other holes get a fan of triangles from their middle.</li>
             <li><strong>Flipped triangles</strong>: all triangles are turned the same way, with the outside out, so the slicer knows what is inside.</li>
             <li><strong>Doubles and slivers</strong>: triangles that are there twice, or have no area, are removed.</li>
-            <li><strong>Position</strong>: the model is laid on the biggest flat side of its outer shape and put in the middle of the plate, standing at zero.</li>
+            <li><strong>Position</strong>: the page tries the biggest flat sides of the outer shape and the way the model stands now, and keeps the one where most of the model touches the plate. A figure on its own foot stays upright. Then it goes in the middle of the plate, standing at zero.</li>
           </ul>
           <p>After the repair the page checks the model with Manifold, the same strict engine the splitter uses: every edge has to have exactly two faces. If that passes, the page says the model is closed.</p>
           <h2>What it does not fix</h2>
@@ -143,7 +143,7 @@
           <h3>It says the model is not fully closed. What now?</h3>
           <p>The page found edges shared by more than two faces, often two parts that touch at an edge or cut through each other. Most slicers can still print the download. To split it, close it in a 3D program first; Click Cuts in Blender does this for you before it cuts.</p>
           <h3>Which side does it lay flat on?</h3>
-          <p>The biggest flat side of the outer shape of the model (its convex hull). The page tells you how much of the model really touches the plate. If nothing flat touches, use a brim or supports.</p>
+          <p>The side where most of the model really touches the plate. The page tries the biggest flat sides of the outer shape (its convex hull) and the way the model stands now; if it already stands on its flattest side, it stays that way. The page tells you how much touches. If nothing flat touches, use a brim or supports.</p>
           <h3>Is it really free?</h3>
           <p>Yes. No account, no sign up, no watermark.</p>
         </div>

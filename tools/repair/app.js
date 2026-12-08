@@ -1,4 +1,4 @@
-// Page logic for the repair tool: close holes, turn triangles outside out, lay the model flat.
+// Page logic for the repair tool: close holes, turn triangles outside out, lay the model flat on the side that touches the plate most.
 // The repair math is in herstel.js; manifold-3d (WASM) checks if the result is closed and makes the hull for laying flat.
 // The reader (STL, 3MF, OBJ) and the handoff to the splitter are shared with ../split/.
 import Module from "https://cdn.jsdelivr.net/npm/manifold-3d@3.5.4/manifold.js";
@@ -47,12 +47,12 @@ async function setModel(buffer, name) {
     const st = m.status();
     closed = (st === "NoError" || st === 0 || (st && st.value === 0)) && !m.isEmpty();
   } catch (e) { closed = false; }
-  // lay flat on the biggest flat side of the hull (from the closed model, or from the points if it is still open)
+  // lay flat: biggest flat sides of the hull (closed model, or the points if it is still open) against the current stand, most contact wins
   try {
     const h = (closed ? m.hull() : wasm.Manifold.hull(pointsOf(fixed))).getMesh();
     const hv = new Float32Array((h.vertProperties.length / h.numProp) * 3);
     for (let i = 0; i < hv.length; i++) hv[i] = h.vertProperties[Math.floor(i / 3) * h.numProp + (i % 3)];
-    flatInfo = flatRotation({ verts: hv, tris: h.triVerts });
+    flatInfo = flatRotation(fixed, { verts: hv, tris: h.triVerts });
   } catch (e) { flatInfo = null; }
   showReport(r.report, m);
   update();
@@ -81,6 +81,7 @@ function showReport(rep, m) {
     const why = rep.badEdges ? `${plural(rep.badEdges, "edge is", "edges are")} shared by more than two faces (parts that cut through each other or touch at an edge).` : "Some open edges do not form a clean loop, so they could not be closed.";
     v.innerHTML = `<strong>Not fully closed yet</strong><span>${fixes.length ? cap(fixes.join(", ")) + ". " : ""}${why} The download has the repairs that worked; most slicers can print it, but the free splitter needs a closed model.</span>`;
   }
+  if (closed && rep.badEdges) v.insertAdjacentHTML("beforeend", `<span class="sc-warn">${plural(rep.badEdges, "edge is", "edges are")} shared by more than two faces: two parts touch at an edge or a point. Check that spot before you print; a little overlap or a small gap there in a 3D program makes it clean.</span>`);
   if (rep.bigHoles) v.insertAdjacentHTML("beforeend", `<span class="sc-warn">A big hole got a patch. Look at the orange part in the view: a patch is flat or a fan of triangles, not the shape that was missing.</span>`);
 }
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -92,7 +93,8 @@ function update() {
   const s = extents(placed).size;
   const touch = contactArea(placed);
   $("sizeinfo").textContent = `Size ${s.map(fmt).join(" x ")} mm (X x Y x Z). ` +
-    (touch > 1 ? `${fmt(touch)} mm² sits flat on the plate.` : "No flat side touches the plate: use a brim or supports in your slicer.");
+    (touch > 1 ? `${fmt(touch)} mm² sits flat on the plate.` : "No flat side touches the plate: use a brim or supports in your slicer.") +
+    (lay && flatInfo.kept && touch > 1 ? " It already stood on its flattest side, so it stays as it was." : "");
   showModel();
 }
 $("flat").addEventListener("change", () => { update(); track("repair-plat", { aan: $("flat").checked ? "ja" : "nee" }); });
