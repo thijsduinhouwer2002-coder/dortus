@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Click Joints documentation: every setting and button explained · Dortus</title>
+  <meta name="description" content="Click Joints and Click Joints Pro for Blender: what each setting, button and option does, its default and range, when to change it, and how to fix common problems with ball joints and hinges." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/docs/" />
+  <meta property="og:title" content="Click Joints documentation: every setting and button explained" />
+  <meta property="og:description" content="What each parameter and option in Click Joints and Click Joints Pro does, with defaults, ranges and fixes for common problems." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-joints/docs/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/poster-1200.jpg" />
+  <meta property="og:image:alt" content="Click Joints for Blender: a cut limb with a protractor on the model." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .docs-toc { columns: 2 16rem; column-gap: 2rem; padding-left: 1.2rem; margin: 0.6rem 0 0; }
+    .docs-toc li { break-inside: avoid; margin: 0.15rem 0; }
+    .opt { border-top: 1px solid var(--line); padding: 1.1rem 0 0.4rem; margin-top: 1.1rem; }
+    .opt h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+    .opt dl { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.3rem 1rem; margin: 0.4rem 0 0; }
+    .opt dt { font-weight: 600; color: var(--ink-2); }
+    .opt dd { margin: 0; }
+    .where { color: var(--ink-3); font-size: 0.92rem; margin: 0 0 0.3rem; }
+    .pro-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; padding: 0.05rem 0.45rem; border-radius: 0.3rem; background: #ece6ff; color: #4b2fa8; vertical-align: middle; margin-left: 0.35rem; }
+    .docs-fig { margin: 1.4rem 0 1.8rem; }
+    .docs-fig img { max-width: 100%; height: auto; display: block; }
+    @media (max-width: 600px) { .opt dl { grid-template-columns: 1fr; } .opt dt { margin-top: 0.4rem; } }
+  </style>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-joints/">Click Joints</a>
+        <a href="/click-joints/#pro">Pro</a>
+        <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/">Free download <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Documentation &middot; Click Joints and Click Joints Pro</p>
+          <h1 style="margin-bottom: 0.9rem">Click Joints documentation: every setting and button</h1>
+          <p class="lede">
+            What each setting, button and option in the Click Joints panel does: the default, the range,
+            when to change it, and what to do when something goes wrong. Settings marked <span class="pro-tag">PRO</span>
+            are only in <a href="/click-joints/#pro">Click Joints Pro</a>; everything else is in the free version too.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+          <p>
+            The panel is in the 3D viewport sidebar: press <strong>N</strong>, tab <strong>Click Joints</strong>.
+            It has three numbered steps: <em>1 Place</em>, <em>2 Joint</em> and <em>3 Fit and export</em>.
+            Pro adds buttons at the top of the panel, inside step 2 and step 3, and a second panel, <em>Figure joints</em>.
+            All sizes are in millimetres, measured with the unit scale of your scene.
+          </p>
+
+          <h2 id="contents" style="margin-top: 2rem">Contents</h2>
+          <ol class="docs-toc">
+            <li><a href="#basics">How a joint is placed</a></li>
+            <li><a href="#step1">Step 1: Place</a></li>
+            <li><a href="#step2">Step 2: Joint (ball and pin)</a></li>
+            <li><a href="#step3">Step 3: Fit and export</a></li>
+            <li><a href="#hinge">Hinges <span class="pro-tag">PRO</span></a></li>
+            <li><a href="#hinge-fix">Hinge cuts away too much or sits too far back</a></li>
+            <li><a href="#figure">Figure from rig and Figure joints <span class="pro-tag">PRO</span></a></li>
+            <li><a href="#figurine">Make figurine <span class="pro-tag">PRO</span></a></li>
+            <li><a href="#fittest">Fit test strip <span class="pro-tag">PRO</span></a></li>
+            <li><a href="#messages">Messages and what to do</a></li>
+            <li><a href="#other">Other buttons</a></li>
+          </ol>
+
+          <h2 id="basics" style="margin-top: 2.5rem">How a joint is placed</h2>
+          <p>
+            Every joint is cut at the <strong>3D cursor</strong>. Set it with <strong>Shift + right click</strong>.
+            The mesh is cut into two watertight parts, <em>part A</em> and <em>part B</em>, named after your mesh
+            with <code>_A</code> and <code>_B</code>. The original mesh is kept, hidden. Only the limb under the cursor is cut,
+            not other limbs that cross the same plane. If the result is not what you want, use <strong>Ctrl + Z</strong> and place it again.
+          </p>
+        </div>
+
+        <figure class="frame docs-fig" style="max-width: 300px">
+          <img src="/click-joints/gids/ball-joint-3d-print-blender/1-panel-panel.jpg" alt="The Click Joints panel in the Blender sidebar: 1 Place with Check mesh, 2 Joint with Ball, Diameter 5.0 mm on Auto, Clearance 0.20 mm and Place joint, 3 Fit and export reading No joint yet." width="260" height="635" loading="lazy" style="max-width: 260px" />
+          <figcaption><strong>The free panel.</strong> Steps 1, 2 and 3 before a joint is placed.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h2 id="step1">Step 1: Place</h2>
+
+          <div class="opt" id="mesh">
+            <h3>Mesh</h3>
+            <p class="where">Line at the top of step 1. Not a setting.</p>
+            <p>Shows the active mesh. Select the mesh you want to cut before you click anything else.
+            If other meshes are selected or share the same rig (for example hair and clothes), the panel says
+            <em>+ N parts ... joined into one</em>: they are joined with the body when you place the joint.
+            A part that is left out is listed as <em>Left out: name (reason)</em>.</p>
+          </div>
+
+          <div class="opt" id="convert">
+            <h3>Convert to mm</h3>
+            <p class="where">Only shown when the mesh is smaller than 5 mm or larger than 500 mm.</p>
+            <p>Your mesh is probably in the wrong unit, for example a figure in metres or an STL in millimetres
+            loaded into a scene in metres. The button changes the <em>unit scale of the scene</em> (1 unit becomes 1 mm, 1 cm,
+            10 cm or 1 m), picking the largest one that puts the mesh between 5 and 500 mm. The mesh itself is not scaled.</p>
+            <dl>
+              <dt>When to use</dt><dd>Whenever the red size warning shows. A figure of 1.65 m becomes 165 mm.</dd>
+              <dt>Typical problem</dt><dd>Every joint says <em>Too thin here</em>: check the size line in step 1 first; a wrong unit is the most common cause.</dd>
+            </dl>
+          </div>
+
+          <div class="opt" id="axis">
+            <h3>Axis: View direction / 3D cursor</h3>
+            <p class="where">Two buttons in step 1. Saved in the .blend file.</p>
+            <dl>
+              <dt>Default</dt><dd>View direction</dd>
+              <dt>What it does</dt><dd>
+                Decides which way the joint points.<br />
+                <strong>View direction</strong>: for a ball or pin, the joint axis runs along your view, into the screen.
+                Look straight along the limb at the spot you want to cut. The part on your side of the cut gets the ball or pin;
+                the part beyond it gets the socket or hole.
+                For a hinge (Pro) it works differently, see <a href="#hinge-axis">Hinge axis</a>.<br />
+                <strong>3D cursor</strong>: the joint axis follows the Z axis of the 3D cursor, whatever the view.
+                Use this when you rotate the cursor yourself (for example with the cursor tool, orientation Geometry).
+              </dd>
+              <dt>Pro</dt><dd>With View direction, after Shift + right click on the surface, Pro moves a ball to the middle of the limb and turns its axis along the limb, so you do not have to look exactly down the limb.</dd>
+              <dt>Typical problem</dt><dd>The message says <em>axis along the cursor: no 3D viewport</em>: the button was run without a 3D view (for example from a script), so it fell back to the 3D cursor.</dd>
+            </dl>
+          </div>
+
+          <div class="opt" id="check">
+            <h3>Check mesh</h3>
+            <p class="where">Big button in step 1.</p>
+            <p>Checks whether the mesh is watertight: every edge has exactly two faces. Joints can only be cut into a watertight mesh.
+            If it is not, step 1 shows <em>Mesh is not watertight</em> with a <em>Voxel</em> field and the button <em>Make watertight</em>.</p>
+          </div>
+
+          <div class="opt" id="voxel">
+            <h3>Voxel (mm) and Make watertight</h3>
+            <p class="where">Only shown after Check mesh found holes.</p>
+            <dl>
+              <dt>Default</dt><dd>0.5 mm</dd>
+              <dt>Range</dt><dd>0.05 to 10 mm</dd>
+              <dt>What it does</dt><dd><em>Make watertight</em> makes a watertight copy with a voxel remesh of this size. Holes are closed first. The original is kept, hidden.</dd>
+              <dt>When to change</dt><dd>Smaller keeps more detail but makes a heavier mesh and takes longer. Larger is faster and smoother. On a very large mesh the voxel is made larger automatically (at most 600 voxels along the longest side), and the message tells you.</dd>
+              <dt>Typical problem</dt><dd>Small details such as fingers or thin hair strands melt together: use a smaller voxel. Blender becomes slow: use a larger voxel.</dd>
+            </dl>
+          </div>
+
+          <h2 id="step2" style="margin-top: 2.5rem">Step 2: Joint (ball and pin)</h2>
+
+          <div class="opt" id="type">
+            <h3>Type: Ball / Pin</h3>
+            <dl>
+              <dt>Default</dt><dd>Ball</dd>
+              <dt>Ball</dt><dd>Ball and socket. The ball sits on one part, the socket with a click opening in the other. Turns in every direction, up to the bend range shown in step 3.</dd>
+              <dt>Pin</dt><dd>A round pin and a hole along the joint axis. Turns around that one axis only (a twist, like a wrist or waist).</dd>
+              <dt>When to change</dt><dd>Pin for parts that should only rotate. For a knee or elbow that bends one way and stops, use a hinge in Pro.</dd>
+            </dl>
+          </div>
+
+          <div class="opt" id="diameter">
+            <h3>Diameter (mm) and Auto</h3>
+            <dl>
+              <dt>Default</dt><dd>5.0 mm, Auto on</dd>
+              <dt>Range</dt><dd>1 to 50 mm</dd>
+              <dt>What it does</dt><dd>Diameter of the ball or pin. With <strong>Auto</strong> on, Place joint picks the diameter for you: it starts at 60% of the narrowest width of the mesh at the cut (rounded to 0.5 mm) and goes down in steps of 0.5 mm, to at least 2 mm, until the fit is Good fit. If no size gives Good fit, it takes the largest Tight one and says so in the message.</dd>
+              <dt>When to change</dt><dd>Type a diameter when you want a specific size, for example to match a ball you already printed. Typing a value turns Auto off; click Auto to turn it back on.</dd>
+              <dt>Typical problem</dt><dd><em>Too thin</em> with a typed diameter: make it smaller or turn Auto on. Diameter does not apply to hinges; a hinge takes its size from the mesh.</dd>
+            </dl>
+          </div>
+
+          <div class="opt" id="clearance">
+            <h3>Clearance (mm)</h3>
+            <dl>
+              <dt>Default</dt><dd>0.20 mm</dd>
+              <dt>Range</dt><dd>0.05 to 1.00 mm</dd>
+              <dt>What it does</dt><dd>The gap between ball and socket (or pin and hole, or between the two halves of a hinge). It is used for every joint you place after you change it, including hinges in Pro.</dd>
+              <dt>When to change</dt><dd>Depends on your printer and material. The free <a href="/click-joints/#fit-test">fit test strip</a> on the Click Joints page (and the Fit test buttons in Pro) has joints from 0.10 to 0.30 mm: print it and use the clearance of the one that turns without wobble.</dd>
+              <dt>Typical problem</dt><dd>Printed joint is stuck or fused: more clearance. Joint is loose and the figure will not hold a pose: less clearance.</dd>
+            </dl>
+          </div>
+
+          <div class="opt" id="place">
+            <h3>Place joint</h3>
+            <p class="where">Big button in step 2.</p>
+            <p>Cuts the mesh at the 3D cursor with the type, diameter and clearance above. For a ball joint it tries three bend ranges,
+            30, 25 and 20 degrees, and uses the largest one that still gives Good fit. If even 20 degrees gives <em>Too thin</em>,
+            nothing is cut: a red wire sphere marks the spot so you can see where it was, and you can pick a thicker spot.
+            A <em>Tight</em> joint is cut, and step 3 says Tight.</p>
+          </div>
+
+          <div class="opt" id="exploded">
+            <h3>Exploded view</h3>
+            <dl>
+              <dt>Default</dt><dd>On</dd>
+              <dt>What it does</dt><dd>Shows part B a little apart along the joint axis, so you can see the ball (or the hinge tongue in Pro). Only in the viewport: the export always uses the real position.</dd>
+              <dt>When to change</dt><dd>Turn it off to see the figure assembled, for example for a screenshot.</dd>
+            </dl>
+          </div>
+
+          <h2 id="step3" style="margin-top: 2.5rem">Step 3: Fit and export</h2>
+
+          <div class="opt" id="fit">
+            <h3>Fit result</h3>
+            <p class="where">Lines at the top of step 3 when a joint part is selected. Not a setting.</p>
+            <dl>
+              <dt>Good fit</dt><dd>The thinnest wall around the joint is 1.5 mm or more.</dd>
+              <dt>Tight</dt><dd>Wall between 0.8 and 1.5 mm. It is cut, but the wall is thin. Try a thicker spot or a smaller diameter.</dd>
+              <dt>Too thin</dt><dd>Wall under 0.8 mm, or the joint sticks out of the mesh. Not cut.</dd>
+              <dt>Bends &plusmn;N&deg;</dt><dd>How far a ball joint bends. Never more than the chosen range (30, 25 or 20) and never more than the smallest measured direction.</dd>
+              <dt>Wall, Clearance (measured)</dt><dd>The thinnest wall and the clearance measured on the cut parts, in mm.</dd>
+            </dl>
+          </div>
+
+          <div class="opt" id="bend-range">
+            <h3>Show bend range, Bend, Direction, Reset bend</h3>
+            <p class="where">Shown for a ball joint with a measured range (not for Too thin).</p>
+            <dl>
+              <dt>Show bend range</dt><dd>Default on. Draws a protractor in the viewport with the measured range in the chosen direction.</dd>
+              <dt>Bend</dt><dd>Default 0&deg;, range 0 to 45&deg;. Tilts part B around the ball in the viewport only. Past the measured range, the parts that collide turn red. The export always uses the straight position.</dd>
+              <dt>Direction</dt><dd>Eight buttons, 0&deg; to 315&deg; in steps of 45&deg;: which way Bend tilts part B around the axis. The range is measured in each of these eight directions.</dd>
+              <dt>Reset bend</dt><dd>Puts part B back in the straight position.</dd>
+            </dl>
+          </div>
+
+          <div class="opt" id="folder">
+            <h3>Folder</h3>
+            <dl>
+              <dt>Default</dt><dd>Empty</dd>
+              <dt>What it does</dt><dd>Where the exported files go. Empty: a folder <code>click_joints</code> next to your .blend file (<em>Saves next to the .blend</em>). If the .blend file is not saved yet, a temporary folder (<em>Saves to a temporary folder</em>): save your .blend first or pick a folder, so you can find the files.</dd>
+            </dl>
+          </div>
+
+          <div class="opt" id="format">
+            <h3>Format: STL / 3MF, and Export</h3>
+            <dl>
+              <dt>Default</dt><dd>STL</dd>
+              <dt>What it does</dt><dd><em>Export STL</em> or <em>Export 3MF</em> writes every visible joint part as its own file, in millimetres, named after the part. Hidden parts and the hidden original are skipped. 3MF opens in Bambu Studio, PrusaSlicer and Cura.</dd>
+              <dt>Typical problem</dt><dd><em>There are no joint parts to export yet</em>: place a joint first, or unhide the parts. A part is missing: it was hidden.</dd>
+            </dl>
+          </div>
+
+          <h2 id="hinge" style="margin-top: 2.5rem">Hinges <span class="pro-tag">PRO</span></h2>
+          <p>A hinge bends one way and stops, like a knee or an elbow. In step 2, under Place joint, Pro shows
+          <em>Or a hinge that bends up to:</em> with three buttons. See also the guide
+          <a href="/click-joints/gids/hinge-joint-3d-print-blender/">How to make a hinge with an end stop</a>.</p>
+        </div>
+
+        <figure class="frame docs-fig">
+          <img src="/click-joints/gids/hinge-joint-3d-print-blender/2-hinge-knee.jpg" alt="A leg cut into a knee hinge and bent to 60 degrees, with a protractor from 0 to 115 degrees at the knee." width="700" height="540" loading="lazy" />
+          <figcaption><strong>A knee hinge</strong> placed with 115&deg;, bent to 60&deg; with the Bend slider.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <div class="opt" id="hinge-stop">
+            <h3>Bends up to: 90&deg; / 115&deg; / 135&deg;</h3>
+            <dl>
+              <dt>Default</dt><dd>115&deg; (in the Redo panel)</dd>
+              <dt>What it does</dt><dd>Each button places a hinge at the 3D cursor with an end stop at that angle. The hinge also has a back stop, so it does not bend backwards past straight (only a little, depending on the clearance).</dd>
+              <dt>When to change</dt><dd>135&deg; for a knee or elbow that should fold far, 90&deg; for an ankle or a part that only needs a right angle. After placing, step 3 shows the measured range, <em>Bends 0&deg; to N&deg;</em>. That number is measured on your mesh and can be lower than the button when the parts touch earlier.</dd>
+              <dt>Redo panel</dt><dd>Right after placing, the Redo panel (bottom left of the viewport, or F9) has <em>Bends up to</em> and <em>Flip bend</em>; changing them cuts the hinge again.</dd>
+            </dl>
+          </div>
+
+          <div class="opt" id="flip">
+            <h3>Flip bend</h3>
+            <dl>
+              <dt>Default</dt><dd>Off</dd>
+              <dt>What it does</dt><dd>The hinge bends the other way: the end stop moves to the other side of the limb. Set it before you click 90, 115 or 135, or change it in the Redo panel right after placing.</dd>
+              <dt>Typical problem</dt><dd><em>There is already a hinge here</em>: you clicked a stop button again on the same spot. Undo first, or use Flip bend in the Redo panel.</dd>
+            </dl>
+          </div>
+
+          <div class="opt" id="hinge-axis">
+            <h3>Hinge axis and bend side</h3>
+            <p class="where">Set by the 3D cursor and the Axis buttons in step 1.</p>
+            <p>The <strong>limb</strong> runs along the Z axis of the 3D cursor; the cut is across it.
+            With <strong>View direction</strong>, look at the joint <em>from the side</em>: the hinge axis runs along your view
+            and the hinge bends <em>up on your screen</em>. The view must be at least 30&deg; away from the limb, otherwise you get
+            <em>Look at the joint from the side to place a hinge</em>. After Shift + right click on the surface, Pro estimates
+            the limb direction from the shape and moves the point to the middle of the limb.
+            With <strong>3D cursor</strong>, the hinge axis is the X axis of the cursor and the hinge bends towards its Y axis.</p>
+          </div>
+
+          <div class="opt" id="hinge-bend">
+            <h3>Show bend range and Bend (hinge)</h3>
+            <p class="where">Step 3, under <em>Hinge placed</em>, when a hinge part is selected.</p>
+            <dl>
+              <dt>Show bend range</dt><dd>Default on. Draws the measured range of the hinge as a protractor.</dd>
+              <dt>Bend</dt><dd>Default 0&deg;, range 0 to 150&deg;. Bends part B in the viewport only, to check the range. Past the end stop, a red line marks the stop and touching faces turn red. The export uses the straight position.</dd>
+              <dt>No end stop found</dt><dd>The hinge was placed but no stop was measured. Check the shape near the joint, then undo and try a slightly different spot or stop.</dd>
+            </dl>
+          </div>
+
+          <h3 id="hinge-fix" style="margin-top: 2rem">Hinges: if the hinge cuts away too much or sits too far back</h3>
+          <p>There is no separate slider for the size or position of a hinge. They follow from the mesh and the 3D cursor:</p>
+          <ul>
+            <li><strong>Size comes from the thickness at the cursor.</strong> The knuckle radius is 35% of half the limb thickness, measured from the cursor to the front and back surface, whichever is closer. The tongue is about a third of the limb width. Diameter in step 2 has no effect on a hinge. If the cursor is not in the middle of the limb, the hinge gets smaller and shifts. Put the cursor in the middle: with View direction, Shift + right click on the surface and Pro centres it for you.</li>
+            <li><strong>Position along the limb is the 3D cursor.</strong> The cut goes through the cursor, across the limb. To move the hinge up or down the limb, move the cursor and place it again.</li>
+            <li><strong>The hinge axis sits behind the middle.</strong> It always sits 15% of the limb thickness behind the cursor, away from the bend side. This leaves room in front for the end stop. You cannot change that ratio; to move the hinge axis forward, move the cursor forward (towards the side it bends to). The thickness is then measured from the new cursor position, so the hinge also gets a bit smaller.</li>
+            <li><strong>A higher end stop cuts deeper.</strong> The stop faces are angled at about half the stop angle, so 135&deg; cuts further into both parts along the limb than 115&deg;, and 90&deg; the least. Pick the lowest stop the pose needs.</li>
+            <li><strong>Extra cut-out where the parts would hit.</strong> If the flesh of part B hits part A before the end stop, Pro removes that swing space from part A so the hinge can reach its stop. The knuckle and stop around the hinge axis are kept. On a thick limb with a high stop, this is often the part that looks like too much was cut away. A lower stop removes less.</li>
+            <li><strong>Wrong side?</strong> If the stop and cut-out are on the wrong side, use <a href="#flip">Flip bend</a>.</li>
+          </ul>
+          <p>Always check with the <em>Bend</em> slider before you export, and undo (Ctrl + Z) and try again with the cursor or stop changed.</p>
+
+          <h2 id="figure" style="margin-top: 2.5rem">Figure from rig and Figure joints <span class="pro-tag">PRO</span></h2>
+          <p>See also the guide <a href="/click-joints/gids/articulated-figure-3d-print-blender/">Articulated figure from your rig</a>.</p>
+        </div>
+
+        <figure class="frame docs-fig" style="max-width: 330px">
+          <img src="/click-joints/gids/articulated-figure-3d-print-blender/1-rig-panel.jpg" alt="The panel Figure joints with the buttons Figure from rig and More bones (ankles too), and below them Shoulder, Elbow, Hip, Knee, Ankle and Neck." width="292" height="260" loading="lazy" style="max-width: 292px" />
+          <figcaption><strong>Figure from rig</strong> and the six body part buttons.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <div class="opt" id="from-rig">
+            <h3>Figure from rig</h3>
+            <p class="where">Top of the panel, only when the selected mesh has a rig (<em>Rig found: name</em>).</p>
+            <p>Reads the rig and places a joint on each main bone: ball joints at the shoulders, hips and neck, hinges with an end stop at the elbows and knees.
+            It recognises bone names from Rigify, Mixamo, MMD and common names (upper_arm, forearm, thigh, shin and so on), left and right.
+            For a hinge, the end stop comes from a <em>Limit Rotation</em> constraint (X axis) or the IK limits of the bone, rounded and kept between 30&deg; and 150&deg;.
+            Without a limit in the rig, it uses the preset: 135&deg; for elbows and knees. The rig is read as it is posed.
+            Joints it cannot place are listed in the message after <em>Skipped:</em> with the reason.</p>
+          </div>
+
+          <div class="opt" id="more-bones">
+            <h3>More bones (ankles too)</h3>
+            <p>Same as Figure from rig, and also places hinges at the ankles (preset 90&deg; when the rig has no limit).</p>
+          </div>
+
+          <div class="opt" id="presets">
+            <h3>Shoulder, Elbow, Hip, Knee, Ankle, Neck</h3>
+            <p class="where">Panel <em>Figure joints</em>. Works without a rig.</p>
+            <p>Put the 3D cursor on a joint and click the body part. Shoulder, Hip and Neck place a ball joint;
+            Elbow and Knee a hinge with an end stop at 135&deg;; Ankle a hinge at 90&deg;. They use the same Clearance and Axis settings as the main panel.</p>
+          </div>
+
+          <div class="opt" id="labels">
+            <h3>Joint list and Labels: Selected / All / None</h3>
+            <dl>
+              <dt>Joint list</dt><dd>After placing, Figure joints lists every joint of the figure with its type and measured range. A green dot marks a range that came from your rig (or was mirrored from the other side).</dd>
+              <dt>Labels default</dt><dd>Selected</dd>
+              <dt>What it does</dt><dd>Which joints show their bend range and label in the viewport: only the selected one, all of them, or none (a clean view for renders).</dd>
+            </dl>
+          </div>
+
+          <h2 id="figurine" style="margin-top: 2.5rem">Make figurine <span class="pro-tag">PRO</span></h2>
+          <p>Top of the panel: <em>Or keep this pose as one statue</em>. Turns the posed figure, with hair and clothes on the same rig,
+          into one watertight statue with a round base and a hole for a disc magnet, and saves it as an STL. The original is kept, hidden.
+          The options are in the Redo panel right after you click it.</p>
+          <div class="opt" id="figurine-options">
+            <h3>Figurine options</h3>
+            <dl>
+              <dt>Base height (mm)</dt><dd>Default 5, range 1 to 50.</dd>
+              <dt>Magnet diameter (mm)</dt><dd>Default 6, range 0 to 40. 0: no magnet hole.</dd>
+              <dt>Magnet height (mm)</dt><dd>Default 3, range 0.5 to 20.</dd>
+              <dt>Clearance (mm)</dt><dd>Default 0.2, range 0 to 1. Extra room around the magnet so it presses in. Separate from the joint clearance.</dd>
+              <dt>Save STL</dt><dd>Default on. Saves the statue as an STL in the export folder.</dd>
+            </dl>
+          </div>
+
+          <h2 id="fittest" style="margin-top: 2.5rem">Fit test strip <span class="pro-tag">PRO</span></h2>
+          <div class="opt" id="fittest-buttons">
+            <h3>Fit test: ball / Fit test: hinge</h3>
+            <p class="where">Step 2, under Clearance.</p>
+            <p>Makes five small bars, each with one joint, at 0.10, 0.15, 0.20, 0.25 and 0.30 mm clearance, with the number on top.
+            They go into their own collection <em>Fit test</em>; your scene, cursor and selection are left as they were.
+            Print all five and set <a href="#clearance">Clearance</a> to the number of the one that turns without wobble.</p>
+          </div>
+
+          <h2 id="messages" style="margin-top: 2.5rem">Messages and what to do</h2>
+          <dl class="opt" style="display: block">
+            <dt>The mesh ... is not watertight</dt><dd>Click Check mesh, then Make watertight.</dd>
+            <dt>Too thin here for a ball joint. Try a thicker spot.</dt><dd>Move the cursor to a thicker part of the limb, check the mesh size in step 1, or use a smaller diameter.</dd>
+            <dt>Too thin here for a hinge. Try a thicker spot.</dt><dd>The limb is too thin at the cursor for knuckle, tongue and stop. Move the cursor to a thicker spot or check the unit.</dd>
+            <dt>Too close to another joint (keep N mm apart).</dt><dd>Two joints would cut into each other. Move the cursor at least that far from the other joint.</dd>
+            <dt>Put the 3D cursor inside the mesh to place a hinge.</dt><dd>The cursor is outside the mesh. Shift + right click on the limb, or move the cursor inside.</dd>
+            <dt>Look at the joint from the side to place a hinge.</dt><dd>You are looking along the limb. Turn the view, or switch Axis to 3D cursor.</dd>
+            <dt>The cut gave no watertight parts / left a loose piece</dt><dd>Nothing was changed. Move the cursor a little, or run Make watertight with a smaller voxel and try again.</dd>
+          </dl>
+
+          <h2 id="other" style="margin-top: 2.5rem">Other buttons</h2>
+          <dl class="opt" style="display: block">
+            <dt>Report a problem</dt><dd>Opens a bug report on GitHub with the add-on, Blender and system versions filled in.</dd>
+            <dt>Leave a rating</dt><dd>Links to the store page. Shown after a good joint (Pro: after an export).</dd>
+            <dt>Free and Pro together</dt><dd>Enabling Pro turns the free Click Joints off for you and removes nothing; your settings stay in the .blend file.</dd>
+          </dl>
+          <p>Click Joints works in Blender 4.2 or newer.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="/click-joints/#pro" data-umami-event="naar-pro" data-umami-event-pagina="click-joints-docs">Click Joints Pro, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="/click-joints/">Back to Click Joints</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
