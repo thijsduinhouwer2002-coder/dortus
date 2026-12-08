@@ -193,8 +193,9 @@ function earClip(P) {
 // Lay flat. Candidates are the biggest flat sides of the convex hull (hull = { verts, tris }, flat arrays)
 // plus the way the model stands now. For each, we measure how much of the real model would touch the plate
 // and keep the one that touches most; the current stand wins a tie, so a figure on its own foot stays upright.
+// 32 sides: on a figure in T-pose the foot can sit far down the list (place 10 on our test figure), Daan #1196.
 // Returns { R (3x3 rows), contact (mm² on the plate), kept (true if the current stand won) }.
-export function flatRotation(tris, hull, maxCandidates = 8) {
+export function flatRotation(tris, hull, maxCandidates = 32) {
   const I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
   const groups = new Map();
   const { verts: hv, tris: ht } = hull;

@@ -94,7 +94,8 @@ function update() {
   const touch = contactArea(placed);
   $("sizeinfo").textContent = `Size ${s.map(fmt).join(" x ")} mm (X x Y x Z). ` +
     (touch > 1 ? `${fmt(touch)} mm² sits flat on the plate.` : "No flat side touches the plate: use a brim or supports in your slicer.") +
-    (lay && flatInfo.kept && touch > 1 ? " It already stood on its flattest side, so it stays as it was." : "");
+    (lay && flatInfo.kept && touch >= 25 ? " It already stood on its flattest side, so it stays as it was." : "") +
+    (lay && touch > 1 && touch < 25 ? " Only a small spot touches: a brim helps it stay put." : "");
   showModel();
 }
 $("flat").addEventListener("change", () => { update(); track("repair-plat", { aan: $("flat").checked ? "ja" : "nee" }); });
