@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>VRM to STL: turn a VRoid avatar into a printable figure · Dortus</title>
+  <meta name="description" content="Drop in a VRM from VRoid Studio and get an STL for your 3D printer: arms down or as posed, your height in mm, hair and clothes on or off, closed into one solid. Free, nothing uploaded." />
+  <link rel="canonical" href="https://dortus.com/tools/vrm-to-stl/" />
+  <meta property="og:title" content="VRM to STL: VRoid avatar to printable figure" />
+  <meta property="og:description" content="Drop in a VRM from VRoid Studio and get an STL for your 3D printer: arms down or as posed, your height in mm, hair and clothes on or off, closed into one solid. Free, nothing uploaded." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/tools/vrm-to-stl/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/assets/logo-dortus-d-1024.png" />
+  <meta property="og:image:alt" content="Dortus logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "VRM to STL by Dortus", "url": "https://dortus.com/tools/vrm-to-stl/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript", "description": "Drop in a VRM from VRoid Studio and get an STL for your 3D printer: arms down or as posed, your height in mm, hair and clothes on or off, closed into one solid. Free, nothing uploaded.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Dortus", "url": "https://dortus.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which files work?", "acceptedAnswer": {"@type": "Answer", "text": "VRM files from VRoid Studio and other VRM 0.x and 1.0 avatars. The page reads the meshes, the skeleton and the humanoid bone map from the file."}}, {"@type": "Question", "name": "Why are the arms put down?", "acceptedAnswer": {"@type": "Answer", "text": "VRoid avatars come in a T pose. Arms straight out need support and make the figure wide. With arms down the figure is narrower and the arms rest close to the body. You can keep the pose from the file too."}}, {"@type": "Question", "name": "What does make solid do?", "acceptedAnswer": {"@type": "Answer", "text": "A VRoid avatar is many loose, open surfaces: hair cards, clothes over a body. A slicer can struggle with that. Make solid fills it into one closed shape on a fine grid. Details smaller than about one grid step (shown on the page) get lost, and tiny loose bits are left out."}}, {"@type": "Question", "name": "Can I print it with moving joints?", "acceptedAnswer": {"@type": "Answer", "text": "Not with this page: it makes one solid figure. Click Joints Pro, our Blender add-on, cuts a rigged figure at its joints and adds ball and hinge joints. Read its page for what it does and does not do."}}, {"@type": "Question", "name": "Does my file stay on my computer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everything runs in your browser. Your avatar is not uploaded anywhere."}}, {"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No account, no sign up, no watermark."}}]}</script>
+  <style>
+    [hidden] { display: none !important; }
+    .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); } }
+    .st-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .st-card h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+    .st-step { margin: 0 0 1.1rem; }
+    .st-step label, .st-step .st-label { display: block; font-weight: 600; margin: 0 0 0.4rem; }
+    .st-hint { color: var(--ink-3); font-size: 0.88rem; margin: 0.35rem 0 0; }
+    .st-drop { display: block; border: 2px dashed var(--line-strong); border-radius: 12px; padding: 1.1rem; text-align: center; cursor: pointer; background: var(--paper-2); }
+    .st-drop.is-over { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-drop strong { display: block; }
+    .st-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .st-file { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); word-break: break-word; }
+    .st-link { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+    select, .st-num { width: 100%; font: inherit; padding: 0.55rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    .st-num[disabled] { background: var(--paper-2); }
+    .st-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .sc-xyz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+    .sc-xyz label { font-weight: 600; font-size: 0.92rem; margin: 0 0 0.25rem; display: block; }
+    .sc-check { display: flex; gap: 0.5rem; align-items: center; margin: 0.7rem 0 0; font-size: 0.95rem; }
+    .sc-check input { width: 1.1rem; height: 1.1rem; }
+    .sc-units { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0; }
+    .sc-units button { font: inherit; font-size: 0.85rem; padding: 0.3rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+    .sc-units button[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-go { width: 100%; justify-content: center; margin-top: 0.3rem; }
+    .st-go[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-status { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
+    .st-status.is-error { color: #b42318; }
+    input.is-bad { border-color: #b42318; outline: 2px solid #b42318; outline-offset: 0; background: #fdf0ef; }
+    .sc-verdict .sc-warn { display: block; margin-top: 0.4rem; color: #8a5a00; }
+    .sc-verdict .sc-tip { display: block; margin-top: 0.4rem; }
+    .st-view { position: relative; background: linear-gradient(#f4f5f7, #e6e8ee); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 4 / 3; overflow: hidden; }
+    .st-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .st-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; color: var(--ink-3); }
+    .sc-verdict { margin: 1rem 0 0; padding: 0.9rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+    .sc-verdict strong { display: block; font-size: 1.08rem; }
+    .sc-verdict span { color: var(--ink-2); }
+    .sc-verdict.is-ok { border-color: #2e9e6b; background: #eef8f2; }
+    .sc-verdict.is-big { border-color: #d9534f; background: #fdf0ef; }
+    .sc-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.9rem 0 0; }
+    .st-more { margin-top: 2rem; }
+    .st-more h3 { font-size: 1.02rem; margin: 1.3rem 0 0.3rem; }
+    .ft-list { list-style: none; margin: 0.9rem 0 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+    .ft-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: center; padding: 0.7rem 0.9rem; border-top: 1px solid var(--line); }
+    .ft-row:first-child { border-top: 0; }
+    .ft-name { font-weight: 600; }
+    .ft-bed { display: block; color: var(--ink-3); font-size: 0.85rem; font-weight: 400; }
+    .ft-res { font-size: 0.95rem; text-align: right; }
+    .ft-res .ft-tag { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-weight: 600; font-size: 0.88rem; }
+    .ft-ok .ft-tag { background: #e3f4ea; color: #1d6b47; }
+    .ft-turn .ft-tag { background: #eef1fb; color: #3a3f8f; }
+    .ft-cut .ft-tag { background: #fdf0ef; color: #9b2c22; }
+    .ft-wait .ft-tag { background: var(--paper-2); color: var(--ink-3); }
+    .ft-res a { display: block; font-size: 0.85rem; margin-top: 0.2rem; }
+    .ft-own { margin: 1rem 0 0; }
+    .ft-own .sc-xyz { margin: 0.4rem 0 0.6rem; }
+    .wt-res { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin: 1rem 0 0; }
+    @media (max-width: 520px) { .wt-res { grid-template-columns: minmax(0, 1fr); } }
+    .wt-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem; }
+    .wt-box.is-main { border-color: #5847d4; background: #f3f2ff; }
+    .wt-box h3 { font-size: 0.95rem; margin: 0 0 0.5rem; color: var(--ink-2); }
+    .wt-big { font-size: 1.9rem; font-weight: 700; line-height: 1.1; display: block; }
+    .wt-line { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0.35rem 0 0; font-size: 0.98rem; }
+    .wt-line b { font-weight: 600; }
+    .wt-note { color: var(--ink-3); font-size: 0.85rem; margin: 0.55rem 0 0; }
+    .wt-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 0.9rem 0 0; font-size: 0.92rem; }
+    @media (max-width: 520px) { .wt-facts { grid-template-columns: minmax(0, 1fr); } }
+    .wt-facts div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 0.7rem; }
+    .wt-facts span { display: block; color: var(--ink-3); font-size: 0.82rem; }
+    .wt-range { display: flex; gap: 0.6rem; align-items: center; }
+    .wt-range input[type=range] { flex: 1; min-width: 0; }
+    .wt-range .st-num { width: 5rem; }
+    .wt-empty { margin: 1rem 0 0; padding: 0.9rem 1rem; border: 1px dashed var(--line-strong); border-radius: 12px; color: var(--ink-3); }
+      .vr-parts { list-style: none; margin: 0; padding: 0; max-height: 15rem; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .vr-parts li { padding: 0.35rem 0.6rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
+    .vr-parts li:first-child { border-top: 0; }
+    .vr-parts label { display: flex; gap: 0.5rem; align-items: center; font-weight: 400; margin: 0; word-break: break-word; }
+    .vr-parts small { color: var(--ink-3); margin-left: auto; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="tools-vrm-to-stl">Free tools</a>
+        <a class="btn btn-primary" href="#tool">Convert a VRM <span class="arrow" aria-hidden="true">&darr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow">Free &middot; in your browser &middot; nothing uploaded &middot; no Blender needed</p>
+        <h1>VRM to STL</h1>
+        <p class="lede">Turn a VRoid avatar into an STL for your 3D printer. Put the arms down, pick the height in mm, switch hair or clothes parts on or off, and close it all into one solid. Your file never leaves your computer.</p>
+      </div>
+    </section>
+
+    <section class="band" id="tool">
+      <div class="wrap">
+        <div class="st-grid">
+          <form class="st-card" id="form" novalidate>
+            <h2>Convert your avatar</h2>
+            <div class="st-step">
+              <span class="st-label">Your avatar (VRM)</span>
+              <label class="st-drop" id="drop">
+                <input type="file" id="file" accept=".vrm,.glb" />
+                <strong>Drop a .vrm file here</strong>
+                <span>or click to choose a file</span>
+              </label>
+              <p class="st-file" id="fileinfo">No avatar yet. Export one from VRoid Studio (Export as VRM).</p>
+            </div>
+            <div class="st-step">
+              <label for="pose">Pose</label>
+              <select id="pose"><option value="down">Arms down (easier to print)</option><option value="rest">As in the file (often a T pose)</option></select>
+            </div>
+            <div class="st-step">
+              <label for="height">Height (mm)</label>
+              <input class="st-num" id="height" type="text" inputmode="decimal" value="150" />
+              <p class="st-hint">Top of the hair to the soles of the shoes.</p>
+            </div>
+            <div class="st-step">
+              <span class="st-label">Parts</span>
+              <ul class="vr-parts" id="parts"><li>Drop in an avatar to see its parts.</li></ul>
+              <p class="st-hint">Thin see-through face cards (highlights, eye lines, lashes) start switched off.</p>
+            </div>
+            <div class="st-step">
+              <label class="sc-check" style="font-weight:600"><input type="checkbox" id="solid" checked /> Make solid (one closed shape)</label>
+              <p class="st-hint">Fills loose and open parts into one closed shape. Takes 10 to 40 seconds.</p>
+            </div>
+            <button class="btn btn-primary st-go" id="go" type="button" disabled>Make the STL</button>
+            <p class="st-status" id="status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div>
+            <div class="st-view" id="view">
+              <div class="st-empty" id="empty"><p>Your figure shows up here.</p></div>
+            </div>
+            <div id="results" hidden aria-live="polite">
+              <div class="wt-facts">
+                <div><span>Size (X x Y x Z)</span><b id="size"></b></div>
+                <div><span>Triangles</span><b id="ntri"></b></div>
+                <div><span>Closed</span><b id="closed"></b></div>
+              </div>
+              <p class="st-hint" id="note"></p>
+              <div class="sc-actions">
+                <a class="btn btn-primary" id="download" href="#" download="avatar.stl">Download STL</a>
+                <a class="btn btn-line" href="/tools/fit/" data-umami-event="naar-tools-fit" data-umami-event-pagina="tools-vrm-to-stl" data-umami-event-plek="resultaat">Will it fit my printer?</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose st-more" style="padding-block:0">
+          <h2>How it works</h2>
+          <ul>
+            <li><strong>Reading</strong>: a VRM file is a glTF file with a humanoid skeleton. The page reads the meshes and bones itself, in your browser.</li>
+            <li><strong>Arms down</strong>: the upper arm bones turn down to 12 degrees from the body, and the skin follows the bones. Clothes at the shoulder can fold a little.</li>
+            <li><strong>Make solid</strong>: the parts go onto a fine grid (the step is shown with the result), the inside is filled and the surface is made again as one closed shape. Very thin parts and details smaller than one grid step get lost or get thicker. Tiny loose bits are left out.</li>
+            <li><strong>Without make solid</strong> you get the parts as they are: loose and open surfaces. Good for your own work in Blender, not for printing as is.</li>
+          </ul>
+          <p>Rather do it by hand, with a face expression and your own pose? <a href="/avatar/gids/vrm-to-stl/" data-umami-event="naar-avatar-gids-vrm-to-stl" data-umami-event-pagina="tools-vrm-to-stl">The step by step guide for Blender</a> walks you through it.</p>
+          <h2>Want it to move?</h2>
+          <p>This page makes one solid figure. Click Joints Pro, our add-on for Blender, cuts a rigged figure at its joints and adds ball and hinge joints between the parts.</p>
+          <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=vrmtool&amp;utm_medium=webtool" data-umami-event="koop-gumroad-click-joints-pro" data-umami-event-pagina="tools-vrm-to-stl" data-umami-event-plek="uitleg">Click Joints Pro for Blender</a></p>
+          <h2 id="faq">Questions</h2>
+          <h3>Which files work?</h3>
+          <p>VRM files from VRoid Studio and other VRM 0.x and 1.0 avatars. The page reads the meshes, the skeleton and the humanoid bone map from the file.</p>
+          <h3>Why are the arms put down?</h3>
+          <p>VRoid avatars come in a T pose. Arms straight out need support and make the figure wide. With arms down the figure is narrower and the arms rest close to the body. You can keep the pose from the file too.</p>
+          <h3>What does make solid do?</h3>
+          <p>A VRoid avatar is many loose, open surfaces: hair cards, clothes over a body. A slicer can struggle with that. Make solid fills it into one closed shape on a fine grid. Details smaller than about one grid step (shown on the page) get lost, and tiny loose bits are left out.</p>
+          <h3>Can I print it with moving joints?</h3>
+          <p>Not with this page: it makes one solid figure. Click Joints Pro, our Blender add-on, cuts a rigged figure at its joints and adds ball and hinge joints. Read its page for what it does and does not do.</p>
+          <h3>Does my file stay on my computer?</h3>
+          <p>Yes. Everything runs in your browser. Your avatar is not uploaded anywhere.</p>
+          <h3>Is it really free?</h3>
+          <p>Yes. No account, no sign up, no watermark.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Geometry by <a href="https://github.com/elalish/manifold">Manifold</a>. VRM is a format by the VRM Consortium; VRoid Studio is by pixiv. <a href="/tools/">More free tools</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
