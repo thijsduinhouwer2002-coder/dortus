@@ -98,8 +98,8 @@ export function proCard(r, clearance, c) {
 }
 
 // a new split, or Pro unlocked: no preview and no card
-export function proCardOff() {
-  endPreview(false);
+export function proCardOff(redraw = false) {
+  endPreview(redraw);
   $("procard")?.remove();
   r0 = null; plan = null; focus = null;
 }

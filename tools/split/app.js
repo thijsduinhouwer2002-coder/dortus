@@ -183,7 +183,7 @@ function setPro(on) {
   $("magsize").hidden = !(on && $("pmag").checked);
   $("prolock").hidden = on;
   $("proon").hidden = !on;
-  if (on) proCardOff();
+  if (on) proCardOff(true); // unlocked during a preview: show the free parts again (the downloads are the free ones)
 }
 if (proBox && proVisible()) {
   proBox.hidden = false;
