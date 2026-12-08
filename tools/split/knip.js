@@ -446,7 +446,8 @@ export function planLabels(wasm, r, opts = {}) {
       if (s.turn) [x0, y0, x1, y1] = [-y1, x0, -y0, x1];
       return [s.spot.u + x0, s.spot.v + y0, s.spot.u + x1, s.spot.v + y1];
     });
-    return { text, fits: true, face: s.face.toPolygons(), rects };
+    // turn: the text runs along v; cut and low (lower part of the joint) place the face in the model
+    return { text, fits: true, face: s.face.toPolygons(), rects, turn: s.turn, cut: j.cut, low: s.aLow ? j.a : j.b };
   });
 }
 
