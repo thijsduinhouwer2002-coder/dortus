@@ -261,7 +261,7 @@ $("form").addEventListener("submit", async (e) => {
     status(err.message || String(err), true);
     // an open model: one click to the free repair tool
     if (/not watertight/.test(err.message || "")) {
-      const a = Object.assign(document.createElement("a"), { href: "/tools/repair/?utm_source=split-error", textContent: " Open the free repair tool" });
+      const a = Object.assign(document.createElement("a"), { href: "/tools/repair/", textContent: " Open the free repair tool" });
       a.dataset.umamiEvent = "split-naar-repair";
       $("status").append(a);
     }

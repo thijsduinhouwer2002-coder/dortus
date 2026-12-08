@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>How to split an STL in Bambu Studio, PrusaSlicer or OrcaSlicer (and when you need more) · Dortus</title>
-  <meta name="description" content="Step by step: the Cut tool (key C) in Bambu Studio, PrusaSlicer and OrcaSlicer, with plug, dowel, snap and dovetail connectors. What it does well, and what to use when a model needs many cuts to fit your bed." />
+  <title>Split an STL in Bambu Studio, PrusaSlicer, Orca · Dortus</title>
+  <meta name="description" content="The Cut tool (key C) in Bambu Studio, PrusaSlicer and OrcaSlicer, step by step, with its connectors. What it does well, and what to use for many cuts." />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/assets/app-icon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://dortus.com/tools/split/split-stl-in-slicer/" />
+  <meta property="og:image" content="https://dortus.com/assets/logo-dortus-d-1024.png" />
+  <meta property="og:image:alt" content="Dortus logo" />
+  <meta name="twitter:card" content="summary" />
   <meta property="og:title" content="How to split an STL in Bambu Studio, PrusaSlicer or OrcaSlicer" />
   <meta property="og:description" content="The Cut tool in your slicer, step by step, with connectors. And the free next step when a model needs many cuts to fit your bed." />
   <meta property="og:type" content="article" />
@@ -57,7 +60,7 @@
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
       <nav class="nav" aria-label="Primary">
         <a href="/tools/">Free tools</a>
-        <a class="btn btn-primary" href="/tools/split/?utm_source=gids-slicer-cut&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-slicer-cut" data-umami-event-plek="nav">Free splitter <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-primary" href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-slicer-cut" data-umami-event-plek="nav">Free splitter <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </nav>
     </div>
   </header>
@@ -77,7 +80,7 @@
             <li><a href="#connectors">Which connector?</a></li>
             <li><a href="#many">Many cuts</a></li>
           </ul>
-          <p class="note tool-note">Model needs many cuts? <a href="/tools/split/?utm_source=gids-slicer-cut&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-slicer-cut" data-umami-event-plek="kop">The free splitter</a> makes them all at once, so every part fits your bed. In your browser, nothing uploaded.</p>
+          <p class="note tool-note">Model needs many cuts? <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-slicer-cut" data-umami-event-plek="kop">The free splitter</a> makes them all at once, so every part fits your bed. In your browser, nothing uploaded.</p>
         </div>
       </div>
     </section>
@@ -139,10 +142,10 @@
 
           <div class="sl-next">
             <h3>Free next step: let it plan all the cuts</h3>
-            <p>The <a href="/tools/split/?utm_source=gids-slicer-cut&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-slicer-cut" data-umami-event-plek="vak-tekst">Dortus STL Splitter</a> runs in your browser. Pick your printer and click Split: it cuts straight across the longest side until every part fits your bed (2 mm margin on every side), and puts pin holes on both sides of each cut where the cut face is big enough. The pins come as their own STL. A cut too thin for a pin gets none, and the page tells you to glue that one.</p>
+            <p>The <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-slicer-cut" data-umami-event-plek="vak-tekst">Dortus STL Splitter</a> runs in your browser. Pick your printer and click Split: it cuts straight across the longest side until every part fits your bed (2 mm margin on every side), and puts pin holes on both sides of each cut where the cut face is big enough. The pins come as their own STL. A cut too thin for a pin gets none, and the page tells you to glue that one.</p>
             <p>Already set up in your slicer? Save it as a 3MF and drop that in: the splitter reads every object in it. You get one 3MF back for your slicer, or a zip with an STL per part. Free, no account, and your file is not uploaded.</p>
             <div class="btns">
-              <a class="btn btn-primary" href="/tools/split/?utm_source=gids-slicer-cut&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-slicer-cut" data-umami-event-plek="vak-knop">Open the free splitter <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-primary" href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-slicer-cut" data-umami-event-plek="vak-knop">Open the free splitter <span class="arrow" aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
 

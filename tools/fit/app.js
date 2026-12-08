@@ -42,8 +42,8 @@ async function setModel(buf, name) {
   const v = $("verdict");
   v.className = "sc-verdict";
   v.innerHTML = `<strong>${size.map(fmt).join(" x ")} mm</strong><span>X x Y x Z, the way it stands in the file.</span>` +
-    (hint === "small" ? `<span class="sc-warn">That is very small. Was it made in inches or meters? <a href="/tools/scale/?utm_source=tool-fit" data-umami-event="naar-tools-scale" data-umami-event-pagina="tools-fit">Fix the size with the free scale tool</a>.</span>` : "") +
-    (hint === "huge" ? `<span class="sc-warn">That is over 3 meters. Was it made in cm or meters while your slicer reads mm? <a href="/tools/scale/?utm_source=tool-fit" data-umami-event="naar-tools-scale" data-umami-event-pagina="tools-fit">Fix the size with the free scale tool</a>.</span>` : "") +
+    (hint === "small" ? `<span class="sc-warn">That is very small. Was it made in inches or meters? <a href="/tools/scale/" data-umami-event="naar-tools-scale" data-umami-event-pagina="tools-fit">Fix the size with the free scale tool</a>.</span>` : "") +
+    (hint === "huge" ? `<span class="sc-warn">That is over 3 meters. Was it made in cm or meters while your slicer reads mm? <a href="/tools/scale/" data-umami-event="naar-tools-scale" data-umami-event-pagina="tools-fit">Fix the size with the free scale tool</a>.</span>` : "") +
     (name === "example-sword.stl" ? `<span class="sc-tip">The example sword is 1 meter long, so it fits no printer in one piece. The list shows how many parts it takes on each one. Drop in your own file to check it.</span>` : "");
   rows.length = 0;
   $("list").innerHTML = "";
@@ -77,7 +77,7 @@ function paint(r) {
   const c = counted.get(r.bed.join(","));
   if (!c) { res.className = "ft-res ft-wait"; res.innerHTML = `<span class="ft-tag">Too big, counting parts...</span>`; return; }
   res.className = "ft-res ft-cut";
-  if (c.error === "open") res.innerHTML = `<span class="ft-tag">Too big</span><a href="/tools/repair/?utm_source=tool-fit" data-umami-event="naar-tools-repair" data-umami-event-pagina="tools-fit" data-umami-event-plek="rij">Close the model first to count parts</a>`;
+  if (c.error === "open") res.innerHTML = `<span class="ft-tag">Too big</span><a href="/tools/repair/" data-umami-event="naar-tools-repair" data-umami-event-pagina="tools-fit" data-umami-event-plek="rij">Close the model first to count parts</a>`;
   else if (c.error) res.innerHTML = `<span class="ft-tag">Too big</span><span class="ft-bed">${c.error}</span>`;
   else {
     res.innerHTML = `<span class="ft-tag">${int(c.parts)} parts</span><a href="#" data-split></a>`;
@@ -132,7 +132,7 @@ async function toSplitter(r) {
   catch (e) { status("Your browser blocked local storage, so the model cannot be handed over. Open the splitter and drop the file in there.", true); return; }
   track("fit-naar-split", { printer: r.key });
   const q = r.key === "CUSTOM" ? `printer=CUSTOM&cx=${r.bed[0]}&cy=${r.bed[1]}&cz=${r.bed[2]}` : `printer=${r.key}`;
-  location.href = `/tools/split/?from=fit&${q}&utm_source=tool-fit`;
+  location.href = `/tools/split/?from=fit&${q}`;
 }
 
 // file in

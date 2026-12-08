@@ -4,9 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-  <title>Will It Fit My Printer? Free STL size checker for 3D printing · Dortus</title>
-  <meta name="description" content="Free STL size checker: drop in an STL, 3MF or OBJ and see its size in mm, and for every common 3D printer whether it fits, fits when turned, or in how many parts the free splitter cuts it. Runs in your browser, nothing is uploaded." />
+  <title>Will It Fit My 3D Printer? Free STL size check · Dortus</title>
+  <meta name="description" content="Drop in an STL, 3MF or OBJ and see its size in mm, and for common 3D printers whether it fits, fits when turned, or in how many parts it splits." />
   <link rel="canonical" href="https://dortus.com/tools/fit/" />
+  <meta property="og:title" content="Will It Fit My 3D Printer? Free STL size check" />
+  <meta property="og:description" content="Drop in an STL, 3MF or OBJ and see its size in mm, and for common 3D printers whether it fits, fits when turned, or in how many parts it splits." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/tools/fit/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/assets/logo-dortus-d-1024.png" />
+  <meta property="og:image:alt" content="Dortus logo" />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
@@ -143,7 +151,7 @@
             <li><strong>Fits when turned</strong>: it fits after turning it on the plate or laying it on a side.</li>
             <li><strong>Split it</strong>: too big in every direction. The page runs the free splitter on your model for that printer and tells you how many parts and pins it makes with the default settings.</li>
           </ul>
-          <p>Your slicer can turn and lay down a model too, but a model that is too big in every direction has to be cut. Is the model not closed (holes or loose edges)? Then the page can still say if it fits, but it cannot count parts: close it first with the <a href="/tools/repair/?utm_source=tool-fit" data-umami-event="naar-tools-repair" data-umami-event-pagina="tools-fit" data-umami-event-plek="uitleg">free repair tool</a>.</p>
+          <p>Your slicer can turn and lay down a model too, but a model that is too big in every direction has to be cut. Is the model not closed (holes or loose edges)? Then the page can still say if it fits, but it cannot count parts: close it first with the <a href="/tools/repair/" data-umami-event="naar-tools-repair" data-umami-event-pagina="tools-fit" data-umami-event-plek="uitleg">free repair tool</a>.</p>
           <h2>Want magnets, or to choose where it cuts?</h2>
           <p>The free splitter cuts straight across the longest side and joins the parts with pins. Split Pro ($19 once) adds holes for disc magnets in the same splitter, two per cut where they fit, and can lay every part on its biggest flat face.</p>
           <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/split-pro?utm_source=tool-fit&amp;utm_medium=webtool" data-umami-event="koop-gumroad-split-pro" data-umami-event-pagina="tools-fit" data-umami-event-plek="uitleg">Split Pro, $19 once</a></p>
@@ -157,7 +165,7 @@
           <h3>How is the number of parts worked out?</h3>
           <p>For every printer where it does not fit, the page runs the free splitter itself on your model, with its default settings (pin holes on, 0.2 mm clearance). So the number is what the splitter makes, not a guess from the box size.</p>
           <h3>My model shows up tiny or huge. Why?</h3>
-          <p>STL files have no unit. Slicers read them as millimeters, so a model made in inches looks 25.4 times too small and one made in meters 1000 times too big. Fix it with the <a href="/tools/scale/?utm_source=tool-fit" data-umami-event="naar-tools-scale" data-umami-event-pagina="tools-fit" data-umami-event-plek="faq">free scale tool</a>.</p>
+          <p>STL files have no unit. Slicers read them as millimeters, so a model made in inches looks 25.4 times too small and one made in meters 1000 times too big. Fix it with the <a href="/tools/scale/" data-umami-event="naar-tools-scale" data-umami-event-pagina="tools-fit" data-umami-event-plek="faq">free scale tool</a>.</p>
           <h3>Does my file stay on my computer?</h3>
           <p>Yes. Everything runs in your browser. The page loads the geometry engine (Manifold) once, and your file is not uploaded anywhere.</p>
           <h3>Is it really free?</h3>

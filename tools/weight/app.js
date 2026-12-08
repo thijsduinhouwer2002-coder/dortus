@@ -119,7 +119,7 @@ $("tosplit").addEventListener("click", async (e) => {
   try { await putHandoff(fileName, buffer); }
   catch (err) { status("Your browser blocked local storage, so the model cannot be handed over. Open the splitter and drop the file in there.", true); return; }
   track("weight-naar-split", {});
-  location.href = "/tools/split/?from=weight&utm_source=tool-weight";
+  location.href = "/tools/split/?from=weight";
 });
 
 // file in
