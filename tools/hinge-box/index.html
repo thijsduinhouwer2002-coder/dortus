@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Hinge box generator: a box with a hinged lid, free in your browser · Dortus</title>
+  <meta name="description" content="Make a printable box with a lid on a hinge. Choose the inside size, wall and clearance and get two STL files. Runs in your browser, nothing is uploaded." />
+  <link rel="canonical" href="https://dortus.com/tools/hinge-box/" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+  <style>
+    [hidden] { display: none !important; }
+    .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); } .st-grid > form { order: 2; } }
+    .st-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .st-card h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+    .st-step { margin: 0 0 1.1rem; }
+    .st-step > .st-label { display: block; font-weight: 600; margin: 0 0 0.4rem; }
+    .st-step label { display: block; font-size: 0.92rem; color: var(--ink-2); margin: 0 0 0.25rem; }
+    .st-hint { color: var(--ink-3); font-size: 0.88rem; margin: 0.35rem 0 0; }
+    .st-num { width: 100%; font: inherit; padding: 0.55rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    .st-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .st-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem; }
+    .st-go { width: 100%; justify-content: center; margin-top: 0.3rem; }
+    .st-go[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-status { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
+    .st-status.is-error { color: #b42318; }
+    .st-view { position: relative; background: linear-gradient(#f4f5f7, #e6e8ee); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 4 / 3; overflow: hidden; }
+    .st-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .st-open { display: flex; gap: 0.6rem; align-items: center; margin-top: 0.6rem; font-size: 0.92rem; color: var(--ink-2); }
+    .st-open input { flex: 1; }
+    .st-result { margin-top: 1rem; }
+    .st-sum { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.3rem; }
+    .st-sum + p { margin: 0 0 0.9rem; color: var(--ink-2); }
+    .st-files { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 0.4rem 1rem; font-size: 0.93rem; }
+    .st-files a { text-decoration: underline; }
+    .st-files span { color: var(--ink-3); }
+    .st-dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.4em; vertical-align: 0; }
+    .st-more { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/tools/">Free tools</a>
+        <a class="btn btn-primary" href="#tool">Make a box <span class="arrow" aria-hidden="true">&darr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow">Free &middot; in your browser &middot; no CAD needed</p>
+        <h1>Make a box with a hinged lid</h1>
+        <p class="lede">Type the inside size, pick the wall and clearance and click Make box. You get two STL files: the box and the lid, joined by a hinge. The pin is a piece of 1.75 mm filament. Everything is made in this page, nothing is uploaded.</p>
+      </div>
+    </section>
+
+    <section class="band" id="tool">
+      <div class="wrap">
+        <div class="st-grid">
+          <form class="st-card" id="form" novalidate>
+            <h2>Your box</h2>
+            <div class="st-step">
+              <span class="st-label">1. Inside size (mm)</span>
+              <div class="st-row3">
+                <div><label for="w">Width</label><input class="st-num" id="w" type="number" min="20" max="250" step="1" value="60" /></div>
+                <div><label for="d">Depth</label><input class="st-num" id="d" type="number" min="15" max="250" step="1" value="40" /></div>
+                <div><label for="h">Height</label><input class="st-num" id="h" type="number" min="5" max="200" step="1" value="30" /></div>
+              </div>
+              <p class="st-hint">The space inside the box, below the lid. The hinge sits on the back, along the width.</p>
+            </div>
+            <div class="st-step">
+              <span class="st-label">2. Lid and wall (mm)</span>
+              <div class="st-row3">
+                <div><label for="lid">Lid inside</label><input class="st-num" id="lid" type="number" min="4" max="60" step="1" value="12" /></div>
+                <div><label for="wall">Wall</label><input class="st-num" id="wall" type="number" min="1.2" max="5" step="0.2" value="2" /></div>
+                <div><label for="corner">Corners</label><input class="st-num" id="corner" type="number" min="0" max="15" step="0.5" value="3" /></div>
+              </div>
+            </div>
+            <div class="st-step">
+              <span class="st-label">3. Hinge</span>
+              <label for="clear">Clearance between the hinge parts (mm)</label>
+              <input class="st-num" id="clear" type="number" min="0.15" max="0.8" step="0.05" value="0.30" />
+              <p class="st-hint">Gap between the box and lid knuckles. Larger turns easier, smaller wobbles less.</p>
+            </div>
+            <button class="btn btn-primary st-go" id="go" type="submit" disabled>Make box</button>
+            <p class="st-status" id="status" role="status" aria-live="polite">Loading the geometry engine...</p>
+          </form>
+
+          <div>
+            <div class="st-view" id="view"></div>
+            <label class="st-open">Lid <input id="open" type="range" min="0" max="180" value="110" aria-label="Open the lid" /> <span id="openval">110&deg;</span></label>
+            <div class="st-result" id="result" hidden>
+              <p class="st-sum" id="sum"></p>
+              <p id="sub"></p>
+              <ul class="st-files" id="files"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose st-more" style="padding-block:0">
+          <h2>How the box is made</h2>
+          <p>The box and the lid are two open trays with rounded corners. On the back sit hinge knuckles: the outer ones belong to the box, the ones in between to the lid, with your clearance between them. A 2.1 mm hole runs through all knuckles. Push a piece of 1.75 mm filament through it and trim the ends.</p>
+          <p>The lid opens to 180 degrees, flat behind the box, without touching it. We checked this on the files from this page: lid turned from closed to 180 degrees in steps of 5 degrees, no overlap with the box at any step, for a small, a medium and a large box.</p>
+          <p>The lid file is turned upside down, so it prints on its top face. Each knuckle sits on a 45 degree web. Apart from the top of the small pin hole, nothing overhangs more than 45 degrees, so the parts are made to print without support. Every printer is different: print a small box first and check the hinge. Too tight? Make it again with a larger clearance.</p>
+          <h2>Model too big for your printer?</h2>
+          <p>Our free STL splitter cuts a model into parts that fit your bed, with pin holes. Click Cuts for Blender does the same with more control: your own cut lines, holes for disc magnets and part numbers engraved on every cut face.</p>
+          <p><a class="btn btn-line" href="/tools/split/?utm_source=hingebox&amp;utm_medium=meer-tools&amp;utm_campaign=tools-hinge-box" data-umami-event="naar-tools-split" data-umami-event-pagina="tools-hinge-box">Free STL splitter</a> &nbsp; <a href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=hingebox&amp;utm_medium=meer-controle&amp;utm_campaign=tools-hinge-box" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-hinge-box" data-umami-event-plek="meer-controle">Click Cuts for Blender</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Geometry by <a href="https://github.com/elalish/manifold">Manifold</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
