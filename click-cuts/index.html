@@ -12,6 +12,9 @@
   <link rel="alternate icon" href="/assets/app-icon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://dortus.com/click-cuts/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/click-cuts/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/click-cuts/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-cuts/" />
   <meta property="og:title" content="Click Cuts for Blender: pick your printer, click once, every part fits" />
   <meta property="og:description" content="Split a model into parts that fit your printer bed, with pins or magnet holes, engraved part numbers and a fit test for your printer." />
   <meta property="og:type" content="website" />
@@ -28,7 +31,7 @@
     "name": "Click Cuts",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Blender 4.2 or newer (Windows, macOS, Linux)",
-    "softwareVersion": "1.1.17",
+    "softwareVersion": "1.1.19",
     "url": "https://dortus.com/click-cuts/",
     "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" }
@@ -57,6 +60,8 @@
         <a href="#start">Guide</a>
         <a href="#faq">FAQ</a>
         <a href="#support">Support</a>
+        <a class="nav-hide-sm lang-link" href="/ja/click-cuts/" hreflang="ja" lang="ja">日本語</a>
+        <a href="/tools/split/?utm_source=site-click-cuts-nav&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="site-click-cuts-nav">Free tool</a>
         <a class="btn btn-primary" href="#get">Get it <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </nav>
     </div>
@@ -71,9 +76,10 @@
         <p class="lede enter enter-2">
           Split a model for 3D printing: Click Cuts splits it into parts that fit your bed and adds connector pins that line up. Press Split to fit and it plans every cut for you, with pins, pin holes and an engraved part number on the cut faces. Each part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. Print the small fit test block first and you know which clearance fits your printer, so pins are not loose or stuck.
         </p>
+        <p class="note tool-note enter enter-2">No Blender? <a href="/tools/split/?utm_source=site-click-cuts&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="site-click-cuts">Split your STL in the browser, free</a>: pick your printer, click Split and get parts that fit your bed, with pin holes on both sides of every cut. Your file is not uploaded.</p>
         <div class="btns enter enter-2">
           <a class="btn btn-light" href="#start">Read the guide <span class="arrow" aria-hidden="true">&darr;</span></a>
-          <a class="btn btn-line" href="#get">Get Click Cuts</a>
+          <a class="btn btn-line" href="#get">Get Click Cuts, $19</a>
         </div>
         <figure class="frame enter" style="margin: 2.4rem 0 0">
           <span class="frame-media">
@@ -108,7 +114,7 @@
           <h2>Getting started</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p id="install"><strong>Install:</strong> open Blender 4.2 or newer. Drag click_cuts-1.1.17.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
+          <p id="install"><strong>Install:</strong> open Blender 4.2 or newer. Drag click_cuts-1.1.19.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
           <p><strong>Open the panel:</strong> in the 3D viewport press N and open the Click Cuts tab. Or click your model, then right-click it and choose Split to fit (Click Cuts): it splits and opens the tab for you.</p>
           <h3 id="first-split">Your first split</h3>
           <ol class="cc-steps">
@@ -255,7 +261,7 @@
           </details>
           <details>
             <summary>How do I install it?</summary>
-            <p>Drag click_cuts-1.1.17.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.</p>
+            <p>Drag click_cuts-1.1.19.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.</p>
           </details>
           <details id="faq-folder">
             <summary>The install failed or I got a folder instead of a zip. What now?</summary>
@@ -354,7 +360,7 @@
         <div class="head">
           <p class="eyebrow">Click Cuts &middot; paid add-on</p>
           <h2>Get Click Cuts</h2>
-          <p class="lede">On Gumroad. You get the zip to install in Blender, and this guide.</p>
+          <p class="lede">$19 once on Gumroad, with a 14-day money back guarantee. You get the zip to install in Blender, and this guide.</p>
         </div>
         <dl class="facts facts-4" style="margin-top: 1.6rem">
           <div>
@@ -376,6 +382,7 @@
         </dl>
         <div class="btns" style="margin-top: 1.6rem">
           <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=dortus&amp;utm_medium=click-cuts&amp;utm_campaign=page" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="click-cuts">Get Click Cuts on Gumroad <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <p class="small" style="margin: 0; align-self: center"><strong>$19 once</strong> &middot; 14-day money back guarantee on Gumroad</p>
         </div>
       </div>
     </section>
@@ -404,6 +411,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-rule">
+      <p class="footer-legal">No Blender? <a href="/tools/split/?utm_source=site-click-cuts-footer&amp;utm_medium=site&amp;utm_campaign=tools-split" data-umami-event="naar-tools-split" data-umami-event-pagina="site-click-cuts-footer">Split an STL for your printer bed in your browser, free</a>.</p>
       <p class="footer-legal">
         Click Cuts is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
         Foundation. Dortus is not affiliated with the Blender Foundation.

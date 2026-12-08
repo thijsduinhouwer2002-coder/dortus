@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Free 3D printing tools in your browser · Dortus</title>
+  <meta name="description" content="Free 3D printing tools that run in your browser. Split an STL that is too big for your printer into parts that fit your bed, with pin holes where the cut face is big enough, or make alignment pins with matching holes and a fit test block. No account, nothing is uploaded." />
+  <link rel="canonical" href="https://dortus.com/tools/" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <style>
+    .tl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.4rem; }
+    .tl-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .tl-art { display: block; background: linear-gradient(#f4f5f7, #e6e8ee); border-bottom: 1px solid var(--line); }
+    .tl-art svg { display: block; width: 100%; height: auto; }
+    .tl-body { padding: 1.2rem 1.3rem 1.3rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+    .tl-body h2 { font-size: 1.2rem; margin: 0; }
+    .tl-body h2 a { color: inherit; text-decoration: none; }
+    .tl-body p { margin: 0; color: var(--ink-2); }
+    .tl-facts { list-style: none; padding: 0; margin: 0.2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tl-facts li { font-size: 0.82rem; padding: 0.2rem 0.55rem; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink-2); background: var(--paper-2); }
+    .tl-printers { font-size: 0.92rem; color: var(--ink-3); }
+    .tl-printers a { color: var(--ink-2); }
+    .tl-go { margin-top: auto; padding-top: 0.4rem; }
+    .tl-note { margin-top: 2rem; color: var(--ink-2); max-width: 46rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="tools">Click Cuts guide</a>
+        <a class="btn btn-primary" href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools" data-umami-event-plek="nav">Split an STL <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow">Free &middot; no account &middot; runs in your browser</p>
+        <h1>Free 3D printing tools in your browser</h1>
+        <p class="lede">Small tools for one job each. Open the page, drop in your file, get the result. Your files stay on your computer: the work happens in the page, nothing is uploaded.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="tl-grid">
+          <article class="tl-card">
+            <a class="tl-art" href="/tools/split/" aria-hidden="true" tabindex="-1" data-umami-event="naar-tools-split" data-umami-event-pagina="tools" data-umami-event-plek="kaart-beeld">
+              <svg viewBox="0 0 400 200" role="img">
+                <rect x="20" y="150" width="360" height="12" rx="3" fill="#cfd3dd" />
+                <g stroke="#13213a" stroke-width="2" stroke-linejoin="round">
+                  <path d="M40 120 h90 v-20 h-90 z" fill="#5847d4" />
+                  <path d="M150 120 h90 v-20 h-90 z" fill="#2f9e8f" />
+                  <path d="M260 120 h70 l30 -10 l-30 -10 h-70 z" fill="#e0a526" />
+                </g>
+                <g fill="#13213a">
+                  <rect x="130" y="106" width="20" height="8" rx="2" />
+                  <rect x="240" y="106" width="20" height="8" rx="2" />
+                </g>
+                <g stroke="#13213a" stroke-width="1.5" stroke-dasharray="4 4" fill="none">
+                  <path d="M140 70 v80" />
+                  <path d="M250 70 v80" />
+                </g>
+                <text x="200" y="52" text-anchor="middle" font-size="15" fill="#3a4152" font-family="system-ui, sans-serif">too long for the bed &rarr; 3 parts + pins</text>
+              </svg>
+            </a>
+            <div class="tl-body">
+              <h2><a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools" data-umami-event-plek="kaart-titel">Free STL Splitter</a></h2>
+              <p>Model too big for your printer? Drop in an STL, pick your printer and click Split. You get parts that fit your bed, with pin holes on both sides of each cut that has room for one, and the pins to print, in one zip.</p>
+              <ul class="tl-facts">
+                <li>STL in mm</li>
+                <li>Pin holes where they fit</li>
+                <li>Clearance you choose</li>
+                <li>Nothing uploaded</li>
+              </ul>
+              <p class="tl-printers">Printer already filled in: <a href="/tools/split/bambu-lab-a1-mini/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools" data-umami-event-plek="kaart-a1-mini">Bambu Lab A1 mini</a> &middot; <a href="/tools/split/creality-ender-3/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools" data-umami-event-plek="kaart-ender-3">Creality Ender 3</a> &middot; <a href="/tools/split/prusa-mk4/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools" data-umami-event-plek="kaart-mk4">Prusa MK4</a></p>
+              <p class="tl-go"><a class="btn btn-primary" href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools" data-umami-event-plek="kaart-knop">Open the splitter <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+            </div>
+          </article>
+          <article class="tl-card">
+            <a class="tl-art" href="/tools/pins/" aria-hidden="true" tabindex="-1" data-umami-event="naar-tools-pins" data-umami-event-pagina="tools" data-umami-event-plek="kaart-beeld">
+              <svg viewBox="0 0 400 200" role="img">
+                <rect x="20" y="150" width="360" height="12" rx="3" fill="#cfd3dd" />
+                <g stroke="#13213a" stroke-width="2" stroke-linejoin="round">
+                  <rect x="50" y="92" width="80" height="58" rx="4" fill="#5847d4" />
+                  <circle cx="90" cy="121" r="12" fill="#cfd3dd" />
+                  <rect x="160" y="112" width="22" height="38" rx="11" fill="#2f9e8f" />
+                  <path d="M206 150 v-38 h22 v38 z" fill="#2f9e8f" />
+                  <path d="M206 112 h14 a8 8 0 0 1 8 8" fill="none" />
+                  <rect x="252" y="114" width="36" height="36" rx="3" fill="#e0a526" />
+                  <rect x="310" y="104" width="46" height="46" rx="4" fill="#5847d4" />
+                  <rect x="322" y="116" width="22" height="22" rx="2" fill="#cfd3dd" />
+                </g>
+                <text x="200" y="52" text-anchor="middle" font-size="15" fill="#3a4152" font-family="system-ui, sans-serif">pins + matching holes + fit test</text>
+              </svg>
+            </a>
+            <div class="tl-body">
+              <h2><a href="/tools/pins/" data-umami-event="naar-tools-pins" data-umami-event-pagina="tools" data-umami-event-plek="kaart-titel">Pin and connector maker</a></h2>
+              <p>Pick a pin shape, its size and your clearance. You get the pins as an STL, the matching hole shape to cut into your own parts, and a small test block that shows which clearance fits your printer.</p>
+              <ul class="tl-facts">
+                <li>Round pins, D-pins, square pegs</li>
+                <li>Matching hole shape</li>
+                <li>Fit test block</li>
+                <li>Nothing uploaded</li>
+              </ul>
+              <p class="tl-go"><a class="btn btn-primary" href="/tools/pins/" data-umami-event="naar-tools-pins" data-umami-event-pagina="tools" data-umami-event-plek="kaart-knop">Open the pin maker <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+              </div>
+            </article>
+            <article class="tl-card">
+            <a class="tl-art" href="/tools/scale/" aria-hidden="true" tabindex="-1" data-umami-event="naar-tools-scale" data-umami-event-pagina="tools" data-umami-event-plek="kaart-beeld">
+              <svg viewBox="0 0 400 200" role="img">
+                <rect x="20" y="150" width="360" height="12" rx="3" fill="#cfd3dd" />
+                <g stroke="#13213a" stroke-width="2" stroke-linejoin="round">
+                  <rect x="70" y="110" width="40" height="40" rx="4" fill="#cfd3dd" />
+                  <rect x="220" y="50" width="100" height="100" rx="8" fill="#5847d4" />
+                </g>
+                <path d="M125 120 L200 90" stroke="#13213a" stroke-width="2" fill="none" marker-end="url(#pijl)" />
+                <defs><marker id="pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#13213a" /></marker></defs>
+                <text x="200" y="36" text-anchor="middle" font-size="15" fill="#3a4152" font-family="system-ui, sans-serif">40 mm &rarr; 100 mm, fits the bed?</text>
+              </svg>
+            </a>
+            <div class="tl-body">
+              <h2><a href="/tools/scale/" data-umami-event="naar-tools-scale" data-umami-event-pagina="tools" data-umami-event-plek="kaart-titel">Free STL Scaler</a></h2>
+              <p>Need a helmet that fits your head or a sword as long as your arm? Type the size in millimeters and see right away if it fits your printer. Too big? Split it in one click.</p>
+              <ul class="tl-facts">
+                <li>STL, 3MF or OBJ</li>
+                <li>Exact size in mm</li>
+                <li>Inches and meters fixed</li>
+                <li>Nothing uploaded</li>
+              </ul>
+              <p class="tl-go"><a class="btn btn-primary" href="/tools/scale/" data-umami-event="naar-tools-scale" data-umami-event-pagina="tools" data-umami-event-plek="kaart-knop">Open the scaler <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+            </div>
+          </article>
+        </div>
+        <p class="tl-note">Need more than a straight cut? <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="tools">Click Cuts</a>, our add-on for Blender, lets you draw your own cut lines, adds holes for disc magnets and engraves part numbers on every cut face.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

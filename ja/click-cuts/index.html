@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Click Cuts 使い方ガイド：Blenderでモデルを3Dプリント用に分割 · Dortus</title>
+  <meta name="description" content="大きなモデルをプリンターのベッドに収まるパーツに分割する Blender アドオン Click Cuts の日本語ガイド。インストール、最初の分割、フィットテスト、マグネット、線で切断、よくある質問。" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/ja/click-cuts/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/click-cuts/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/click-cuts/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-cuts/" />
+  <meta property="og:title" content="Click Cuts 使い方ガイド：プリンターを選んで、ワンクリックで、すべてのパーツがベッドに収まる" />
+  <meta property="og:description" content="大きなモデルをベッドに収まるパーツに分割。ピンかマグネットの穴、刻印されたパーツ番号、お使いのプリンター用のフィットテスト。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://dortus.com/ja/click-cuts/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-cuts/poster-1200.jpg" />
+  <meta property="og:image:alt" content="520 mmの馬の像と256 mmのプリンターベッド。ワンクリックで同じ像を12パーツ、48本のピンに分割すると、すべてのパーツがベッドに収まる。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Click Cuts",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Blender 4.2以降（Windows、macOS、Linux）",
+    "url": "https://dortus.com/ja/click-cuts/",
+    "inLanguage": "ja",
+    "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" }
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <style>
+    html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.3; }
+    html[lang="ja"] .eyebrow { letter-spacing: 0.04em; }
+    .prose p, .prose li, .faq p { line-height: 1.8; }
+    .cc-toc { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+    .cc-toc a { font-weight: 600; }
+    .cc-steps { margin: 1rem 0 0; padding-left: 1.4rem; }
+    .cc-steps li { margin: 0 0 0.7rem; }
+    .cc-panel h3 { margin-top: 1.6rem; }
+    .cc-panel h3:first-child { margin-top: 0; }
+    .prose p + p { margin-top: 0.8rem; }
+    .cc-shot { margin: 1.8rem 0 0; }
+    .cc-en { font-size: 0.9em; opacity: 0.8; }
+    main [id] { scroll-margin-top: 5.5rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="メインメニュー">
+        <a href="#start">ガイド</a>
+        <a href="#faq">よくある質問</a>
+        <a class="nav-hide-sm lang-link" href="/click-cuts/" hreflang="en" lang="en">English</a>
+        <a class="btn btn-primary" href="#get">購入 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow enter enter-1">Click Cuts &middot; プリンターを選んで、ワンクリック。すべてのパーツがベッドに収まる。</p>
+        <h1 class="enter enter-1">Click Cuts 使い方ガイド：Blenderでモデルを3Dプリント用に分割</h1>
+        <p class="lede enter enter-2">
+          Click Cuts は、大きなモデルをお使いのプリンターのベッドに収まるパーツに分割する Blender アドオンです。プリンターを選んで「ベッドに合わせて分割」（英語表示では「Split to fit」）を押すと、すべての切断を計画し、切断面にピン、ピン穴、刻印されたパーツ番号が付きます。各パーツは、ベッドに収まり、閉じた（ウォータータイトな）メッシュで、穴のまわりの壁が十分なら緑に、そうでなければオレンジか赤になり、その理由が表示されます。先に小さなフィットテストをプリントすれば、お使いのプリンターに合うクリアランスがわかり、ピンがゆるすぎたりきつすぎたりしません。
+        </p>
+        <div class="btns enter enter-2">
+          <a class="btn btn-light" href="#start">ガイドを読む <span class="arrow" aria-hidden="true">&darr;</span></a>
+          <a class="btn btn-line" href="#get">Click Cuts を購入</a>
+        </div>
+        <figure class="frame enter" style="margin: 2.4rem 0 0">
+          <span class="frame-media">
+            <img src="/click-cuts/hero.jpg" alt="左：高さ520 mmの馬の像が、256 mmのプリンターベッドを示す金色の箱から大きくはみ出している。右：ワンクリックのあと、同じ像が12個の色分けされたパーツと48本のピンになり、すべてのパーツがベッドに収まる。画像内の文字は英語。" width="1600" height="900" style="display:block; width:100%; height:auto" />
+          </span>
+        </figure>
+      </div>
+    </section>
+
+    <section class="in-short" id="in-short" aria-labelledby="in-short-title">
+      <div class="wrap">
+        <div class="in-short-card">
+          <h2 id="in-short-title" class="in-short-label">かんたんに言うと</h2>
+          <p>Blender の表示言語を日本語にすると（Edit &gt; Preferences &gt; Interface &gt; Language）、Click Cuts のパネルのボタン、説明、メッセージも日本語になります。ほかの言語では英語のままです。このガイドでは、日本語表示のボタン名を使い、英語表示の名前を（）で添えています。Blender 4.2以降。変更のたびに Blender 4.2 と 5.3 でテストしています。</p>
+          <ul class="cc-toc" aria-label="このページの内容">
+            <li><a href="#start">はじめに</a></li>
+            <li><a href="#fit-test">フィットテスト</a></li>
+            <li><a href="#magnets">マグネット</a></li>
+            <li><a href="#free-cut">線で切断</a></li>
+            <li><a href="#flat">パーツを平らに置く</a></li>
+            <li><a href="#panel">パネル</a></li>
+            <li><a href="#big">大きなモデル</a></li>
+            <li><a href="#faq">よくある質問</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="start">
+      <div class="wrap">
+        <div class="head">
+          <h2>はじめに</h2>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <p id="install"><strong>インストール：</strong>zipをダウンロードしたら、解凍せずに使います。Blenderで Edit &gt; Preferences &gt; Get Extensions &gt; 右上の矢印 &gt; Install from Disk を選び、zipを指定してください。zipを Blender のウィンドウにドラッグして確認する方法でもインストールできます。zipではなくフォルダーになった場合は<a href="#faq-folder">よくある質問</a>を見てください。新しいバージョンも同じ方法でインストールします。</p>
+          <p><strong>パネルを開く：</strong>3DビューポートでNキーを押し、「Click Cuts」タブを開きます。または、モデルをクリックしてから右クリックし、「ベッドに合わせて分割（Click Cuts）」を選ぶと、分割してタブも開きます。</p>
+          <h3 id="first-split">最初の分割</h3>
+          <ol class="cc-steps">
+            <li>「プリンター」でお使いのプリンターを選びます。一覧にないときは「サイズを入力」を選び、ベッドのサイズをmmで入力します（X、Y、Z）。</li>
+            <li>ビューポートでモデルをクリックします。パネルにモデルの名前と面の数が表示されます（例：「Statue：500 面」）。</li>
+            <li>「ベッドに合わせて分割」を押します。Click Cuts が切断を計画し、モデルをベッドに収まるパーツに切り、ピンとピン穴を付け、切断面にパーツ番号を刻印します。結果の欄には、たとえば「8 パーツ、すべてベッドに収まります」「ピン 12 本、クリアランス 0.20 mm」と表示されます。</li>
+            <li>.blend を保存してから（Ctrl+S）、「パーツを書き出す（STL）」を押します。すべてのパーツとピンが mm 単位で、パーツごとに1ファイル書き出されます：piece_01.stl、piece_02.stl など、それに pins_5mm_x12.stl。</li>
+          </ol>
+        </div>
+        <figure class="frame cc-shot">
+          <span class="frame-media">
+            <img src="/click-cuts/panel.jpg" alt="1つのタブで3ステップ。Blender の Click Cuts タブ（英語表示）：1 プリンター Bambu Lab A1、その下にモデル名と面の数。2 ベッドに合わせて分割、結果は12パーツ、すべてベッドに収まる、ピン48本、クリアランス0.20 mm。3 パーツを書き出す（STL）。その下に詳細設定。" width="1600" height="900" loading="lazy" />
+          </span>
+          <figcaption><strong>1つのタブで3ステップ。</strong>プリンターを選び、ベッドに合わせて分割し、STLか3MFでmm単位に書き出します。画面は英語表示です。</figcaption>
+        </figure>
+        <div class="prose" style="padding-block: 0; margin-top: 1.8rem">
+          <p><strong>ファイルの保存先：</strong>.blend ファイルの隣の click_cuts フォルダーです。まだ保存していないときは一時フォルダーに保存され、パネルの「パーツを書き出す」の下にそう表示されます。自分でフォルダーを選ぶには、「詳細設定」の 4 の「フォルダー」を使います。</p>
+          <p><strong>元のモデルはそのまま：</strong>非表示になるだけで、変更されません。パーツは新しいコレクション「Click Cuts pieces」に入ります。もう一度「ベッドに合わせて分割」を押すと、前のパーツは置き換わります。Ctrl+Z で分割を元に戻せます。</p>
+          <p><strong>穴のあるモデル：</strong>モデルに穴があるときは、「ベッドに合わせて分割」が先に閉じたコピーを作ります（パネルには名前のあとに「（閉じたコピー）」と表示されます）。元のモデルは非表示で、変更されません。</p>
+          <p><strong>単位違い？：</strong>モデルが1000倍大きすぎたり小さすぎたりするとき（mのシーンにmmで作ったモデルなど）、「ベッドに合わせて分割」は止まってそれを知らせます。「詳細設定」の 2 で「mmに変換」を押してください。モデル自体は変わりません。</p>
+          <p><strong>ベッドに対して大きすぎる：</strong>200パーツより多く必要なときは「ベッドに合わせて分割」が止まり、パネルにサイズが表示されます（例：「大きすぎます：2,000 x 2,000 x 2,000 mm」）。縮小する（S）か、大きいプリンターを選んでください。標準のキューブで試すときは、キューブが2 mなので、先に S、0.2、Enter と押してください。</p>
+        </div>
+        <figure class="frame cc-shot">
+          <span class="frame-media">
+            <img src="/click-cuts/numbers.jpg" alt="組み立て用の番号。馬の像を12個の色分けされたパーツと48本の金色のピンに分割。拡大図：パーツ9がパーツ5の上に降りてくる。切断面にピン穴と刻印された番号5-9、5 mmのピン、クリアランス0.2 mm。" width="1600" height="900" loading="lazy" />
+          </span>
+          <figcaption><strong>組み立て用の番号。</strong>切断面には、ピンが入る所にピン穴と、パーツ番号が刻印されます。たとえばパーツ 5 とパーツ 9 が接する面に 5-9。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band-grey" id="fit-test">
+      <div class="wrap">
+        <div class="head">
+          <h2>先にフィットテストをプリント</h2>
+          <p class="lede">穴のでき方はプリンターごとに少しずつ違います。フィットテストで、お使いのプリンターに合うクリアランスがわかるので、ピンがゆるすぎたりきつすぎたりしません。</p>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <ol class="cc-steps">
+            <li>「詳細設定」の 3 を開きます。「フィットテスト：最初にプリント」の欄で「素材」を選びます。</li>
+            <li>「フィットテストを作る」を押します。自分のピンを入れる穴が4つある小さなブロック（穴の前にそれぞれのクリアランスを刻印）と、ピン4本ができます。フィットテストを保存するまで、クリアランスは素材ごとの値から始まります（PLA 0.20 mm：穴は 0.15、0.20、0.25、0.30 mm。レジン 0.10 mm：穴は 0.05、0.10、0.15、0.20 mm。PETG と ABS / ASA 0.25 mm。TPU 0.30 mm）。</li>
+            <li>「フィットテストを書き出す（STL）」を押し、ブロックとピンをプリントします。</li>
+            <li>それぞれの穴にピンを押し込みます。「プリントしたら、合うものをクリック：」の下で、ピンが手で入り、ぐらつかないクリアランスをクリックします。</li>
+          </ol>
+          <p>Click Cuts はそのクリアランスを、このプリンターと素材用に記憶します。次に同じプリンターと素材を選ぶと、また使われます（「このプリンター用に保存済み：0.20 mm」）。</p>
+          <p><strong>4つともゆるすぎる、またはきつすぎる：</strong>「クリアランス（mm）」を1段階小さく、または大きくして、もう一度フィットテストを作ってください。4つの穴も一緒に変わります。</p>
+        </div>
+        <figure class="frame cc-shot">
+          <span class="frame-media">
+            <img src="/click-cuts/fit-test.jpg" alt="お使いのプリンターに合うピン。5 mmのピンを4つのクリアランス（0.15、0.20、0.25、0.30 mm）で入れるフィットテストのブロック。各穴の前にクリアランスを刻印。そのあと、すべての切断にそのクリアランスが使われる：パーツ11が、Click Cuts が付けたピンと穴でパーツ7の上に降りる。画像内の文字は英語。" width="1600" height="900" loading="lazy" />
+          </span>
+          <figcaption><strong>お使いのプリンターに合うピン。</strong>自分のピンを4つのクリアランスで。合うものを選ぶと、Click Cuts がそのプリンターと素材用に記憶します。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="magnets">
+      <div class="wrap">
+        <div class="head">
+          <h2>ピンの代わりにマグネット</h2>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <p>「詳細設定」の 3 を開き、「接合」を「マグネット」にします。「マグネット（mm）」でサイズを選びます：5x2、6x2、6x3、8x3、10x3 mm（円形マグネットの直径 x 厚さ）。そのあと「ベッドに合わせて分割」を押します。マグネットは付属しません。</p>
+          <p>各切断面の両側に、マグネットが入る所にマグネット用の穴ができます。穴の深さはマグネットの厚さ + 接着剤のための 0.3 mm で、まわりには最低 1.2 mm の壁が残ります。マグネットが入らない所には穴を作らず、注意の欄に、その接合は接着するか、小さいマグネットを選ぶように表示されます。結果の欄と 4 には必要なマグネットの数が表示されます（例：「マグネット穴 16 個 6x2 mm（マグネットは付属しません）」）。</p>
+          <p><strong>マグネットのクリアランス：</strong>フィットテストはピンを使います。「マグネット」では、クリアランスは穴の直径に加わり、片側はその半分です。6 mm のマグネットでクリアランス 0.20 mm なら、穴の直径は 6.2 mm です。</p>
+          <p><strong>マグネットの接着：</strong>極の向きをそろえて接着します。まず1つ目のマグネットを片方のパーツに接着します。次のマグネットを、接着済みのマグネットにくっつけたまま、もう片方のパーツに押し込みます。こうすれば極の向きはいつもそろいます。</p>
+        </div>
+        <figure class="frame cc-shot">
+          <span class="frame-media">
+            <img src="/click-cuts/magnets.jpg" alt="マグネットの穴かピン。12パーツの馬の像に90個のマグネット穴。パーツ9がパーツ5に乗る切断面の拡大図：6.2 mmの穴に6 x 2 mmのマグネット、その横に刻印された番号5-9。5サイズ、5x2から10x3 mm、マグネットは付属しません。画像内の文字は英語。" width="1600" height="900" loading="lazy" />
+          </span>
+          <figcaption><strong>ピンかマグネット。</strong>入る所には両側に円形マグネット用の穴、まわりには最低 1.2 mm の壁。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band-grey" id="free-cut">
+      <div class="wrap">
+        <div class="head">
+          <h2>切る場所を自分で決める：線で切断</h2>
+          <p class="lede">「ベッドに合わせて分割」は X、Y、Z 軸に沿って切ります。ほかの場所で切りたいとき、たとえば腕を肩で切りたいときや、顔を通らないように切りたいときは：</p>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <ol class="cc-steps">
+            <li>分割したあと、切りたいパーツをクリックします。</li>
+            <li>結果の下の「線で切断」（Draw cut）を押します。パーツを切りたい場所に、パーツを横切る線をドラッグします。切断は線に沿って奥へまっすぐ、線の幅だけです。</li>
+            <li>切り離される部分が白く光り、「切り離す」という矢印が付きます。反対側を切りたいときは「反対側にする」（Flip side）を押します。</li>
+            <li>「パーツを切る」（Cut piece）を押します。パーツが2つに切られ、ほかの切断と同じようにピン（またはマグネット穴）と番号が付きます。</li>
+          </ol>
+          <p>角度を正確に決めたいときは、「パーツを切る」を押す前に切断面を移動（G）、回転（R）、拡大縮小（S）できます。切断面は四角の内側だけを切ります。「自由切断を追加」（詳細設定の 4）でも、線を引かずに同じ切断面を置けます。</p>
+        </div>
+        <figure class="frame cc-shot">
+          <span class="frame-media">
+            <img src="/click-cuts/draw-cut.jpg" alt="自分で切る。Blender で12パーツに分割した馬の像。あごの下にオレンジの線が引かれ、切り離される部分が白く光り、切り離すと示す矢印が付いている。Click Cuts のパネル（英語表示）に、12パーツ、すべてベッドに収まる、ピン48本、クリアランス0.20 mm と、線で切断、パーツを切る、反対側にするのボタン。" width="1600" height="900" loading="lazy" />
+          </span>
+          <figcaption><strong>自分で切る。</strong>あごの下や肩に線をドラッグ。切る前に、切り離される部分が白く光ります。</figcaption>
+        </figure>
+
+        <div class="head" id="flat" style="margin-top: 3rem">
+          <h2>パーツを平らに置く</h2>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <p>最初からオンです（詳細設定の 4）。書き出すとき、プリンターに収まる場合だけ、切断面がベッドに接するように各パーツの向きを変えます。収まる切断面がないパーツは元の向きのままです。シーンのパーツは動かず、向きが変わるのはファイルだけです。ピンは最初から平らです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="panel">
+      <div class="wrap">
+        <div class="head">
+          <h2>パネルを順番に</h2>
+          <p class="lede">「ベッドに合わせて分割」は、下のことをすべてワンクリックで行います。変えたいときは「詳細設定」を開きます。</p>
+        </div>
+        <div class="prose cc-panel" style="padding-block: 0">
+          <h3>1  プリンター</h3>
+          <p>「余白（mm）」：ベッドの四方に残す余白（初期値 2 mm）。パネルに使える範囲が表示されます。</p>
+          <h3>2  切断</h3>
+          <p>「ウォータータイトにする」（閉じたコピー、細かさは「ボクセル（mm）」）。「切断を計画」は、すべてのパーツがベッドに収まり、パーツ数ができるだけ少なくなるように切断面を置きます。切断ごとに行があり（例：「切断 X（mm）」）、ドラッグか入力で動かすか、X で削除します。「追加：」X、Y、Z で切断を1つ追加します。切断を動かしたら、もう一度「ベッドに合わせて分割」を押します。動かした切断はそのまま使われます。</p>
+          <h3>3  接合と番号</h3>
+          <p>「接合」（ピンかマグネット）。ピンの場合：「ピンの直径（mm）」（初期値 5）、「小さい面には細いピン」（3 mm まで、初期値オン）、「ピンの長さ（mm）」（初期値 12。各穴の深さはその半分 + 0.3 mm）。「クリアランス（mm）」（初期値 0.20）とフィットテスト。「最小の壁（mm）」：すべての穴のまわりに残す最低の厚み（初期値 1.2）。「番号を刻印」：切断面にパーツ番号と隣の番号が入ります。たとえばパーツ 3 がパーツ 5 と接する面に 3-5。「番号の深さ（mm）」は初期値 0.6。</p>
+          <h3>4  チェックと書き出し</h3>
+          <p>すべてのパーツとそのサイズ、色。緑：ベッドに収まり、ウォータータイトで、穴のまわりの壁が十分。オレンジ：穴のまわりの壁が「最小の壁」より薄い。赤：ベッドより大きい、ウォータータイトでない、または壁が 0.8 mm 未満。どれかは行に表示されます。「色」：「パーツごと」（パーツごとに別の色、ピンは金色）か「チェック」。「分解表示」はビューポートだけでパーツを少し離して表示します。「自由切断を追加」。最後の分割の注意（たとえば接着する接合）。番号の順に接着してください：次のパーツは手元のパーツに合います。STL か 3MF、「パーツを平らに置く」、「フォルダー」、書き出し。3MF では「1ファイル、ベッドに並べる」（初期値オン）で、すべてのパーツをプリンターのベッドに並べた1ファイルになります。オフにするとパーツごとに1ファイルです。</p>
+        </div>
+
+        <div class="head" id="big" style="margin-top: 3rem">
+          <h2>大きなモデル</h2>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <p>100万面以上のモデルでは、「ベッドに合わせて分割」の下に目安の時間が表示され、8 GB 以上必要なときはメモリの行も表示されます。Blender 5.3 で100万面のスキャンをテストしたところ、約40秒でした（2コアのテスト機）。Blender 4.2 から 4.4 では同じスキャンに約3分かかり、メモリも約2倍必要なので、とても大きなスキャンには新しい Blender を使ってください。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-grey" id="faq">
+      <div class="wrap">
+        <div class="head">
+          <h2>よくある質問</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>どの Blender で使えますか？</summary>
+            <p>4.2以降で、エクステンションとして使えます。変更のたびに Blender 4.2 と 5.3 でテストしています。</p>
+          </details>
+          <details>
+            <summary>パネルを日本語にするには？</summary>
+            <p>Blender の表示言語を日本語にします（Edit &gt; Preferences &gt; Interface &gt; Language）。パネルのボタン、説明、メッセージが日本語になります。ほかの言語では英語のままです。</p>
+          </details>
+          <details id="faq-folder">
+            <summary>インストールできない、zipではなくフォルダーになった</summary>
+            <p>Mac の Safari はダウンロードしたファイルを自動で解凍することがあり、Blender はフォルダーをインストールできません。Chrome や Firefox など別のブラウザーでもう一度ダウンロードし、開かずにzipを Blender にドラッグしてください。Blender のバージョンも確認してください：左上の Blender のロゴ、About Blender。Click Cuts には Blender 4.2以降が必要で、古いバージョンにはインストールできません。それでもだめなときは、Blender のバージョンとエラーのスクリーンショットを付けて、ストアからメッセージを送ってください（英語で対応します）。</p>
+          </details>
+          <details id="faq-cookie">
+            <summary>インストール時に「acquire(): cookie doesn't exist! (when it should)」と出る</summary>
+            <p>zip は壊れていません。Blender を開いたまま、このセッションの一時フォルダーが削除されたため、Blender を再起動するまで何もインストールできません。Blender のウィンドウをすべて閉じ、もう一度開いて、Install from Disk をやり直してください。再起動しても出るときは、Blender のバージョンとシステムをストアから送ってください。</p>
+          </details>
+          <details>
+            <summary>スライサーのカット機能との違いは？</summary>
+            <p>スライサーは1回に1つの面で切り、切断とコネクターをすべて自分で決めます。Click Cuts は、すべてのパーツがベッドに収まるようにすべての切断を計画し、各パーツをチェックし（緑は収まる、オレンジか赤は理由を表示）、パーツに番号を付け、自分のフィットテストで決めたクリアランスを使います。</p>
+          </details>
+          <details>
+            <summary>どんなコネクターですか？</summary>
+            <p>プリントしたピン（丸ピン、またはピン1本分の広さしかない面には片側が平らなDピンで、パーツが回りません）か、円形マグネット用の穴（5x2、6x2、6x3、8x3、10x3 mm。マグネットはご自分で用意してください）。マグネット穴は直径にクリアランスが加わり、接着剤のために深さが 0.3 mm 深くなります。ダブテールやスナップキーはありません。</p>
+          </details>
+          <details>
+            <summary>ピンがゆるすぎる、きつすぎる</summary>
+            <p>先にフィットテストをプリントしてください（詳細設定の 3、「フィットテストを作る」）：自分のピンを4つのクリアランスで入れる小さなブロックです。ピンが手で入り、ぐらつかないクリアランスをクリックします。Click Cuts はそれをプリンターと素材ごとに記憶し、そのあとのすべての分割に使います。4つとも合わないときは「クリアランス（mm）」を1段階小さく、または大きくして、もう一度フィットテストを作ってください。</p>
+          </details>
+          <details>
+            <summary>キャラクターの顔を通らないように、切る場所を選べますか？</summary>
+            <p>はい。「ベッドに合わせて分割」は X、Y、Z 軸に沿って切ります。分割のあと、パーツをクリックして「線で切断」を押し、切りたい場所に線をドラッグします（たとえば肩やあごの下）。切る前に、切り離される部分が白く光り、ほかの切断と同じようにピンと番号が付きます。そういう場所を Click Cuts が自分で見つけることはありません。</p>
+          </details>
+          <details>
+            <summary>切断を動かせますか？</summary>
+            <p>はい。「詳細設定」の 2 を開くと、切断ごとに行があります（例：「切断 X（mm）」）。ドラッグか入力で動かすか、削除します。そのあと、もう一度「ベッドに合わせて分割」を押します。動かした切断はそのまま使われます。</p>
+          </details>
+          <details>
+            <summary>パーツが赤い。どうすれば？</summary>
+            <p>「詳細設定」の 4 の行に理由が表示されます：大きすぎ（正しいプリンターを選ぶか、切断を追加）、ウォータータイトでない（「ボクセル（mm）」を大きくして「ウォータータイトにする」）、穴のまわりの壁が足りない（小さいピンかマグネット、または「最小の壁（mm）」を大きくして穴を端から離す）。オレンジは、穴のまわりの壁が「最小の壁（mm）」より薄いという意味です。</p>
+          </details>
+          <details>
+            <summary>どの順番で接着しますか？</summary>
+            <p>番号の順に接着してください：次のパーツは手元のパーツに合います。切断面の番号（たとえば 3-5）は、そこで接する2つのパーツを示します。</p>
+          </details>
+          <details>
+            <summary>薄いモデル、中が空洞のモデルは？</summary>
+            <p>ピンやマグネットの入る場所がない接合もあります。どれを接着すればいいかは Click Cuts が表示します。</p>
+          </details>
+          <details>
+            <summary>壊れたメッシュも直りますか？</summary>
+            <p>「ウォータータイトにする」は閉じたコピーを作ります（ボクセルリメッシュ）。とても大きいモデルや細かいモデルは、先にきれいにする必要があるかもしれません。</p>
+          </details>
+          <details>
+            <summary>元のモデルは変わりますか？</summary>
+            <p>いいえ。非表示になるだけで変更されず、パーツは新しいコレクション「Click Cuts pieces」に入ります。もう一度分割すると、前のパーツは置き換わります。Ctrl+Z で分割を元に戻せます。</p>
+          </details>
+          <details>
+            <summary>Click Joints Pro と一緒に使えますか？</summary>
+            <p>はい、並べて使えます。分割でベッドに収まるようにし、<a href="/click-joints/#pro">Click Joints Pro</a> で動くようにします。</p>
+          </details>
+          <details>
+            <summary>プリントしたものを販売できますか？</summary>
+            <p>Click Cuts のライセンスはアドオンについてのもので、あなたのモデルやプリントについてではありません。モデルで何ができるかは、そのモデル自体のライセンスによります。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="get">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Click Cuts &middot; 有料アドオン</p>
+          <h2>Click Cuts を購入</h2>
+          <p class="lede">円で購入したい方は BOOTH、ドルなら Gumroad で、同じアドオンを販売しています。届くのは Blender にインストールするzipです。</p>
+        </div>
+        <dl class="facts facts-4" style="margin-top: 1.6rem">
+          <div>
+            <dt>対応</dt>
+            <dd>Blender 4.2以降。変更のたびに 4.2 と 5.3 でテスト</dd>
+          </div>
+          <div>
+            <dt>書き出し</dt>
+            <dd>mm の STL か 3MF：パーツごとに1ファイル、またはすべてのパーツをベッドに並べた3MFを1つ</dd>
+          </div>
+          <div>
+            <dt>アカウント</dt>
+            <dd>Blender では不要</dd>
+          </div>
+          <div>
+            <dt>ライセンス</dt>
+            <dd>GPL 3.0 以降</dd>
+          </div>
+        </dl>
+        <div class="btns" style="margin-top: 1.6rem">
+          <a class="btn btn-primary" href="https://dortus.booth.pm/items/9304014?utm_source=dortus-ja&amp;utm_medium=click-cuts&amp;utm_campaign=page-ja" data-umami-event="koop-booth-click-cuts" data-umami-event-pagina="click-cuts-ja">BOOTHで購入（円） <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=dortus-ja&amp;utm_medium=click-cuts&amp;utm_campaign=page-ja" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="click-cuts-ja">Gumroadで購入（ドル） <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-grey" id="privacy">
+      <div class="wrap">
+        <div class="head">
+          <h2>プライバシー</h2>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <p>Click Cuts はオフラインで動きます。ネットワークに接続せず、テレメトリーもなく、アカウントも不要です。ファイルを書くのは書き出しを押したときだけで、選んだフォルダーか .blend の隣に STL か 3MF で保存します。フィットテストのクリアランスは Blender 自体のプリファレンスに保存されます。元のモデルは非表示になるだけで、変更されません。Dortus には何も送られません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="support">
+      <div class="wrap">
+        <div class="head">
+          <h2>サポート</h2>
+          <p class="lede">Dortus（Thijs）が作っています。質問・不具合は、ストアからメッセージを送るか、<a href="mailto:thijs@dortus.com?subject=Click%20Cuts">thijs@dortus.com</a> まで（英語で対応します）。Blender のバージョンと、できればモデルかパネルのスクリーンショットを付けてください。英語のページ：<a href="/click-cuts/" hreflang="en" lang="en">Click Cuts guide</a>。</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Cuts は <a href="/">Dortus</a> が作っています。Blender は Blender Foundation の商標です。Dortus は Blender Foundation とは関係ありません。
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

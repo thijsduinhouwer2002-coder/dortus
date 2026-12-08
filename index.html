@@ -33,7 +33,7 @@
         "url": "https://dortus.com/",
         "logo": "https://dortus.com/assets/dortus-door-512.png",
         "email": "thijs@dortus.com",
-        "description": "Dortus makes Blender add-ons for 3D printing: Click Joints for articulated figures and Click Cuts for splitting big models. Also Ebb for Garmin, Rollwright for Obsidian and Bison & Flex for JetBrains.",
+        "description": "Dortus makes Blender add-ons for 3D printing: Click Joints for articulated figures and Click Cuts for splitting big models. We also turn VRoid avatars into poseable figure kits.",
         "founder": { "@type": "Person", "name": "Thijs" },
         "sameAs": ["https://github.com/thijsduinhouwer2002-coder"]
       },
@@ -50,11 +50,9 @@
         "@id": "https://dortus.com/#products",
         "name": "Dortus products",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "url": "https://dortus.com/click-joints/", "name": "Click Joints" },
-          { "@type": "ListItem", "position": 2, "url": "https://dortus.com/click-cuts/", "name": "Click Cuts" },
-          { "@type": "ListItem", "position": 3, "url": "https://dortus.com/ebb/", "name": "Ebb for Garmin" },
-          { "@type": "ListItem", "position": 4, "url": "https://dortus.com/rollwright/", "name": "Rollwright" },
-          { "@type": "ListItem", "position": 5, "url": "https://dortus.com/bison-flex/", "name": "Bison & Flex" }
+          { "@type": "ListItem", "position": 1, "url": "https://dortus.com/click-cuts/", "name": "Click Cuts" },
+          { "@type": "ListItem", "position": 2, "url": "https://dortus.com/click-joints/", "name": "Click Joints Pro" },
+          { "@type": "ListItem", "position": 3, "url": "https://dortus.com/avatar/", "name": "Your avatar as a poseable figure" }
         ]
       }
     ]
@@ -108,26 +106,23 @@
     .section-head h2 { font: 700 28px/1.2 var(--head); letter-spacing: -0.015em; margin: 0; }
     .section-head p { margin: 0; color: var(--ink-3); font-size: 15px; }
 
-    .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s; }
     .card:hover { border-color: var(--line-2); }
     .card .shot { display: block; background: var(--bg-2); }
-    .card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    .card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
     .card .body { padding: 20px 24px 24px; display: flex; flex-direction: column; flex: 1; }
     .card .where { font-size: 13px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 6px; }
-    .card h3 { font: 700 26px/1.2 var(--head); letter-spacing: -0.01em; margin: 0 0 8px; }
+    .card h3 { font: 700 24px/1.2 var(--head); letter-spacing: -0.01em; margin: 0 0 8px; }
     .card h3 a { text-decoration: none; }
     .card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
     .card p { margin: 0; color: var(--ink-2); font-size: 16px; }
-    .card .price { margin-top: 10px; color: var(--ink); font-size: 15px; }
+    .card .price { margin-top: 12px; color: var(--ink); font-size: 15px; }
+    .card .price strong { font: 700 22px/1.2 var(--head); margin-right: 6px; }
+    .card .guarantee { margin-top: 4px; color: var(--ink-3); font-size: 14px; }
+    @media (max-width: 1100px) and (min-width: 901px) { .tools { grid-template-columns: 1fr 1fr; } }
     .actions { margin-top: auto; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
 
-    .others { margin: 72px 0 0; padding: 28px 0 0; border-top: 1px solid var(--line); }
-    .others h2 { font: 600 15px var(--text); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 14px; }
-    .others ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px 24px; }
-    .others li { font-size: 14px; line-height: 1.45; color: var(--ink-3); }
-    .others li a, .others li strong { display: block; color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; margin-bottom: 2px; }
-    .others li a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     .about { margin-top: 48px; border-top: 1px solid var(--line); padding: 32px 0 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
     .about h3 { font: 600 16px var(--text); margin: 0 0 6px; }
@@ -142,7 +137,6 @@
       .hero .lead { font-size: 17px; }
       .cta { min-width: 0; }
       .tools { grid-template-columns: 1fr; }
-      .others ul { grid-template-columns: 1fr 1fr; }
       .about { grid-template-columns: 1fr; gap: 20px; }
       .section-head { margin-top: 56px; flex-direction: column; gap: 4px; }
       .stage { border-radius: 14px; }
@@ -161,7 +155,7 @@
   <header>
     <div class="wrap">
       <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
-      <nav aria-label="Main"><a href="/click-joints/">Click Joints</a><a href="/click-cuts/">Click Cuts</a><a href="/support.html">Support</a><a href="mailto:thijs@dortus.com">Contact</a></nav>
+      <nav aria-label="Main"><a href="/click-joints/">Click Joints</a><a href="/click-cuts/">Click Cuts</a><a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="home" data-umami-event-plek="nav">Free tools</a><a href="/support.html">Support</a><a href="mailto:thijs@dortus.com">Contact</a></nav>
     </div>
   </header>
 
@@ -176,7 +170,7 @@
         <div class="cta">
           <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;wanted=true&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="hero">Get Click Joints Pro</a>
           <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home" data-umami-event-plek="hero">Try it free <span class="sub">on Blender Extensions</span></a>
-          <p class="note">Pro is $19 once. Blender 4.2 or newer.</p>
+          <p class="note">Pro is $19 once, with a 14-day money back guarantee. Blender 4.2 or newer.</p>
         </div>
       </div>
       <a class="stage" href="/click-joints/#pro" aria-label="More about Click Joints Pro">
@@ -186,50 +180,54 @@
 
     <section aria-labelledby="tools">
       <div class="section-head">
-        <h2 id="tools">Our Blender add-ons</h2>
+        <h2 id="tools">What we make</h2>
         <p>Paid once. No subscription.</p>
       </div>
       <div class="tools">
         <article class="card">
-          <a class="shot" href="/click-joints/" tabindex="-1" aria-hidden="true"><img src="/click-joints/pro-rig.jpg" sizes="(max-width: 900px) calc(100vw - 48px), 556px" width="1600" height="900" alt="" loading="lazy" /></a>
-          <div class="body">
-            <p class="where">Blender add-on · free and Pro</p>
-            <h3><a href="/click-joints/">Click Joints</a></h3>
-            <p>Ball joints and hinges for 3D printed figures, with clearance in mm and the bend range in degrees, measured on the model before you print.</p>
-            <p class="price">Free version on Blender Extensions. Pro adds Figure from rig, hinges with an end stop and a fit test strip: $19 once.</p>
-            <div class="actions">
-              <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;wanted=true&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=card" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="kaart">Get Pro, $19</a>
-              <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home" data-umami-event-plek="kaart">Try it free</a>
-              <a class="btn" href="/click-joints/">Guide</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="shot" href="/click-cuts/" tabindex="-1" aria-hidden="true"><img src="/click-cuts/poster-1200.jpg" sizes="(max-width: 900px) calc(100vw - 48px), 556px" width="1200" height="675" alt="" loading="lazy" /></a>
+          <a class="shot" href="/click-cuts/" tabindex="-1" aria-hidden="true"><img src="/click-cuts/poster-1200.jpg" sizes="(max-width: 900px) calc(100vw - 48px), 360px" width="1200" height="675" alt="" loading="lazy" /></a>
           <div class="body">
             <p class="where">Blender add-on</p>
             <h3><a href="/click-cuts/">Click Cuts</a></h3>
             <p>Too big for your printer? Pick your printer, click once, and the model is split into parts that fit your bed, with pins or magnet holes and a number on every part.</p>
-            <p class="price">$19 once, no subscription.</p>
+            <p class="price"><strong>$19</strong>once, no subscription.</p>
+            <p class="guarantee">14-day money back guarantee on Gumroad.</p>
             <div class="actions">
               <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=card" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="home" data-umami-event-plek="kaart">Get Click Cuts, $19</a>
               <a class="btn" href="/click-cuts/">Guide</a>
             </div>
           </div>
         </article>
-      </div>
-    </section>
 
-    <section class="others" aria-labelledby="others">
-      <h2 id="others">Other things we make</h2>
-      <ul>
-        <li><a href="/ebb/">Ebb for Garmin</a>Calm breathing rounds on your watch.</li>
-        <li><a href="/rollwright/">Rollwright</a>Dice rolls in your Obsidian notes.</li>
-        <li><a href="/bison-flex/">Bison &amp; Flex</a>Bison and Flex grammars in JetBrains IDEs.</li>
-        <li><strong>Hats of the Fallen</strong>A small game.</li>
-        <li><a href="/atlassian.html">Confluence apps</a>Earlier apps and guides for Confluence and Jira.</li>
-      </ul>
+        <article class="card">
+          <a class="shot" href="/click-joints/" tabindex="-1" aria-hidden="true"><img src="/click-joints/pro-rig.jpg" sizes="(max-width: 900px) calc(100vw - 48px), 360px" width="1600" height="900" alt="" loading="lazy" /></a>
+          <div class="body">
+            <p class="where">Blender add-on · free and Pro</p>
+            <h3><a href="/click-joints/">Click Joints Pro</a></h3>
+            <p>Ball joints and hinges for 3D printed figures, with clearance in mm and the bend range in degrees, measured on the model before you print. Pro adds Figure from rig, hinges with an end stop and a fit test strip.</p>
+            <p class="price"><strong>$19</strong>once. The free version is on Blender Extensions.</p>
+            <p class="guarantee">14-day money back guarantee on Gumroad.</p>
+            <div class="actions">
+              <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;wanted=true&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=card" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="kaart">Get Pro, $19</a>
+              <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home" data-umami-event-plek="kaart">Try it free</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="shot" href="/avatar/" tabindex="-1" aria-hidden="true"><img src="/avatar/figuren.jpg" sizes="(max-width: 900px) calc(100vw - 48px), 360px" width="1080" height="830" alt="" loading="lazy" /></a>
+          <div class="body">
+            <p class="where">VRoid and VRChat avatars</p>
+            <h3><a href="/avatar/">Your avatar as a figure</a></h3>
+            <p>Made your avatar in VRoid Studio? Click Joints Pro reads its rig and turns it into a printable, poseable figure. No Blender? We make the kit for you, from an avatar you made yourself.</p>
+            <p class="price"><strong>$29</strong>for the kit, made for you. Or do it yourself with Pro, $19.</p>
+            <div class="actions">
+              <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/yttrsb?utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=card-avatar" data-umami-event="koop-gumroad-kit" data-umami-event-pagina="home" data-umami-event-plek="kaart">Get the kit, $29</a>
+              <a class="btn" href="/avatar/">How it works</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="about" aria-label="About">
@@ -239,11 +237,11 @@
       </div>
       <div>
         <h3>How do you build these?</h3>
-        <p>I choose what to make and decide what ships. Every tool is tested before release: the add-ons in Blender, the plugin in Obsidian, Ebb in Garmin's watch simulator.</p>
+        <p>I choose what to make and decide what ships. Every add-on is tested in Blender before release.</p>
       </div>
       <div>
         <h3>What is free and what is paid?</h3>
-        <p>Click Joints and Rollwright are free. Click Joints Pro ($19), Click Cuts ($19), the Rollwright skins ($6) and Ebb ($4.99) are paid once. No subscriptions.</p>
+        <p>Click Joints is free on Blender Extensions, and so are our <a href="/tools/">browser tools</a>. Click Joints Pro ($19) and Click Cuts ($19) are paid once, with a 14-day money back guarantee on Gumroad. The avatar kit, made for you, is $29.</p>
       </div>
     </section>
   </main>
@@ -251,7 +249,7 @@
   <footer>
     <div class="wrap">
       <div>&copy; 2026 Dortus</div>
-      <nav aria-label="Footer"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a><a href="mailto:thijs@dortus.com">thijs@dortus.com</a></nav>
+      <nav aria-label="Footer"><a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="home" data-umami-event-plek="footer">Free 3D printing tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a><a href="mailto:thijs@dortus.com">thijs@dortus.com</a></nav>
     </div>
   </footer>
   <script src="/intro-prijs.js" defer></script>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Pin and connector maker for 3D printing, in your browser · Dortus</title>
+  <meta name="description" content="Make alignment pins, D-pins and square pegs for 3D printed parts, with the matching hole shape and a small fit test block at your clearance. Free, runs in your browser." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="canonical" href="https://dortus.com/tools/pins/" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+  <style>
+    [hidden] { display: none !important; }
+    .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); } }
+    .st-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .st-card h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+    .st-step { margin: 0 0 1.1rem; }
+    .st-step label, .st-step .st-label { display: block; font-weight: 600; margin: 0 0 0.4rem; }
+    .st-step .st-hint { color: var(--ink-3); font-size: 0.88rem; margin: 0.35rem 0 0; }
+    .st-drop { display: block; border: 2px dashed var(--line-strong); border-radius: 12px; padding: 1.1rem; text-align: center; cursor: pointer; background: var(--paper-2); }
+    .st-drop.is-over { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-drop strong { display: block; }
+    .st-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .st-file { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); word-break: break-word; }
+    .st-link { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+    select, .st-num { width: 100%; font: inherit; padding: 0.55rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    .st-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .st-go { width: 100%; justify-content: center; margin-top: 0.3rem; }
+    .st-go[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-status { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
+    .st-status.is-error { color: #b42318; }
+    .st-view { position: relative; background: linear-gradient(#f4f5f7, #e6e8ee); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 4 / 3; overflow: hidden; }
+    .st-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .st-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; color: var(--ink-3); }
+    .st-result { margin-top: 1rem; }
+    .st-sum { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.3rem; }
+    .st-sum + p { margin: 0 0 0.9rem; color: var(--ink-2); }
+    .st-files { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 0.4rem 1rem; font-size: 0.93rem; }
+    .st-files a { text-decoration: underline; }
+    .st-files span { color: var(--ink-3); }
+    .st-dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.4em; vertical-align: 0; }
+    .st-more { margin-top: 2rem; }
+    .st-more ul { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+    .st-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem; }
+    .st-shapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .st-shapes label { display: block; margin: 0; font-weight: 600; text-align: center; border: 1px solid var(--line-strong); border-radius: 10px; padding: 0.55rem 0.3rem; cursor: pointer; background: #fff; }
+    .st-shapes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .st-shapes svg { display: block; margin: 0 auto 0.3rem; width: 34px; height: 34px; }
+    .st-shapes label:has(input:checked) { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-shapes label:has(input:focus-visible) { outline: 2px solid var(--violet, #5847d4); outline-offset: 2px; }
+    .st-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--ink-2); }
+    #files { grid-template-columns: minmax(0, 1fr); }
+    #files a { word-break: break-all; }
+    .st-table { width: 100%; border-collapse: collapse; margin: 0.6rem 0 0; font-size: 0.93rem; }
+    .st-table td, .st-table th { text-align: left; padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/tools/split/?utm_source=tool-pins-nav">Split tool</a>
+        <a class="btn btn-primary" href="#tool">Make pins <span class="arrow" aria-hidden="true">&darr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow">Free &middot; in your browser &middot; no CAD needed</p>
+        <h1>Pin and connector maker for 3D printed parts</h1>
+        <p class="lede">Pick a pin shape, its size and your clearance. You get the pins as an STL, the matching hole shape to cut into your own parts, and a small test block that shows which clearance fits your printer. Everything is made in this page, nothing is uploaded.</p>
+      </div>
+    </section>
+
+    <section class="band" id="tool">
+      <div class="wrap">
+        <div class="st-grid">
+          <form class="st-card" id="form" novalidate>
+            <h2>Your pins</h2>
+            <div class="st-step">
+              <span class="st-label">1. Shape</span>
+              <div class="st-shapes" role="radiogroup" aria-label="Pin shape">
+                <label><input type="radio" name="shape" value="round" checked /><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="#5847d4" /></svg>Round</label>
+                <label><input type="radio" name="shape" value="d" /><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M21.6 4.9 A13 13 0 1 0 21.6 29.1 Z" fill="#5847d4" /></svg>D-pin</label>
+                <label><input type="radio" name="shape" value="square" /><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="5" width="24" height="24" rx="1" fill="#5847d4" /></svg>Square</label>
+              </div>
+              <p class="st-hint" id="shapehint">A round pin lines two parts up. Use two per joint so they cannot turn.</p>
+            </div>
+            <div class="st-step">
+              <span class="st-label">2. Size (mm)</span>
+              <div class="st-row3">
+                <div><label for="d">Width</label><input class="st-num" id="d" type="number" min="2" max="20" step="0.5" value="5" /></div>
+                <div><label for="length">Length</label><input class="st-num" id="length" type="number" min="4" max="60" step="1" value="12" /></div>
+                <div><label for="count">How many</label><input class="st-num" id="count" type="number" min="1" max="50" step="1" value="4" /></div>
+              </div>
+            </div>
+            <div class="st-step">
+              <label for="clear">3. Clearance (mm)</label>
+              <input class="st-num" id="clear" type="number" min="0" max="1" step="0.05" value="0.20" />
+              <p class="st-hint">Gap between pin and hole on each side. 0.20 mm is a good place to start. The test block also has holes 0.1 mm tighter and looser, so one print tells you what your printer needs.</p>
+            </div>
+            <button class="btn btn-primary st-go" id="go" type="submit">Make pins</button>
+            <p class="st-status" id="status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div>
+            <div class="st-view" id="view">
+              <div class="st-empty" id="empty"><p>Your pins, the hole shape and the test block show up here.<br />Drag to turn, scroll or pinch to zoom.</p></div>
+            </div>
+            <p class="st-legend" id="legend" hidden><span><span class="st-dot" style="background:#5847d4"></span>Pins</span><span><span class="st-dot" style="background:#e0a526"></span>Hole shape</span><span><span class="st-dot" style="background:#2e9e6b"></span>Test block</span></p>
+            <div class="st-result" id="result" hidden>
+              <p class="st-sum" id="sum"></p>
+              <p id="sub"></p>
+              <button class="btn btn-primary" id="zip" type="button">Download all (.zip)</button>
+              <ul class="st-files" id="files"></ul>
+              <table class="st-table" id="fit"></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose st-more" style="padding-block:0">
+          <h2>What you get</h2>
+          <ul>
+            <li><strong>Pins</strong>, standing up, 3 mm apart, with a small chamfer on both ends so they start easily in the hole. D-pins and square pegs can also be laid on a flat side in your slicer.</li>
+            <li><strong>Hole shape</strong>: one solid as long as two holes (pin length plus 0.6 mm), already wider by your clearance. Put its middle on the seam between two parts and subtract it from both, in your CAD program or as a negative part in a slicer that supports that.</li>
+            <li><strong>Test block</strong>: three holes, each as deep as one real hole, with 1, 2 and 3 dots beside them. One dot is the tightest. Print it with one pin and keep the clearance of the hole that fits the way you want.</li>
+          </ul>
+          <p>The defaults are the same pins the free <a href="/tools/split/?utm_source=tool-pins">split tool</a> puts in each cut face that is big enough: 5 mm, 12 mm long, 0.20 mm clearance, holes half the pin length plus 0.3 mm deep. Every printer is different, so print the test block first.</p>
+          <h2>Pins in your cuts, without the work</h2>
+          <p>Is your model too big for your bed? The free <a href="/tools/split/?utm_source=tool-pins">split tool</a> cuts it and adds pin holes for you. Click Cuts for Blender goes further: part numbers on every cut face, holes for disc magnets, your own cut lines and parts laid flat for printing.</p>
+          <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=tool-pins&amp;utm_medium=webtool">Click Cuts for Blender</a> &nbsp; <a href="/click-cuts/?utm_source=tool-pins">Read the guide</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Geometry by <a href="https://github.com/elalish/manifold">Manifold</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
