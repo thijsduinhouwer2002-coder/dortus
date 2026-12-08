@@ -104,7 +104,8 @@ async function update() {
     } catch (e) {
       result = null; $("dl").disabled = true; draw(null);
       v.className = "sc-verdict is-big";
-      v.innerHTML = `<strong>Cannot join the halves</strong><span>${esc(e.message || String(e))}</span>`;
+      const msg = /not watertight/.test(e.message || "") ? "Your model has holes or loose edges, so the two halves cannot be joined into one closed model. Close it first with the free repair tool, then come back." : (e.message || String(e));
+      v.innerHTML = `<strong>Cannot join the halves</strong><span>${esc(msg)}</span>`;
       $("torepair").hidden = false;
       status(""); return;
     }
