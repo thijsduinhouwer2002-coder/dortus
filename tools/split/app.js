@@ -172,6 +172,9 @@ let proOn = false;
 const proBox = $("proopts");
 function setPro(on) {
   proOn = on;
+  // locked: the box stays folded to one line below "Split to fit"; unlocked: it opens and drops the price
+  if ($("proprice")) $("proprice").hidden = on;
+  if (on && $("prodetails")) $("prodetails").open = true;
   proBox.classList.toggle("is-locked", !on);
   $("protag").textContent = on ? "on" : "locked";
   $("protag").classList.toggle("is-on", on);
@@ -179,9 +182,6 @@ function setPro(on) {
   $("magsize").hidden = !(on && $("pmag").checked);
   $("prolock").hidden = on;
   $("proon").hidden = !on;
-  // locked: the box stays folded to one line below "Split to fit"; unlocked: it opens and drops the price
-  if ($("proprice")) $("proprice").hidden = on;
-  if (on && $("prodetails")) $("prodetails").open = true;
 }
 if (proBox && proVisible()) {
   proBox.hidden = false;
