@@ -115,8 +115,11 @@ export function poseMatrices(vrm, pose) {
     const hl = Math.hypot(d[0], d[2]) || 1, out = [d[0] / hl, 0, d[2] / hl];
     const a = (12 * Math.PI) / 180, t = [out[0] * Math.sin(a), -Math.cos(a), out[2] * Math.sin(a)];
     const M = turnAround(d, t, pu);
-    // this bone and everything under it
-    const stack = [u];
+    // this bone and everything under it. VRoid also hangs helper bones next to the upper arm under the shoulder
+    // (J_Roll_*_UpperArm, J_Aim_*_TopsUpperArm in VRM 1.0 exports); they carry skin of the arm and must turn too.
+    const sh = vrm.bones[side + "Shoulder"];
+    const roots = sh !== undefined && vrm.parent[u] === sh ? (vrm.g.json.nodes[sh].children || []) : [u];
+    const stack = [...roots];
     while (stack.length) { const i = stack.pop(); D[i] = M; (vrm.g.json.nodes[i].children || []).forEach((c) => stack.push(c)); }
     moved.push(side);
   }
