@@ -26,6 +26,8 @@ export const DEFAULTS = {
   margin: 2.0, pinD: 5.0, clearance: 0.2, pinLength: 12.0, wall: 1.2, maxPins: 4, maxParts: 200,
   // Split Pro: holes for disc magnets instead of pins, and parts laid on their biggest flat face
   magnets: false, magD: 6.0, magH: 2.0, flat: false,
+  // Split Pro: the same label (like "2-3") engraved on both cut faces of every joint
+  labels: false, labelDepth: 0.6,
 };
 
 const D_FLAT = 0.35; // flat side of a D-pin: 0.35 x diameter from the axis, as in Click Cuts
@@ -347,6 +349,78 @@ function layOnBed(m, bedFull, use, margin, flat = false) {
   ]);
 }
 
+// ---------- Split Pro: labels engraved on the cut faces ----------
+
+// Seven-segment glyphs: only digits and a dash, so no font is needed. Segments a b c d e f g.
+const SEG = { "0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc", "7": "abc", "8": "abcdefg", "9": "abcdfg", "-": "g" };
+
+// Rectangles [x0, y0, x1, y1] for a text of height h, centred on (0, 0).
+export function labelRects(text, h) {
+  const w = 0.6 * h, s = Math.max(0.8, 0.16 * h), gap = 0.3 * h;
+  const seg = {
+    a: [0, h - s, w, h], d: [0, 0, w, s], g: [0, h / 2 - s / 2, w, h / 2 + s / 2],
+    f: [0, h / 2, s, h], b: [w - s, h / 2, w, h], e: [0, 0, s, h / 2], c: [w - s, 0, w, h / 2],
+  };
+  const total = text.length * w + (text.length - 1) * gap;
+  const out = [];
+  [...text].forEach((ch, i) => {
+    const x0 = -total / 2 + i * (w + gap);
+    for (const k of SEG[ch] || "") { const r = seg[k]; out.push([x0 + r[0], r[1] - h / 2, x0 + r[2], r[3] - h / 2]); }
+  });
+  return { rects: out, width: total, height: h };
+}
+
+function labelShape(CrossSection, text, h, u, v, mirror, turn) {
+  const sq = labelRects(text, h).rects.map(([x0, y0, x1, y1]) => {
+    if (turn) [x0, y0, x1, y1] = [-y1, x0, -y0, x1]; // a quarter turn: text runs along v
+    if (mirror) [x0, x1] = [-x1, -x0];
+    return CrossSection.square([x1 - x0, y1 - y0]).translate([u + x0, v + y0]);
+  });
+  return CrossSection.union(sq);
+}
+
+// Where the centre of a w x h box (plus `pad` all round) fits inside `face`: the face shifted to every
+// point of a fine grid over the box, intersected. The grid step (1 mm) is smaller than the smallest hole.
+function boxRoom(CrossSection, face, w, h, pad) {
+  const W = w / 2 + pad, H = h / 2 + pad;
+  const nx = Math.max(1, Math.ceil((2 * W) / 1.0)), ny = Math.max(1, Math.ceil((2 * H) / 1.0));
+  const shifted = [];
+  for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) shifted.push(face.translate([-(-W + (2 * W * i) / nx), -(-H + (2 * H * j) / ny)]));
+  return CrossSection.intersection(shifted);
+}
+
+// Engrave `text` on both faces of the joint between done[a] and done[b] (cut `c` = {axis, t}).
+// The spot is the deepest point of the shared face, away from the edge and from pin or magnet holes
+// (they show as holes in the slices). Tries 8 mm text down to 3.5 mm, straight and a quarter turned.
+// The bottom part gets the text as is, the top part mirrored, so both read right seen from outside.
+// Returns [newA, newB] or null when no spot is big enough.
+function engraveJoint(wasm, done, a, b, c, text, o) {
+  const { Manifold, CrossSection } = wasm;
+  const za = tf(done[a], toZ(c.axis)), zb = tf(done[b], toZ(c.axis));
+  const ba = bbox(za), bb = bbox(zb);
+  const aLow = (ba.min[2] + ba.max[2]) / 2 < (bb.min[2] + bb.max[2]) / 2;
+  const lo = aLow ? za : zb, hi = aLow ? zb : za;
+  const dp = o.labelDepth, t = c.t;
+  const face = CrossSection.intersection([lo.slice(t - 0.1), lo.slice(t - dp - 0.1), hi.slice(t + 0.1), hi.slice(t + dp + 0.1)]);
+  if (face.isEmpty()) return null;
+  const wall = 0.8; // solid rim around the label
+  for (const h of [8, 6, 5, 4, 3.5]) {
+    const L = labelRects(text, h);
+    for (const turn of [false, true]) {
+      const room = turn ? boxRoom(CrossSection, face, L.height, L.width, wall) : boxRoom(CrossSection, face, L.width, L.height, wall);
+      if (room.isEmpty() || room.area() < 1e-4) continue;
+      const spot = pinSpots(room, 1, { ...o, pinD: 1, magnets: false, maxPins: 1 })[0];
+      if (!spot) continue;
+      const up = Manifold.extrude(labelShape(CrossSection, text, h, spot.u, spot.v, false, turn), dp + 0.5).translate([0, 0, t - dp]);
+      const down = Manifold.extrude(labelShape(CrossSection, text, h, spot.u, spot.v, true, turn), dp + 0.5).translate([0, 0, t - 0.5]);
+      const nlo = Manifold.difference(lo, up), nhi = Manifold.difference(hi, down);
+      const back = (m) => tf(m, fromZ(c.axis));
+      return aLow ? [back(nlo), back(nhi)] : [back(nhi), back(nlo)];
+    }
+  }
+  return null;
+}
+
 // ---------- main ----------
 
 export async function splitModel(wasm, model, bedFull, opts = {}, progress = () => {}) {
@@ -392,6 +466,7 @@ export async function splitModel(wasm, model, bedFull, opts = {}, progress = () 
   // which parts a pin joins: test a speck of wall next to each pin, on both sides of the cut
   const boxes = done.map(bbox);
   const links = new Map(); // "i-j" -> pin count
+  const linkCut = new Map(); // "i-j" -> {axis, t} of the cut that made that joint
   for (const p of pins) {
     const lat = [p.axis === 2 ? 1 : 0, p.axis === 0 ? 1 : 0, p.axis === 1 ? 1 : 0];
     const r = p.d / 2 + o.clearance + o.wall / 2;
@@ -409,6 +484,7 @@ export async function splitModel(wasm, model, bedFull, opts = {}, progress = () 
     if (side[0] >= 0 && side[1] >= 0 && side[0] !== side[1]) {
       const k = Math.min(...side) + "-" + Math.max(...side);
       links.set(k, (links.get(k) || 0) + 1);
+      if (!linkCut.has(k)) linkCut.set(k, { axis: p.axis, t: p.t });
     }
   }
   // number the parts so you can build in order: start at the lowest part, each next part joins one you already have
@@ -427,6 +503,17 @@ export async function splitModel(wasm, model, bedFull, opts = {}, progress = () 
   const newNo = new Map(order.map((old, i) => [old, i]));
   const joins = [...links].map(([k, n]) => { const [a, b] = k.split("-").map((x) => newNo.get(+x)); return { a: Math.min(a, b), b: Math.max(a, b), pins: n }; })
     .sort((x, y) => x.a - y.a || x.b - y.b);
+  let labelCount = 0;
+  const unlabelled = []; // joints (like "3-4") whose cut face had no room for a label
+  if (o.labels) {
+    for (const [k, c] of linkCut) {
+      const [a, b] = k.split("-").map(Number);
+      const text = `${Math.min(newNo.get(a), newNo.get(b)) + 1}-${Math.max(newNo.get(a), newNo.get(b)) + 1}`;
+      const res = engraveJoint(wasm, done, a, b, c, text, o);
+      if (res) { done[a] = res[0]; done[b] = res[1]; labelCount++; }
+      else unlabelled.push(text);
+    }
+  }
   const parts = order.map((i) => ({ original: done[i], onBed: layOnBed(done[i], bedFull, use, o.margin, o.flat) }));
   // pins grouped by size and shape, laid in a row on the bed
   const groups = {};
@@ -441,7 +528,7 @@ export async function splitModel(wasm, model, bedFull, opts = {}, progress = () 
     const name = `${g.single ? "dpins" : "pins"}_${g.d}mm_x${g.n}.stl`;
     return { name, solid: wasm.Manifold.union(row), count: g.n, d: g.d, single: g.single };
   });
-  return { parts, joins, pinFiles, pinCount: pins.length, holes: pins.map((p) => ({ at: p.at, axis: p.axis, d: p.d, single: p.single })), notes: [...new Set(note)], usable: use };
+  return { parts, joins, pinFiles, pinCount: pins.length, holes: pins.map((p) => ({ at: p.at, axis: p.axis, d: p.d, single: p.single })), notes: [...new Set(note)], usable: use, labelCount, unlabelled: unlabelled.sort((x, y) => parseInt(x) - parseInt(y) || parseInt(x.split("-")[1]) - parseInt(y.split("-")[1])) };
 }
 
 // ---------- tiny zip (store, no compression) ----------
