@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev https://api.gumroad.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev https://api.gumroad.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://app.kit.com" />
   <title>Free STL Splitter: split an STL, 3MF or OBJ to fit your printer bed (pins included) · Dortus</title>
   <meta name="description" content="Free STL splitter: split an STL, 3MF or OBJ that is too big for your 3D printer into numbered parts that fit your bed, with pin holes where the cut face is big enough, the pins to print and one 3MF with every part. Runs in your browser, nothing is uploaded." />
   <link rel="canonical" href="https://dortus.com/tools/split/" />
@@ -67,6 +67,11 @@
     .st-prof details { margin-top: 0.6rem; }
     .st-prof summary { cursor: pointer; font-size: 0.92rem; }
     .st-buy { margin-top: 0.7rem; }
+    .st-mail { margin-top: 1.1rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--paper-2, rgba(0,0,0,0.03)); }
+    .st-mail h3 { font-size: 1rem; margin: 0 0 0.2rem; }
+    .st-mail > p { margin: 0; color: var(--ink-2); font-size: 0.93rem; }
+    .st-mail .signup { margin-top: 0.7rem; }
+    .st-mail .signup-note { margin-top: 0.5rem; }
     .st-pro { margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
     .st-pro h3 { font-size: 1rem; margin: 0 0 0.2rem; }
     .st-pro > p { margin: 0 0 0.8rem; color: var(--ink-2); font-size: 0.93rem; }
