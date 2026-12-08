@@ -11,6 +11,9 @@ import { MATERIALS, measure, printedVolume, usage, num } from "./weger.js";
 
 const $ = (id) => document.getElementById(id);
 const status = (t, err) => { $("status").textContent = t; $("status").classList.toggle("is-error", !!err); };
+// on a narrow screen the results sit below the form, out of sight: bring them into view (Lotte #1214)
+const narrow = () => window.matchMedia("(max-width: 860px)").matches;
+const bring = (id) => { if (narrow()) $(id).scrollIntoView({ behavior: "smooth", block: "start" }); };
 const track = (name, data) => { try { if (window.umami) window.umami.track(name, data); } catch (e) {} };
 const f1 = (v) => (Math.round(v * 10) / 10).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const f0 = (v) => Math.round(v).toLocaleString("en-US");
@@ -37,7 +40,7 @@ async function setModel(buf, name) {
   try {
     ({ tris } = await readModel(buf, name));
     if (!tris.length) throw new Error("This file has no triangles in it.");
-  } catch (e) { tris = null; status(e.message || String(e), true); return; }
+  } catch (e) { tris = null; status(e.message || String(e), true); bring("status"); return; }
   buffer = buf; fileName = name;
   $("fileinfo").textContent = `${name}: ${f0(tris.length / 9)} triangles`;
   const size = extents(tris).size;
@@ -56,6 +59,7 @@ async function setModel(buf, name) {
   $("repairhint").hidden = closed;
   show();
   update();
+  bring("results");
   const soort = (name.match(/\.(stl|3mf|obj)$/i) || [, "stl"])[1].toLowerCase();
   track("weight-bestand-geladen", { soort, bron: name === "example-sword.stl" ? "voorbeeld" : "eigen", dicht: closed ? "ja" : "nee" });
 }
