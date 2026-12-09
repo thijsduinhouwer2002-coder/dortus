@@ -4,15 +4,16 @@
 // gray: Float32Array of cols*rows values from 0 (black) to 1 (white), row 0 = top of the picture.
 // Dark becomes thick (lets little light through), white becomes thin.
 // Shapes: "flat" lies on the bed with the relief on top; "curved" is a standing arc
-// (cylinder around the Z axis), relief on the outside, picture bottom on the bed.
+// (cylinder around the Z axis), relief on the outside, picture bottom on the bed; "lamp" is a full
+// closed tube with a solid floor, for an LED tea light inside (buildLamp).
 
 export function thicknessMap(gray, cols, rows, o) {
-  const { thin, thick, frame = 0, pixel } = o;
+  const { thin, thick, frame = 0, pixel, sides = true } = o;
   const fr = Math.max(0, Math.round(frame / pixel));
   const t = new Float32Array(cols * rows);
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
     const k = j * cols + i;
-    const edge = i < fr || j < fr || i >= cols - fr || j >= rows - fr;
+    const edge = j < fr || j >= rows - fr || (sides && (i < fr || i >= cols - fr));
     const g = Math.min(1, Math.max(0, gray[k]));
     t[k] = edge ? thick : thin + (1 - g) * (thick - thin);
   }
@@ -97,6 +98,43 @@ export function buildMesh(t, cols, rows, o) {
   let zmin = Infinity;
   for (let k = 2; k < m.length; k += 3) zmin = Math.min(zmin, m[k]);
   for (let k = 2; k < m.length; k += 3) m[k] -= zmin;
+  return m;
+}
+
+// Lamp: the picture wraps once around a tube (column i at angle 2*pi*i/cols - pi, the last column meets
+// the first, so there is no seam edge). Inside radius rIn, relief on the outside, a solid floor of
+// floor mm at the bottom. Picture bottom sits on top of the floor. One closed surface:
+// outer relief, outer skirt down to the bed, bottom disc, floor top disc, inside wall, top ring.
+export function buildLamp(t, cols, rows, o) {
+  const { pixel, rIn, floor = 2 } = o;
+  const H = (rows - 1) * pixel, z0 = floor, z1 = floor + H;
+  // middle of the picture faces the front (-Y), the place where its edges meet is at the back
+  const ang = (i) => (2 * Math.PI * (i % cols)) / cols - Math.PI;
+  const at = (i, r, z) => { const a = ang(i); return [r * Math.sin(a), -r * Math.cos(a), z]; };
+  const F = (i, j) => at(i, rIn + t[j * cols + (i % cols)], z1 - j * pixel); // outer relief
+  const Ib = (i) => at(i, rIn, z0), It = (i) => at(i, rIn, z1); // inside wall bottom and top
+  const S = (i) => at(i, rIn + t[(rows - 1) * cols + (i % cols)], 0); // outer skirt on the bed
+  const out = [];
+  const tri = (a, b, c) => out.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+  const C0 = [0, 0, 0], C1 = [0, 0, z0];
+  for (let i = 0; i < cols; i++) {
+    const n = i + 1;
+    // outer relief, seen from outside: going right = growing i, going down = growing j
+    for (let j = 0; j < rows - 1; j++) {
+      const a = F(i, j), b = F(n, j), c = F(n, j + 1), d = F(i, j + 1);
+      const ac = Math.abs(t[j * cols + i] - t[(j + 1) * cols + (n % cols)]);
+      const bd = Math.abs(t[j * cols + (n % cols)] - t[(j + 1) * cols + i]);
+      if (ac <= bd) { tri(a, d, c); tri(a, c, b); } else { tri(a, d, b); tri(b, d, c); }
+    }
+    const L = rows - 1;
+    tri(F(i, L), S(i), S(n)); tri(F(i, L), S(n), F(n, L)); // skirt
+    tri(C0, S(n), S(i)); // bottom disc, faces down
+    tri(C1, Ib(i), Ib(n)); // floor top, faces up
+    tri(Ib(i), It(i), It(n)); tri(Ib(i), It(n), Ib(n)); // inside wall, faces the middle
+    tri(It(i), F(i, 0), F(n, 0)); tri(It(i), F(n, 0), It(n)); // top ring
+  }
+  const m = new Float32Array(out);
+  if (signedVolume(m) < 0) flip(m);
   return m;
 }
 

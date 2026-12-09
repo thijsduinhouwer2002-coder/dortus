@@ -2,7 +2,7 @@
 // The math is in litho.js so the Node test checks the same triangles the page downloads.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { thicknessMap, gridFor, adjust, buildMesh, extents, backlit, trisToSTL } from "./litho.js";
+import { thicknessMap, gridFor, adjust, buildMesh, buildLamp, extents, backlit, trisToSTL } from "./litho.js";
 
 const $ = (id) => document.getElementById(id);
 const status = (t, err) => { $("status").textContent = t; $("status").classList.toggle("is-error", !!err); };
@@ -38,20 +38,25 @@ function afterImage() {
 }
 
 // grey values of the photo on the grid; transparent parts count as white (thin)
-function grayGrid(cols, rows, mirror) {
+// cover: crop the photo in the middle to the shape of the grid (the lamp has its own height)
+function grayGrid(cols, rows, mirror, cover) {
   const c = document.createElement("canvas"); c.width = cols; c.height = rows;
   const x = c.getContext("2d", { willReadFrequently: true });
   x.fillStyle = "#fff"; x.fillRect(0, 0, cols, rows);
   x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
   if (mirror) { x.translate(cols, 0); x.scale(-1, 1); }
-  x.drawImage(img, 0, 0, cols, rows);
+  if (cover) {
+    const want = cols / rows, have = img.width / img.height;
+    const sw = have > want ? img.height * want : img.width, sh = have > want ? img.height : img.width / want;
+    x.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, cols, rows);
+  } else x.drawImage(img, 0, 0, cols, rows);
   const d = x.getImageData(0, 0, cols, rows).data, g = new Float32Array(cols * rows);
   for (let n = 0; n < g.length; n++) g[n] = (0.299 * d[4 * n] + 0.587 * d[4 * n + 1] + 0.114 * d[4 * n + 2]) / 255;
   return g;
 }
 
 let timer = 0;
-["width", "arc", "thin", "thick", "frame"].forEach((id) => $(id).addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(update, 300); }));
+["width", "arc", "diam", "lheight", "thin", "thick", "frame"].forEach((id) => $(id).addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(update, 300); }));
 $("mirror").addEventListener("change", () => update());
 const showPic = () => { $("brightv").textContent = (+$("bright").value).toFixed(2).replace(/\.?0+$/, "") || "0"; $("contrastv").textContent = (+$("contrast").value).toFixed(1); };
 ["bright", "contrast"].forEach((id) => $(id).addEventListener("input", () => { showPic(); clearTimeout(timer); timer = setTimeout(update, 150); }));
@@ -60,26 +65,38 @@ document.querySelectorAll('input[name="shape"]').forEach((r) => r.addEventListen
 
 function update() {
   const s = shape();
+  const lamp = s === "lamp";
   $("arcbox").hidden = s !== "curved";
-  const width = num("width", 20, 400), arc = s === "curved" ? num("arc", 10, 300) : 120;
+  $("diambox").hidden = !lamp; $("lheightbox").hidden = !lamp; $("widthbox").hidden = lamp;
+  $("mirrorbox").hidden = lamp;
+  const diam = lamp ? num("diam", 30, 150) : 60, lheight = lamp ? num("lheight", 30, 250) : 100;
+  // lamp: the picture goes once around the inside of the tube, so its width is the inside circumference
+  const width = lamp ? (diam === null ? null : Math.PI * diam) : num("width", 20, 400), arc = s === "curved" ? num("arc", 10, 300) : 120;
   const thin = num("thin", 0.3, 5), thick = num("thick", 0.5, 10), frame = num("frame", 0, 20);
   if (!img) return;
   const bad = (t) => { result = null; $("dl").disabled = true; $("tosplit").hidden = true; status(t, true); };
+  if (lamp && diam === null) return bad("Type an inside diameter from 30 to 150 mm.");
+  if (lamp && lheight === null) return bad("Type a height from 30 to 250 mm.");
   if (width === null) return bad("Type a width from 20 to 400 mm.");
   if (arc === null) return bad("Type an arc from 10 to 300 degrees.");
   if (thin === null || thick === null) return bad("Type a thickness: light parts 0.3 to 5 mm, dark parts 0.5 to 10 mm.");
   if (thick <= thin) { $("thick").classList.add("is-bad"); return bad("Dark parts must be thicker than light parts."); }
   if (frame === null) return bad("Type a border from 0 to 20 mm.");
-  const g = gridFor(img.width, img.height, width);
+  // lamp: the grid has the tube's own shape (circumference x height); the photo is cropped to fit
+  const g = lamp ? gridFor(width, lheight - FLOOR, width) : gridFor(img.width, img.height, width);
   if (frame * 2 >= Math.min(width, g.heightMm)) { $("frame").classList.add("is-bad"); return bad("The border is wider than the picture. Make it smaller."); }
   status("Building the lithophane...");
-  const gray = adjust(grayGrid(g.cols, g.rows, $("mirror").checked), +$("bright").value, +$("contrast").value);
-  const t = thicknessMap(gray, g.cols, g.rows, { thin, thick, frame, pixel: g.pixel });
-  const tris = buildMesh(t, g.cols, g.rows, { pixel: g.pixel, shape: s, arc });
+  const gray = adjust(grayGrid(g.cols, g.rows, !lamp && $("mirror").checked, lamp), +$("bright").value, +$("contrast").value);
+  const t = thicknessMap(gray, g.cols, g.rows, { thin, thick, frame, pixel: g.pixel, sides: !lamp });
+  const tris = lamp
+    ? buildLamp(t, g.cols, g.rows, { pixel: g.pixel, rIn: diam / 2, floor: FLOOR })
+    : buildMesh(t, g.cols, g.rows, { pixel: g.pixel, shape: s, arc });
   const e = extents(tris);
   result = { tris, size: e.size, shape: s };
   $("dl").disabled = false;
-  $("sizehint").textContent = s === "curved"
+  $("sizehint").textContent = lamp
+    ? `Tube ${f1(diam)} mm wide inside, ${f1(diam + 2 * thick)} mm outside at most, ${f1(g.heightMm + FLOOR)} mm tall with a ${FLOOR} mm floor. The photo goes once around (${f0(width)} mm) and is cropped in the middle to fit; its edges meet at the back.`
+    : s === "curved"
     ? `Picture ${f0(width)} x ${f1(g.heightMm)} mm around an arc of ${f0(arc)} degrees (inside radius ${f1(width / ((arc * Math.PI) / 180))} mm).`
     : `Picture ${f0(width)} x ${f1(g.heightMm)} mm.`;
   const mb = (84 + (tris.length / 9) * 50) / 1e6;
@@ -88,7 +105,7 @@ function update() {
   $("verdict").className = big ? "sc-verdict is-big" : "sc-verdict is-ok";
   $("verdict").innerHTML = big
     ? `<strong>Closed STL, but big</strong><span>${e.size.map(f1).join(" x ")} mm is more than 256 mm, bigger than many printer beds. Make it smaller, or cut it into parts with the free splitter. ${f0(tris.length / 9)} triangles, ${f1(mb)} MB.</span>`
-    : `<strong>Closed STL, ready for your slicer</strong><span>${e.size.map(f1).join(" x ")} mm, ${f0(tris.length / 9)} triangles, ${f1(mb)} MB. Print with white filament and 100% infill.</span>`;
+    : `<strong>Closed STL, ready for your slicer</strong><span>${e.size.map(f1).join(" x ")} mm, ${f0(tris.length / 9)} triangles, ${f1(mb)} MB. Print with white filament and 100% infill.${lamp ? " Use an LED tea light inside, never a flame." : ""}</span>`;
   status("");
   drawLit(t, g.cols, g.rows, thin, thick);
   draw(tris);
@@ -106,6 +123,7 @@ function drawLit(t, cols, rows, thin, thick) {
   $("litbox").hidden = false;
 }
 
+const FLOOR = 2; // mm, solid floor of the lamp
 const outName = () => `${fileName}_lithophane_${result.shape}.stl`;
 const syncDl2 = () => { $("dl2").hidden = $("dl").disabled || !result; };
 new MutationObserver(syncDl2).observe($("dl"), { attributes: true, attributeFilter: ["disabled"] });
@@ -177,7 +195,7 @@ function draw(tris) {
   $("empty").hidden = true;
   const r = Math.max(1, Math.hypot(...e.size) / 2), c = new THREE.Vector3(0, 0, e.size[2] / 2);
   controls.target.copy(c);
-  const dir = shape() === "curved" ? new THREE.Vector3(0.25, -1.3, 0.45) : new THREE.Vector3(0.15, -0.55, 1.4);
+  const dir = shape() !== "flat" ? new THREE.Vector3(0.25, -1.3, 0.45) : new THREE.Vector3(0.15, -0.55, 1.4);
   camera.position.copy(c.clone().add(dir.normalize().multiplyScalar((r / Math.sin((camera.fov * Math.PI) / 360)) * 1.05)));
   camera.near = r / 100; camera.far = r * 20; camera.updateProjectionMatrix();
 }
