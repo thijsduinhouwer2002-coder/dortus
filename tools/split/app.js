@@ -39,6 +39,10 @@ async function setModel(buffer, name) {
   fileName = name.replace(/\.(stl|3mf|obj)$/i, "").replace(/[^A-Za-z0-9 _.-]/g, "").trim() || "model";
   $("fileinfo").textContent = `${name} (${kind}): ${(tris.length / 9).toLocaleString("en-US")} triangles`;
   showSize();
+  // a new model: the parts, downloads and Split Pro card of the old one no longer apply
+  proCardOff(); files = [];
+  $("result").hidden = true;
+  group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); }); group.clear(); $("empty").hidden = false;
   $("go").disabled = false;
   status("");
   const soort = (name.match(/\.(stl|3mf|obj)$/i) || [, "stl"])[1].toLowerCase();

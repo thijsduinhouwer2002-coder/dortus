@@ -8,6 +8,7 @@ import { planLabels } from "./knip.js";
 const $ = (id) => document.getElementById(id);
 const DEPTH = 0.6; // engraving depth, as DEFAULTS.labelDepth in knip.js
 const INK = new THREE.Color("#ffffff"); // engraved numbers are drawn in white so they stand out
+const HOLE = new THREE.Color("#f59e0b"); // magnet holes in orange, so you can see where the magnets go
 
 let ctx = null, r0 = null, plan = null, focus = null, busy = false, inPreview = false;
 
@@ -136,15 +137,18 @@ function showPreview(r2, po) {
   row.append(buyLink("protrybuy", "proberen", "proberen"), back);
   const note = document.createElement("p");
   note.className = "st-trynote";
-  const what = [r2.labelCount ? `${r2.labelCount} of ${r2.joins.length} joints numbered` : "", po.magnets ? `${r2.pinCount} magnet hole pairs` : ""].filter(Boolean).join(", ");
-  note.textContent = (what ? what[0].toUpperCase() + what.slice(1) + ". " : "") + "This is the real output of the tool for your model, shown in place so you can see the numbers. The numbers are white here so they stand out.";
+  const what = [r2.labelCount ? `${r2.labelCount} of ${r2.joins.length} joints numbered` : "", po.magnets ? `${r2.pinCount} magnet hole pair${r2.pinCount === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ");
+  note.textContent = (what ? what[0].toUpperCase() + what.slice(1) + ". " : "") + "This is the real output of the tool for your model, shown in place so you can see the numbers. " + (po.magnets ? "The numbers are white and the magnet holes orange here so they stand out." : "The numbers are white here so they stand out.") + (focus && r2.parts.length === r0.parts.length ? " The part on top of this face is hidden, so you can see the number." : "");
   bar.append(row, note);
   dl.after(bar);
   const line = document.createElement("p");
   line.className = "st-tryline"; line.id = "protryline";
   line.textContent = "Preview of Split Pro: numbers engraved on both cut faces, parts laid flat. Get Split Pro to download these parts.";
   $("view").after(line); // right under the 3D view, so it does not cover the parts on a phone
-  draw(r2);
+  draw(r2, po);
+  // the preview is never downloaded: free the cut parts now that the 3D view has its own copy
+  for (const p of r2.parts) { try { p.original.delete(); } catch (e) {} try { p.onBed.delete(); } catch (e) {} }
+  for (const p of r2.pinFiles || []) { try { p.solid.delete(); } catch (e) {} }
   const head = document.querySelector("header");
   const sticky = head && ["sticky", "fixed"].includes(getComputedStyle(head).position) ? head.offsetHeight : 0;
   window.scrollTo({ top: $("view").getBoundingClientRect().top + window.scrollY - sticky - 8, behavior: "smooth" });
@@ -158,6 +162,7 @@ function endPreview(redraw) {
   $("zip").closest(".st-dl").hidden = false;
   $("files").hidden = false;
   if ($("protry")) $("protry").hidden = false;
+  clearView();
   ctx.view.group.quaternion.identity();
   if (redraw && r0) ctx.show(r0.parts);
 }
@@ -166,7 +171,7 @@ function endPreview(redraw) {
 const world = (axis, u, v, t) => axis === 2 ? new THREE.Vector3(u, v, t) : axis === 0 ? new THREE.Vector3(t, u, v) : new THREE.Vector3(v, t, u);
 
 // one part as flat-shaded triangles; the engraved floors and walls next to a cut get the ink color
-function partGeo(m, cuts, color) {
+function partGeo(m, cuts, color, holes = []) {
   const mesh = m.getMesh(), np = mesh.numProp, vp = mesh.vertProperties, tv = mesh.triVerts;
   const pos = new Float32Array(tv.length * 3), col = new Float32Array(tv.length * 3);
   const base = new THREE.Color(color), e = 0.02;
@@ -179,7 +184,15 @@ function partGeo(m, cuts, color) {
       const atFloor = a.some((x) => Math.abs(Math.abs(x - t) - DEPTH) < e);
       if (inside && atFloor) { ink = true; break; }
     }
-    const cl = ink ? INK : base;
+    let hole = false;
+    if (!ink) for (const h of holes) {
+      const c = [0, 1, 2].map((k) => (P[0][k] + P[1][k] + P[2][k]) / 3);
+      const dz = Math.abs(c[h.axis] - h.at[h.axis]);
+      if (dz < e || dz > h.depth) continue;
+      const [i1, i2] = [0, 1, 2].filter((k) => k !== h.axis);
+      if (Math.hypot(c[i1] - h.at[i1], c[i2] - h.at[i2]) <= h.r) { hole = true; break; }
+    }
+    const cl = ink ? INK : hole ? HOLE : base;
     for (let k = 0; k < 3; k++) {
       pos.set(P[k], (i + k) * 3);
       col.set([cl.r, cl.g, cl.b], (i + k) * 3);
@@ -193,14 +206,22 @@ function partGeo(m, cuts, color) {
   return g;
 }
 
-function draw(r2) {
+// throw away what the 3D view showed before (three.js keeps geometry on the GPU until it is disposed)
+function clearView() {
+  const g = ctx.view.group;
+  g.traverse((o) => { o.geometry?.dispose(); if (o.material) { o.material.map?.dispose(); o.material.dispose(); } });
+  g.clear();
+}
+
+function draw(r2, po) {
   const { group, camera, controls } = ctx.view;
-  group.clear();
+  clearView();
   group.quaternion.identity();
   const cuts = r2.joins.filter((j) => j.cut).map((j) => j.cut);
   const box = new THREE.Box3();
+  const holes = po.magnets ? (r2.holes || []).map((h) => ({ at: h.at, axis: h.axis, r: (po.magD || 6) / 2 + 0.8, depth: (po.magH || 2) + 0.5 })) : [];
   const items = r2.parts.map((p, i) => {
-    const g = partGeo(p.original, cuts, ctx.colors[i % ctx.colors.length]);
+    const g = partGeo(p.original, cuts, ctx.colors[i % ctx.colors.length], holes);
     const c = new THREE.Vector3(); g.boundingBox.getCenter(c);
     box.union(g.boundingBox);
     return { g, c };
@@ -211,9 +232,14 @@ function draw(r2) {
   const offs = items.map((it) => it.c.clone().sub(mid).multiplyScalar(0.12)); // pull the parts a little apart, as in the free view
   items.forEach((it, i) => {
     const above = f && i !== f.low && it.c.getComponent(f.cut.axis) > f.cut.t;
+    // a see-through part shows its own numbers from behind (mirrored): draw it without them
+    if (above) { it.g.dispose(); it.g = partGeo(r2.parts[i].original, [], ctx.colors[i % ctx.colors.length]); }
     const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.05, transparent: above, opacity: above ? 0.1 : 1, depthWrite: !above });
     const mesh = new THREE.Mesh(it.g, mat);
     mesh.position.copy(offs[i]);
+    // the part right on top of that face carries the same number on its own face, which would show through
+    // mirrored: leave that one part out of the picture
+    if (above && Math.abs(it.g.boundingBox.min.getComponent(f.cut.axis) - f.cut.t) < 1) mesh.visible = false;
     group.add(mesh);
   });
   const all = new THREE.Box3().setFromObject(group);
