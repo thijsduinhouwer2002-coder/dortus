@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Lithophane maker: photo to STL, flat, curved or lamp, free · Dortus</title>
+  <meta name="description" content="Turn a photo into a lithophane STL in your browser: a flat panel, a curved arc or a round lamp for an LED tea light, your size and thickness, with a preview of how it looks with a light behind it. Nothing is uploaded." />
+  <link rel="canonical" href="https://dortus.com/tools/lithophane/" />
+  <meta property="og:title" content="Lithophane maker: photo to STL, flat, curved or lamp, free" />
+  <meta property="og:description" content="Turn a photo into a lithophane STL in your browser: a flat panel, a curved arc or a round lamp for an LED tea light, your size and thickness, with a preview of how it looks with a light behind it. Nothing is uploaded." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/tools/lithophane/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/assets/logo-dortus-d-1024.png" />
+  <meta property="og:image:alt" content="Dortus logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Lithophane Maker by Dortus", "url": "https://dortus.com/tools/lithophane/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript", "description": "Turn a photo into a flat, curved or lamp lithophane STL for 3D printing. Runs in your browser, nothing is uploaded.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Dortus", "url": "https://dortus.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I make a lithophane from a photo?", "acceptedAnswer": {"@type": "Answer", "text": "Drop in a JPG, PNG or WebP photo, pick flat, curved or lamp, set the size in mm and download the STL. Dark parts of the photo become thick, light parts thin, so the picture shows when a light shines through it."}}, {"@type": "Question", "name": "What thickness should I use?", "acceptedAnswer": {"@type": "Answer", "text": "The tool starts at 0.8 mm for the lightest parts and 3 mm for the darkest. Thinner light parts give a brighter picture but break more easily; a bigger gap between thin and thick gives more contrast. Print a small one first to see how your filament and light behave."}}, {"@type": "Question", "name": "How should I print a lithophane?", "acceptedAnswer": {"@type": "Answer", "text": "Use white or natural filament and 100% infill, so the thickness alone decides how much light comes through. Small layers show more detail. Lay the flat panel down on its smooth back; the curved arc stands up on its bottom edge and the lamp on its floor."}}, {"@type": "Question", "name": "Can I put a real candle in the lamp?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use a battery LED tea light. Most printing plastics soften from the heat of a flame, and an open flame inside plastic is a fire risk. Pick an inside diameter a few millimeters wider than your LED light so it drops in easily."}}, {"@type": "Question", "name": "Does my photo stay on my computer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The photo is read and turned into a 3D model in your browser. Nothing is uploaded."}}, {"@type": "Question", "name": "Is the STL watertight?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The tool builds one closed surface: the relief on the front, a smooth back and the side walls (for the lamp: a tube with a floor), with no holes or loose edges. We check that with trimesh in our own tests."}}]}</script>
+  <style>
+    [hidden] { display: none !important; }
+    .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); } }
+    .st-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .st-card h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+    .st-step { margin: 0 0 1.1rem; }
+    .st-step label, .st-step .st-label { display: block; font-weight: 600; margin: 0 0 0.4rem; }
+    .st-hint { color: var(--ink-3); font-size: 0.88rem; margin: 0.35rem 0 0; }
+    .st-drop { display: block; border: 2px dashed var(--line-strong); border-radius: 12px; padding: 1.1rem; text-align: center; cursor: pointer; background: var(--paper-2); }
+    .st-drop.is-over { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-drop strong { display: block; }
+    .st-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .st-file { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); word-break: break-word; }
+    .st-link { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+    select, .st-num { width: 100%; font: inherit; padding: 0.55rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    .mr-modes { display: grid; gap: 0.45rem; }
+    .mr-modes label { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; margin: 0; padding: 0.6rem 0.7rem; border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; }
+    .mr-modes label:has(input:checked) { border-color: var(--violet, #5847d4); background: #f3f2ff; }
+    .mr-modes input { margin-top: 0.25rem; width: 1rem; height: 1rem; flex: none; }
+    .mr-modes b { display: block; }
+    .mr-modes small { color: var(--ink-3); }
+    .mr-axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+    .mr-axes button { font: inherit; padding: 0.55rem 0.4rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+    .mr-axes button[aria-pressed="true"] { border-color: var(--violet, #5847d4); background: #5847d4; color: #fff; font-weight: 600; }
+    .mr-axes button[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-go { width: 100%; justify-content: center; margin-top: 0.3rem; }
+    .st-go[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-status { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
+    .st-status.is-error { color: #b42318; }
+    input.is-bad { border-color: #b42318; outline: 2px solid #b42318; outline-offset: 0; background: #fdf0ef; }
+    .st-view { position: relative; background: linear-gradient(#f4f5f7, #e6e8ee); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 4 / 3; overflow: hidden; }
+    .st-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .st-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; color: var(--ink-3); }
+    .mr-legend { position: absolute; left: 0.7rem; bottom: 0.6rem; font-size: 0.82rem; color: var(--ink-2); background: rgba(255,255,255,0.85); border-radius: 8px; padding: 0.25rem 0.55rem; }
+    .mr-legend i { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 3px; vertical-align: -1px; margin: 0 0.25rem 0 0.5rem; }
+    .sc-verdict { margin: 1rem 0 0; padding: 0.9rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+    .sc-verdict strong { display: block; font-size: 1.08rem; }
+    .sc-verdict span { color: var(--ink-2); display: block; }
+    .sc-verdict.is-ok { border-color: #2e9e6b; background: #eef8f2; }
+    .sc-verdict.is-big { border-color: #d9534f; background: #fdf0ef; }
+    .sc-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.9rem 0 0; }
+    .mr-dl2 { width: 100%; justify-content: center; }
+    @media (min-width: 861px) { .mr-dl2 { display: none !important; } }
+    .st-more { margin-top: 2rem; }
+    .st-more h3 { font-size: 1.02rem; margin: 1.3rem 0 0.3rem; }
+    .lt-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.5rem; }
+    .lt-shapes label { display: block; font-weight: 400; margin: 0; padding: 0.6rem 0.7rem; border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; }
+    .lt-shapes label:has(input:checked) { border-color: var(--violet, #5847d4); background: #f3f2ff; }
+    .lt-shapes input { margin-right: 0.4rem; }
+    .lt-shapes small { display: block; color: var(--ink-3); }
+    .lt-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .lt-two label { font-size: 0.92rem; }
+    .lt-lit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; margin: 1rem 0 0; }
+    .lt-lit canvas { width: 100%; height: auto; max-height: 60vh; object-fit: contain; border-radius: 10px; background: #222; display: block; }
+    .lt-lit p { margin: 0; font-size: 0.88rem; color: var(--ink-3); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="tools-lithophane">Free tools</a>
+        <a class="btn btn-primary" href="#tool">Make a lithophane <span class="arrow" aria-hidden="true">&darr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow">Free &middot; in your browser &middot; flat, curved or lamp &middot; no Blender needed</p>
+        <h1>Free Lithophane Maker: turn a photo into an STL</h1>
+        <p class="lede">A lithophane is a thin print that shows a photo when a light shines through it. Drop in a photo, pick a flat panel, a curved arc or a round lamp, set the size, and download one closed STL. Your photo never leaves your computer.</p>
+      </div>
+    </section>
+
+    <section class="band" id="tool">
+      <div class="wrap">
+        <div class="st-grid">
+          <form class="st-card" id="form" novalidate>
+            <h2>Make your lithophane</h2>
+            <div class="st-step">
+              <span class="st-label">1. Your photo (JPG, PNG or WebP)</span>
+              <label class="st-drop" id="drop">
+                <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" />
+                <strong>Drop a photo here</strong>
+                <span>or click to choose one</span>
+              </label>
+              <p class="st-file" id="fileinfo">No photo yet. <button type="button" class="st-link" id="example">Try the example picture</button></p>
+            </div>
+            <div class="st-step">
+              <span class="st-label">2. Shape</span>
+              <div class="lt-shapes" role="radiogroup">
+                <label><input type="radio" name="shape" value="flat" checked />Flat panel<small>Lies on the bed, for a window or a frame.</small></label>
+                <label><input type="radio" name="shape" value="curved" />Curved arc<small>Stands up, to put around a tea light or lamp.</small></label>
+                <label><input type="radio" name="shape" value="lamp" />Lamp<small>A closed tube with a floor: the photo all the way around, an LED tea light inside.</small></label>
+              </div>
+            </div>
+            <div class="st-step">
+              <div class="lt-two">
+                <div id="widthbox"><label for="width">Width (mm)</label><input class="st-num" id="width" type="number" min="20" max="400" step="any" value="100" inputmode="decimal" /></div>
+                <div id="arcbox" hidden><label for="arc">Arc (degrees)</label><input class="st-num" id="arc" type="number" min="10" max="300" step="any" value="120" inputmode="decimal" /></div>
+                <div id="diambox" hidden><label for="diam">Inside diameter (mm)</label><input class="st-num" id="diam" type="number" min="30" max="150" step="any" value="60" inputmode="decimal" /></div>
+                <div id="lheightbox" hidden><label for="lheight">Height (mm)</label><input class="st-num" id="lheight" type="number" min="30" max="250" step="any" value="100" inputmode="decimal" /></div>
+              </div>
+              <p class="st-hint" id="sizehint">The height follows from your photo.</p>
+            </div>
+            <div class="st-step">
+              <span class="st-label">3. Thickness</span>
+              <div class="lt-two">
+                <div><label for="thin">Light parts (mm)</label><input class="st-num" id="thin" type="number" min="0.3" max="5" step="any" value="0.8" inputmode="decimal" /></div>
+                <div><label for="thick">Dark parts (mm)</label><input class="st-num" id="thick" type="number" min="0.5" max="10" step="any" value="3" inputmode="decimal" /></div>
+              </div>
+              <div style="margin-top:0.6rem"><label for="frame" style="font-size:0.92rem">Solid border (mm, 0 for none)</label><input class="st-num" id="frame" type="number" min="0" max="20" step="any" value="3" inputmode="decimal" /></div>
+              <label id="mirrorbox" style="font-weight:400;margin-top:0.6rem;display:flex;gap:0.5rem;align-items:center"><input type="checkbox" id="mirror" /> Mirror the picture (to view it from the smooth side)</label>
+            </div>
+            <div class="st-step">
+              <span class="st-label">4. Picture</span>
+              <label for="bright" style="font-size:0.92rem">Brightness <output id="brightv">0</output></label>
+              <input id="bright" type="range" min="-1" max="1" step="0.05" value="0" style="width:100%" />
+              <label for="contrast" style="font-size:0.92rem;margin-top:0.5rem">Contrast <output id="contrastv">1.0</output></label>
+              <input id="contrast" type="range" min="0.2" max="3" step="0.1" value="1" style="width:100%" />
+              <p class="st-hint">Dark or flat phone photo? More brightness and contrast bring out the detail. Watch the preview with the light behind it. <button type="button" class="st-link" id="reset">Reset</button></p>
+            </div>
+            <button class="btn btn-primary st-go" id="dl" type="button" disabled>Download lithophane STL</button>
+            <p class="st-status" id="status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div id="results">
+            <div class="st-view" id="view">
+              <div class="st-empty" id="empty"><p>Your lithophane shows up here in 3D.</p></div>
+            </div>
+            <div class="sc-verdict" id="verdict" aria-live="polite"><strong>Drop in a photo</strong><span>to turn it into a lithophane.</span></div>
+            <div class="lt-lit" id="litbox" hidden>
+              <canvas id="lit" width="400" height="300" aria-label="Estimate of the lithophane with a light behind it"></canvas>
+              <p>With a light behind it, roughly. This is an estimate on screen: the real picture depends on your filament, layer height and light.</p>
+            </div>
+            <div class="sc-actions">
+              <button class="btn btn-primary mr-dl2" id="dl2" type="button" hidden>Download lithophane STL</button>
+              <a class="btn btn-line" id="tosplit" href="/tools/split/" hidden data-umami-event="naar-tools-split" data-umami-event-pagina="tools-lithophane" data-umami-event-plek="te-groot">Split it to fit your bed <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose st-more" style="padding-block:0">
+          <h2>How it works</h2>
+          <p>The tool turns your photo into grey values. Every dark spot becomes thick plastic that lets little light through, every light spot becomes thin plastic that lets a lot through. On the front you get a relief that looks like nothing much in daylight, and shows the photo when you hold it in front of a lamp. The back is smooth, and a solid border makes the edge stronger.</p>
+          <p>The <b>flat panel</b> lies on the bed with the relief on top. The <b>curved arc</b> stands on its bottom edge with the relief on the outside; the width you type is the length of the inside of the arc. The <b>lamp</b> is a closed tube: the photo goes once around it, you type the inside diameter and the height, the photo is cropped in the middle to fit, and a solid 2&nbsp;mm floor closes the bottom so an LED tea light can stand inside. The top stays open. Detail is up to 400 points along the longest side, at least 0.2 mm apart, so the file stays small enough for your slicer.</p>
+          <h2>Too big for your bed?</h2>
+          <p>A big panel or a wide arc may not fit your printer. The <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="tools-lithophane" data-umami-event-plek="uitleg">free splitter</a> cuts any STL into parts that fit, with pin holes. Want to place each cut yourself, with holes for disc magnets and a number on every cut face? <a href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=lithotool&amp;utm_medium=uitleg&amp;utm_campaign=tools-lithophane" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-lithophane" data-umami-event-plek="uitleg">Click Cuts</a>, our add-on for Blender, does that.</p>
+          <h2 id="faq">Questions</h2>
+          <h3>How do I make a lithophane from a photo?</h3>
+          <p>Drop in a JPG, PNG or WebP photo, pick flat, curved or lamp, set the size in mm and download the STL. Dark parts of the photo become thick, light parts thin, so the picture shows when a light shines through it.</p>
+          <h3>What thickness should I use?</h3>
+          <p>The tool starts at 0.8 mm for the lightest parts and 3 mm for the darkest. Thinner light parts give a brighter picture but break more easily; a bigger gap between thin and thick gives more contrast. Print a small one first to see how your filament and light behave.</p>
+          <h3>How should I print a lithophane?</h3>
+          <p>Use white or natural filament and 100% infill, so the thickness alone decides how much light comes through. Small layers show more detail. Lay the flat panel down on its smooth back; the curved arc stands up on its bottom edge and the lamp on its floor.</p>
+          <h3>Can I put a real candle in the lamp?</h3>
+          <p>No. Use a battery LED tea light. Most printing plastics soften from the heat of a flame, and an open flame inside plastic is a fire risk. Pick an inside diameter a few millimeters wider than your LED light so it drops in easily.</p>
+          <h3>Does my photo stay on my computer?</h3>
+          <p>Yes. The photo is read and turned into a 3D model in your browser. Nothing is uploaded.</p>
+          <h3>Is the STL watertight?</h3>
+          <p>Yes. The tool builds one closed surface: the relief on the front, a smooth back and the side walls (for the lamp: a tube with a floor), with no holes or loose edges. We check that with trimesh in our own tests.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Example picture drawn by Dortus. <a href="/tools/">More free tools</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <title>Free Keychain Maker: name keychain STL for 3D printing · Dortus</title>
+  <meta name="description" content="Free online keychain maker: type a name, pick a shape and the hole, raised or engraved letters, and download a watertight STL for your 3D printer. Two-colour files too. Runs in your browser." />
+  <link rel="canonical" href="https://dortus.com/tools/keychain/" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Keychain Maker by Dortus", "url": "https://dortus.com/tools/keychain/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript", "description": "Make a 3D printable name keychain or name tag: pick a shape, type a name, raised or engraved letters, download a watertight STL. Runs in your browser.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Dortus", "url": "https://dortus.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I make a keychain with my name?", "acceptedAnswer": {"@type": "Answer", "text": "Type the name, pick a shape and where the hole goes, choose raised or engraved letters, and download. You get one watertight STL that you can put straight into your slicer."}}, {"@type": "Question", "name": "Can I print it in two colours?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with raised letters. Download the base and the letters as two files. They share the same position, so load both into your slicer as one object and give the letters their own filament. Or print the one-piece file and change filament at the layer where the letters start."}}, {"@type": "Question", "name": "How big should the hole be?", "acceptedAnswer": {"@type": "Answer", "text": "Measure the wire of your key ring. A 5 mm hole fits many split rings; that is a common size, not a promise for yours. The tool keeps at least 2 mm of plate around the hole."}}, {"@type": "Question", "name": "Raised or engraved?", "acceptedAnswer": {"@type": "Answer", "text": "Raised letters stand out and are easy to colour. Engraved letters stay flat, so the tag slides into a pocket more easily. With engraved letters, leave at least 1 mm of plate under them."}}, {"@type": "Question", "name": "Does anything get uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The letters, the shape and the watertight check all happen in your browser."}}]}</script>
+  <style>
+    [hidden] { display: none !important; }
+    .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); } }
+    .st-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .st-card h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+    .st-step { margin: 0 0 1.1rem; }
+    .st-step label, .st-step .st-label { display: block; font-weight: 600; margin: 0 0 0.4rem; }
+    .st-hint { color: var(--ink-3); font-size: 0.88rem; margin: 0.35rem 0 0; }
+    .st-drop { display: block; border: 2px dashed var(--line-strong); border-radius: 12px; padding: 1.1rem; text-align: center; cursor: pointer; background: var(--paper-2); }
+    .st-drop.is-over { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-drop strong { display: block; }
+    .st-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .st-file { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); word-break: break-word; }
+    .st-link { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+    select, .st-num { width: 100%; font: inherit; padding: 0.55rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    .mr-modes { display: grid; gap: 0.45rem; }
+    .mr-modes label { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; margin: 0; padding: 0.6rem 0.7rem; border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; }
+    .mr-modes label:has(input:checked) { border-color: var(--violet, #5847d4); background: #f3f2ff; }
+    .mr-modes input { margin-top: 0.25rem; width: 1rem; height: 1rem; flex: none; }
+    .mr-modes b { display: block; }
+    .mr-modes small { color: var(--ink-3); }
+    .mr-axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+    .mr-axes button { font: inherit; padding: 0.55rem 0.4rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+    .mr-axes button[aria-pressed="true"] { border-color: var(--violet, #5847d4); background: #5847d4; color: #fff; font-weight: 600; }
+    .mr-axes button[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-go { width: 100%; justify-content: center; margin-top: 0.3rem; }
+    .st-go[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-status { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
+    .st-status.is-error { color: #b42318; }
+    input.is-bad { border-color: #b42318; outline: 2px solid #b42318; outline-offset: 0; background: #fdf0ef; }
+    .st-view { position: relative; background: linear-gradient(#f4f5f7, #e6e8ee); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 4 / 3; overflow: hidden; }
+    .st-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .st-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; color: var(--ink-3); }
+    .mr-legend { position: absolute; left: 0.7rem; bottom: 0.6rem; font-size: 0.82rem; color: var(--ink-2); background: rgba(255,255,255,0.85); border-radius: 8px; padding: 0.25rem 0.55rem; }
+    .mr-legend i { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 3px; vertical-align: -1px; margin: 0 0.25rem 0 0.5rem; }
+    .sc-verdict { margin: 1rem 0 0; padding: 0.9rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+    .sc-verdict strong { display: block; font-size: 1.08rem; }
+    .sc-verdict span { color: var(--ink-2); display: block; }
+    .sc-verdict.is-ok { border-color: #2e9e6b; background: #eef8f2; }
+    .sc-verdict.is-big { border-color: #d9534f; background: #fdf0ef; }
+    .sc-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.9rem 0 0; }
+    .mr-dl2 { width: 100%; justify-content: center; }
+    @media (min-width: 861px) { .mr-dl2 { display: none !important; } }
+    .st-more { margin-top: 2rem; }
+    .st-more h3 { font-size: 1.02rem; margin: 1.3rem 0 0.3rem; }
+    .tx-text { width: 100%; font: inherit; padding: 0.55rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); resize: vertical; min-height: 2.6rem; }
+    .tx-faces { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tx-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; align-items: end; }
+    .tx-two label { font-size: 0.92rem; font-weight: 600; }
+    .tx-slide { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) 4.2rem; gap: 0.5rem; align-items: center; font-size: 0.92rem; margin: 0.25rem 0; }
+    .tx-slide label { font-weight: 400; margin: 0; }
+    .tx-slide input { width: 100%; accent-color: #5847d4; }
+    .tx-slide output { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    @media (min-width: 861px) { #results { position: sticky; top: 88px; } }
+    .sc-verdict span + span { margin-top: 0.4rem; }
+    .kc-shapes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kc-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; align-items: end; }
+    .kc-three label { font-size: 0.92rem; font-weight: 600; }
+    .kc-two-col { margin-top: 1rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .kc-two-col p { margin: 0 0 0.6rem; color: var(--ink-2); font-size: 0.95rem; }
+    .kc-two-col .sc-actions { margin: 0; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="tools-keychain">Free tools</a>
+        <a class="btn btn-primary" href="#tool">Make a keychain <span class="arrow" aria-hidden="true">&darr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow">Free &middot; in your browser &middot; watertight check &middot; no model needed</p>
+        <h1>Keychain maker: a name tag for your 3D printer</h1>
+        <p class="lede">Type a name, pick a shape and where the ring goes, and download an STL that is ready to slice. Raised letters come as two files too, for a second colour.</p>
+      </div>
+    </section>
+
+    <section class="band" id="tool">
+      <div class="wrap">
+        <div class="st-grid">
+          <form class="st-card" id="form" novalidate>
+            <h2>Make your keychain</h2>
+            <div class="st-step">
+              <label for="text">1. Name or word</label>
+              <textarea class="tx-text" id="text" rows="1" maxlength="40" spellcheck="false" placeholder="Type a name">Emma</textarea>
+              <p class="st-hint">Press Enter for a second line.</p>
+            </div>
+            <div class="st-step">
+              <span class="st-label">2. Shape</span>
+              <div class="mr-axes kc-shapes" id="shapes">
+                <button type="button" data-k="rounded" aria-pressed="true">Rounded</button>
+                <button type="button" data-k="tag" aria-pressed="false">Tag</button>
+                <button type="button" data-k="round" aria-pressed="false">Round</button>
+                <button type="button" data-k="outline" aria-pressed="false">Follows the letters</button>
+              </div>
+            </div>
+            <div class="st-step">
+              <span class="st-label">3. Hole for the key ring</span>
+              <div class="mr-axes" id="holes">
+                <button type="button" data-k="left" aria-pressed="true">Left</button>
+                <button type="button" data-k="top" aria-pressed="false">Top</button>
+                <button type="button" data-k="none" aria-pressed="false">No hole</button>
+              </div>
+              <div class="tx-two" style="margin-top:0.6rem"><div><label for="holed">Hole (mm)</label><input class="st-num" id="holed" type="number" min="2" max="20" step="any" value="5" inputmode="decimal" /></div></div>
+            </div>
+            <div class="st-step">
+              <span class="st-label">4. Raised or engraved?</span>
+              <div class="mr-modes" role="radiogroup">
+                <label><input type="radio" name="mode" value="raise" checked /><span><b>Raised</b><small>The letters stand on the plate. Easy to print in two colours.</small></span></label>
+                <label><input type="radio" name="mode" value="engrave" /><span><b>Engraved</b><small>The letters are cut into the plate. Stays flat.</small></span></label>
+              </div>
+            </div>
+            <div class="st-step">
+              <span class="st-label">5. Sizes</span>
+              <div class="kc-three">
+                <div><label for="height">Letters (mm)</label><input class="st-num" id="height" type="number" min="3" max="60" step="any" value="10" inputmode="decimal" /></div>
+                <div><label for="depth" id="depthlabel">Letters stick out (mm)</label><input class="st-num" id="depth" type="number" min="0.2" max="10" step="any" value="1" inputmode="decimal" /></div>
+                <div><label for="thick">Plate (mm)</label><input class="st-num" id="thick" type="number" min="1" max="20" step="any" value="3" inputmode="decimal" /></div>
+              </div>
+              <div class="tx-two" style="margin-top:0.6rem">
+                <div><label for="margin">Border (mm)</label><input class="st-num" id="margin" type="number" min="0.5" max="30" step="any" value="4" inputmode="decimal" /></div>
+                <div><label for="spacing">Extra spacing (mm)</label><input class="st-num" id="spacing" type="number" min="-5" max="20" step="any" value="0" inputmode="decimal" /></div>
+              </div>
+              <p class="st-hint">Letters is the height of a capital letter. The plate grows with your text.</p>
+            </div>
+            <button class="btn btn-primary st-go" id="dl" type="button" disabled>Download keychain STL</button>
+            <p class="st-status" id="status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div id="results">
+            <div class="st-view" id="view">
+              <div class="st-empty" id="empty"><p>Your keychain shows up here.</p></div>
+              <div class="mr-legend" id="legend" hidden><i style="background:#5847d4"></i>plate <i style="background:#f2a33a"></i>letters</div>
+            </div>
+            <div class="sc-verdict" id="verdict" aria-live="polite"><strong>Loading the letters...</strong><span>Type a name to start.</span></div>
+            <div class="sc-actions">
+              <button class="btn btn-primary mr-dl2" id="dl2" type="button" hidden>Download keychain STL</button>
+            </div>
+            <div class="kc-two-col" id="twocol">
+              <p><b>Two colours?</b> Download the plate and the letters as two files. They share the same position: load both into your slicer as one object and give the letters their own filament.</p>
+              <div class="sc-actions">
+                <button class="btn btn-line" id="dlp" type="button" disabled>Plate only</button>
+                <button class="btn btn-line" id="dll" type="button" disabled>Letters only</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose st-more" style="padding-block:0">
+          <h2>How it works</h2>
+          <p>The tool turns your text into letter shapes with a bold font (Poppins Bold, free under the SIL Open Font License) and builds a plate around them in the shape you pick, with a hole for the key ring and at least 2 mm of plate around it. <b>Raised</b> letters stand on the plate, <b>engraved</b> letters are cut into it. Manifold, the same geometry engine our splitter uses, joins the parts and checks that the result is watertight. <b>Follows the letters</b> grows a border around your text, so the tag has the shape of your name; if the letters are too far apart for the border to join them, the tool tells you.</p>
+          <h2>Already have a model?</h2>
+          <p>Put a name or a number on any STL with the <a href="/tools/text/?utm_source=keychaintool" data-umami-event="naar-tools-text" data-umami-event-pagina="tools-keychain" data-umami-event-plek="uitleg">free text tool</a>. Model too big for your printer? The <a href="/tools/split/?utm_source=keychaintool" data-umami-event="naar-tools-split" data-umami-event-pagina="tools-keychain" data-umami-event-plek="uitleg">free splitter</a> cuts it into parts that fit. And if you want your own cut lines, magnet holes and a number engraved on every part, that is <a href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=keychaintool&amp;utm_medium=uitleg&amp;utm_campaign=tools-keychain" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-keychain" data-umami-event-plek="uitleg">Click Cuts</a>, our add-on for Blender.</p>
+          <h2 id="faq">Questions</h2>
+          <h3>How do I make a keychain with my name?</h3>
+          <p>Type the name, pick a shape and where the hole goes, choose raised or engraved letters, and download. You get one watertight STL that you can put straight into your slicer.</p>
+          <h3>Can I print it in two colours?</h3>
+          <p>Yes, with raised letters. Download the base and the letters as two files. They share the same position, so load both into your slicer as one object and give the letters their own filament. Or print the one-piece file and change filament at the layer where the letters start.</p>
+          <h3>How big should the hole be?</h3>
+          <p>Measure the wire of your key ring. A 5 mm hole fits many split rings; that is a common size, not a promise for yours. The tool keeps at least 2 mm of plate around the hole.</p>
+          <h3>Raised or engraved?</h3>
+          <p>Raised letters stand out and are easy to colour. Engraved letters stay flat, so the tag slides into a pocket more easily. With engraved letters, leave at least 1 mm of plate under them.</p>
+          <h3>Does anything get uploaded?</h3>
+          <p>No. The letters, the shape and the watertight check all happen in your browser.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Letters in Poppins Bold by the Poppins Project Authors, <a href="Poppins-OFL.txt">SIL Open Font License 1.1</a>. <a href="/tools/">More free tools</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
