@@ -2,7 +2,8 @@
 import Module from "https://cdn.jsdelivr.net/npm/manifold-3d@3.5.4/manifold.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { PRINTERS, DEFAULTS, toManifold, splitModel, meshToSTL, makeZip, planLabels } from "./knip.js";
+import { PRINTERS, DEFAULTS, toManifold, splitModel, meshToSTL, makeZip } from "./knip.js";
+import { proCard, proCardOff } from "./procard.js";
 import { PRO, proVisible, storedKey, storeKey, checkKey } from "./pro.js";
 import { readModel, make3MF } from "./formats.js";
 import { takeHandoff } from "./handoff.js";
@@ -38,6 +39,10 @@ async function setModel(buffer, name) {
   fileName = name.replace(/\.(stl|3mf|obj)$/i, "").replace(/[^A-Za-z0-9 _.-]/g, "").trim() || "model";
   $("fileinfo").textContent = `${name} (${kind}): ${(tris.length / 9).toLocaleString("en-US")} triangles`;
   showSize();
+  // a new model: the parts, downloads and Split Pro card of the old one no longer apply
+  proCardOff(); files = [];
+  $("result").hidden = true;
+  group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); }); group.clear(); $("empty").hidden = false;
   $("go").disabled = false;
   status("");
   const soort = (name.match(/\.(stl|3mf|obj)$/i) || [, "stl"])[1].toLowerCase();
@@ -182,7 +187,7 @@ function setPro(on) {
   $("magsize").hidden = !(on && $("pmag").checked);
   $("prolock").hidden = on;
   $("proon").hidden = !on;
-  if (on) $("procard")?.remove();
+  if (on) proCardOff(true); // unlocked during a preview: show the free parts again (the downloads are the free ones)
 }
 if (proBox && proVisible()) {
   proBox.hidden = false;
@@ -226,6 +231,7 @@ let files = [];
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!tris) return;
+  proCardOff();
   $("go").disabled = true;
   status("Loading the cutting engine...");
   await ready;
@@ -260,11 +266,18 @@ $("form").addEventListener("submit", async (e) => {
       li.append(a, Object.assign(document.createElement("span"), { textContent: f.data.byteLength < 1024 ? ` ${f.data.byteLength} bytes` : ` ${(f.data.byteLength / 1024).toFixed(0)} KB` }));
       $("files").append(li);
     }
-    $("procard")?.remove();
     $("result").hidden = false;
     status("Done.");
     track("split-klaar", { printer: printerKey(), delen: n, pro: proOn ? (po.magnets ? "magneet" : "") + (po.labels ? "label" : "") + (po.flat ? "plat" : "") || "aan" : "uit" });
-    if (!proOn && n > 1 && proBox && !proBox.hidden) { await new Promise((res) => setTimeout(res, 30)); proCard(r, clearance); }
+    if (!proOn && n > 1 && proBox && !proBox.hidden) {
+      await new Promise((res) => setTimeout(res, 30));
+      const scale = (+$("scale").value || 100) / 100, model0 = tris;
+      proCard(r, clearance, {
+        wasm, pagina, track, status, show, colors: COLORS, view: { group, camera, controls },
+        resplit: async (o) => { status("Splitting with Split Pro..."); await new Promise((res) => setTimeout(res, 30)); return splitModel(wasm, toManifold(wasm, model0, scale), b, { clearance, ...o }, (t) => status(t)); },
+        onKey: () => { if ($("prodetails")) $("prodetails").open = true; $("prokeybox").open = true; proBox.scrollIntoView({ behavior: "smooth", block: "center" }); $("prokey").focus({ preventScroll: true }); },
+      });
+    }
   } catch (err) {
     status(err.message || String(err), true);
     // an open model: one click to the free repair tool
@@ -276,77 +289,6 @@ $("form").addEventListener("submit", async (e) => {
   }
   $("go").disabled = false;
 });
-// After a free split: what Split Pro would add to THIS model. Joint labels are checked the same way the real
-// engraving does it (same pins, same clearance), so a joint too small for a number is not promised a number.
-// Magnet holes depend on the magnet size, so no magnet count here.
-function proCard(r, clearance) {
-  let plan = null;
-  try { plan = planLabels(wasm, r, { clearance }); } catch (e) { plan = null; }
-  const n = r.parts.length;
-  const fit = plan ? plan.filter((p) => p.fits) : [];
-  const list = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
-  const items = [];
-  if (!plan && r.joins.length) items.push("engrave a matching number like 1-2 on both cut faces where there is room, so you know which part goes where");
-  else if (fit.length > 6) items.push(`engrave a matching number like ${fit[0].text} on both cut faces of ${fit.length} joints, so you know which part goes where`);
-  else if (fit.length) items.push(`engrave ${list(fit.map((p) => p.text))} on both cut faces so you know which part goes where`);
-  if (r.joins.length) items.push("use holes for disc magnets instead of pins");
-  items.push("lay every part flat");
-  const box = document.createElement("div");
-  box.className = "st-procard"; box.id = "procard";
-  const h = document.createElement("h3");
-  h.textContent = `Split Pro for these ${n} parts`;
-  const p = document.createElement("p");
-  const text = (items.length > 2 ? items.slice(0, -1).join(", ") + ", and " + items[items.length - 1] : list(items)) + `. ${PRO.price} once.`;
-  p.textContent = text[0].toUpperCase() + text.slice(1);
-  box.append(h, p);
-  const show = fit.find((x) => x.face && x.face.length);
-  if (show) {
-    const fig = document.createElement("figure");
-    const c = document.createElement("canvas");
-    drawFace(c, show);
-    const cap = document.createElement("figcaption");
-    cap.textContent = `Your cut face ${show.text}, drawn from this split, with the number Split Pro would engrave on it.`;
-    fig.append(c, cap);
-    box.append(fig);
-  }
-  const buy = new URL(PRO.buyUrl);
-  if ($("probuy").dataset.utmSource) buy.searchParams.set("utm_source", $("probuy").dataset.utmSource);
-  buy.searchParams.set("utm_medium", "na-knippen");
-  const a = document.createElement("a");
-  a.className = "btn btn-primary"; a.id = "procardbuy"; a.href = buy.href;
-  a.textContent = `Get Split Pro, ${PRO.price} once`;
-  a.dataset.umamiEvent = "koop-gumroad-split-pro";
-  a.dataset.umamiEventPagina = pagina;
-  a.dataset.umamiEventPlek = "na-knippen";
-  const hint = document.createElement("p");
-  hint.className = "st-hint";
-  const k = Object.assign(document.createElement("button"), { type: "button", className: "st-link", textContent: "paste your license key" });
-  k.addEventListener("click", () => { if ($("prodetails")) $("prodetails").open = true; $("prokeybox").open = true; proBox.scrollIntoView({ behavior: "smooth", block: "center" }); $("prokey").focus({ preventScroll: true }); });
-  hint.append("Bought it already? ", k, " and split again.");
-  box.append(a, hint);
-  $("files").after(box);
-  track("pro-kaart-getoond", { pagina, verbindingen: r.joins.length });
-}
-// a small drawing of one cut face (with its pin holes) and the label on it, from the real split
-function drawFace(c, f) {
-  const W = 420, H = 150, pad = 10, dpr = Math.min(2, window.devicePixelRatio || 1);
-  const mn = [Infinity, Infinity], mx = [-Infinity, -Infinity];
-  for (const poly of f.face) for (const [x, y] of poly) { mn[0] = Math.min(mn[0], x); mn[1] = Math.min(mn[1], y); mx[0] = Math.max(mx[0], x); mx[1] = Math.max(mx[1], y); }
-  const s = Math.min((W - 2 * pad) / (mx[0] - mn[0] || 1), (H - 2 * pad) / (mx[1] - mn[1] || 1));
-  const w = Math.round((mx[0] - mn[0]) * s + 2 * pad), hh = Math.round((mx[1] - mn[1]) * s + 2 * pad);
-  c.width = w * dpr; c.height = hh * dpr; c.style.aspectRatio = `${w} / ${hh}`; c.style.maxWidth = `${w}px`;
-  c.setAttribute("role", "img");
-  c.setAttribute("aria-label", `Cut face ${f.text} of your model with the number ${f.text} on it`);
-  const x = c.getContext("2d");
-  x.scale(dpr, dpr);
-  const X = (u) => pad + (u - mn[0]) * s, Y = (v) => hh - pad - (v - mn[1]) * s; // seen from outside: v up
-  x.beginPath();
-  for (const poly of f.face) { poly.forEach(([u, v], i) => (i ? x.lineTo(X(u), Y(v)) : x.moveTo(X(u), Y(v)))); x.closePath(); }
-  x.fillStyle = "#dcdff0"; x.fill("evenodd");
-  x.strokeStyle = "#5847d4"; x.lineWidth = 1.2; x.stroke();
-  x.fillStyle = "#13213a";
-  for (const [x0, y0, x1, y1] of f.rects) x.fillRect(X(x0), Y(y1), (x1 - x0) * s, (y1 - y0) * s);
-}
 // after the first download: one small box to get an email when there is a new free tool (Kit form, same as /click-joints/)
 // same page label as the buy links on this page (tools-split, tools-split-mk4, tools-split-a1-mini, tools-split-ender-3)
 const pagina = (document.getElementById("probuy") && document.getElementById("probuy").dataset.umamiEventPagina) || "tools-split";
@@ -363,7 +305,7 @@ function showMail(soort) {
 <button class="btn btn-line" type="submit">Keep me posted</button>
 </form>
 <p class="signup-note">You will get one email to confirm. Your address is kept by Kit, our mail service, and only used for these emails.</p>`;
-  (document.getElementById("pro") || $("procard") || $("files")).after(box);
+  (document.getElementById("pro") || $("files")).after(box);
   box.querySelector("form").addEventListener("submit", () => track("mail-aanmelding", { pagina, plek: "na-download" }));
   track("mail-vak-getoond", { pagina, na: soort });
 }
