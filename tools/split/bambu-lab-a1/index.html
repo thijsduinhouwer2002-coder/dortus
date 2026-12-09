@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev 'wasm-unsafe-eval' 'sha256-xR05uweummtFCbNeDM+q3o7cdwHihhfVCJ1bVwgdo0c='; connect-src 'self' https://cdn.jsdelivr.net https://analytics.amami.dev https://api.gumroad.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://app.kit.com" />
+  <title>Split an STL for the Bambu Lab A1 (free) · Dortus</title>
+  <meta name="description" content="Split an STL that is too big for the Bambu Lab A1 (256 x 256 x 256 mm) into parts that fit, with pin holes where there is room. Free, in your browser." />
+  <link rel="canonical" href="https://dortus.com/tools/split/bambu-lab-a1/" />
+  <meta property="og:title" content="Split an STL for the Bambu Lab A1 (free)" />
+  <meta property="og:description" content="Split an STL that is too big for the Bambu Lab A1 (256 x 256 x 256 mm) into parts that fit, with pin holes where there is room. Free, in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/tools/split/bambu-lab-a1/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/assets/logo-dortus-d-1024.png" />
+  <meta property="og:image:alt" content="Dortus logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free STL Splitter for the Bambu Lab A1 by Dortus","url":"https://dortus.com/tools/split/bambu-lab-a1/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript and WebAssembly","description":"Split an STL that is too big for your 3D printer into parts that fit your bed, with pin holes on both sides of each cut that has room for one. Runs in your browser, nothing is uploaded.","isAccessibleForFree":true,"offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free STL Splitter"},{"@type":"Offer","name":"Split Pro (magnet holes and lay flat, in the same tool)","price":"19","priceCurrency":"USD","url":"https://duinhouwer8.gumroad.com/l/split-pro?utm_source=site&utm_medium=split-pro"}],"publisher":{"@type":"Organization","name":"Dortus","url":"https://dortus.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How big can one part be on the A1?","acceptedAnswer":{"@type":"Answer","text":"The Bambu Lab A1 prints up to 256 x 256 x 256 mm. The splitter keeps 2 mm free on every side, so every part is at most 252 x 252 x 252 mm. It turns a part 90 degrees when it fits better that way."}},{"@type":"Question","name":"How do I open the parts in Bambu Studio?","acceptedAnswer":{"@type":"Answer","text":"Unzip the download and drag all the piece files and the pins file into Bambu Studio (or use File, Import). If they overlap, press A to arrange them, and give big parts a plate of their own. Lay on face (key F) puts a part on its flat cut face."}},{"@type":"Question","name":"Does my file stay on my computer?","acceptedAnswer":{"@type":"Answer","text":"Yes. The page loads the cutting engine (Manifold) once, and then all the cutting happens in your browser. Your STL is not uploaded anywhere, and the parts are made on your computer."}},{"@type":"Question","name":"Which clearance should I pick?","acceptedAnswer":{"@type":"Answer","text":"Clearance is the gap between a pin and its hole. 0.20 mm is the starting value. Every printer and filament is a little different, so print one pin and two small parts first and check the fit. Pin too tight? Split again with a larger clearance, for example 0.25 or 0.30 mm. Too loose? Go smaller. Want to know before you split? Print the small test block from the free pin maker at dortus.com/tools/pins/: it has holes at three clearances, and one click brings the one that fits back here."}},{"@type":"Question","name":"What pins does it make?","acceptedAnswer":{"@type":"Answer","text":"5 mm pins (4 or 3 mm on small cut faces), 12 mm long. The holes are 6.3 mm deep on both sides of a cut, with at least 1.2 mm of wall around them. A face with room for only one pin gets a D-pin with one flat side, so the part cannot spin. The pins are in the zip as their own STL, sorted by size."}},{"@type":"Question","name":"Can I choose where it cuts, or add magnets?","acceptedAnswer":{"@type":"Answer","text":"The free tool cuts straight across the longest side. Split Pro ($19 once) adds holes for disc magnets in this tool, two per cut where they fit, engraves matching numbers on both cut faces of every joint, and can lay every part on its biggest flat face. To draw your own cut lines, use Click Cuts for Blender."}}]}</script>
+  <style>
+    [hidden] { display: none !important; }
+    .st-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); } }
+    .st-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .st-card h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+    .st-step { margin: 0 0 1.1rem; }
+    .st-step label, .st-step .st-label { display: block; font-weight: 600; margin: 0 0 0.4rem; }
+    .st-step .st-hint { color: var(--ink-3); font-size: 0.88rem; margin: 0.35rem 0 0; }
+    .st-drop { display: block; border: 2px dashed var(--line-strong); border-radius: 12px; padding: 1.1rem; text-align: center; cursor: pointer; background: var(--paper-2); }
+    .st-drop.is-over { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-drop strong { display: block; }
+    .st-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .st-file { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); word-break: break-word; }
+    .st-link { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+    select, .st-num { width: 100%; font: inherit; padding: 0.55rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    .st-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .st-go { width: 100%; justify-content: center; margin-top: 0.3rem; }
+    .st-dl { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .st-go[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .st-status { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
+    .st-status.is-error { color: #b42318; }
+    .st-view { position: relative; background: linear-gradient(#f4f5f7, #e6e8ee); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 4 / 3; overflow: hidden; }
+    .st-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .st-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; color: var(--ink-3); }
+    .st-result { margin-top: 1rem; }
+    .st-sum { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.3rem; }
+    .st-sum + p { margin: 0 0 0.9rem; color: var(--ink-2); }
+    .st-files { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 0.4rem 1rem; font-size: 0.93rem; }
+    .st-files a { text-decoration: underline; }
+    .st-files span { color: var(--ink-3); }
+    .st-dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.4em; vertical-align: 0; }
+    .st-more { margin-top: 2rem; }
+    .st-more h3 { font-size: 1.02rem; margin: 1.3rem 0 0.3rem; }
+    .st-presets { margin: 0 0 1.4rem; color: var(--ink-2); font-size: 0.95rem; }
+    .st-more ul { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+    .st-mail { margin-top: 1.1rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--paper-2, rgba(0,0,0,0.03)); }
+    .st-mail h3 { font-size: 1rem; margin: 0 0 0.2rem; }
+    .st-mail > p { margin: 0; color: var(--ink-2); font-size: 0.93rem; }
+    .st-mail .signup { margin-top: 0.7rem; }
+    .st-mail .signup-note { margin-top: 0.5rem; }
+    .st-pro { margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
+    .st-pro h3 { font-size: 1rem; margin: 0 0 0.2rem; }
+    .st-pro > p { margin: 0 0 0.8rem; color: var(--ink-2); font-size: 0.93rem; }
+    .st-pro ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0.6rem; }
+    .st-procard { margin-top: 1.2rem; padding: 1rem 1.1rem; border: 2px solid var(--violet, #5847d4); border-radius: 12px; background: #f6f5ff; }
+    .st-procard h3 { font-size: 1.05rem; margin: 0 0 0.3rem; }
+    .st-procard p { margin: 0 0 0.7rem; color: var(--ink-2); font-size: 0.95rem; }
+    .st-procard figure { margin: 0 0 0.8rem; }
+    .st-procard canvas { display: block; width: 100%; max-width: 420px; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+    .st-procard figcaption { font-size: 0.82rem; color: var(--ink-3); margin-top: 0.3rem; }
+    .st-procard .st-hint { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--ink-3); }
+    .st-lock { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.75rem 0.85rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper-2); color: var(--ink); text-decoration: none; height: 100%; box-sizing: border-box; }
+    .st-lock:hover, .st-lock:focus-visible { border-color: var(--violet, #5847d4); background: #ececff; }
+    .st-lock svg { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.1rem; color: var(--ink-3); }
+    .st-lock strong { display: block; font-size: 0.97rem; }
+    .st-lock span { display: block; font-size: 0.85rem; color: var(--ink-3); margin-top: 0.15rem; }
+    .st-prof { border: 1px solid var(--line-strong); border-radius: 12px; padding: 0.8rem 0.95rem 0.9rem; margin: 0 0 1rem; background: var(--paper-2); }
+    .st-prof legend { font-weight: 700; padding: 0 0.35rem; }
+    .st-prof .st-tag { font-size: 0.78rem; font-weight: 600; border-radius: 99px; padding: 0.1rem 0.5rem; margin-left: 0.3rem; background: var(--line); color: var(--ink-2); vertical-align: 0.1em; }
+    .st-prof .st-tag.is-on { background: #2e9e6b; color: #fff; }
+    .st-check { display: flex !important; gap: 0.5rem; align-items: flex-start; font-weight: 500 !important; margin: 0.35rem 0 !important; }
+    .st-check input { margin-top: 0.25rem; }
+    .st-prof.is-locked .st-check { color: var(--ink-3); }
+    .st-key { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .st-key input { flex: 1 1 12rem; min-width: 0; padding: 0.45rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; }
+    .st-prof details { margin-top: 0.6rem; }
+    .st-prof summary { cursor: pointer; font-size: 0.92rem; }
+    .st-buy { margin-top: 0.7rem; }
+    /* compact hero: the tool starts in the first screen */
+    .st-hero { padding-block: 1.4rem 1.3rem; }
+    .st-hero .eyebrow { margin-bottom: 0.5rem; }
+    .st-hero h1 { font-size: clamp(1.55rem, 1.05rem + 1.9vw, 2.6rem); margin-bottom: 0.5rem; }
+    .st-hero .lede { font-size: 1.02rem; margin-bottom: 0; max-width: 88ch; }
+    #tool #size { margin: 0 0 0.7rem; }
+    #tool.band { padding-top: 1.2rem; }
+    /* phone: the Split button in the first screen (390 x 844); the lede already says free and local */
+    @media (max-width: 600px) { .st-hero { padding-block: 1rem 1rem; } .st-hero .eyebrow { display: none; } #tool.band { padding-top: 0.9rem; } .st-presets { margin-bottom: 0.6rem; } #tool #size { margin: 0 0 0.4rem; } }
+    /* small phones (360 x 740): printer shortcuts are also in the printer list; the steps say what to do */
+    @media (max-width: 400px) { #tool .st-presets { display: none; } #form > h2 { display: none; } .st-hero .lede { font-size: 0.95rem; } .st-drop { padding: 0.75rem; } .st-card { padding: 1rem 0.9rem; } #tool #size { margin: 0; font-size: 0.82rem; } }
+    #tool .st-presets { margin-bottom: 0.9rem; font-size: 0.9rem; }
+    #tool .st-card h2 { margin-bottom: 0.7rem; }
+    #tool .st-step { margin-bottom: 0.9rem; }
+    .st-drop { padding: 0.8rem; }
+    #proopts { margin: 1rem 0 0; padding: 0.55rem 0.85rem; }
+    #prodetails { margin-top: 0; }
+    #prodetails > summary { font-size: 0.93rem; line-height: 1.45; color: var(--ink-2); }
+    #prodetails > summary strong { color: var(--ink); }
+    #prodetails[open] > summary { margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body data-printer="A1">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="tools-split-a1">Click Cuts guide</a>
+        <a class="btn btn-primary" href="#tool">Split a model <span class="arrow" aria-hidden="true">&darr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue st-hero">
+      <div class="wrap">
+        <p class="eyebrow">Free STL splitter &middot; Bambu Lab A1 &middot; pins included</p>
+        <h1>Split an STL to fit your Bambu Lab A1</h1>
+        <p class="lede">The A1 (256 x 256 x 256 mm) is filled in. Drop in your STL and click Split. Free, and nothing is uploaded.</p>
+      </div>
+    </section>
+
+    <section class="band" id="tool">
+      <div class="wrap">
+        <p class="st-presets">Set for the Bambu Lab A1 (256 x 256 x 256 mm). Other printer? Change it in step 2, or open <a href="/tools/split/creality-ender-3/">Creality Ender 3</a> &middot; <a href="/tools/split/prusa-mk4/">Prusa MK4</a> &middot; <a href="/tools/split/">all printers</a>.</p>
+        <div class="st-grid">
+          <form class="st-card" id="form" novalidate>
+            <h2>Split your model</h2>
+            <div class="st-step">
+              <span class="st-label">1. Your model (STL, 3MF or OBJ, in mm)</span>
+              <label class="st-drop" id="drop">
+                <input type="file" id="file" accept=".stl,.3mf,.obj,model/stl,model/3mf,model/obj" />
+                <strong>Drop an STL, 3MF or OBJ here</strong>
+                <span>or click to choose a file</span>
+              </label>
+              <p class="st-file" id="fileinfo">No model yet. <button type="button" class="st-link" id="example">Try the example sword (1030 mm)</button></p>
+            </div>
+            <div class="st-step">
+              <label for="printer">2. Your printer</label>
+              <select id="printer"></select>
+              <div class="st-row" id="custom" hidden style="margin-top:0.6rem">
+                <div><label for="cx">X (mm)</label><input class="st-num" id="cx" type="number" min="20" max="2000" value="200" /></div>
+                <div><label for="cy">Y (mm)</label><input class="st-num" id="cy" type="number" min="20" max="2000" value="200" /></div>
+                <div><label for="cz">Z (mm)</label><input class="st-num" id="cz" type="number" min="20" max="2000" value="200" /></div>
+              </div>
+            </div>
+            <div class="st-step st-row">
+              <div>
+                <label for="scale">Size (%)</label>
+                <input class="st-num" id="scale" type="number" min="1" max="100000" step="1" value="100" />
+              </div>
+              <div>
+                <label for="clear">Clearance (mm)</label>
+                <input class="st-num" id="clear" type="number" min="0" max="1" step="0.05" value="0.20" />
+              </div>
+            </div>
+            <p class="st-hint" id="size">&nbsp;</p>
+
+            <button class="btn btn-primary st-go" id="go" type="submit" disabled>Split to fit</button>
+            <p class="st-status" id="status" role="status" aria-live="polite"></p>
+            <fieldset class="st-prof is-locked" id="proopts" hidden>
+              <details id="prodetails">
+                <summary data-umami-event="split-pro-vak-open" data-umami-event-pagina="tools-split-a1"><strong>Split Pro</strong> <span class="st-tag" id="protag">locked</span> engraved joint numbers, magnet holes, parts laid flat<span id="proprice">. $19 once</span></summary>
+                <label class="st-check"><input type="checkbox" id="pmag" disabled /> <span>Holes for disc magnets instead of pins (two per cut where they fit, so parts cannot turn)</span></label>
+                <div class="st-row" id="magsize" hidden style="margin:0.3rem 0 0.5rem 1.6rem">
+                  <div><label for="magd">Magnet diameter (mm)</label><input class="st-num" id="magd" type="number" min="2" max="20" step="0.5" value="6" /></div>
+                  <div><label for="magh">Magnet height (mm)</label><input class="st-num" id="magh" type="number" min="0.5" max="10" step="0.5" value="2" /></div>
+                </div>
+                <label class="st-check"><input type="checkbox" id="plabel" disabled /> <span>Engrave matching numbers on both cut faces of every joint (like 2-3), so you know which part goes where</span></label>
+                <figure class="st-profig" style="margin:0.2rem 0 0.6rem 1.6rem"><img src="/tools/split/pro-labels.png" width="640" height="300" loading="lazy" style="width:100%;height:auto;border-radius:6px" alt="Two matching cut faces from the example sword, each with the number 1-2 engraved next to the pin holes" /></figure>
+                <label class="st-check"><input type="checkbox" id="pflat" disabled /> <span>Lay every part on its biggest flat face, ready to print</span></label>
+                <div id="prolock">
+                  <p class="st-buy"><a class="btn btn-primary" id="probuy" href="https://duinhouwer8.gumroad.com/l/split-pro?utm_source=site&amp;utm_medium=split-pro" data-umami-event="koop-gumroad-split-pro" data-umami-event-pagina="tools-split-a1" data-utm-source="splittool-a1" data-umami-event-plek="pro-vak">Get Split Pro, $19 once</a></p>
+                  <details id="prokeybox">
+                    <summary>I have a license key</summary>
+                    <div class="st-key"><input id="prokey" type="text" autocomplete="off" spellcheck="false" placeholder="Paste your license key" aria-label="License key" /><button class="btn btn-line" id="prounlock" type="button">Unlock</button></div>
+                  </details>
+                </div>
+                <p class="st-hint" id="proon" hidden>Split Pro is on in this browser. <button type="button" class="st-link" id="proforget">Remove key</button></p>
+                <p class="st-hint" id="promsg" role="status" aria-live="polite"></p>
+              </details>
+            </fieldset>
+          </form>
+
+          <div>
+            <div class="st-view" id="view">
+              <div class="st-empty" id="empty"><p>Your parts show up here, each in its own color.<br />Drag to turn, scroll or pinch to zoom.</p></div>
+            </div>
+            <div class="st-result" id="result" hidden>
+              <p class="st-sum" id="sum"></p>
+              <p id="sub"></p>
+              <div class="st-dl"><button class="btn btn-primary" id="zip" type="button">Download all parts (.zip)</button> <button class="btn btn-line" id="mf" type="button">One 3MF for your slicer</button></div>
+              <ul class="st-files" id="files"></ul>
+              <div class="st-pro" id="pro">
+                <h3>Only in Click Cuts for Blender</h3>
+                <p>These are in Click Cuts, our add-on for Blender. Pick one to see how it works there.</p>
+                <ul>
+                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool-a1&amp;utm_medium=pro-nummers&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split-a1" data-umami-event-plek="pro-nummers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Part numbers engraved on every cut face</strong><span>In Click Cuts for Blender</span></div></a></li>
+                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool-a1&amp;utm_medium=pro-magneten&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split-a1" data-umami-event-plek="pro-magneten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Holes for disc magnets</strong><span>In Click Cuts for Blender</span></div></a></li>
+                <li><a class="st-lock" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool-a1&amp;utm_medium=pro-plat&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split-a1" data-umami-event-plek="pro-plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Parts laid flat on a cut face</strong><span>In Click Cuts for Blender</span></div></a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose st-more" style="padding-block:0">
+          <h2>How it splits</h2>
+          <p>The Bambu Lab A1 prints up to 256 x 256 x 256 mm. Bigger model? Drop in the STL and click Split: the A1 is already filled in. You get parts of at most 252 x 252 x 252 mm, with pin holes on both sides of each cut that has room for one, and the pins to print. Your file never leaves your computer.</p>
+          <p>It cuts straight across the longest side until every part fits your bed (2 mm margin on every side), and turns parts 90 degrees where that helps them fit. On each cut face it puts 5 mm pin holes (4 or 3 mm on small faces) with your clearance, 6.3 mm deep on both sides, and keeps at least 1.2 mm of wall around them. A face with room for one pin gets a D-pin (one flat side), so the part cannot spin. A face too thin for a 3 mm pin gets none: the page tells you, and you glue that cut flat. The pins are in the zip as their own STL.</p>
+          <p>Every printer is different, so print a small test first and check that a pin slides into a hole. Too tight? Split again with a larger clearance.</p>
+          <h2>Want more control?</h2>
+          <p>Click Cuts for Blender does this and more: part numbers engraved on every cut face, holes for disc magnets, your own cut lines, parts laid flat for printing, closing models with holes, and a fit test block for your printer.</p>
+          <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool-a1&amp;utm_medium=meer-controle&amp;utm_campaign=tools-split" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="tools-split-a1" data-umami-event-plek="meer-controle">Click Cuts for Blender</a> &nbsp; <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="tools-split-a1">Read the guide</a></p>
+          <h2 id="faq">Questions</h2>
+          <h3>How big can one part be on the A1?</h3>
+          <p>The Bambu Lab A1 prints up to 256 x 256 x 256 mm. The splitter keeps 2 mm free on every side, so every part is at most 252 x 252 x 252 mm. It turns a part 90 degrees when it fits better that way.</p>
+          <h3>How do I open the parts in Bambu Studio?</h3>
+          <p>Unzip the download and drag all the piece files and the pins file into Bambu Studio (or use File, Import). If they overlap, press A to arrange them, and give big parts a plate of their own. Lay on face (key F) puts a part on its flat cut face.</p>
+          <h3>Does my file stay on my computer?</h3>
+          <p>Yes. The page loads the cutting engine (Manifold) once, and then all the cutting happens in your browser. Your STL is not uploaded anywhere, and the parts are made on your computer.</p>
+          <h3>Which clearance should I pick?</h3>
+          <p>Clearance is the gap between a pin and its hole. 0.20 mm is the starting value. Every printer and filament is a little different, so print one pin and two small parts first and check the fit. Pin too tight? Split again with a larger clearance, for example 0.25 or 0.30 mm. Too loose? Go smaller. Want to know before you split? Print the small test block from the free <a href="/tools/pins/" data-umami-event="split-naar-pins">pin maker</a>: it has holes at three clearances, and one click brings the one that fits back here.</p>
+          <h3>What pins does it make?</h3>
+          <p>5 mm pins (4 or 3 mm on small cut faces), 12 mm long. The holes are 6.3 mm deep on both sides of a cut, with at least 1.2 mm of wall around them. A face with room for only one pin gets a D-pin with one flat side, so the part cannot spin. The pins are in the zip as their own STL, sorted by size.</p>
+          <h3>Can I choose where it cuts, or add magnets?</h3>
+          <p>The free tool cuts straight across the longest side. Split Pro ($19 once) adds holes for disc magnets in this tool, two per cut where they fit, engraves matching numbers on both cut faces of every joint, and can lay every part on its biggest flat face. To draw your own cut lines, use Click Cuts for Blender.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Geometry by <a href="https://github.com/elalish/manifold">Manifold</a>. Example sword by Dortus, CC BY 4.0.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../app.js"></script>
+</body>
+</html>
