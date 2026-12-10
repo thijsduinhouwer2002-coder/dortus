@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Click Joints documentation: every setting and button explained · Dortus</title>
-  <meta name="description" content="Click Joints and Click Joints Pro for Blender: what each setting, button and option does, its default and range, when to change it, and how to fix common problems with ball joints and hinges." />
+  <meta name="description" content="Never opened Blender? Your first 3D printable figure in 4 steps, then Click Joints and Click Joints Pro for Blender: what each setting, button and option does, its default and range, when to change it, and how to fix common problems with ball joints and hinges." />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/assets/app-icon.png" />
@@ -34,6 +34,18 @@
     .docs-fig { margin: 1.4rem 0 1.8rem; }
     .docs-fig img { max-width: 100%; height: auto; display: block; }
     @media (max-width: 600px) { .opt dl { grid-template-columns: 1fr; } .opt dt { margin-top: 0.4rem; } }
+    .first-guide { background: var(--paper-2); }
+    .guide-steps { list-style: none; counter-reset: g; padding: 0; margin: 1.2rem 0 0; }
+    .guide-steps > li { counter-increment: g; position: relative; padding: 0 0 0.6rem 3.1rem; margin: 0 0 1rem; }
+    .guide-steps > li::before { content: counter(g); position: absolute; left: 0; top: 0; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; line-height: 2.2rem; text-align: center; }
+    .guide-steps h3 { margin: 0.2rem 0 0.4rem; font-size: 1.15rem; }
+    .guide-steps p { margin: 0 0 0.6rem; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.settings { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-top: 0.6rem; }
+    table.settings th, table.settings td { text-align: left; vertical-align: top; padding: 0.55rem 0.7rem 0.55rem 0; border-bottom: 1px solid var(--line); }
+    table.settings th { font-weight: 700; color: var(--ink-2); }
+    table.settings td:nth-child(2) { white-space: nowrap; color: var(--ink-2); }
+    @media (max-width: 600px) { table.settings thead { display: none; } table.settings tr { display: block; padding: 0.5rem 0; border-bottom: 1px solid var(--line); } table.settings td { display: block; border: 0; padding: 0.1rem 0; white-space: normal !important; } table.settings td:first-child { font-weight: 700; } table.settings td:nth-child(2)::before { content: "Default: "; } }
   </style>
   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
   <script defer src="/utm-door.js"></script>
@@ -68,6 +80,63 @@
       </div>
     </section>
 
+    <section class="band first-guide" id="first-figure" aria-labelledby="first-figure-title">
+      <div class="wrap">
+        <div class="prose">
+          <p class="eyebrow">Beginner guide &middot; never opened Blender? Start here</p>
+          <h2 id="first-figure-title" style="margin-top: 0.3rem">Your first figure in 4 steps</h2>
+          <p>From the character you made to parts you can print and pose. You do not need to know Blender: these are the only menus you need.</p>
+
+          <ol class="guide-steps">
+            <li>
+              <h3>Install Blender and add Click Joints</h3>
+              <p>Download Blender from <a href="https://www.blender.org/download/">blender.org</a>. It is free; you need version 4.2 or newer (Pro works best in 4.5 or newer).</p>
+              <p><strong>Free version:</strong> in Blender, open <em>Edit &gt; Preferences &gt; Get Extensions</em>, search for <strong>joints</strong> and press <em>Install</em>.<br />
+              <strong>Pro or Studio:</strong> in the same window, click the arrow at the top right, choose <em>Install from Disk</em> and pick the zip you got from Gumroad. Enabling Pro turns the free Click Joints off for you.</p>
+            </li>
+            <li>
+              <h3>Bring in your character and make it about 30 cm tall</h3>
+              <p><strong>VRoid avatar:</strong> rename your <code>.vrm</code> file to <code>.glb</code> (the import window only shows .glb and .gltf), then <em>File &gt; Import &gt; glTF 2.0</em>. Set <em>Bone Dir</em> to <em>Temperance</em>, so the bones point the right way.<br />
+              <strong>Other characters:</strong> <em>File &gt; Import &gt; FBX</em>, or open your <code>.blend</code> file.</p>
+              <p>Select the armature, press <strong>S</strong> and scale it until the <em>Item</em> tab (press <strong>N</strong>) shows a height of about 0.3 m. Thin arms need some size for a hinge. If the Click Joints panel shows <a href="#convert">Convert to mm</a>, click it.</p>
+            </li>
+            <li>
+              <h3>Place the joints</h3>
+              <p>Press <strong>N</strong> and open the tab <strong>Click Joints</strong>. Select your character and click <a href="#check">Check mesh</a>; if it says the mesh is not watertight, click <em>Make watertight</em>.</p>
+              <p><strong>Pro:</strong> click <a href="#from-rig">Figure from rig</a>. Every main joint is placed at once: ball joints at the shoulders, hips and neck, hinges with an end stop at the elbows and knees. Check the list: each joint shows how far it bends, and a joint it skipped shows the reason. No rig? Put the 3D cursor on a joint and click <a href="#presets">Shoulder, Elbow, Hip, Knee, Ankle or Neck</a>.<br />
+              <strong>Free:</strong> <strong>Shift + right click</strong> on the joint to put the 3D cursor there, then click <a href="#place">Place joint</a>. Do this for each joint.</p>
+            </li>
+            <li>
+              <h3>Export STL or 3MF and print</h3>
+              <p>Save your <code>.blend</code> file first. In step 3 of the panel, pick <a href="#format">STL or 3MF</a> and click <em>Export</em>: every part becomes its own file, in millimetres, in a folder <code>click_joints</code> next to your .blend. 3MF opens in Bambu Studio, PrusaSlicer and Cura.</p>
+              <p>Not sure which <a href="#clearance">clearance</a> fits your printer? Print the <a href="/click-joints/#fit-test">fit test strip</a> first and use the number of the joint that turns without wobble.</p>
+            </li>
+          </ol>
+
+          <h2 id="settings-table" style="margin-top: 2.2rem">What each setting does</h2>
+          <div class="table-scroll">
+            <table class="settings">
+              <thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><a href="#type">Type: Ball / Pin</a></td><td>Ball</td><td>Ball turns in every direction; pin turns around one axis only, like a wrist or waist.</td></tr>
+                <tr><td><a href="#diameter">Diameter and Auto</a></td><td>5.0 mm, Auto on</td><td>Size of the ball or pin. Auto picks the largest size that still gives a good fit.</td></tr>
+                <tr><td><a href="#clearance">Clearance</a></td><td>0.20 mm</td><td>The gap between the parts. Stuck or fused print: more. Loose, will not hold a pose: less.</td></tr>
+                <tr><td><a href="#voxel">Voxel</a></td><td>0.5 mm</td><td>Used by Make watertight. Smaller keeps more detail but is slower.</td></tr>
+                <tr><td><a href="#exploded">Exploded view</a></td><td>On</td><td>Shows the parts a little apart in the viewport. The export always uses the real position.</td></tr>
+                <tr><td><a href="#bend-range">Bend</a></td><td>0&deg;</td><td>Tilts a part in the viewport to check the range. Parts that collide turn red.</td></tr>
+                <tr><td><a href="#hinge-stop">Bends up to <span class="pro-tag">PRO</span></a></td><td>115&deg;</td><td>A hinge with an end stop at 90, 115 or 135 degrees. Pick the lowest stop the pose needs.</td></tr>
+                <tr><td><a href="#flip">Flip bend <span class="pro-tag">PRO</span></a></td><td>Off</td><td>The hinge bends the other way.</td></tr>
+                <tr><td><a href="#labels">Labels <span class="pro-tag">PRO</span></a></td><td>Selected</td><td>Which joints show their bend range in the viewport: selected, all or none.</td></tr>
+                <tr><td><a href="#folder">Folder</a></td><td>Empty</td><td>Where the files go. Empty: a folder click_joints next to your .blend.</td></tr>
+                <tr><td><a href="#format">Format</a></td><td>STL</td><td>STL or 3MF, one file per part, in millimetres.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top: 1.2rem">Do it all in one click with <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;wanted=true&amp;utm_source=dortus&amp;utm_medium=docs&amp;utm_campaign=beginner-guide" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="docs" data-umami-event-plek="gids">Click Joints Pro, $19</a>, or sell what you make with <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;wanted=true&amp;utm_source=dortus&amp;utm_medium=docs&amp;utm_campaign=beginner-guide&amp;utm_content=studio" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="docs" data-umami-event-plek="gids">Studio, $49</a>. Below: every setting and button in full.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="band">
       <div class="wrap">
         <div class="prose">
@@ -80,6 +149,8 @@
 
           <h2 id="contents" style="margin-top: 2rem">Contents</h2>
           <ol class="docs-toc">
+            <li><a href="#first-figure">Your first figure in 4 steps</a></li>
+            <li><a href="#settings-table">What each setting does (short table)</a></li>
             <li><a href="#basics">How a joint is placed</a></li>
             <li><a href="#step1">Step 1: Place</a></li>
             <li><a href="#step2">Step 2: Joint (ball and pin)</a></li>

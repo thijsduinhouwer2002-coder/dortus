@@ -6,22 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Dortus: free STL tools and Blender add-ons for 3D printing</title>
-  <meta name="description" content="Free browser tools to split, scale, repair and weigh an STL, plus Blender add-ons for poseable figures (Click Joints Pro) and big models (Click Cuts)." />
+  <title>Click Joints: your VRoid avatar or 3D character as a poseable 3D printed figure · Dortus</title>
+  <meta name="description" content="Click Joints for Blender turns a VRoid avatar (.vrm), a Blender rig or a model from tools like Meshy or Tripo into a poseable, 3D printable action figure with ball joints and hinges. Free version, Pro $19, Studio $49." />
   <meta name="theme-color" content="#1d1426" />
   <link rel="icon" href="/assets/dortus-door-small.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/dortus-door-512.png" />
   <link rel="canonical" href="https://dortus.com/" />
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <meta property="og:title" content="Articulated 3D printed figures, straight from Blender" />
-  <meta property="og:description" content="Click Joints Pro: ball joints and hinges from your rig in one click, with elbows and knees that stop where your rig stops. Click Cuts: split big models to fit your printer." />
+  <meta property="og:title" content="Your VRoid avatar or 3D character as a poseable, 3D printed action figure" />
+  <meta property="og:description" content="Click Joints for Blender: rig in, joints out. Ball joints and hinges with end stops, exported as STL or 3MF. Free version, Pro $19, Studio $49." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dortus.com/" />
   <meta property="og:site_name" content="Dortus" />
-  <meta property="og:image" content="https://dortus.com/assets/home/robot-pro-1200.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="675" />
-  <meta property="og:image:alt" content="Click Joints Pro: a robot action figure taken apart into printable parts, with gold ball joints and hinges. Rig in. Joints out." />
+  <meta property="og:image" content="https://dortus.com/avatar/og.jpg" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1200" />
+  <meta property="og:image:alt" content="A VRoid sample avatar next to the figure Click Joints Pro makes from it: 8 parts, 7 joints, pulled apart." />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
@@ -34,7 +34,7 @@
         "url": "https://dortus.com/",
         "logo": "https://dortus.com/assets/dortus-door-512.png",
         "email": "thijs@dortus.com",
-        "description": "Dortus makes Blender add-ons for 3D printing: Click Joints for articulated figures and Click Cuts for splitting big models. We also turn VRoid avatars into poseable figure kits.",
+        "description": "Dortus makes Click Joints, a Blender add-on that turns a VRoid avatar, a rigged Blender character or a model from tools like Meshy or Tripo into a poseable, 3D printable action figure with ball joints and hinges.",
         "founder": { "@type": "Person", "name": "Thijs" },
         "sameAs": ["https://github.com/thijsduinhouwer2002-coder"]
       },
@@ -47,13 +47,18 @@
         "publisher": { "@id": "https://dortus.com/#org" }
       },
       {
-        "@type": "ItemList",
-        "@id": "https://dortus.com/#products",
-        "name": "Dortus products",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "url": "https://dortus.com/click-cuts/", "name": "Click Cuts" },
-          { "@type": "ListItem", "position": 2, "url": "https://dortus.com/click-joints/", "name": "Click Joints Pro" },
-          { "@type": "ListItem", "position": 3, "url": "https://dortus.com/avatar/", "name": "Your avatar as a poseable figure" }
+        "@type": "SoftwareApplication",
+        "@id": "https://dortus.com/#click-joints",
+        "name": "Click Joints",
+        "url": "https://dortus.com/click-joints/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Windows, macOS, Linux (Blender 4.2 or newer)",
+        "description": "Blender add-on that turns a VRoid avatar (.vrm), a Blender rig or a model from tools like Meshy or Tripo into a poseable, 3D printable action figure: ball joints and hinges with end stops, exported as STL or 3MF in millimetres.",
+        "publisher": { "@id": "https://dortus.com/#org" },
+        "offers": [
+          { "@type": "Offer", "name": "Click Joints (free)", "price": "0", "priceCurrency": "USD", "url": "https://extensions.blender.org/add-ons/click-joints/" },
+          { "@type": "Offer", "name": "Click Joints Pro, Personal", "price": "19", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro" },
+          { "@type": "Offer", "name": "Click Joints Pro, Studio (commercial licence)", "price": "49", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro" }
         ]
       }
     ]
@@ -70,10 +75,11 @@
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
-    body { margin: 0; color: var(--ink); font: 17px/1.6 var(--text);
+    body { margin: 0; color: var(--ink); font: 17px/1.6 var(--text); overflow-wrap: break-word;
       background: radial-gradient(1200px 640px at 72% -8%, #3b2163 0%, rgba(59,33,99,0) 62%), var(--bg); background-repeat: no-repeat; }
     a { color: inherit; }
     a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+    img, video { max-width: 100%; }
     .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 
     header { padding: 20px 0; }
@@ -84,71 +90,88 @@
     header nav a { text-decoration: none; }
     header nav a:hover { color: var(--ink); }
 
-    .hero { padding: 20px 0 0; }
-    .hero-top { display: grid; grid-template-columns: 1fr auto; gap: 20px 48px; align-items: end; margin-bottom: 24px; }
+    .hero { padding: 16px 0 0; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
     .eyebrow { margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
-    .hero h1 { font: 800 clamp(34px, 4.3vw, 54px)/1.04 var(--head); letter-spacing: -0.025em; margin: 0 0 12px; max-width: 21ch; }
+    .hero h1 { font: 800 clamp(32px, 4vw, 50px)/1.06 var(--head); letter-spacing: -0.025em; margin: 0 0 16px; }
     .hero h1 em { font-style: normal; color: var(--gold); }
-    .hero .lead { margin: 0; color: var(--ink-2); font-size: 18px; max-width: 64ch; }
-    .cta { display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-width: 250px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 10px 16px; border-radius: 11px; text-decoration: none; border: 1px solid var(--line-2); color: var(--ink); white-space: nowrap; transition: background-color .15s, border-color .15s; }
+    .hero .lead { margin: 0 0 24px; color: var(--ink-2); font-size: 18px; max-width: 54ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 10px 16px; border-radius: 11px; text-decoration: none; border: 1px solid var(--line-2); color: var(--ink); text-align: center; transition: background-color .15s, border-color .15s; }
     .btn:hover { border-color: var(--ink-3); }
     .btn.gold { background: var(--gold); color: #1d1426; border-color: var(--gold); }
     .btn.gold:hover { background: var(--gold-2); border-color: var(--gold-2); }
-    .btn.big { font-size: 18px; padding: 15px 26px; border-radius: 13px; box-shadow: 0 10px 30px -12px rgba(255,210,92,.55); }
+    .btn.big { font-size: 18px; padding: 14px 24px; border-radius: 13px; box-shadow: 0 10px 30px -12px rgba(255,210,92,.55); }
     .btn .sub { font-weight: 500; opacity: .75; }
-    .cta .note { margin: 2px 0 0; text-align: center; font-size: 14px; color: var(--ink-3); }
+    .note { margin: 14px 0 0; font-size: 14px; color: var(--ink-3); }
 
-    .stage { display: block; position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #0d0a14; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
-    .stage img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    .stage { display: block; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #4a3263; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+    .stage img { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 830; }
     .stage:hover { border-color: var(--line-2); }
+    .stage-cap { margin: 10px 2px 0; font-size: 14px; color: var(--ink-3); }
 
-    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 72px 0 20px; }
-    .section-head h2 { font: 700 28px/1.2 var(--head); letter-spacing: -0.015em; margin: 0; }
-    .section-head p { margin: 0; color: var(--ink-3); font-size: 15px; }
+    .section-head { margin: 72px 0 24px; }
+    .section-head h2 { font: 700 clamp(26px, 3vw, 34px)/1.15 var(--head); letter-spacing: -0.015em; margin: 0 0 8px; }
+    .section-head p { margin: 0; color: var(--ink-2); font-size: 17px; max-width: 70ch; }
 
-    .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s; }
-    .card:hover { border-color: var(--line-2); }
-    .card .shot { display: block; background: var(--bg-2); }
-    .card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-    .card .body { padding: 20px 24px 24px; display: flex; flex-direction: column; flex: 1; }
-    .card .where { font-size: 13px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 6px; }
-    .card h3 { font: 700 24px/1.2 var(--head); letter-spacing: -0.01em; margin: 0 0 8px; }
-    .card h3 a { text-decoration: none; }
-    .card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .card p { margin: 0; color: var(--ink-2); font-size: 16px; }
-    .card .price { margin-top: 12px; color: var(--ink); font-size: 15px; }
-    .card .price strong { font: 700 22px/1.2 var(--head); margin-right: 6px; }
-    .card .guarantee { margin-top: 4px; color: var(--ink-3); font-size: 14px; }
-    @media (max-width: 1100px) and (min-width: 901px) { .tools { grid-template-columns: 1fr 1fr; } }
-    .actions { margin-top: auto; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+    .plan { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; }
+    .plan.best { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+    .plan .tag { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1d1426; background: var(--gold); border-radius: 6px; padding: 2px 8px; margin-bottom: 10px; }
+    .plan h3 { font: 700 22px/1.2 var(--head); margin: 0 0 4px; }
+    .plan .price { margin: 0 0 4px; font: 800 40px/1.1 var(--head); letter-spacing: -0.02em; }
+    .plan .price span { font: 500 15px var(--text); color: var(--ink-3); letter-spacing: 0; }
+    .plan .who { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; }
+    .plan ul { margin: 0 0 20px; padding-left: 20px; color: var(--ink-2); font-size: 15px; }
+    .plan li { margin: 4px 0; }
+    .plan .btn { margin-top: auto; width: 100%; }
+    .plans-note { margin: 16px 0 0; font-size: 14px; color: var(--ink-3); }
 
+    .how { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; }
+    .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+    .steps li { counter-increment: s; position: relative; padding: 0 0 20px 52px; color: var(--ink-2); }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: 50%; background: var(--gold); color: #1d1426; font: 800 18px/36px var(--head); text-align: center; }
+    .steps strong { display: block; color: var(--ink); font: 700 19px/1.3 var(--head); margin-bottom: 2px; }
+    .film { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #0d0a14; }
+    .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    .film-cap { margin: 10px 2px 0; font-size: 14px; color: var(--ink-3); }
 
-    .about { margin-top: 48px; border-top: 1px solid var(--line); padding: 32px 0 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    .about h3 { font: 600 16px var(--text); margin: 0 0 6px; }
-    .about p { margin: 0; color: var(--ink-3); font-size: 15px; }
+    .works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .works div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+    .works h3 { font: 700 19px/1.3 var(--head); margin: 0 0 6px; }
+    .works p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+    .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; }
+    .faq h3 { font: 600 17px/1.4 var(--text); margin: 0 0 4px; }
+    .faq p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+    .final { margin-top: 64px; padding: 32px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+    .final h2 { font: 700 26px/1.2 var(--head); margin: 0; max-width: 28ch; }
+
+    .about { margin-top: 56px; border-top: 1px solid var(--line); padding: 28px 0 0; color: var(--ink-3); font-size: 15px; }
+    .about p { margin: 0 0 8px; max-width: 80ch; }
 
     footer { margin-top: 40px; border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--ink-3); font-size: 15px; }
-    footer nav { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; }
+    footer .other { margin-top: 12px; }
+    footer .tm { margin-top: 12px; font-size: 13px; }
 
     @media (max-width: 900px) {
-      .hero { padding-top: 16px; }
-      .hero-top { grid-template-columns: 1fr; gap: 22px; margin-bottom: 22px; }
+      .hero { grid-template-columns: 1fr; gap: 28px; }
       .hero .lead { font-size: 17px; }
-      .cta { min-width: 0; }
-      .tools { grid-template-columns: 1fr; }
-      .about { grid-template-columns: 1fr; gap: 20px; }
-      .section-head { margin-top: 56px; flex-direction: column; gap: 4px; }
+      .plans, .works { grid-template-columns: 1fr; }
+      .how { grid-template-columns: 1fr; gap: 28px; }
+      .faq { grid-template-columns: 1fr; }
+      .section-head { margin-top: 56px; }
       .stage { border-radius: 14px; }
       header nav { display: none; }
+      .final { padding: 24px; }
     }
     @media (max-width: 420px) {
       .wrap { padding: 0 16px; }
-      .card .body { padding: 16px 18px 20px; }
-      .actions .btn { flex: 1 1 auto; }
+      .cta .btn { flex: 1 1 100%; }
+      .plan { padding: 20px; }
     }
-    @media (prefers-reduced-motion: reduce) { .card, .btn { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
   </style>
   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
   <script defer src="/utm-door.js"></script>
@@ -157,101 +180,160 @@
   <header>
     <div class="wrap">
       <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
-      <nav aria-label="Main"><a href="/click-joints/">Click Joints</a><a href="/click-cuts/">Click Cuts</a><a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="home" data-umami-event-plek="nav">Free tools</a><a href="/support.html">Support</a><a href="mailto:thijs@dortus.com">Contact</a></nav>
+      <nav aria-label="Main"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="home" data-umami-event-plek="nav">Beginner guide</a><a href="/support.html">Support</a></nav>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero" aria-labelledby="kop">
-      <div class="hero-top">
-        <div>
-          <p class="eyebrow">Blender add-ons for 3D printing</p>
-          <h1 id="kop">Turn a Blender figure into an <em>articulated 3D print.</em></h1>
-          <p class="lead">Click Joints Pro reads your rig and cuts ball joints and hinges in one click. Elbows and knees stop where your rig stops. No rig? Put the 3D cursor on a joint and click.</p>
-        </div>
+      <div>
+        <p class="eyebrow">Click Joints &middot; add-on for Blender</p>
+        <h1 id="kop">Turn any VRoid avatar or 3D character into a <em>poseable, 3D-printed action figure.</em> In 3 clicks.</h1>
+        <p class="lead">Rig in. Joints out. Works with VRoid (.vrm), Blender rigs and models from tools like Meshy or Tripo. No Blender experience needed.</p>
         <div class="cta">
-          <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;wanted=true&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="hero">Get Click Joints Pro</a>
+          <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;wanted=true&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="hero">Get Click Joints Pro, $19</a>
           <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home" data-umami-event-plek="hero">Try it free <span class="sub">on Blender Extensions</span></a>
-          <p class="note">Pro is $19 once, with a 14-day money back guarantee. Blender 4.2 or newer.</p>
         </div>
+        <p class="note">$19 once, 14-day money back guarantee on Gumroad. Selling the figures you make? <a href="#pricing">Studio, $49</a>. Never opened Blender? Follow the <a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="home" data-umami-event-plek="hero">4-step beginner guide</a>.</p>
       </div>
-      <a class="stage" href="/click-joints/#pro" aria-label="More about Click Joints Pro">
-        <img src="/assets/home/robot-pro-1200.jpg" srcset="/assets/home/robot-pro-800.jpg 800w, /assets/home/robot-pro-1200.jpg 1200w, /assets/home/robot-pro-1920.jpg 1920w" sizes="(max-width: 1208px) calc(100vw - 48px), 1112px" width="1920" height="1080" fetchpriority="high" alt="Click Joints Pro, add-on for Blender. A robot action figure taken apart into printable parts with gold ball joints and hinges. Rig in. Joints out. One click: ball joints and hinges from your rig. Elbows and knees stop where your rig stops. Bend range in degrees, before you print." />
-      </a>
+      <div>
+        <a class="stage" href="/avatar/" aria-label="See how a VRoid avatar becomes a figure">
+          <img src="/avatar/figuren.jpg" width="1080" height="830" fetchpriority="high" alt="Left: a free VRoid sample avatar as it comes from VRoid. Right: the figure Click Joints Pro makes from it, 8 parts with 7 joints, pulled apart, with gold ball joints at the shoulders and neck and hinges at the elbows and knees." />
+        </a>
+        <p class="stage-cap">A free VRoid sample avatar (CC0), rendered in Blender with the add-on's own joints.</p>
+      </div>
     </section>
 
-    <section aria-labelledby="tools">
+    <section id="pricing" aria-labelledby="prijzen">
       <div class="section-head">
-        <h2 id="tools">What we make</h2>
-        <p>Paid once. No subscription.</p>
+        <h2 id="prijzen">Free, Pro or Studio</h2>
+        <p>Start free with one joint at a time. Pro does the whole figure from its rig. Studio is the same download, with the right to sell what you make.</p>
       </div>
-      <div class="tools">
-        <article class="card">
-          <a class="shot" href="/click-cuts/" tabindex="-1" aria-hidden="true"><img src="/click-cuts/poster-1200.jpg" sizes="(max-width: 900px) calc(100vw - 48px), 360px" width="1200" height="675" alt="" loading="lazy" /></a>
-          <div class="body">
-            <p class="where">Blender add-on</p>
-            <h3><a href="/click-cuts/">Click Cuts</a></h3>
-            <p>Too big for your printer? Pick your printer, click once, and the model is split into parts that fit your bed, with pins or magnet holes and a number on every part.</p>
-            <p class="price"><strong>$19</strong>once, no subscription.</p>
-            <p class="guarantee">14-day money back guarantee on Gumroad.</p>
-            <div class="actions">
-              <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=card" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="home" data-umami-event-plek="kaart">Get Click Cuts, $19</a>
-              <a class="btn" href="/click-cuts/">Guide</a>
-            </div>
-          </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <p class="who">On Blender Extensions.</p>
+          <ul>
+            <li>Ball and pin joints, one at a time</li>
+            <li>Bend range in degrees, before you print</li>
+            <li>Fit colour, Auto size, clearance in mm</li>
+            <li>Make watertight, export to STL or 3MF</li>
+          </ul>
+          <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home" data-umami-event-plek="prijzen">Get it free</a>
         </article>
+        <article class="plan best">
+          <span class="tag">Recommended</span>
+          <h3>Pro Personal</h3>
+          <p class="price">$19 <span>once</span></p>
+          <p class="who">For one person and your own figures.</p>
+          <ul>
+            <li>Everything in Free</li>
+            <li>Figure from rig: the whole figure in one click, end stops from your rig</li>
+            <li>Hinges with end stops at 90, 115 or 135 degrees</li>
+            <li>VRoid avatar support, six body-part buttons for models without a rig</li>
+            <li>Fit test strip and Make figurine (a statue with a magnet base)</li>
+          </ul>
+          <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;wanted=true&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=pricing" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="prijzen">Get Pro, $19</a>
+        </article>
+        <article class="plan">
+          <h3>Studio</h3>
+          <p class="price">$49 <span>once</span></p>
+          <p class="who">For a team or business of up to 5 people.</p>
+          <ul>
+            <li>The same download as Pro</li>
+            <li>Commercial licence: sell the figures, prints and articulated STLs you make</li>
+            <li>Commissions allowed</li>
+          </ul>
+          <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;wanted=true&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=pricing&amp;utm_content=studio" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="home" data-umami-event-plek="prijzen">Get Studio, $49</a>
+        </article>
+      </div>
+      <p class="plans-note">Pro and Studio: 14-day money back guarantee on Gumroad. Price excl. tax; VAT or sales tax is added at checkout where required. Pro is also on <a href="https://superhivemarket.com/products/click-joints-pro?utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=pricing" data-umami-event="koop-superhive-pro" data-umami-event-pagina="home" data-umami-event-plek="prijzen">Superhive</a>.</p>
+    </section>
 
-        <article class="card">
-          <a class="shot" href="/click-joints/" tabindex="-1" aria-hidden="true"><img src="/click-joints/pro-rig.jpg" sizes="(max-width: 900px) calc(100vw - 48px), 360px" width="1600" height="900" alt="" loading="lazy" /></a>
-          <div class="body">
-            <p class="where">Blender add-on · free and Pro</p>
-            <h3><a href="/click-joints/">Click Joints Pro</a></h3>
-            <p>Ball joints and hinges for 3D printed figures, with clearance in mm and the bend range in degrees, measured on the model before you print. Pro adds Figure from rig, hinges with an end stop and a fit test strip.</p>
-            <p class="price"><strong>$19</strong>once. The free version is on Blender Extensions.</p>
-            <p class="guarantee">14-day money back guarantee on Gumroad.</p>
-            <div class="actions">
-              <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;wanted=true&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=card" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="kaart">Get Pro, $19</a>
-              <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home" data-umami-event-plek="kaart">Try it free</a>
-            </div>
+    <section id="how" aria-labelledby="hoe">
+      <div class="section-head">
+        <h2 id="hoe">Your character on your desk, not just on your screen</h2>
+        <p>You made the character. Click Joints cuts it into parts that fit together with ball joints and hinges, so you can print it and pose it.</p>
+      </div>
+      <div class="how">
+        <ol class="steps">
+          <li><strong>Bring in your character</strong>A VRoid avatar, a rigged character in Blender, or a model from a tool like Meshy or Tripo. Scale it to about 30 cm.</li>
+          <li><strong>Click Figure from rig</strong>Pro reads the rig: ball joints at the shoulders, hips and neck, hinges with an end stop at the elbows and knees. You see how far each joint bends, in degrees.</li>
+          <li><strong>Export and print</strong>One STL or 3MF per part, in millimetres. 3MF opens in Bambu Studio, PrusaSlicer and Cura.</li>
+        </ol>
+        <div>
+          <div class="film">
+            <video src="/click-joints/pro-rig-loop.mp4" poster="/click-joints/pro-rig.jpg" width="1920" height="1080" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording in Blender with Click Joints Pro: a rigged robot figure, one click on Figure from rig, and every joint gets a type and a bend range, for example the left knee bends 0 to 120 degrees."></video>
           </div>
-        </article>
+          <p class="film-cap">Recorded in Blender: one click on Figure from rig, every joint gets a type and a bend range.</p>
+        </div>
+      </div>
+    </section>
 
-        <article class="card">
-          <a class="shot" href="/avatar/" tabindex="-1" aria-hidden="true"><img src="/avatar/figuren.jpg" sizes="(max-width: 900px) calc(100vw - 48px), 360px" width="1080" height="830" alt="" loading="lazy" /></a>
-          <div class="body">
-            <p class="where">VRoid and VRChat avatars</p>
-            <h3><a href="/avatar/">Your avatar as a figure</a></h3>
-            <p>Made your avatar in VRoid Studio? Click Joints Pro reads its rig and turns it into a printable, poseable figure. No Blender? We make the kit for you, from an avatar you made yourself.</p>
-            <p class="price"><strong>$29</strong>for the kit, made for you. Or do it yourself with Pro, $19.</p>
-            <div class="actions">
-              <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/yttrsb?utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=card-avatar" data-umami-event="koop-gumroad-kit" data-umami-event-pagina="home" data-umami-event-plek="kaart">Get the kit, $29</a>
-              <a class="btn" href="/avatar/">How it works</a>
-            </div>
-          </div>
-        </article>
+    <section aria-labelledby="werkt">
+      <div class="section-head">
+        <h2 id="werkt">Works with the character you already have</h2>
+      </div>
+      <div class="works">
+        <div>
+          <h3>VRoid avatars (.vrm)</h3>
+          <p>Rename .vrm to .glb and import it in Blender. Pro reads the VRoid bone names. <a href="/avatar/free-kit/" data-umami-event="naar-free-kit" data-umami-event-pagina="home">See a free print kit</a> made from a VRoid sample avatar.</p>
+        </div>
+        <div>
+          <h3>Blender rigs</h3>
+          <p>Figure from rig recognises bone names from Rigify, Mixamo, MMD and common names, left and right. End stops come from your rig's limits.</p>
+        </div>
+        <div>
+          <h3>Models from Meshy, Tripo and others</h3>
+          <p>With a rig, use Figure from rig. Without a rig, put the 3D cursor on a joint and click Shoulder, Elbow, Hip, Knee, Ankle or Neck.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="vragen">
+      <div class="section-head">
+        <h2 id="vragen">Questions</h2>
+      </div>
+      <div class="faq">
+        <div>
+          <h3>I have never opened Blender. Can I do this?</h3>
+          <p>Yes. The <a href="/click-joints/docs/#first-figure">beginner guide</a> takes you from installing Blender to an STL in 4 steps. Blender itself is free.</p>
+        </div>
+        <div>
+          <h3>Will every joint fit?</h3>
+          <p>Every character is different. You see the fit and bend range of each joint before you print. A joint that does not fit is skipped, and Pro tells you why.</p>
+        </div>
+        <div>
+          <h3>Pro or Studio?</h3>
+          <p>Pro Personal is for one person and your own figures and prints. Want to sell the figures, prints or STLs you make, also on commission? Choose Studio.</p>
+        </div>
+        <div>
+          <h3>Which Blender do I need?</h3>
+          <p>Blender 4.2 or newer. Pro works best in Blender 4.5 or newer, on figures of about 200 mm or taller with separate arms and legs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" aria-label="Get Click Joints">
+      <h2>Your own character, poseable, on your desk.</h2>
+      <div class="cta">
+        <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;wanted=true&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=bottom" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="onder">Get Pro, $19</a>
+        <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home" data-umami-event-plek="onder">Try it free</a>
       </div>
     </section>
 
     <section class="about" aria-label="About">
-      <div>
-        <h3>Who makes this</h3>
-        <p>Dortus is Thijs, from the Netherlands. Questions, bugs or ideas go straight to him: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>.</p>
-      </div>
-      <div>
-        <h3>How do you build these?</h3>
-        <p>I choose what to make and decide what ships. Every add-on is tested in Blender before release.</p>
-      </div>
-      <div>
-        <h3>What is free and what is paid?</h3>
-        <p>Click Joints is free on Blender Extensions, and so are our <a href="/tools/">browser tools</a>. Click Joints Pro ($19) and Click Cuts ($19) are paid once, with a 14-day money back guarantee on Gumroad. The avatar kit, made for you, is $29.</p>
-      </div>
+      <p>Dortus is Thijs, from the Netherlands. Questions, bugs or ideas go straight to him: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>. Every release of Click Joints is tested in Blender before it ships. More detail: <a href="/click-joints/">Click Joints</a> and the <a href="/click-joints/docs/">documentation</a>.</p>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
       <div>&copy; 2026 Dortus</div>
-      <nav aria-label="Footer"><a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="home" data-umami-event-plek="footer">Free 3D printing tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a><a href="mailto:thijs@dortus.com">thijs@dortus.com</a></nav>
+      <nav aria-label="Footer"><a href="/click-joints/">Click Joints</a><a href="/click-joints/docs/">Docs</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a><a href="mailto:thijs@dortus.com">thijs@dortus.com</a></nav>
+      <p class="other">Other tools: <a href="/click-cuts/">Click Cuts</a> &middot; <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="home" data-umami-event-plek="footer">free 3D printing tools</a></p>
+      <p class="tm">Blender is a trademark of the Blender Foundation. VRoid is a trademark of its owner. Meshy and Tripo are named only as examples of tools; Dortus is not affiliated with the Blender Foundation, pixiv (VRoid), Meshy or Tripo.</p>
     </div>
   </footer>
 </body>
