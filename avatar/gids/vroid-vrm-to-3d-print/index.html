@@ -20,8 +20,8 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://dortus.com/avatar/gids/vroid-vrm-to-3d-print/" />
   <meta property="og:site_name" content="Dortus" />
-  <meta property="og:image" content="https://dortus.com/avatar/figuren.jpg" />
-  <meta property="og:image:alt" content="A free VRoid sample avatar, and the figure Click Joints Pro makes from it: 8 parts with 7 joints, pulled apart." />
+  <meta property="og:image" content="https://dortus.com/click-joints/media/results/vroid-exploded.jpg" />
+  <meta property="og:image:alt" content="Render of the free VRoid sample avatar cut into coloured parts by Click Joints Pro 1.2.21, with the parts pulled apart at the neck, shoulder and hip joints." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
   <style>.prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; } .avatar-fig { max-width: 760px; margin: 2rem auto 3rem; }</style>
@@ -122,14 +122,16 @@
 
           <h3 id="poseable">Step 5b: print it as a poseable figure</h3>
           <p>Your avatar already has a rig: every elbow, knee, shoulder and the neck has a bone. By hand you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
-          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. It reads the VRoid bone names and, with one press of <em>Figure from rig</em>, places hinges at the elbows and knees that stop where your rig stops, and ball joints at the shoulders and neck. You see how far each joint bends, in degrees, before you print. A joint that does not fit is skipped, and the list tells you why. Then you export every part as STL or 3MF, in millimetres.</p>
+          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. It reads the VRoid bone names and, with one press of <em>Figure from rig</em>, places hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), ball joints at the shoulders and neck, and at the hips ball joints, or hinges that swing the leg forward when no ball fits. You see how far each joint bends, in degrees, before you print. A joint that does not fit is skipped, and the list tells you why. Then you export every part as STL or 3MF, in millimetres.</p>
         </div>
 
         <figure class="frame avatar-fig">
-          <span class="frame-media">
-            <img src="/avatar/figuren.jpg" width="1080" height="830" loading="lazy" style="display:block; width:100%; height:auto" alt="Left: a free VRoid sample avatar as it comes from VRoid. Right: the figure Click Joints Pro makes from it, 8 parts with 7 joints, pulled apart." />
-          </span>
-          <figcaption><strong>What we tested.</strong> The free VRoid sample avatar AvatarSample_D (CC0) at 30 cm: version 1.2.14 gave 7 joints (both elbows, both knees, both shoulders and the neck) in 8 watertight parts, as in this picture. Since version 1.2.15 the hips get a hinge too, from 0 to 60 degrees. Since version 1.2.16 each leg is always its own part: tested on four VRoid avatars at 300 mm in Blender 5.2. The skirt was lost when the mesh was made watertight. Every avatar is different.</figcaption>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem">
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="Render of the VRoid sample avatar cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the ball joints of neck and shoulders and at the hip hinges." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="Side view render of the avatar with elbows and knees bent on their hinges." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+          </div>
+          <figcaption><strong>What we tested.</strong> The free VRoid sample avatar AvatarSample_D (CC0) at 30 cm, after Make watertight and Figure from rig in Click Joints Pro 1.2.21 (Blender 5.2.5): 9 of 9 joints. Elbows and knees got hinges that bend 0 to 135&deg;, the hips hinges that swing the leg forward 0 to 60&deg;, the neck and shoulders ball joints (&plusmn;20&deg;). Renders in Blender, not prints. Thin clothing such as a skirt can be lost when the mesh is made watertight. Every avatar is different: a joint that does not fit is skipped, and the list in Pro says why. See <a href="/click-joints/#results">all results</a>, including a test figure with a Mixamo rig where both hips were skipped.</figcaption>
         </figure>
 
         <div class="prose">
@@ -141,12 +143,16 @@
           </ul>
           <p>More about the avatar figure, step by step: <a href="/avatar/">your avatar as a poseable figure</a>.</p>
         </div>
-        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
-          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-vroid&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-vroid">Get Click Joints Pro, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-line" href="/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="gids-vroid">Free print kit of a VRoid figure</a>
-          <a class="btn btn-line" href="/avatar/">See how it works</a>
+        <div class="prose" style="padding-block: 0; margin-top: 2rem">
+          <h3 id="demo">Not sure it works on your avatar?</h3>
+          <p>Send it to us. We run Click Joints Pro on it in Blender and send you pictures of your own figure cut into parts, with an honest note on which joints worked and which you would place by hand. Free, before you buy.</p>
         </div>
-        <p style="margin-top: 0.8rem; font-size: 0.9rem">Pro builds the figure from your avatar's rig with Figure from rig. The free kit is a ready figure to print, so you can try your printer first.</p>
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+          <a class="btn btn-primary" href="/click-joints/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="gids-vroid">Get a free Pro demo of my character <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-vroid&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-vroid">Get Click Joints Pro, $19</a>
+          <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-vroid-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-vroid">Try the free Click Joints</a>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem">Want to try your printer first? The <a href="/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="gids-vroid">free print kit of a VRoid figure</a> is a ready figure to print. <a href="/avatar/">See how it works</a>.</p>
       </div>
     </section>
 
