@@ -118,17 +118,28 @@
     <section class="page-head guide-head">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">Documentation &middot; Click Joints and Click Joints Pro</p>
-          <h1 style="margin-bottom: 0.9rem">Click Joints docs: your first poseable figure, and every setting</h1>
+          <p class="eyebrow">Click Joints docs &middot; your first figure, then every setting</p>
+          <h1 style="margin-bottom: 0.9rem">Your character, as a poseable figure on your desk</h1>
+          <p class="droom" style="font-size: 1.4rem; line-height: 1.35; font-weight: 700; margin: 0 0 0.8rem">Arms that swing, knees that bend, a head that turns: the character you made, as 3D print parts with real joints.</p>
           <p class="lede">
-            What each setting, button and option in the Click Joints panel does: the default, the range,
+            Made it in VRoid or Mixamo, or rigged it in Blender? It already has a skeleton. Click Joints Pro reads it and places the main joints for you (it tells you which ones to place by hand), so you do not have to cut and model every joint by hand.
+            No Blender experience needed: the <a href="#first-figure">4 steps below</a> name every menu you need.
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 0.8rem; margin: 1.4rem 0 0.4rem; max-width: 760px">
+            <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="Render of the free VRoid sample avatar cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+            <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+            <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="Side view render of the avatar with a knee bent on its hinge." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+          </div>
+          <p class="small" style="margin: 0 0 1.2rem">The free VRoid sample avatar (CC0) at 30 cm after Figure from rig in Click Joints Pro 1.2.21: 9 of 9 joints. Renders in Blender, not prints. <a href="/click-joints/#results">All results</a>.</p>
+          <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem">
+            <a class="btn btn-primary" href="#first-figure" data-umami-event="docs-naar-gids" data-umami-event-pagina="click-joints-docs">Your first figure in 4 steps <span class="arrow" aria-hidden="true">&darr;</span></a>
+            <a class="btn btn-line" href="/click-joints/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="click-joints-docs">Not sure? Get a free Pro demo</a>
+          </div>
+          <p class="lede" style="margin-top: 1.6rem; font-size: 1rem">
+            Below the guide: <a href="#contents">what each setting</a>, button and option in the Click Joints panel does, with the default, the range,
             when to change it, and what to do when something goes wrong. Settings marked <span class="pro-tag">PRO</span>
             are only in <a href="/click-joints/#pro">Click Joints Pro</a>; everything else is in the free version too.
           </p>
-          <figure style="margin: 1.4rem 0 0">
-            <video src="/click-joints/media/gratis-vs-pro.mp4" poster="/click-joints/media/gratis-vs-pro.jpg" width="1920" height="1080" autoplay muted loop playsinline preload="metadata" style="display:block; width:100%; height:auto; border-radius: 10px" aria-label="Recorded in Blender. Left, the free Click Joints: one joint at a time on a wooden mannequin. Right, Click Joints Pro: Figure from rig on a rigged robot, every joint gets a bend range in degrees."></video>
-            <figcaption style="margin-top: 0.7rem">Free places one joint at a time. Pro does your whole rigged figure in one click (Mixamo, VRoid, Rigify and more): <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=docs-gif&amp;utm_medium=conversie&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints-docs" data-umami-event-plek="docs-gif">Click Joints Pro, $19</a>.</figcaption>
-          </figure>
         </div>
       </div>
     </section>
@@ -139,6 +150,11 @@
           <p class="eyebrow">Beginner guide &middot; never opened Blender? Start here</p>
           <h2 id="first-figure-title" style="margin-top: 0.3rem">Your first figure in 4 steps</h2>
           <p>From the character you made to parts you can print and pose. You do not need to know Blender: these are the only menus you need.</p>
+
+          <figure style="margin: 1.4rem 0 1.6rem">
+            <video src="/click-joints/media/gratis-vs-pro.mp4" poster="/click-joints/media/gratis-vs-pro.jpg" width="1920" height="1080" autoplay muted loop playsinline preload="metadata" style="display:block; width:100%; height:auto; border-radius: 10px" aria-label="Recorded in Blender. Left, the free Click Joints: one joint at a time on a wooden mannequin. Right, Click Joints Pro: Figure from rig on a rigged robot, every joint gets a bend range in degrees."></video>
+            <figcaption style="margin-top: 0.7rem">Free places one joint at a time. Pro does your whole rigged figure in one click (Mixamo, VRoid, Rigify and more): <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=docs-gif&amp;utm_medium=conversie&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints-docs" data-umami-event-plek="docs-gif">Click Joints Pro, $19</a>.</figcaption>
+          </figure>
 
           <ol class="guide-steps">
             <li>
@@ -156,7 +172,7 @@
             <li>
               <h3>Place the joints</h3>
               <p>Press <strong>N</strong> and open the tab <strong>Click Joints</strong>. Select your character and click <a href="#check">Check mesh</a>; if it says the mesh is not watertight, click <em>Make watertight</em>.</p>
-              <p><strong>Pro:</strong> click <a href="#from-rig">Figure from rig</a>. Every main joint is placed at once: ball joints at the shoulders, hips and neck, hinges with an end stop at the elbows and knees. Check the list: each joint shows how far it bends, and a joint it skipped shows the reason. No rig? Put the 3D cursor on a joint and click <a href="#presets">Shoulder, Elbow, Hip, Knee, Ankle or Neck</a>.<br />
+              <p><strong>Pro:</strong> click <a href="#from-rig">Figure from rig</a>. Every main joint is placed at once: ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward, and hinges with an end stop at the elbows and knees. Check the list: each joint shows how far it bends, and a joint it skipped shows the reason. No rig? Put the 3D cursor on a joint and click <a href="#presets">Shoulder, Elbow, Hip, Knee, Ankle or Neck</a>.<br />
               <strong>Free:</strong> <strong>Shift + right click</strong> on the joint to put the 3D cursor there, then click <a href="#place">Place joint</a>. Do this for each joint.</p>
             </li>
             <li>
@@ -468,7 +484,7 @@
           <div class="opt" id="from-rig">
             <h3>Figure from rig</h3>
             <p class="where">Top of the panel, only when the selected mesh has a rig (<em>Rig found: name</em>).</p>
-            <p>Reads the rig and places a joint on each main bone: ball joints at the shoulders, hips and neck, hinges with an end stop at the elbows and knees.
+            <p>Reads the rig and places a joint on each main bone: ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward when no ball fits, hinges with an end stop at the elbows and knees.
             It recognises bone names from Rigify, Mixamo, MMD and common names (upper_arm, forearm, thigh, shin and so on), left and right.
             For a hinge, the end stop comes from a <em>Limit Rotation</em> constraint (X axis) or the IK limits of the bone, rounded and kept between 30&deg; and 150&deg;.
             Without a limit in the rig, it uses the preset: 135&deg; for elbows and knees. The rig is read as it is posed.
