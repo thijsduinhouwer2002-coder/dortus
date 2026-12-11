@@ -6,19 +6,19 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Articulated figure in Blender for 3D printing · Dortus</title>
-  <meta name="description" content="Turn a rigged character into a poseable 3D print figure in Blender: hinges at elbows and knees, ball joints at shoulders, hips and neck, from your rig." />
+  <meta name="description" content="Turn a rigged character into a poseable 3D print figure in Blender: hinges at elbows and knees, ball joints at shoulders, neck and hips, from your rig." />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/assets/app-icon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/" />
   <meta property="og:title" content="Articulated figure in Blender for 3D printing: every joint from your rig" />
-  <meta property="og:description" content="One click on a rigged character: hinges with an end stop at elbows and knees, ball joints at shoulders, hips and neck, each part watertight and ready to print." />
+  <meta property="og:description" content="One click on a rigged character: hinges with an end stop at elbows and knees, ball joints at shoulders and neck, a ball or a hinge at the hips, each part watertight." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/" />
   <meta property="og:site_name" content="Dortus" />
-  <meta property="og:image" content="https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/2-figure.jpg" />
-  <meta property="og:image:alt" content="A grey figure in Blender cut into nine joints, with the bend range drawn on each joint: 140 degrees at the elbows, 120 at the knees, plus or minus 20 at shoulders, hips and neck." />
+  <meta property="og:image" content="https://dortus.com/click-joints/media/results/vroid-exploded.jpg" />
+  <meta property="og:image:alt" content="Render of the free VRoid sample avatar cut into coloured parts by Click Joints Pro 1.2.21, with the parts pulled apart at the neck, shoulder and hip joints." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
   <style>@media (max-width: 600px) { .panel-crop img { max-width: 300px; height: auto; margin: 0 auto; display: block; } } .list-crop img { max-width: 292px; height: auto; margin: 0 auto; display: block; }</style>
@@ -27,7 +27,7 @@
     "@context": "https://schema.org",
     "@type": "HowTo",
     "name": "How to make an articulated figure in Blender for 3D printing",
-    "description": "Cut a rigged character into a poseable figure in Blender: hinges at elbows and knees, ball joints at shoulders, hips and neck, with a set clearance in mm, then export one STL or 3MF per part.",
+    "description": "Cut a rigged character into a poseable figure in Blender: hinges at elbows and knees, ball joints at shoulders and neck, a ball or a hinge at the hips, with a set clearance in mm, then export one STL or 3MF per part.",
     "tool": [
       { "@type": "HowToTool", "name": "Blender 4.2 or newer" },
       { "@type": "HowToTool", "name": "Click Joints Pro (Blender add-on)" }
@@ -69,7 +69,7 @@
           <h1 style="margin-bottom: 0.9rem">Articulated figure in Blender for 3D printing: every joint from your rig</h1>
           <p class="lede">
             You have a character with a rig and you want it as a poseable action figure.
-            This page shows how to cut it into printable parts with a joint at every elbow, knee, shoulder, hip and the neck,
+            This page shows how to cut it into printable parts with a joint at every elbow, knee, shoulder, hip and the neck where there is room,
             how big the gaps should be, and how to see how far each joint moves before you print.
           </p>
         </div>
@@ -94,7 +94,7 @@
             <li><strong>Install Click Joints Pro</strong> (Blender 4.2 or newer): Edit, Preferences, Get Extensions, then in the menu at the top right Install from Disk, and pick the zip. Then press N in the 3D viewport and open the Click Joints tab.</li>
             <li><strong>Check the model.</strong> Select the mesh and click <em>Check mesh</em>. It has to be in millimetres and watertight; the panel offers <em>Convert to mm</em> or <em>Make watertight</em> if needed. The mesh needs its rig as an Armature modifier or as parent.</li>
             <li><strong>Optional: set the bend range in the rig.</strong> Give an elbow or knee bone a Limit Rotation constraint on X, for example 0&deg; to 120&deg; on the knee. That angle becomes the end stop of the hinge. Some rigs only have it on the left side; the right side then gets the same range, marked <em>mirror</em>.</li>
-            <li><strong>Click Figure from rig.</strong> In the panel <em>Figure joints</em> click <em>Figure from rig</em>. It places hinges with an end stop at the elbows and knees and ball joints at the shoulders, hips and neck. <em>More bones (ankles too)</em> adds the ankles.</li>
+            <li><strong>Click Figure from rig.</strong> In the panel <em>Figure joints</em> click <em>Figure from rig</em>. It places hinges with an end stop at the elbows and knees, ball joints at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits. <em>More bones (ankles too)</em> adds the ankles.</li>
             <li><strong>Check the list.</strong> The panel lists every joint with its type, its range and where the range came from. Select a hinge part and drag <em>Bend</em> to see it move.</li>
             <li><strong>Export.</strong> Under 3 Fit and export pick STL or 3MF and click <em>Export STL</em> (or <em>Export 3MF</em>). You get one file per part, in millimetres.</li>
           </ol>
@@ -104,14 +104,16 @@
           <span class="frame-media panel-crop">
             <picture><source media="(max-width: 600px)" srcset="1-rig-panel.jpg" width="292" height="260" /><img src="1-rig.jpg" alt="Blender with a grey figure and its rig drawn as black lines. In the sidebar the panel Figure joints shows the buttons Figure from rig and More bones (ankles too), and below them Shoulder, Elbow, Hip, Knee, Ankle and Neck." width="1600" height="900" loading="lazy" /></picture>
           </span>
-          <figcaption><strong>Before.</strong> A figure with its rig, and <em>Figure from rig</em> in the panel <em>Figure joints</em>. Screenshot from Click Joints Pro 1.1 in Blender 5.3.</figcaption>
+          <figcaption><strong>Before.</strong> A figure with its rig, and <em>Figure from rig</em> in the panel <em>Figure joints</em>. Screenshot from an earlier version, Click Joints Pro 1.1 in Blender 5.3; the panel in the current version can look a little different.</figcaption>
         </figure>
 
         <figure class="frame" style="margin: 0 0 3rem">
-          <span class="frame-media panel-crop">
-            <picture><source media="(max-width: 600px)" srcset="2-figure-phone.jpg" width="500" height="930" /><img src="2-figure.jpg" alt="The same figure after one click, cut into nine joints. Each joint shows its range in green: 140 degrees at both elbows, 120 degrees at both knees, plus or minus 20 degrees at the shoulders, hips and neck. The right knee is bent to 60 degrees and the title reads Right knee: bends 0 to 120 degrees." width="1600" height="900" loading="lazy" /></picture>
-          </span>
-          <figcaption><strong>After one click.</strong> Nine joints, each with the range Click Joints measured on the cut parts. The right knee is bent to 60&deg; with <em>Bend</em>. Hip color bands hidden in this image.</figcaption>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem">
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="Render of the VRoid sample avatar cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the ball joints of neck and shoulders and at the hip hinges." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="Side view render of the avatar with elbows and knees bent on their hinges." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+          </div>
+          <figcaption><strong>After Figure from rig.</strong> The free VRoid sample avatar AvatarSample_D (CC0) at 30 cm, after Make watertight and Figure from rig in Click Joints Pro 1.2.21 (Blender 5.2.5): 9 of 9 joints. Elbows and knees got hinges that bend 0 to 135&deg;, the hips hinges that swing the leg forward 0 to 60&deg;, the neck and shoulders ball joints (&plusmn;20&deg;). Renders in Blender, not prints, every part in its own colour. On a test figure with a Mixamo rig both hips were skipped: <a href="/click-joints/#results">all results</a>.</figcaption>
         </figure>
 
         <div class="prose">
@@ -129,14 +131,14 @@
           <span class="frame-media">
             <img src="3-list.jpg" alt="The panel Figure joints after the click: 9 joints, 2 rig, 2 mirror, 5 preset. Left elbow hinge 0 to 140 degrees from rig, right elbow mirror, left knee hinge 0 to 120 degrees from rig, right knee mirror, and ball joints of plus or minus 20 degrees at neck, shoulders and hips, preset." width="292" height="420" loading="lazy" />
           </span>
-          <figcaption><strong>The list.</strong> In this rig only the left elbow (140&deg;) and left knee (120&deg;) had a Limit Rotation; the right side is mirrored.</figcaption>
+          <figcaption><strong>The list.</strong> In this rig only the left elbow (140&deg;) and left knee (120&deg;) had a Limit Rotation; the right side is mirrored. Screenshot from Click Joints Pro 1.1, where the hips were always ball joints; now Figure from rig gives the hip a hinge when no ball fits, and the panel can look a little different.</figcaption>
         </figure>
 
         <div class="prose">
           <h3 id="numbers">What gap to use</h3>
           <ul>
             <li><strong>Clearance: start at 0.20 mm.</strong> Every joint of the figure keeps that gap between its parts. Between 0.1 and 0.3 mm is typical for FDM and resin; a looser printer needs more.</li>
-            <li><strong>Size matters.</strong> The figure in the screenshots is 220 mm tall. On a much smaller figure a limb can get too thin for a joint; then that joint is skipped instead of made weak, and the message in the status bar says which one and why (for example <em>Skipped: Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)</em>).</li>
+            <li><strong>Size matters.</strong> We test figures at 30 cm. On a much smaller figure a limb can get too thin for a joint; then that joint is skipped instead of made weak, and the message in the status bar says which one and why (for example <em>too close to another joint, keep 50 mm apart</em> for both hips of our test figure with a Mixamo rig).</li>
             <li><strong>Every part is one closed piece.</strong> Each cut gives watertight parts, so the slicer sees them as solid.</li>
           </ul>
           <p>These numbers are measured in Blender. Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: every printer is different.</p>
@@ -145,9 +147,14 @@
           <p>No rig? Put the 3D cursor on a joint and click Shoulder, Elbow, Hip, Knee, Ankle or Neck in the same panel. More about each joint type: <a href="/click-joints/gids/hinge-joint-3d-print-blender/">a hinge with an end stop</a> (Pro) and <a href="/click-joints/gids/ball-joint-3d-print-blender/">a ball joint</a> (free version).</p>
         </div>
 
-        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
-          <a class="btn btn-primary" href="/click-joints/#pro">Click Joints Pro, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/">Click Joints, free on Blender Extensions</a>
+        <div class="prose" style="padding-block: 0; margin-top: 2rem">
+          <h3 id="demo">Not sure it works on your character?</h3>
+          <p>Send it to us. We run Click Joints Pro on it in Blender and send you pictures of your own figure cut into parts, with an honest note on which joints worked and which you would place by hand. Free, before you buy.</p>
+        </div>
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+          <a class="btn btn-primary" href="/click-joints/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="gids-articulated">Get a free Pro demo of my character <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-articulated&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-articulated">Get Click Joints Pro, $19</a>
+          <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-articulated-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-articulated">Try the free Click Joints</a>
         </div>
       </div>
     </section>
