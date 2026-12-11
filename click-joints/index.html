@@ -257,7 +257,7 @@
             <ol>
               <li><strong>Try it free, on your own model.</strong> Install the free Click Joints, scale your figure to about 30 cm and place one ball joint at a shoulder. Green means a good fit, yellow fits with a thin wall. <em>Too thin here</em> usually means the figure is too small: Pro works best from about 20 cm. <a href="#install" data-umami-event="twijfel-gratis" data-umami-event-pagina="click-joints">Get the free version</a></li>
               <li><strong>Pro adds the rig part.</strong> It reads your armature and places the joints and hinges for you. It knows Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped and Daz bone names.</li>
-              <li><strong>Still unsure? Send us your character.</strong> We run Pro on it and send you pictures, with an honest note on what it placed and what it skipped. Results differ per model: on the VRoid sample avatar Pro placed 9 of 9 joints, on a standard Mixamo figure 7 (the hips sat too close to other joints at 30 cm), and on one buyer&rsquo;s own Mixamo model only the two elbows. That is why we show you yours first. <a href="#pro-demo" data-umami-event="twijfel-demo" data-umami-event-pagina="click-joints">Ask for a free Pro demo</a></li>
+              <li><strong>Still unsure? Send us your character.</strong> We run Pro on it and send you pictures, with an honest note on what it placed and what it skipped. Results differ per model: on the VRoid sample avatar Pro placed 9 of 9 joints, on our test figure with a Mixamo rig 7 (the hips sat too close to other joints at 30 cm), and on one buyer&rsquo;s own Mixamo model only the two elbows. That is why we show you yours first. <a href="#pro-demo" data-umami-event="twijfel-demo" data-umami-event-pagina="click-joints">Ask for a free Pro demo</a></li>
             </ol>
             <p class="small" style="margin: 0.4rem 0 0">Buying on Gumroad? Gumroad&rsquo;s 14-day money back guarantee applies.</p>
           </div>
@@ -294,6 +294,66 @@
         <div style="margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--line)">
           <p class="eyebrow" style="color: var(--violet-deep); margin-bottom: 0">Also from Dortus</p>
           <p class="prose" style="margin-top: 0.5rem; padding-block: 0">Model too big for your printer bed? <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="click-joints">Click Cuts</a> splits it into parts that fit, with pins or magnet holes and a number on every part, $19 once. It works side by side with Click Joints.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="results" style="border-top: 1px solid var(--line)" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow" style="color: var(--violet-deep)">Real results</p>
+          <h2 id="results-title">What Pro did on two characters, joint by joint.</h2>
+          <p class="lede">Two figures, each scaled to 30 cm, then Make watertight and Figure from rig in Click Joints Pro 1.2.21 (Blender 5.2.5). Nothing tuned by hand. On these figures Figure from rig tries 9 joints: neck, both shoulders, elbows, hips and knees. These are renders in Blender, not prints: every part has its own colour so you can see the cuts.</p>
+        </div>
+
+        <h3 style="margin: 1.6rem 0 0.2rem">VRoid sample avatar: 9 of 9 joints</h3>
+        <p class="small" style="margin: 0">AvatarSample_D from an early VRoid Studio, released by VRoid under CC0.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0">
+            <figure class="frame" style="margin: 0">
+              <span class="frame-media"><img src="media/results/vroid-front.jpg" alt="Render of the VRoid sample avatar cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" loading="lazy" /></span>
+              <figcaption>The figure, cut into parts. Render.</figcaption>
+            </figure>
+            <figure class="frame" style="margin: 0">
+              <span class="frame-media"><img src="media/results/vroid-exploded.jpg" alt="Render of the same VRoid avatar with the parts pulled apart, with the head and arms off at the ball joints of neck and shoulders and the legs off at the hip hinges." width="800" height="1000" loading="lazy" /></span>
+              <figcaption>Parts pulled apart. Render.</figcaption>
+            </figure>
+            <figure class="frame" style="margin: 0">
+              <span class="frame-media"><img src="media/results/vroid-joints.jpg" alt="Side view render of the VRoid avatar with elbows and knees bent on their hinges." width="800" height="1000" loading="lazy" /></span>
+              <figcaption>Side view, elbows and knees bent. Render.</figcaption>
+            </figure>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <ul>
+            <li><strong>Placed (9):</strong> both elbows and knees as hinges that bend 0 to 135&deg;, both hips as hinges that swing the leg forward 0 to 60&deg;, neck and both shoulders as ball joints (&plusmn;20&deg;).</li>
+            <li><strong>Skipped:</strong> none.</li>
+          </ul>
+        </div>
+
+        <h3 style="margin: 1.8rem 0 0.2rem">Test figure with a Mixamo rig: 7 joints, hips skipped</h3>
+        <p class="small" style="margin: 0">A MakeHuman body (CC0) with a rig that uses Mixamo bone names, saved as an FBX in centimetres like a Mixamo download. Made by us for testing; not an Adobe Mixamo character.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0">
+            <figure class="frame" style="margin: 0">
+              <span class="frame-media"><img src="media/results/mixamo-rig-front.jpg" alt="Render of a test figure with a Mixamo rig cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" loading="lazy" /></span>
+              <figcaption>The figure, cut into parts. Render.</figcaption>
+            </figure>
+            <figure class="frame" style="margin: 0">
+              <span class="frame-media"><img src="media/results/mixamo-rig-exploded.jpg" alt="Render of the same figure with the parts pulled apart, with the head and upper arms off at the ball joints and the lower legs off at the knee hinges; the hips stay in one piece." width="800" height="1000" loading="lazy" /></span>
+              <figcaption>Parts pulled apart. Render.</figcaption>
+            </figure>
+            <figure class="frame" style="margin: 0">
+              <span class="frame-media"><img src="media/results/mixamo-rig-joints.jpg" alt="Side view render of the test figure with elbows and knees bent on their hinges." width="800" height="1000" loading="lazy" /></span>
+              <figcaption>Side view, elbows and knees bent. Render.</figcaption>
+            </figure>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <ul>
+            <li><strong>Placed (7):</strong> both elbows and knees as hinges that bend 0 to 135&deg;, neck and both shoulders as ball joints (&plusmn;20&deg;).</li>
+            <li><strong>Skipped (2):</strong> both hips. Pro&rsquo;s reason: <em>too close to another joint, keep 50 mm apart</em>.</li>
+          </ul>
+        </div>
+
+        <div style="margin-top: 1.8rem; padding: 1.1rem 1.3rem; border: 1px dashed var(--line); border-radius: 12px">
+          <p style="margin: 0"><strong>Your character here?</strong> Send it for a <a href="#pro-demo" data-umami-event="results-demo" data-umami-event-pagina="click-joints">free Pro demo</a>. We only show a customer&rsquo;s result on this page if they say yes.</p>
         </div>
       </div>
     </section>
