@@ -20,3 +20,11 @@
   var film = blok.querySelector("video");
   if (film && film.play) { var p = film.play(); if (p && p.catch) p.catch(function () {}); }
 })();
+
+// Hoofdvideo: bij prefers-reduced-motion niet afspelen, alleen de poster tonen.
+(function () {
+  var v = document.getElementById("droom-hero");
+  if (v && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    v.removeAttribute("autoplay"); v.pause(); v.preload = "none"; v.load();
+  }
+})();
