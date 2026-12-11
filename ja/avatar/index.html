@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://app.kit.com; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>VRoid・VRMアバターを3Dプリントできる可動フィギュアに｜Click Joints Pro（Blenderアドオン）</title>
-  <meta name="description" content="VRoid StudioやVRChatのアバター（VRM）を、Blenderで3Dプリント用の可動フィギュアに。Click Joints Pro がリグを読み取り、ひじとひざにストッパー付きヒンジ、肩と首にボールジョイントを入れます。手順、テスト結果、できないことをまとめました。" />
+  <meta name="description" content="VRoid StudioやVRChatのアバター（VRM）を、Blenderで3Dプリント用の可動フィギュアに。Click Joints Pro がリグを読み取り、ひじとひざにストッパー付きヒンジ、肩と首にボールジョイント、股関節に脚を前に振るヒンジを入れます。手順、テスト結果、できないことをまとめました。" />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/assets/app-icon.png" />
@@ -21,8 +21,8 @@
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:url" content="https://dortus.com/ja/avatar/" />
   <meta property="og:site_name" content="Dortus" />
-  <meta property="og:image" content="https://dortus.com/avatar/og.jpg" />
-  <meta property="og:image:alt" content="VRoidのサンプルアバターと、Click Joints Pro で作ったフィギュアのパーツを並べた画像。" />
+  <meta property="og:image" content="https://dortus.com/ja/avatar/og-2026-12.jpg" />
+  <meta property="og:image:alt" content="Click Joints Pro 1.2.21 で VRoid の無料サンプルアバターをパーツに分けたレンダー画像。" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
   <style>
@@ -56,8 +56,8 @@
   "operatingSystem": "Blender 4.2 or newer (Windows, macOS, Linux)",
   "softwareVersion": "1.2.21",
   "inLanguage": "ja",
-  "description": "VRoid StudioやVRChatのアバター（VRM）を、Blenderで3Dプリント用の可動フィギュアに。Click Joints Pro がリグを読み取り、ひじとひざにストッパー付きヒンジ、肩と首にボールジョイントを入れます。手順、テスト結果、できないことをまとめました。",
-  "image": "https://dortus.com/avatar/og.jpg",
+  "description": "VRoid StudioやVRChatのアバター（VRM）を、Blenderで3Dプリント用の可動フィギュアに。Click Joints Pro がリグを読み取り、ひじとひざにストッパー付きヒンジ、肩と首にボールジョイント、股関節に脚を前に振るヒンジを入れます。手順、テスト結果、できないことをまとめました。",
+  "image": "https://dortus.com/ja/avatar/og-2026-12.jpg",
   "url": "https://dortus.com/ja/avatar/",
   "offers": [
     {
@@ -100,7 +100,7 @@
           <p class="eyebrow enter enter-1">Click Joints Pro &middot; 3Dプリント用のBlenderアドオン</p>
           <h1 class="enter enter-1">あなたのアバターを、机の上で動かせるフィギュアに</h1>
           <p class="lede enter enter-2">
-            VRoid Studioで作ったアバター（VRChatで使っているものも）は、すでにリグを持っています。Click Joints Pro はそのリグを読み取り、ひじとひざはストッパー付きのヒンジ、肩と首はボールジョイントにして、3Dプリントできる可動フィギュアにします。
+            VRoid Studioで作ったアバター（VRChatで使っているものも）は、すでにリグを持っています。Click Joints Pro はそのリグを読み取り、ひじとひざはストッパー付きのヒンジ、肩と首はボールジョイント、股関節は脚を前に振るヒンジ（ボールジョイントが入るモデルもあります）にして、3Dプリントできる可動フィギュアにします。
           </p>
           <div class="btns enter enter-2">
             <a class="btn btn-light" href="https://dortus.booth.pm/items/9296907?utm_source=dortus-ja&amp;utm_medium=avatar&amp;utm_campaign=hero" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-avatar" data-umami-event-plek="hero">BOOTHで購入（¥3,000） <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -113,21 +113,9 @@
         </div>
         <figure class="frame enter hero-figure">
           <span class="frame-media">
-            <img src="/avatar/figuren.jpg" width="1080" height="830" style="display:block; width:100%; height:auto" alt="左：VRoidの無料サンプルアバター。右：Click Joints Pro で作ったフィギュアのパーツを離して並べたもの。" />
+            <img src="/click-joints/media/results/vroid-exploded.jpg" width="800" height="1000" style="display:block; width:100%; height:auto" alt="Click Joints Pro 1.2.21 で、VRoidの無料サンプルアバターを色分けしたパーツに切り、首・肩・股関節でパーツを離して並べたレンダー画像。" />
           </span>
-          <figcaption class="small" style="margin-top:0.5rem">VRoidの無料サンプルアバター（CC0）。アドオンが作った関節をBlenderでレンダリング。画像は Version 1.2.14 の結果です（関節7つ、股関節なし）。</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band" id="video">
-      <div class="wrap">
-        <div class="head">
-          <h2>動画で見る（43秒）</h2>
-        </div>
-        <figure style="max-width:360px; margin:0">
-          <video src="avatar-figuur-ja.mp4" poster="avatar-figuur-ja.jpg" width="540" height="960" playsinline controls preload="none" style="display:block; width:100%; height:auto; border-radius:12px" data-umami-event="ja-avatar-video"></video>
-          <figcaption class="small" style="margin-top:0.5rem">Blender 5.3 と Click Joints Pro 1.2.15 の画面録画です。初期のVRoid Studioの無料サンプルアバターを使っています。音声は英語、字幕は日本語です。動画では首の関節は入っていません。</figcaption>
+          <figcaption class="small" style="margin-top:0.5rem">VRoidの無料サンプルアバター AvatarSample_D（CC0）、高さ30 cm。Click Joints Pro 1.2.21 の Figure from rig で、9つの関節がすべて入りました。Blenderのレンダーで、プリントした写真ではありません。</figcaption>
         </figure>
       </div>
     </section>
@@ -144,7 +132,7 @@
           <li><strong>各関節を確認します。</strong>プリントする前に、各関節がどこまで曲がるかを角度で確認できます。入らない関節はスキップされ、その理由が一覧に表示されます。</li>
           <li><strong>書き出します。</strong>すべてのパーツを STL または 3MF（mm単位）で書き出します。</li>
         </ol>
-        <p class="honest" style="margin-top:1.2rem">VRoidアバターには Version 1.2.15 以降をお使いください。アドオンの画面表示は英語です。</p>
+        <p class="honest" style="margin-top:1.2rem">最新版の Click Joints Pro をお使いください（このページの結果は Version 1.2.21 のものです）。アドオンの画面表示は英語です。</p>
         <p class="honest">VRMの書き出し、mm単位への変更、髪やスカートの厚みなど、Blenderでの準備は<a href="/ja/avatar/gids/vroid-figure-3d-print/">VRoidアバターをフィギュアにして3Dプリントする方法</a>にまとめました。</p>
       </div>
     </section>
@@ -154,12 +142,19 @@
         <div class="head">
           <h2>テストした結果（正直に）</h2>
         </div>
-        <p class="honest">Version 1.2.15 で、VRoidのサンプルアバター1体を高さ300 mmにしてテストしました。9つの関節がすべて入り、両方の股関節は0〜60度曲がりました。Version 1.2.16 からは、VRoidアバターの脚は必ず1本ずつ別のパーツになります（VRoidアバター4体を高さ300 mm・Blender 5.2でテストし、1体は関節が6つから8つに増えました）。</p>
+        <p class="honest">Click Joints Pro 1.2.21（Blender 5.2.5）で、VRoidの無料サンプルアバター AvatarSample_D（CC0）を高さ30 cmにして、Make watertight と Figure from rig を実行しました。手での調整はしていません。9つの関節がすべて入りました。画像はBlenderのレンダーで、プリントした写真ではありません。</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; margin: 1.2rem 0">
+          <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="パーツに切ったVRoidサンプルアバターを正面から見たレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption>パーツに切ったところ。レンダー。</figcaption></figure>
+          <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="ひじとひざをヒンジで曲げたアバターを横から見たレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption>横から見て、ひじとひざを曲げたところ。レンダー。</figcaption></figure>
+        </div>
         <ul class="plain">
-          <li>股関節は、脚を前に振るヒンジです（立つ・歩くポーズ向け）。脚を後ろや横には動かせません。</li>
-          <li>スカートのような薄い服は、メッシュを閉じるときに失われます。</li>
-          <li>脚がくっついているアバター（ズボンなど）では、股関節は理由付きでスキップされます。ひざは使えます。</li>
-          <li>アバターごとに結果は違います。Pro が表示する一覧を確認してください。</li>
+          <li>ひじとひざ：0〜135度曲がるヒンジ。このリグには曲がる範囲の設定がないので、135度はプリセットの値です。</li>
+          <li>股関節：脚を前に0〜60度振れるヒンジ（立つ・歩くポーズ向け）。脚を後ろや横には動かせません。</li>
+          <li>首と両肩：ボールジョイント（±20度）。</li>
+          <li>Mixamo のボーン名を使ったテスト用フィギュアでは、7つの関節が入り、両方の股関節はスキップされました（Pro の理由：too close to another joint, keep 50 mm apart）。</li>
+          <li>スカートのような薄い服は、メッシュを閉じるときに失われることがあります。</li>
+          <li>脚がくっついているアバター（ズボンなど）では、股関節は理由付きでスキップされます。ひざには関節が入る場合があります。</li>
+          <li>アバターごとに結果は違います。Pro が表示する一覧を確認してください。<a href="/click-joints/#results">すべての結果（英語）</a></li>
         </ul>
       </div>
     </section>
