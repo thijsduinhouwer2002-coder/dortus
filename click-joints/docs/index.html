@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Click Joints documentation: every setting and button explained · Dortus</title>
-  <meta name="description" content="Never opened Blender? Your first 3D printable figure in 4 steps, then Click Joints and Click Joints Pro for Blender: what each setting, button and option does, its default and range, when to change it, and how to fix common problems with ball joints and hinges." />
+  <title>Click Joints docs: your first poseable 3D print figure in Blender</title>
+  <meta name="description" content="Never opened Blender? Your first poseable 3D print figure in 4 steps, then every Click Joints setting explained, with tips for VRoid, VRChat and Mixamo rigs." />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/assets/app-icon.png" />
@@ -70,7 +70,7 @@
       <div class="wrap">
         <div class="head">
           <p class="eyebrow">Documentation &middot; Click Joints and Click Joints Pro</p>
-          <h1 style="margin-bottom: 0.9rem">Click Joints documentation: every setting and button</h1>
+          <h1 style="margin-bottom: 0.9rem">Click Joints docs: your first poseable figure, and every setting</h1>
           <p class="lede">
             What each setting, button and option in the Click Joints panel does: the default, the range,
             when to change it, and what to do when something goes wrong. Settings marked <span class="pro-tag">PRO</span>
@@ -424,6 +424,7 @@
             For a hinge, the end stop comes from a <em>Limit Rotation</em> constraint (X axis) or the IK limits of the bone, rounded and kept between 30&deg; and 150&deg;.
             Without a limit in the rig, it uses the preset: 135&deg; for elbows and knees. The rig is read as it is posed.
             Joints it cannot place are listed in the message after <em>Skipped:</em> with the reason.</p>
+            <p>Mixamo or VRChat FBX? Import it, scale it to about 30 cm tall, then click Figure from rig. It also reads CATS and Unity humanoid bone names. A VRoid avatar? <a href="/avatar/">From VRoid to a poseable figure</a>.</p>
           </div>
 
           <div class="opt" id="more-bones">
