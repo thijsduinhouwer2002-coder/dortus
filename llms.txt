@@ -1,47 +1,52 @@
 # Dortus
 
-> Dortus makes editors for Confluence Cloud: you write a diagram or a formula as text and see it drawn on the page as you type. The apps run on Atlassian Forge, so diagrams and formulas stay in your own Atlassian site.
+> Dortus makes Blender add-ons and free browser tools for 3D printing. The main product is Click Joints: it turns a VRoid avatar (.vrm), a Blender rig or a model from tools like Meshy or Tripo into a poseable, 3D printable action figure with ball joints and hinges. Free version, Pro $19, Studio $49.
 
-Mermaid Editor for Confluence is live and free on the Atlassian Marketplace. Math for Confluence has been submitted to the Atlassian Marketplace and is waiting for approval. Confluence Cloud does not draw Mermaid on its own: a pasted Mermaid block stays a code block until an app such as Mermaid Editor for Confluence draws it.
+## Click Joints
 
-## Apps
+- [Click Joints](https://dortus.com/click-joints/): ball joint Blender add-on for poseable 3D print figures. The free add-on makes 3D print ball joints; Pro builds the figure from a VRoid, VRChat or Mixamo rig.
+- [Click Joints docs](https://dortus.com/click-joints/docs/): your first poseable 3D print figure in 4 steps, then every setting explained, with tips for VRoid, VRChat and Mixamo rigs.
+- [Avatar to figure](https://dortus.com/avatar/): your VRoid or VRChat avatar (.vrm) as a poseable 3D print with hinges and ball joints, with Click Joints Pro.
+- [Free VRoid sample figure](https://dortus.com/avatar/free-kit/): a poseable figure of a VRoid sample avatar as STL files, 30 cm tall, 10 parts, 9 joints, CC0.
+- [Japanese: VRoid avatar to figure](https://dortus.com/ja/avatar/)
+- [Press kit](https://dortus.com/click-joints/press/): facts, prices, images, a short film and contact.
 
-- [Mermaid Editor for Confluence](https://dortus.com/mermaid.html): a Confluence Cloud macro with Mermaid code on the left and a live preview on the right. 12 examples to start from, errors that name the line, zoom, open large, SVG and PNG download, light and dark mode, and the last 20 versions of each diagram. Free. [On the Atlassian Marketplace](https://marketplace.atlassian.com/apps/4235692896).
-- [Math for Confluence](https://dortus.com/math.html): equations in LaTeX on their own line or inside a sentence, drawn as you type. Waiting for Atlassian Marketplace approval.
+## Guides: figures and joints
 
-## Guides: diagrams in Confluence
+- [Articulated figure in Blender for 3D printing](https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/)
+- [Make a ball joint in Blender for 3D printing](https://dortus.com/click-joints/gids/ball-joint-3d-print-blender/)
+- [Hinge joint in Blender for 3D printing (end stop)](https://dortus.com/click-joints/gids/hinge-joint-3d-print-blender/)
+- [How to make a 3D model poseable for 3D printing](https://dortus.com/click-joints/gids/make-model-poseable-3d-print/)
+- [Mixamo character to 3D printed action figure](https://dortus.com/click-joints/gids/mixamo-character-3d-print/)
+- [Print-in-place joints for figures: when they work](https://dortus.com/click-joints/gids/print-in-place-joints/)
 
-- [How to add Mermaid diagrams to Confluence Cloud](https://dortus.com/mermaid-diagrams-confluence-cloud.html): what Confluence does with pasted Mermaid, three ways to get a real diagram, and diagrams from ChatGPT or Claude.
-- [Mermaid diagram examples for Confluence](https://dortus.com/mermaid-examples-confluence.html): twelve short examples to copy, one per diagram type.
-- [Mermaid apps for Confluence Cloud compared](https://dortus.com/mermaid-apps-confluence-cloud-compared.html): twelve Mermaid apps side by side (price, Runs on Atlassian, live preview, PDF export, dark mode, installs, rating), from their Marketplace listings on 2 November 2026. Dortus makes one of them.
-- [Diagrams as code in Confluence Cloud: Mermaid or PlantUML](https://dortus.com/diagrams-as-code-confluence-cloud.html): which language fits which diagram, the same diagram in both, and ten apps that draw diagram code in Confluence Cloud, from their Marketplace listings on 2 November 2026.
-- [Gantt chart in Confluence Cloud](https://dortus.com/gantt-chart-confluence-cloud.html): a release plan in Mermaid, the syntax and common mistakes.
-- [Sequence diagram in Confluence Cloud](https://dortus.com/sequence-diagram-confluence-cloud.html): an API login flow in Mermaid, the syntax and common mistakes.
-- [Mind map in Confluence Cloud](https://dortus.com/mind-map-confluence-cloud.html): a project mind map in Mermaid, the syntax and common mistakes.
-- [ER diagram in Confluence Cloud](https://dortus.com/er-diagram-confluence-cloud.html): an orders and customers data model in Mermaid, the syntax and common mistakes.
-- [Class diagram in Confluence Cloud](https://dortus.com/class-diagram-confluence-cloud.html): a subscription billing model as a UML class diagram in Mermaid, the syntax and common mistakes.
-- [State diagram in Confluence Cloud](https://dortus.com/state-diagram-confluence-cloud.html): a support ticket lifecycle in Mermaid, the syntax and common mistakes.
-- [Timeline in Confluence Cloud](https://dortus.com/timeline-confluence-cloud.html): a migration plan by month as a Mermaid timeline, the syntax and common mistakes.
-- [Pie chart in Confluence Cloud](https://dortus.com/pie-chart-confluence-cloud.html): support tickets by cause as a Mermaid pie chart, the syntax and common mistakes.
-- [How to make a flowchart in Confluence Cloud](https://dortus.com/flowchart-confluence-cloud.html): a whiteboard, a diagram app, or a Mermaid flowchart.
+## Guides: avatars
 
-## Guides: math in Confluence
+- [How to 3D print your VRoid or VRM avatar](https://dortus.com/avatar/gids/vroid-vrm-to-3d-print/)
+- [How to 3D print your VRChat avatar](https://dortus.com/avatar/gids/vrchat-avatar-3d-print/)
+- [VRChat avatar figure: three ways to make yours](https://dortus.com/avatar/gids/vrchat-avatar-figure/)
+- [VRM to STL: convert a VRM avatar for 3D printing](https://dortus.com/avatar/gids/vrm-to-stl/)
+- [How to 3D print your VTuber model (VRM to figure)](https://dortus.com/avatar/gids/vtuber-model-3d-print/)
+- [How to 3D print an MMD model (PMX to STL)](https://dortus.com/avatar/gids/mmd-model-3d-print/)
+- [Japanese: VRoid avatar as a 3D printed figure](https://dortus.com/ja/avatar/gids/vroid-figure-3d-print/)
 
-- [How to write LaTeX math in Confluence Cloud](https://dortus.com/latex-math-confluence-cloud.html)
-- [Does Confluence have an equation editor?](https://dortus.com/equation-editor-confluence-cloud.html)
+## Splitting models: Click Cuts
 
-## Guides: Markdown in Confluence
+- [Click Cuts](https://dortus.com/click-cuts/): Blender add-on that cuts a model into parts that fit your printer bed, with connector pins or magnet holes, part numbers and a fit test.
+- [How to split a model for 3D printing in Blender](https://dortus.com/click-cuts/gids/split-model-3d-print-blender/)
+- [Model too big for your 3D printer? Print in parts](https://dortus.com/click-cuts/gids/model-too-big-for-3d-printer/)
+- [3D print connectors in Blender: pins and magnets](https://dortus.com/click-cuts/gids/3d-print-connectors-blender/)
+- [How to split a cosplay prop for 3D printing](https://dortus.com/click-cuts/gids/cosplay-prop-3d-print-blender/)
 
-- [Markdown in Confluence Cloud: what works and what doesn't](https://dortus.com/markdown-confluence-cloud.html)
-- [How to paste a ChatGPT or Claude answer into Confluence](https://dortus.com/paste-chatgpt-answer-into-confluence.html)
+## Free 3D printing tools (in your browser, nothing uploaded)
 
-## Company
-
-- [Support](https://dortus.com/support.html): questions go to support@dortus.com.
-- [Security](https://dortus.com/security.html)
-- [Privacy policy](https://dortus.com/privacy.html): what each app stores.
-
-## Optional
-
-- [All Dortus apps](https://dortus.com/atlassian.html): also lists earlier apps that keep working for the sites that use them.
-- [All guides](https://dortus.com/#guides)
+- [All tools](https://dortus.com/tools/)
+- [STL Splitter](https://dortus.com/tools/split/): split an STL, 3MF or OBJ that is too big for your printer into numbered parts.
+- [Ball joint generator](https://dortus.com/tools/joint/): cut your STL in two and get a ball joint with the clearance you choose. No Blender needed.
+- [Pin and connector maker](https://dortus.com/tools/pins/)
+- [STL Scaler](https://dortus.com/tools/scale/)
+- [STL Repair](https://dortus.com/tools/repair/)
+- [Will it fit my 3D printer?](https://dortus.com/tools/fit/)
+- [STL Weight Calculator](https://dortus.com/tools/weight/)
+- [Mirror STL](https://dortus.com/tools/mirror/)
+- [Hinge box generator](https://dortus.com/tools/hinge-box/)
