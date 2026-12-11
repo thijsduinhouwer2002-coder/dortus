@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Make your Meshy or Tripo character poseable for 3D printing · Dortus</title>
+  <meta name="description" content="Turn a Meshy or Tripo character into a poseable 3D printed figure: export it with a rig, scale it to 30 cm in Blender, add joints from the rig, export STL." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/gids/ai-3d-model-poseable/" />
+  <meta property="og:title" content="Make your Meshy or Tripo character poseable for 3D printing" />
+  <meta property="og:description" content="Your generated character as a figure on your desk, with arms, legs and head that move. Export it with a rig, and let Blender place the joints." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-joints/gids/ai-3d-model-poseable/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/media/results/vroid-exploded.jpg" />
+  <meta property="og:image:alt" content="Render of a figure cut into coloured parts by Click Joints Pro, with the parts pulled apart at the neck, shoulder and hip joints." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to make a Meshy or Tripo character poseable for 3D printing",
+    "description": "Export a humanoid character made in a tool like Meshy or Tripo with a rig, scale it to about 30 cm in Blender, place hinges and ball joints from the rig with Click Joints Pro, and export one STL per part.",
+    "tool": [
+      { "@type": "HowToTool", "name": "A rigged character as FBX or GLB, for example from Meshy or Tripo" },
+      { "@type": "HowToTool", "name": "Blender 4.2 or newer" },
+      { "@type": "HowToTool", "name": "Click Joints Pro (Blender add-on)" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "Export with a rig", "text": "Rig the humanoid character in the tool you made it in and download it as FBX or GLB with the skeleton. Pick a Mixamo skeleton if the tool offers one." },
+      { "@type": "HowToStep", "name": "Import in Blender", "text": "File, Import, FBX or glTF. You get an armature with the mesh on it." },
+      { "@type": "HowToStep", "name": "Scale to 30 cm", "text": "Scale the armature until the figure is about 0.3 m tall, select armature and mesh and apply All Transforms." },
+      { "@type": "HowToStep", "name": "Make watertight", "text": "Click Check mesh in the Click Joints panel and use Make watertight if the panel asks for it." },
+      { "@type": "HowToStep", "name": "Figure from rig", "text": "Select the mesh and click Figure from rig: hinges with an end stop at elbows and knees, ball joints at shoulders and neck, with the clearance you set in mm." },
+      { "@type": "HowToStep", "name": "Export STL", "text": "Check the joint list, then export one STL or 3MF per part." }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-joints/">Click Joints</a>
+        <a href="/click-joints/#pro">Pro</a>
+        <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=gids-ai3d&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-ai3d">Free download <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Meshy or Tripo to 3D print</p>
+          <h1 style="margin-bottom: 0.9rem">Make your Meshy or Tripo character poseable for 3D printing</h1>
+          <p class="droom" style="font-size: 1.4rem; line-height: 1.35; font-weight: 700; margin: 0 0 0.8rem">The character you made, on your desk as a figure whose arms, legs and head move.</p>
+          <p class="lede">
+            A model made in a tool like Meshy or Tripo usually comes out as one solid piece. Print it and you get a statue: nice, but it never changes pose.
+            The step that turns it into a figure is the skeleton. Both tools can give your character a rig, and that rig knows where every elbow, knee, shoulder and the neck are.
+            This page shows how to use it to get printable parts with real joints. No Blender experience needed: every step is a menu, a button or one key, and you can send us your model to see the result first.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="why">Why a generated model prints as a statue</h3>
+          <p>A figure that poses needs a cut at every joint and a hinge or a ball and socket in each cut, with the right gap for your printer. For a full figure that is nine joints. By hand that is an evening of modelling per character, and you only find out after the print that a knee bends the wrong way. With a rig, a tool can read where those nine joints are and place them for you.</p>
+
+          <h3 id="rig">1. Export your character with a rig</h3>
+          <ul>
+            <li><strong>Meshy.</strong> Meshy&rsquo;s rigging docs say it adds a skeleton to a humanoid model and binds the mesh to it, and that it works well with standard humanoid characters that have a clearly defined limb and body structure. You get the rigged character as FBX and GLB. In Meshy&rsquo;s API you can pick the skeleton, with Mixamo, Blender Rigify basic human, 3ds Max Biped, Unreal Engine 5 Mannequin and Daz Genesis 9 among the choices (<a href="https://docs.meshy.ai/en/api/rigging-and-animation?utm_source=gids-ai3d&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Meshy rigging docs</a>, read on 11 Dec 2026).</li>
+            <li><strong>Tripo.</strong> Tripo&rsquo;s auto rigging page says you can upload OBJ, FBX or GLB and export FBX or GLB with the skeleton included, and lists skeleton presets including Mixamo, UE5 Mannequin and VRM 1.0 Humanoid (<a href="https://www.tripo3d.ai/features/ai-auto-rigging?utm_source=gids-ai3d&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Tripo auto rigging</a>, read on 11 Dec 2026).</li>
+            <li><strong>Pick a Mixamo skeleton if you get the choice.</strong> Click Joints Pro reads bone names, and Mixamo names are the ones we test most. Rigify, Unreal, 3ds Max Biped and Daz names are read too.</li>
+            <li><strong>Arms away from the body.</strong> A T-pose or A-pose with space between arms and body and between the legs is easier to cut: every joint needs room around it.</li>
+            <li><strong>No rig yet?</strong> You can also upload the model to Mixamo and let it rig it. See <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character to 3D printed figure</a>.</li>
+          </ul>
+
+          <h3 id="blender">2. Bring it into Blender at 30 cm</h3>
+          <ol>
+            <li><strong>Import:</strong> File, Import, FBX (.fbx) or glTF 2.0 (.glb). You get an armature with the mesh on it.</li>
+            <li><strong>Scale to about 30 cm.</strong> Select the armature, press S and scale until the mesh is about 0.3 m tall (select the mesh, press N and read Dimensions Z). In Blender&rsquo;s default scene that is a 300 mm figure. The mesh follows the armature.</li>
+            <li><strong>Apply the scale.</strong> Select armature and mesh, press Ctrl+A and choose <em>All Transforms</em>. Now the size you see is the size you print.</li>
+            <li><strong>Why 30 cm:</strong> arms and legs must be thick enough to hold a hinge. We test figures at 30 cm; smaller works for chunky characters, not for slim ones.</li>
+          </ol>
+
+          <h3 id="joints">3. Let Click Joints Pro place the joints</h3>
+          <p>Click Joints Pro is a Blender add-on made by us at Dortus. It places the joints and hinges for you.</p>
+          <ol>
+            <li><strong>Install it</strong> (Blender 4.2 or newer): Edit, Preferences, Get Extensions, then in the menu at the top right Install from Disk, and pick the zip. Press N in the 3D viewport and open the Click Joints tab.</li>
+            <li><strong>Make it watertight.</strong> Select the character and click <em>Check mesh</em>. Generated models often have small holes or loose bits; each part has to be watertight to print as a solid, and <em>Make watertight</em> does that.</li>
+            <li><strong>Click Figure from rig.</strong> It reads the bones and places a hinge with an end stop at every elbow and knee and a ball joint at the shoulders and neck, with the clearance you set in millimetres (0.20 mm by default). The hips get a joint when there is room for one.</li>
+            <li><strong>Check the list.</strong> Every joint is listed with its type and its range in degrees. A joint that does not fit is skipped, and the list says why. You can add it by hand: put the 3D cursor on the joint and click a preset (Shoulder, Hip, Neck, Elbow, Knee or Ankle).</li>
+          </ol>
+
+          <h3 id="export">4. Export STL and print</h3>
+          <p>Pick STL or 3MF and export. You get one file per part, in millimetres, ready for your slicer. Every printer is different, so print the free <a href="/click-joints/#fit-test">fit test strip</a> first: five joints from 0.10 to 0.30 mm clearance, each with its number, and use the one that moves well.</p>
+        </div>
+
+        <h3 style="margin: 2rem 0 0.2rem">What it looks like: renders, not prints</h3>
+        <p class="small" style="margin: 0">VRoid&rsquo;s sample avatar AvatarSample_D (CC0), at 30 cm, after Make watertight and Figure from rig in Click Joints Pro 1.2.21: 9 of 9 joints. Renders in Blender, every part in its own colour. This character was not made in Meshy or Tripo.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0 2rem">
+          <figure class="frame" style="margin: 0">
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="Render of the VRoid sample avatar cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" loading="lazy" /></span>
+            <figcaption>The figure, cut into parts. Render.</figcaption>
+          </figure>
+          <figure class="frame" style="margin: 0">
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the ball joints of neck and shoulders and at the hip hinges." width="800" height="1000" loading="lazy" /></span>
+            <figcaption>Parts pulled apart. Render.</figcaption>
+          </figure>
+          <figure class="frame" style="margin: 0">
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="Side view render of the avatar with elbows and knees bent on their hinges." width="800" height="1000" loading="lazy" /></span>
+            <figcaption>Side view, elbows and knees bent. Render.</figcaption>
+          </figure>
+        </div>
+
+        <div class="prose">
+          <h3 id="tested">What we tested, and what not yet</h3>
+          <ul>
+            <li><strong>Not yet tested:</strong> we have not put a model made in Meshy or Tripo through Click Joints Pro ourselves. We have also not tested Meshy&rsquo;s own default skeleton. If Pro does not recognise a bone name, that joint is skipped and the list says so.</li>
+            <li><strong>Tested:</strong> the VRoid sample avatar above got 9 of 9 joints. A test figure with a Mixamo rig got 7: both hips were skipped as too close to another joint. One real Mixamo character from a customer got only its elbows. See <a href="/click-joints/#results">all results</a>.</li>
+            <li><strong>What tends to go wrong:</strong> arms that touch the body, legs joined by a coat or a skirt, and very thin wrists. Then there is no room for a joint, and Pro skips it and says why.</li>
+          </ul>
+
+          <h3 id="different">Joints from your rig, under your control</h3>
+          <p>Click Joints works on the character you already have, in Blender: you see every cut before you print, the elbow and knee hinges have end stops so a limb does not fold the wrong way, and you choose the clearance in millimetres to match your printer.</p>
+
+          <h3 id="demo">Not sure it works on your character?</h3>
+          <p>Send it to us. We run Click Joints Pro on it in Blender and send you pictures of your own figure cut into parts, with an honest note on which joints worked and which you would place by hand. Free, before you buy. Or try the free Click Joints first: ball and pin joints, one at a time.</p>
+        </div>
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem">
+          <a class="btn btn-primary" href="/click-joints/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="gids-ai3d">Get a free Pro demo of my character <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=gids-ai3d&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-ai3d">Try the free Click Joints</a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=gids-ai3d&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-ai3d">Get Click Joints Pro, $19</a>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem">Pro: hinges with end stops, Figure from rig for a rigged character, and fit test buttons. More guides: <a href="/click-joints/gids/articulated-figure-3d-print-blender/">articulated figure from any rig</a>, <a href="/click-joints/gids/make-model-poseable-3d-print/">how to make a 3D model poseable</a>, <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid to 3D print</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender Foundation. Meshy, Tripo and Mixamo are trademarks of their owners. Dortus is not affiliated with the Blender Foundation, Meshy, Tripo or Adobe.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
