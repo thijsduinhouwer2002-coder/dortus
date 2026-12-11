@@ -28,22 +28,42 @@
     p.vat-note { margin: 0.7rem 0 0; }
   </style>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Click Joints",
-    "applicationCategory": "DesignApplication",
-    "operatingSystem": "Blender 4.2 or newer (Windows, macOS, Linux)",
-    "softwareVersion": "0.1.5",
-    "url": "https://dortus.com/click-joints/",
-    "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
-    "offers": [
-      { "@type": "Offer", "name": "Click Joints", "price": "0", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "Click Joints Pro", "price": "19", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro" }
-    ],
-    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" }
-  }
-  </script>
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Click Joints",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Blender 4.2 or newer (Windows, macOS, Linux)",
+  "softwareVersion": "0.1.9",
+  "url": "https://dortus.com/click-joints/",
+  "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Click Joints",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "name": "Click Joints Pro",
+      "price": "19",
+      "priceCurrency": "USD",
+      "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro",
+      "availability": "https://schema.org/InStock"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  },
+  "description": "Your character as a poseable figure on your desk. Free Blender add-on for 3D print ball joints; Pro builds the figure from a VRoid, VRChat or Mixamo rig.",
+  "image": "https://dortus.com/click-joints/poster-1200.jpg"
+}
+</script>
   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
   <script defer src="/utm-door.js"></script>
 </head>
@@ -458,7 +478,7 @@
     <div class="wrap footer-rule">
       <p class="footer-legal">
         Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
-        Foundation. Dortus is not affiliated with the Blender Foundation. <a href="/click-joints/press/">Press kit</a>
+        Foundation. Dortus is not affiliated with the Blender Foundation. <a href="/click-joints/press/">Press kit</a> · <a href="/ja/avatar/" hreflang="ja" lang="ja">日本語</a>
       </p>
     </div>
   </footer>
