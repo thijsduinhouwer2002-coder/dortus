@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>VRoidフィギュアの作り方：pixivFACTORY終了後、自分のアバターを3Dプリントする · Dortus</title>
+  <meta name="description" content="pixivFACTORYのVRoid Studio向け3Dプリントサービスは終了しました。いま自分のVRoidアバターをフィギュアにするには、データを自分で作って3Dプリントします。VRMからBlender、関節つきのSTLまでの手順と、無料のプリントキット。" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/ja/avatar/gids/vroid-figure-after-pixivfactory/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/avatar/gids/vroid-figure-after-pixivfactory/" />
+  <meta property="og:title" content="VRoidフィギュアの作り方：pixivFACTORY終了後、自分で3Dプリントする" />
+  <meta property="og:description" content="自分のVRoidアバターを、関節のあるフィギュアにして机の上に。VRMからBlender、STLまでの手順と、無料のプリントキット。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://dortus.com/ja/avatar/gids/vroid-figure-after-pixivfactory/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/media/results/vroid-exploded.jpg" />
+  <meta property="og:image:alt" content="Click Joints Pro で VRoid の無料サンプルアバターをパーツに分けたレンダー画像。首、肩、股関節でパーツを離して表示。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.3; }
+    html[lang="ja"] .eyebrow { letter-spacing: 0.04em; }
+    .prose p, .prose li { line-height: 1.8; }
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }
+    .avatar-fig { max-width: 760px; margin: 2rem auto 3rem; }
+    .kit-box { border: 2px solid currentColor; border-radius: 12px; padding: 1rem 1.2rem; margin: 1.4rem 0 0.4rem; }
+    .kit-box p { margin: 0 0 0.6rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "VRoidフィギュアの作り方：pixivFACTORY終了後、自分のアバターを3Dプリントする",
+    "description": "pixivFACTORYのVRoid Studio向け3Dプリントサービス終了後に、自分のVRoidアバターをフィギュアにする方法。VRMからBlender、関節つきのSTLまで。",
+    "datePublished": "2026-12-12",
+    "image": "https://dortus.com/click-joints/media/results/vroid-exploded.jpg",
+    "author": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "ja"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="メインメニュー">
+        <a href="/ja/avatar/">アバターをフィギュアに</a>
+        <a class="btn btn-primary" href="/ja/avatar/">くわしく見る <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">ガイド &middot; VRoidフィギュアの作り方</p>
+          <h1 style="margin-bottom: 0.9rem">自分のVRoidアバターを、関節のあるフィギュアに</h1>
+          <p class="lede">VRoid Studioで作った、あなただけのアバター。その子が机の上に立っていて、ひざを曲げたり、腕を上げたり、首をかしげたりできる。いちばんその子らしいポーズで飾っておける。このページでは、そんなフィギュアを自分で作る方法をまとめました。</p>
+
+          <div class="kit-box">
+            <p><strong>まずは無料で：</strong>VRoidのサンプルアバターを、3Dプリントできる可動フィギュアにしたデータです（CC0、高さ30 cm、10パーツ・関節9か所、STL）。お手持ちのプリンターで、どんな仕上がりになるか試せます。</p>
+            <p style="margin:0"><a class="btn btn-primary" href="https://dortus.booth.pm/items/9318023?utm_source=ja-vroid-gids&amp;utm_medium=gids&amp;utm_campaign=gratis-kit" data-umami-event="gratis-kit-booth" data-umami-event-pagina="ja-gids-pixivfactory">BOOTHで無料キットを受け取る（¥0） <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="pixivfactory">pixivFACTORYのVRoid向け3Dプリントサービスは終了しています</h3>
+          <p>VRoid Studioから3Dプリント用のデータを書き出して注文できた pixivFACTORY の3Dプリントサービスは、公式ページに「このサービスは終了しました」と表示されています（<a href="https://factory.pixiv.net/archive/vroid" rel="nofollow noopener">pixivFACTORY のページ</a>、2026年12月12日に確認）。</p>
+          <p>先にお伝えしておくと、私たちは印刷サービスではありません。注文すればフィギュアが届く、というしくみの代わりにはなりません。私たちが作っているのは、Blender で3Dプリント用のデータを作るためのアドオンです。プリントは、ご自分の3Dプリンターか、STLデータを受け付ける3Dプリントサービスで行います。</p>
+
+          <h3 id="difference">何がちがう？</h3>
+          <ul>
+            <li><strong>プリントするのはあなた。</strong>データを作って、自分のプリンターか3Dプリントサービスでプリントします。仕上がりはプリンターと設定しだいです。</li>
+            <li><strong>単色です。</strong>色はプリントされません。目や顔はテクスチャなので、プリントのあとで塗装します。</li>
+            <li><strong>関節の形はデータに入っています。</strong>ひじとひざはストッパー付きのヒンジ、肩と首はボールジョイント。ボールと受け側、ヒンジの形は、それぞれのパーツのデータに含まれています（ストッパー付きのヒンジは Pro の機能です）。</li>
+            <li><strong>大きめがおすすめ。</strong>アニメ調の腕は細いので、ヒンジには場所が必要です。高さ約30 cmで作るのが目安です（pixivFACTORYのフィギュアは10〜15 cmでした）。</li>
+            <li><strong>動かなくてもいい場合は。</strong>ポーズを決めた置物でよければ、Pro の Make figurine で、関節のない一体のフィギュア（丸い台座と磁石用の穴付き）も作れます。</li>
+          </ul>
+
+          <h3 id="steps">作り方：VRMからSTLまで</h3>
+          <ol>
+            <li><strong>VRMを書き出す。</strong>VRoid StudioでアバターをVRMとして書き出します。ポリゴン数は高めのままにします。</li>
+            <li><strong>Blenderで開く（無料）。</strong>Blender 4.2以降を使います。拡張子を .vrm から .glb に変えて、File、Import、glTF 2.0 で開きます。Bone Dir は「Temperance」にします。</li>
+            <li><strong>高さ約30 cmにする。</strong>アーマチュアを選んで S キーで拡大・縮小し、メッシュの高さを約0.3 mにします（N キーの Item タブ、Dimensions Z で確認）。</li>
+            <li><strong>メッシュを閉じる。</strong>Click Joints タブ（N キー）で Check mesh を押し、not watertight と出たら Make watertight を押します。</li>
+            <li><strong>関節を入れる。</strong><a href="https://dortus.booth.pm/items/9296907?utm_source=ja-vroid-gids&amp;utm_medium=gids&amp;utm_campaign=pro-stap" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-gids-pixivfactory">Click Joints Pro</a> の Figure from rig を押すと、VRoidのリグを読み取って関節を入れます。各関節の可動域と、入らなかった関節の理由が一覧に出ます。</li>
+            <li><strong>書き出す。</strong>Export で、パーツごとに STL または 3MF（mm単位）を書き出します。</li>
+            <li><strong>プリントする。</strong>最初に Fit test strip をプリントして、ちょうどよいすき間を選んでください。プリンターごとに合うすき間は違います。</li>
+          </ol>
+          <p>Blenderでの準備（mm単位、髪やスカートの厚みなど）をもっとくわしく：<a href="/ja/avatar/gids/vroid-figure-3d-print/">VRoidアバターをフィギュアにして3Dプリントする方法</a>。</p>
+        </div>
+
+        <figure class="frame avatar-fig">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem">
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="Click Joints Pro でパーツに分けた VRoid サンプルアバターのレンダー（正面）。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="同じアバターのパーツを首と肩のボールジョイント、股関節のヒンジで離したレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="ひじとひざをヒンジで曲げた横からのレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+          </div>
+          <figcaption><strong>テストした内容。</strong> VRoidの無料サンプルアバター AvatarSample_D（CC0）を高さ30 cmにして、Click Joints Pro 1.2.21（Blender 5.2.5）で Make watertight と Figure from rig を実行しました。9つの関節すべてが入りました。ひじとひざは0〜135度曲がるヒンジ、股関節は脚を前に0〜60度振れるヒンジ、首と両肩はボールジョイント（±20度）です。画像はBlenderのレンダーで、プリントした写真ではありません。</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="honest">正直に：うまくいかないこと</h3>
+          <ul>
+            <li><strong>スカートのような薄い服</strong>は、メッシュを閉じるときに失われることがあります。無料キットでも、スカートは元のアバターより短くなっています。</li>
+            <li><strong>結果はアバターごとに違います。</strong>入らない関節はスキップされ、その理由が一覧に表示されます。</li>
+            <li><strong>長いスカートやコート</strong>は脚を覆うので、股関節を入れる場所がないことがあります。</li>
+            <li><strong>アドオンの画面表示は英語です。</strong>Blenderを少しだけ使います。</li>
+          </ul>
+
+          <h3 id="licence">プリントしてよいアバター？</h3>
+          <p>自分で作ったアバターなら、自分用にプリントできます。購入したアバターやテクスチャを使っている場合は、利用規約に3Dプリントやグッズ化についての記載があるか確認してください。</p>
+
+          <h3 id="free-or-pro">無料版と Pro</h3>
+          <p>無料版 Click Joints は、関節を1か所ずつ自分で入れます。Pro は Figure from rig のボタンひとつで、リグから全身に関節を入れます。ストッパー付きのヒンジも Pro だけの機能です。</p>
+        </div>
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+          <a class="btn btn-primary" href="https://dortus.booth.pm/items/9296907?utm_source=ja-vroid-gids&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-gids-pixivfactory">BOOTHで Click Joints Pro（¥3,000） <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=ja-vroid-gids&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="ja-gids-pixivfactory">Gumroadで購入（$19）</a>
+          <a class="btn btn-line" href="https://dortus.booth.pm/items/9318023?utm_source=ja-vroid-gids&amp;utm_medium=gids&amp;utm_campaign=gratis-kit-onder" data-umami-event="gratis-kit-booth" data-umami-event-pagina="ja-gids-pixivfactory">無料キット（¥0）</a>
+          <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=ja-vroid-gids&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="ja-gids-pixivfactory">無料版を試す</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints は <a href="/">Dortus</a> が作っています。Blender は Blender Foundation の商標です。VRoid と pixivFACTORY は pixiv の、VRChat は VRChat Inc. の商標です。Dortus は Blender Foundation、pixiv（VRoid、pixivFACTORY）、VRChat とは関係ありません。
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
