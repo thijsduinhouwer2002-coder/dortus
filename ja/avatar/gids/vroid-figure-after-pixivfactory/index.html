@@ -115,13 +115,14 @@
             <span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="同じアバターのパーツを首と肩のボールジョイント、股関節のヒンジで離したレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
             <span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="ひじとひざをヒンジで曲げた横からのレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
           </div>
-          <figcaption><strong>テストした内容。</strong> VRoidの無料サンプルアバター AvatarSample_D（CC0）を高さ30 cmにして、Click Joints Pro 1.2.21（Blender 5.2.5）で Make watertight と Figure from rig を実行しました。9つの関節すべてが入りました。ひじとひざは0〜135度曲がるヒンジ、股関節は脚を前に0〜60度振れるヒンジ、首と両肩はボールジョイント（±20度）です。画像はBlenderのレンダーで、プリントした写真ではありません。</figcaption>
+          <figcaption><strong>テストした内容。</strong> VRoidの無料サンプルアバター AvatarSample_D（CC0）を高さ30 cmにして、Click Joints Pro 1.2.21（Blender 5.2.5）で Make watertight と Figure from rig を実行しました。9つの関節すべてが入りました。ひじとひざは0〜135度曲がるヒンジ、股関節は脚を前に0〜60度振れるヒンジ、首と両肩はボールジョイント（±20度）です。画像はBlenderのレンダーで、プリントした写真ではありません。スカートの扱いは Pro 1.2.25 で変わりました（下の「正直に」をご覧ください）。</figcaption>
         </figure>
 
         <div class="prose">
           <h3 id="honest">正直に：うまくいかないこと</h3>
           <ul>
-            <li><strong>スカートのような薄い服</strong>は、メッシュを閉じるときに失われることがあります。無料キットでも、スカートは元のアバターより短くなっています。</li>
+            <li><strong>スカートのような厚みのない服</strong>は、Pro 1.2.25 から、消えずにパーツに残るようになりました。Make watertight と Figure from rig のときに、少しだけ厚み（高さ300 mmで約0.75 mm）を付けます。VRoidのサンプルアバター AvatarSample_D では、スカートがSTLに残り、9つの関節すべてが入りました。ただし、股関節のヒンジがスカートを切るので、前の裾に小さな切れ込みが2か所できます。</li>
+            <li><strong>ワンピースの場合。</strong>ワンピースを着たサンプルアバター2体では、ワンピースは残りますが、関節は9つ中8つで、首の関節は手で入れる必要があります。約0.75 mmはとても薄いので、そのままプリントできるかはプリンターと設定しだいです。厚みを付けたくない場合は、パネルの「Thin clothing」で Leave it out を選べます。無料キットは 1.2.25 より前に作ったもので、スカートは元のアバターより短くなっています。</li>
             <li><strong>結果はアバターごとに違います。</strong>入らない関節はスキップされ、その理由が一覧に表示されます。</li>
             <li><strong>長いスカートやコート</strong>は脚を覆うので、股関節を入れる場所がないことがあります。</li>
             <li><strong>アドオンの画面表示は英語です。</strong>Blenderを少しだけ使います。</li>
