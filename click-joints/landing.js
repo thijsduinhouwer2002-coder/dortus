@@ -24,7 +24,7 @@
 // Hoofdvideo: bij prefers-reduced-motion niet afspelen, alleen de poster tonen.
 (function () {
   var v = document.getElementById("droom-hero");
-  if (v && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (v && v.tagName === "VIDEO" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     v.removeAttribute("autoplay"); v.pause(); v.preload = "none"; v.load();
   }
 })();
