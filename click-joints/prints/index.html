@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Your prints: figures made with Click Joints, and a Studio licence each month · Dortus</title>
+  <meta name="description" content="Printed a figure with Click Joints, free or Pro? Send a photo. Each month Thijs picks one print and its maker gets a free Click Joints Studio licence. No purchase needed." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/prints/" />
+  <meta property="og:title" content="Your character, printed and on your desk. Show us." />
+  <meta property="og:description" content="Send a photo of the figure you printed with Click Joints, free or Pro. Each month one maker gets a free Studio licence." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/click-joints/prints/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .print-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1.6rem 0 0; }
+    .print-slot { border: 2px dashed var(--line); border-radius: 12px; padding: 1.4rem 1.2rem; min-height: 11rem; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .print-slot strong { display: block; font-size: 1.15rem; margin-bottom: 0.35rem; }
+    .print-slot p { margin: 0; }
+    @media (max-width: 680px) { .print-slot + .print-slot { display: none; } .print-slot { min-height: 7rem; } }
+    .prints-hero { display: grid; gap: 1.6rem 2.4rem; align-items: center; }
+    @media (min-width: 960px) { .prints-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+    .prints-hero figure { margin: 0; }
+    .prints-hero img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .prints-hero figcaption { font-size: 0.9rem; margin-top: 0.5rem; }
+    .rewards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 1.4rem 0 0; }
+    .reward { border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem 1.3rem; }
+    .reward h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+    .reward p { margin: 0; }
+    #send ol { padding-left: 1.4rem; }
+    .rules dt { font-weight: 700; margin-top: 1rem; }
+    .rules dd { margin: 0.2rem 0 0; }
+  </style>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-joints/">Click Joints</a>
+        <a href="/click-joints/#pro">Pro</a>
+        <a class="btn btn-primary" href="#send" data-umami-event="prints-menu-send">Send your print <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="prints-hero">
+        <div class="head">
+          <p class="eyebrow">Your prints &middot; Click Joints</p>
+          <h1 style="margin-bottom: 0.9rem">Your character, printed, on your desk. Show us.</h1>
+          <p class="droom" style="font-size: 1.4rem; line-height: 1.35; font-weight: 700; margin: 0 0 0.8rem">You made a character. Then you printed it, and now it stands there with arms and legs you can pose. That photo belongs here.</p>
+          <p class="lede">Printed a figure, or even one joint, made with Click Joints, free or Pro? Send us a photo. Every month Thijs picks one print, and its maker gets a <strong>free Click Joints Studio licence</strong>.</p>
+        </div>
+        <figure>
+          <img src="/click-joints/panel.jpg" alt="Screenshot of the free Click Joints panel in Blender: step 3, Fit and export, reads Good fit, Bends plus or minus 20 degrees, Wall 1.54 mm, Clearance 0.20 mm measured." width="1600" height="900" />
+          <figcaption>Where it starts: the free Click Joints in Blender. A screenshot, not a print. Your print photo is what goes on this page.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="gallery" style="padding-top: 2rem" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="gallery-title">The gallery is empty. Be the first.</h2>
+          <p class="lede">No one has sent a print yet, so there is nothing to show. We won&rsquo;t fill this page with renders or made-up photos. The first real print you send, with your OK, goes right here.</p>
+          <p class="lede" style="margin-top: 0.8rem">Quickest way in: print the <a href="#rewards">fit test strip</a>. One photo of it gets you a free Pro code right away.</p>
+        </div>
+        <div class="print-slots">
+          <div class="print-slot"><strong>Your print here</strong><p>with your name or handle</p></div>
+          <div class="print-slot"><strong>Your print here</strong><p>a pose, a desk, a hand for scale</p></div>
+          <div class="print-slot"><strong>Your print here</strong><p>free version or Pro, both count</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="rewards" style="border-top: 1px solid var(--line)" aria-labelledby="rewards-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow" style="color: var(--violet-deep)">What you get</p>
+          <h2 id="rewards-title">A photo now, a Studio licence every month.</h2>
+        </div>
+        <div class="rewards">
+          <div class="reward">
+            <h3>Right away: a free Pro code</h3>
+            <p>Print the <a href="/click-joints/fit-test-strip.stl" download data-umami-event="prints-fit-test">fit test strip</a> (STL, 3 MB, five ball joints from 0.10 to 0.30 mm clearance) and email a photo of it with the subject &ldquo;Fit test photo&rdquo;. You get a free Click Joints Pro code. <a href="/click-joints/#fit-test">How to print it</a>.</p>
+          </div>
+          <div class="reward">
+            <h3>Each month: a free Studio licence</h3>
+            <p>Every photo you send, the fit test strip or a whole figure, is in that month&rsquo;s Print of the month. Thijs picks one, and its maker gets Click Joints Studio ($49) for free. <a href="#rules">The rules</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="send" style="border-top: 1px solid var(--line)" aria-labelledby="send-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow" style="color: var(--violet-deep)">How to join</p>
+          <h2 id="send-title">One email, one photo.</h2>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <ol>
+            <li><strong>Take a photo of your print.</strong> Your own print, your own photo. A pose, your desk, a hand or a pen next to it for scale: all welcome.</li>
+            <li><strong>Email it to <a href="mailto:thijs@dortus.com?subject=My%20print" data-umami-event="prints-mail-link">thijs@dortus.com</a></strong>, or just reply to the email you got when you bought Click Joints.</li>
+            <li><strong>Add a few lines:</strong> the name or handle you want shown, yes or no to showing the photo on dortus.com, yes or no to showing it on our shop pages and social posts, and if you like, one line about your figure.</li>
+          </ol>
+        </div>
+        <div class="btns" style="margin-top: 1.4rem">
+          <a class="btn btn-primary" href="mailto:thijs@dortus.com?subject=My%20print&amp;body=Hi%20Thijs%2C%0D%0A%0D%0AMy%20print%20%28photo%20attached%29.%0D%0A%0D%0AName%20or%20handle%20to%20show%3A%20%0D%0AYou%20may%20show%20it%20on%20dortus.com%3A%20yes%20%2F%20no%0D%0AYou%20may%20show%20it%20on%20your%20shop%20pages%20and%20social%20posts%3A%20yes%20%2F%20no%0D%0AAbout%20my%20figure%20%28optional%29%3A%20%0D%0A" data-umami-event="prints-mail">Send my print <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <p class="small" style="margin: 0; align-self: center">To thijs@dortus.com, subject &ldquo;My print&rdquo; &middot; free, no purchase needed</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="rules" style="border-top: 1px solid var(--line)" aria-labelledby="rules-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow" style="color: var(--violet-deep)">Print of the month</p>
+          <h2 id="rules-title">The rules, short.</h2>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <dl class="rules">
+            <dt>Who can join</dt>
+            <dd>Anyone who printed something made with Click Joints: the free version or Pro. No purchase needed. You are 16 or older, or you have a parent&rsquo;s OK.</dd>
+            <dt>What counts</dt>
+            <dd>A photo of a real print that you made yourself. Not a render, and not an AI image. A whole figure, the fit test strip or a single joint all count. Tip: keep faces, addresses and other personal details out of the photo.</dd>
+            <dt>What you win</dt>
+            <dd>A free Click Joints Studio licence (worth $49), with the commercial licence to sell the figures, prints and STLs you make. Already have Pro Personal? You get a free upgrade to Studio. Already have Studio? We send you a code you can pass on to someone else.</dd>
+            <dt>How the winner is picked</dt>
+            <dd>Thijs, who makes Click Joints, picks one print each calendar month (Amsterdam time) from the photos sent in that month. No votes, no points: the print Thijs would most like to have on the desk. No photos in a month means no winner that month.</dd>
+            <dt>How you hear</dt>
+            <dd>The winner gets an email in the first week of the next month, and, with your OK, we show the print on this page.</dd>
+            <dt>Showing your photo</dt>
+            <dd>You keep all rights to your photo. We only show it where you said yes in your email (dortus.com, our shop pages, our social posts), with the name or handle you chose. Changed your mind later? Email us and we take it down. You can join without having your photo shown.</dd>
+            <dt>The fine print</dt>
+            <dd>Up to three photos per person per month. The prize is a licence, not money, and can&rsquo;t be swapped for cash. We may change or end Print of the month; a change counts from the next month on, and a month that has started is still awarded. Where a contest like this is not allowed by law, it does not apply.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="start" style="border-top: 1px solid var(--line)" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="start-title">Nothing printed yet?</h2>
+          <p class="lede">Start with one joint. The free Click Joints places a ball joint where you put the 3D cursor; print the fit test strip first to find the gap that fits your printer. <a href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus&amp;utm_medium=prints-page&amp;utm_campaign=print-of-the-month" data-umami-event="prints-free">Get it on Blender Extensions</a>, or see how <a href="/click-joints/#pro">Click Joints Pro</a> turns your whole rigged character into a figure in one click. New to Blender? Start with the <a href="/click-joints/docs/#first-figure">beginner guide: your first figure in 4 steps</a>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
