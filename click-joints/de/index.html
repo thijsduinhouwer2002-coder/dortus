@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Click Joints: deine eigene Actionfigur mit Kugelgelenken für den 3D-Druck (Blender-Addon)</title>
+  <meta name="description" content="Mach aus deinem VRoid-, VRChat- oder Mixamo-Charakter eine bewegliche Figur für den 3D-Druck: Kugelgelenke und Scharniere in Blender. Gratis zum Ausprobieren; Pro baut die ganze Figur mit einem Klick." />
+  <meta name="theme-color" content="#1d1426" />
+  <link rel="icon" href="/assets/dortus-door-small.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/dortus-door-512.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/de/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/click-joints/" />
+  <link rel="alternate" hreflang="de" href="https://dortus.com/click-joints/de/" />
+  <link rel="alternate" hreflang="es" href="https://dortus.com/click-joints/es/" />
+  <link rel="alternate" hreflang="fr" href="https://dortus.com/click-joints/fr/" />
+  <link rel="alternate" hreflang="id" href="https://dortus.com/click-joints/id/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://dortus.com/click-joints/pt/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-joints/" />
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/dortus.css" />
+  <meta property="og:title" content="Click Joints: deine eigene Actionfigur mit Kugelgelenken für den 3D-Druck (Blender-Addon)" />
+  <meta property="og:description" content="Mach aus deinem VRoid-, VRChat- oder Mixamo-Charakter eine bewegliche Figur für den 3D-Druck: Kugelgelenke und Scharniere in Blender. Gratis zum Ausprobieren; Pro baut die ganze Figur mit einem Klick." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/click-joints/de/" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Click Joints",
+  "inLanguage": "de",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Blender 4.2 or newer (Windows, macOS, Linux)",
+  "url": "https://dortus.com/click-joints/de/",
+  "offers": [
+    {"@type": "Offer", "name": "Click Joints", "price": "0", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Click Joints Pro", "price": "19", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro"},
+    {"@type": "Offer", "name": "Click Joints Pro, Studio", "price": "49", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro"}
+  ],
+  "publisher": {"@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/"},
+  "description": "Mach aus deinem VRoid-, VRChat- oder Mixamo-Charakter eine bewegliche Figur für den 3D-Druck: Kugelgelenke und Scharniere in Blender. Gratis zum Ausprobieren; Pro baut die ganze Figur mit einem Klick.",
+  "image": "https://dortus.com/click-joints/og-droom-1200.jpg"
+}
+</script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body class="cj">
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
+      <nav aria-label="Main"><a href="#steps">So geht's</a><a href="#pricing">Preis</a><a href="#faq">Fragen</a><a href="/click-joints/" hreflang="en" lang="en">English</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <section class="cj-hero" aria-labelledby="kop">
+      <h1 id="kop">Dein eigener Charakter als Figur, die du <em>in die Hand nehmen und posen kannst.</em></h1>
+      <p class="lead">Dein VRoid- oder VTuber-Avatar, dein VRChat-Modell oder dein Mixamo-Charakter als bewegliche Figur auf dem Schreibtisch? Click Joints für Blender schneidet ihn in Teile mit Kugelgelenken und Scharnieren, fertig für den 3D-Druck. Pro baut die ganze Figur mit einem Klick. Blender-Kenntnisse brauchst du nicht.</p>
+      <div class="cta">
+        <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;wanted=true&amp;utm_source=dortus-de&amp;utm_medium=click-joints-taal&amp;utm_campaign=pro&amp;utm_content=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints-de" data-umami-event-plek="hero">Click Joints Pro kaufen, 19 $</a>
+        <a class="btn big" href="#free" data-umami-event="naar-gratis" data-umami-event-pagina="click-joints-de" data-umami-event-plek="hero">Gratis ausprobieren</a>
+      </div>
+      <p class="note">19 $ (US-Dollar) einmalig, zzgl. MwSt., 14 Tage Geld-zurück-Garantie bei Gumroad. Du willst verkaufen, was du machst? <a href="#pricing">Studio, 49 $</a>.</p>
+      <figure class="demo">
+        <video id="demo-video" src="/click-joints/media/demo-pro.mp4" poster="/click-joints/media/demo-pro.jpg" width="1920" height="1080" autoplay muted loop playsinline controls preload="metadata" aria-label="Bildschirmaufnahme in Blender mit Click Joints Pro und dem VRoid-Beispielavatar: Der Avatar wird importiert, ein Klick auf Figure from rig schneidet ihn in Teile mit Gelenken, Explosionsansicht, das linke Knie beugt sich bis zum Anschlag bei 135 Grad, und Export STL speichert eine Datei pro Teil."></video>
+        <figcaption>Echte Bildschirmaufnahme in Blender: Click Joints Pro 1.2.25 mit dem VRoid-Beispielavatar. Rechenzeit gekürzt. Das Addon ist auf Englisch.</figcaption>
+      </figure>
+    </section>
+
+    <section id="steps" aria-labelledby="steps-title">
+      <div class="section-head">
+        <h2 id="steps-title">Drei Schritte</h2>
+        <p>Die Knöpfe heißen auf Englisch, wie in Blender.</p>
+      </div>
+      <ol class="qs" style="grid-template-columns:1fr">
+        <li><p><strong>Charakter öffnen.</strong> Installiere Click Joints in Blender 4.2 oder neuer und importiere deinen VRoid-, VRChat- oder Mixamo-Charakter. Skaliere ihn auf etwa 30 cm.</p><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender mit dem frisch importierten VRoid-Beispielavatar und dem Click-Joints-Panel mit dem Knopf Figure from rig." width="600" height="402" loading="lazy" /></li>
+        <li><p><strong>Ein Klick: <em>Figure from rig</em>.</strong> Pro liest das Rig: Scharniere mit Anschlag an Ellbogen und Knien, Gelenke an Schultern, Hals und Hüften. Zieh an <em>Bend</em>: Geht ein Teil über den Anschlag, wird es rot.</p><img src="/click-joints/media/results/vroid-front.jpg" alt="Render des VRoid-Beispielavatars nach Figure from rig, in farbige Teile geschnitten." width="800" height="1000" loading="lazy" /></li>
+        <li><p><strong>Exportieren und drucken.</strong> <em>Export STL</em> speichert eine Datei pro Teil, in Millimetern. Druck zuerst den Passungs-Teststreifen: Jeder Drucker ist anders.</p><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render desselben Avatars mit auseinandergezogenen Teilen an Hals, Schultern und Hüften." width="800" height="1000" loading="lazy" /></li>
+      </ol>
+    </section>
+
+    <section id="results" aria-labelledby="res-title">
+      <div class="section-head">
+        <h2 id="res-title">Was Pro bei zwei Charakteren gemacht hat</h2>
+        <p>Beide bei 30 cm, nichts von Hand nachgebessert. Renders in Blender, keine Drucke.</p>
+      </div>
+      <div class="proof">
+        <figure>
+          <img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render desselben Avatars mit auseinandergezogenen Teilen an Hals, Schultern und Hüften." width="800" height="1000" loading="lazy" />
+          <figcaption><strong>VRoid-Beispielavatar: 9 von 9 Gelenken</strong>Scharniere an Ellbogen, Knien und Hüften, Kugelgelenke an Hals und Schultern.</figcaption>
+        </figure>
+        <figure>
+          <img src="/click-joints/media/results/mixamo-rig-exploded.jpg" alt="Testfigur mit Mixamo-Rig: 7 von 9" width="800" height="1000" loading="lazy" />
+          <figcaption><strong>Testfigur mit Mixamo-Rig: 7 von 9</strong>Beide Hüften übersprungen. Begründung von Pro: bei 30 cm zu nah an einem anderen Gelenk.</figcaption>
+        </figure>
+      </div>
+      <p class="qs-after">Das Ergebnis hängt vom Modell ab. Gelenk für Gelenk (auf Englisch): <a href="/click-joints/docs/#results">Testergebnisse</a>.</p>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-title">
+      <div class="section-head">
+        <h2 id="pricing-title">Gratis, Pro oder Studio</h2>
+        <p>Fang gratis an, ein Gelenk nach dem anderen. Pro baut die ganze Figur aus dem Rig. Studio ist derselbe Download, mit dem Recht, zu verkaufen, was du machst.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Gratis</h3>
+          <p class="price">0 $</p>
+          <p class="who">Zip oder Blender Extensions.</p>
+          <ul>
+            <li>Kugel- und Stiftgelenke, einzeln</li>
+            <li>Beugebereich und Passungsfarbe</li>
+            <li>STL oder 3MF, in mm</li>
+          </ul>
+          <a class="btn" href="#free" data-umami-event="naar-gratis" data-umami-event-pagina="click-joints-de" data-umami-event-plek="compare">Gratis herunterladen</a>
+        </article>
+        <article class="plan best">
+          <span class="tag">Empfohlen</span>
+          <h3>Pro Personal</h3>
+          <p class="price">19 $ <span>einmalig, zzgl. MwSt.</span></p>
+          <p class="who">Für eine Person und deine eigenen Figuren.</p>
+          <ul>
+            <li>Alles aus Gratis</li>
+            <li>Figure from rig: die ganze Figur mit einem Klick</li>
+            <li>Scharniere mit Anschlag</li>
+            <li>Passungs-Teststreifen</li>
+          </ul>
+          <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;wanted=true&amp;utm_source=dortus-de&amp;utm_medium=click-joints-taal&amp;utm_campaign=pro&amp;utm_content=compare" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints-de" data-umami-event-plek="compare">Pro kaufen, 19 $</a>
+        </article>
+        <article class="plan">
+          <h3>Studio</h3>
+          <p class="price">49 $ <span>einmalig, zzgl. MwSt.</span></p>
+          <p class="who">Für ein Team oder eine Firma mit bis zu 5 Personen.</p>
+          <ul>
+            <li>Derselbe Download wie Pro</li>
+            <li>Verkaufe die Figuren, Drucke und STLs, die du machst, auch als Auftragsarbeit</li>
+          </ul>
+          <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;wanted=true&amp;utm_source=dortus-de&amp;utm_medium=click-joints-taal&amp;utm_campaign=studio&amp;utm_content=compare" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="click-joints-de" data-umami-event-plek="compare">Studio kaufen, 49 $</a>
+        </article>
+      </div>
+      <p class="plans-note">Einmal zahlen, kein Abo. Alle Updates von Pro 1.x inklusive. Alle Preise in US-Dollar zzgl. MwSt.; Gumroad zeigt dir vor dem Bezahlen den Endpreis inklusive Mehrwertsteuer.</p>
+    </section>
+
+    <section id="free" aria-labelledby="free-title">
+      <div class="section-head">
+        <h2 id="free-title">Gratis anfangen</h2>
+        <p>Blender 4.2 oder neuer. In Blender: <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em> und das Zip wählen (nicht entpacken). Mit N öffnest du den Click-Joints-Tab.</p>
+      </div>
+      <div class="cta left">
+        <a class="btn gold" href="/click-joints/click-joints-free.zip?utm_source=dortus-de" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-de" data-umami-event-plek="gratis">Gratis herunterladen (Zip)</a>
+        <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-de" data-umami-event="gratis-extensions" data-umami-event-pagina="click-joints-de" data-umami-event-plek="gratis">Blender Extensions</a>
+        <a class="btn" href="/click-joints/fit-test-strip.stl" download data-umami-event="fit-test" data-umami-event-pagina="click-joints-de" data-umami-event-plek="gratis">Fit test strip (STL)</a>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">Fragen</h2>
+      </div>
+      <div class="ask">
+        <details>
+          <summary>Klappt das mit meinem Charakter?</summary>
+          <p>Teste zuerst die Gratis-Version: Skaliere die Figur auf etwa 30 cm und setz ein Kugelgelenk an eine Schulter. Grün heißt gute Passung. Pro liest Rigs von Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped und Daz. Modelle aus Tools wie Meshy oder Tripo brauchen vorher ein Rig: Rigge sie direkt in dem Tool, in dem du sie gemacht hast, und exportiere sie mit Skelett.</p>
+        </details>
+        <details>
+          <summary>Ich kenne Blender nicht. Geht das trotzdem?</summary>
+          <p>Ja: importieren, einmal klicken, exportieren. Wenn du hängst, erklärt die <a href="/click-joints/docs/#first-figure">Schritt-für-Schritt-Anleitung</a> (auf Englisch) jeden Klick.</p>
+        </details>
+        <details>
+          <summary>Habt ihr diese Figuren gedruckt?</summary>
+          <p>Die Bilder auf dieser Seite sind Renders in Blender, keine Fotos von Drucken. Du hast eine gedruckt? <a href="mailto:thijs@dortus.com?subject=My%20print">Schick uns ein Foto</a>.</p>
+        </details>
+        <details>
+          <summary>In welcher Währung zahle ich?</summary>
+          <p>Der Preis ist in US-Dollar (19 $ oder 49 $). Bezahlt wird über Gumroad; Mehrwertsteuer kommt dazu, wo sie anfällt.</p>
+        </details>
+        <details>
+          <summary>Schickt das Addon etwas ins Internet?</summary>
+          <p>Nein. Es läuft offline, ohne Telemetrie.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final" aria-label="Click Joints Pro">
+      <h2>Dein eigener Charakter, beweglich, auf deinem Schreibtisch.</h2>
+      <div class="cta">
+        <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;wanted=true&amp;utm_source=dortus-de&amp;utm_medium=click-joints-taal&amp;utm_campaign=pro&amp;utm_content=onder" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints-de" data-umami-event-plek="onder">Pro kaufen, 19 $</a>
+        <a class="btn" href="#free" data-umami-event="naar-gratis" data-umami-event-pagina="click-joints-de" data-umami-event-plek="onder">Gratis ausprobieren</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>&copy; 2026 Dortus &middot; <a href="mailto:thijs@dortus.com">thijs@dortus.com</a></div>
+      <nav aria-label="Sprache"><a href="/click-joints/" hreflang="en" lang="en">English</a> <a href="/click-joints/de/" hreflang="de" lang="de" aria-current="page">Deutsch</a> <a href="/click-joints/es/" hreflang="es" lang="es">Español</a> <a href="/click-joints/fr/" hreflang="fr" lang="fr">Français</a> <a href="/click-joints/id/" hreflang="id" lang="id">Bahasa Indonesia</a> <a href="/click-joints/pt/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></nav>
+      <p class="other">Mehr auf Englisch: <a href="/click-joints/docs/" hreflang="en">Docs</a> &middot; <a href="/click-joints/gids/" hreflang="en">Guides</a> &middot; <a href="/privacy.html" hreflang="en">Privacy</a> &middot; <a href="/terms.html" hreflang="en">Terms</a></p>
+      <p class="tm">Blender is a trademark of the Blender Foundation. Dortus is not affiliated with the Blender Foundation.</p>
+    </div>
+  </footer>
+
+  <script src="/click-joints/landing.js" defer></script>
+</body>
+</html>
