@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex" />
+  <title>Did you get a print out of Click Joints? · Dortus</title>
+  <meta name="description" content="One question for people who use the free Click Joints add-on for Blender: did you get a print out of it, and if not, what stopped you?" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/feedback/" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .fb-wrap { max-width: 44rem; }
+    .fb-choices { display: grid; gap: 0.6rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+    .fb-choice { display: block; width: 100%; text-align: left; font: inherit; font-size: 1.08rem; color: var(--ink); background: #fff; border: 1px solid var(--line-strong); border-radius: 12px; padding: 0.95rem 1.1rem; cursor: pointer; }
+    .fb-choice:hover, .fb-choice:focus-visible { border-color: var(--ink); }
+    .fb-choice[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 700; }
+    .fb-choice small { display: block; color: var(--ink-3); font-size: 0.9rem; font-weight: 400; margin-top: 0.15rem; }
+    .fb-more { margin: 1.6rem 0 0; border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem 1.3rem; }
+    .fb-more[hidden] { display: none; }
+    .fb-more h2 { font-size: 1.2rem; margin: 0 0 0.4rem; }
+    .fb-more textarea { display: block; width: 100%; box-sizing: border-box; min-height: 7rem; font: inherit; padding: 0.7rem 0.8rem; border: 1px solid var(--line-strong); border-radius: 8px; margin: 0.6rem 0 0.4rem; resize: vertical; }
+    .fb-note { font-size: 0.9rem; color: var(--ink-3); margin: 0 0 0.9rem; }
+    .fb-help { margin: 0.9rem 0 0; }
+    .fb-thanks[hidden], .fb-fallback[hidden] { display: none; }
+    .fb-thanks { margin: 1.2rem 0 0; font-weight: 700; }
+    html.no-js .fb-js { display: none; }
+    html:not(.no-js) .fb-nojs { display: none; }
+  </style>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-joints/docs/">Click Joints docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head guide-head">
+      <div class="wrap fb-wrap">
+        <p class="eyebrow">Click Joints &middot; one question</p>
+        <h1 style="margin-bottom: 0.9rem">Did you get a print out of Click Joints? What stopped you?</h1>
+        <p class="lede">You tried the free Click Joints add-on for Blender, or downloaded one of our free print kits. We want to know how far you got. One click is enough; a line of text helps even more. We read every answer and use it to decide what to fix first.</p>
+
+        <div class="fb-js">
+          <ul class="fb-choices" aria-label="Pick the answer that fits best">
+            <li><button type="button" class="fb-choice" data-keuze="geprint" aria-pressed="false">I printed a part or a figure<small>Great. Tell us how it went.</small></button></li>
+            <li><button type="button" class="fb-choice" data-keuze="vast-blender" aria-pressed="false">I got stuck in Blender<small>Something in the add-on or in Blender itself.</small></button></li>
+            <li><button type="button" class="fb-choice" data-keuze="twijfel-model" aria-pressed="false">I'm not sure it works on my model<small>So I haven't tried it on my own character yet.</small></button></li>
+            <li><button type="button" class="fb-choice" data-keuze="geen-printer" aria-pressed="false">I don't have a 3D printer yet</button></li>
+            <li><button type="button" class="fb-choice" data-keuze="gratis-genoeg" aria-pressed="false">The free version does what I need</button></li>
+            <li><button type="button" class="fb-choice" data-keuze="anders" aria-pressed="false">Something else</button></li>
+          </ul>
+
+          <div class="fb-more" id="fb-more" hidden>
+            <h2 id="fb-more-title">Thanks. Anything to add?</h2>
+            <p class="fb-note" id="fb-more-sub">Optional. One sentence is plenty.</p>
+            <label class="visually-hidden" for="fb-text">Your answer</label>
+            <textarea id="fb-text" maxlength="450" placeholder="For example: which step, which model, what you expected"></textarea>
+            <p class="fb-note">Please leave out your name and email address. Want a reply? Mail <a href="mailto:support@dortus.com?subject=Click%20Joints%20feedback">support@dortus.com</a>.</p>
+            <button type="button" class="btn btn-primary" id="fb-send">Send</button>
+            <p class="fb-thanks" id="fb-thanks" role="status" hidden>Thank you.</p>
+            <p class="fb-note fb-fallback" id="fb-fallback" hidden>Using an ad blocker? Then your answer may not reach us. To be sure, <a id="fb-mail" href="mailto:support@dortus.com?subject=Click%20Joints%20feedback">send it by email</a> instead.</p>
+            <p class="fb-help" id="fb-help" hidden></p>
+          </div>
+        </div>
+
+        <div class="fb-nojs">
+          <p>Reply by email with the answer that fits best: I printed a part or a figure, I got stuck in Blender, I'm not sure it works on my model, I don't have a 3D printer yet, the free version does what I need, or something else.</p>
+          <p><a class="btn btn-primary" href="mailto:support@dortus.com?subject=Click%20Joints%20feedback">Email support@dortus.com</a></p>
+        </div>
+
+        <p class="small" style="margin-top: 2rem">What we count: which answer you click and the text you send, together with the link you came from. No name, no email address, no account. The <a href="/click-joints/docs/#first-figure">beginner guide</a> walks through your first joint step by step.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="feedback.js" defer></script>
+</body>
+</html>
