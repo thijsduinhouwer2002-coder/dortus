@@ -30,6 +30,8 @@
     .route-who { font-weight: 600; color: var(--ink) !important; }
     .in-short-card p { margin: 0 0 0.35rem; }
     .in-short-card p:last-child { margin-bottom: 0; }
+    .faq details { margin: 0 0 0.7rem; }
+    .faq summary { font-weight: 700; cursor: pointer; }
   </style>
   <script type="application/ld+json">
   {
@@ -42,6 +44,55 @@
     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
     "inLanguage": "en"
   }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I 3D print my VRChat avatar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you made it yourself, for example in VRoid Studio, yes. A bought avatar comes with the creator’s terms of use: read them, and ask the creator if it is not clear."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Click Joints read VRChat bone names?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pro reads the bone names from CATS and Unity Humanoid. We tested them on our own test figure, not yet on an avatar bought from BOOTH. A joint that does not fit is skipped, with the reason."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the face be printed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A VRChat face is a texture. A print has no eyes or colour unless your printer prints colour, so most people paint the face."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the pictures on this page real prints?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They are renders in Blender. Every printer is different, so print the fit test strip first and use the clearance of the joint that turns without wobble."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I sell the figures I print?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pro is for personal use. To sell figures, prints or poseable STL files, pick Studio ($49, commercial licence, on Gumroad). The rights to the character itself are separate: check the terms of presets and bought avatars."
+      }
+    }
+  ]
+}
   </script>
   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
   <script defer src="/utm-door.js"></script>
@@ -188,6 +239,14 @@
           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-vrchat-figure-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-vrchat-figure">Try the free Click Joints</a>
         </div>
         <p style="margin-top: 0.8rem; font-size: 0.9rem">No Blender and made in VRoid Studio? <a href="https://duinhouwer8.gumroad.com/l/yttrsb?utm_source=dortus-vrchat-figure&amp;utm_medium=avatar&amp;utm_campaign=gids-vrchat-figure-onder" data-umami-event="koop-gumroad-kit" data-umami-event-pagina="gids-vrchat-figure" data-umami-event-plek="onder">Get the print kit made ($29)</a>. More: <a href="/avatar/">your avatar as a poseable figure</a>.</p>
+        <div class="prose faq" style="margin-top: 2.2rem">
+          <h2 id="faq">Questions</h2>
+          <details><summary>Can I 3D print my VRChat avatar?</summary><p>If you made it yourself, for example in VRoid Studio, yes. A bought avatar comes with the creator&rsquo;s terms of use: read them, and ask the creator if it is not clear.</p></details>
+          <details><summary>Does Click Joints read VRChat bone names?</summary><p>Pro reads the bone names from CATS and Unity Humanoid. We tested them on our own test figure, not yet on an avatar bought from BOOTH. A joint that does not fit is skipped, with the reason.</p></details>
+          <details><summary>Will the face be printed?</summary><p>A VRChat face is a texture. A print has no eyes or colour unless your printer prints colour, so most people paint the face.</p></details>
+          <details><summary>Are the pictures on this page real prints?</summary><p>No. They are renders in Blender. Every printer is different, so print the fit test strip first and use the clearance of the joint that turns without wobble.</p></details>
+          <details><summary>Can I sell the figures I print?</summary><p>Pro is for personal use. To sell figures, prints or poseable STL files, pick Studio ($49, commercial licence, on Gumroad). The rights to the character itself are separate: check the terms of presets and bought avatars.</p></details>
+        </div>
       </div>
     </section>
 

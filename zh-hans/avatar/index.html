@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>把 VRoid、VRChat 角色变成可动手办，自己 3D 打印 · Click Joints（Blender 插件）</title>
+  <meta name="description" content="Click Joints 是一个 Blender 插件：在你的 VRoid、VRChat 或 Mixamo 角色上加上球形关节和铰链，导出 STL 或 3MF，用自己的 3D 打印机打印成可以摆姿势的手办。免费版可直接下载。" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/zh-hans/avatar/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://dortus.com/zh-hans/avatar/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://dortus.com/zh-hant/avatar/" />
+  <link rel="alternate" hreflang="ko" href="https://dortus.com/ko/avatar/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/avatar/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/avatar/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/avatar/" />
+  <meta property="og:title" content="把你的 VRoid、VRChat 角色变成可动手办" />
+  <meta property="og:description" content="Blender 插件 Click Joints：加上关节，导出 STL，用自己的 3D 打印机打印。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/zh-hans/avatar/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://dortus.com/click-joints/media/results/vroid-exploded.jpg" />
+  <meta property="og:image:alt" content="渲染图：VRoid 示例角色被 Click Joints Pro 分成不同颜色的零件，在关节处稍微分开。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .hero-fig { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1.6rem 0 0.4rem; max-width: 820px; align-items: end; }
+    .steps-list li { margin-bottom: 0.6rem; }
+    .faq details { margin: 0 0 0.7rem; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .lang-row { font-size: 0.9rem; margin-top: 1.4rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "zh-Hans",
+    "mainEntity": [
+      { "@type": "Question", "name": "没用过 Blender 也可以吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。只需要几个菜单和按键，步骤都写在这一页。插件界面是英文的。" } },
+      { "@type": "Question", "name": "免费版和 Pro 有什么区别？", "acceptedAnswer": { "@type": "Answer", "text": "免费版每次点击放一个球形关节或销钉关节。Pro（19 美元，一次性付款）用 Figure from rig 根据骨架一次放好全身关节，还有带限位的铰链，可选在 90°、115° 或 135° 停住。" } },
+      { "@type": "Question", "name": "页面上的图片是真实打印的照片吗？", "acceptedAnswer": { "@type": "Answer", "text": "不是，是 Blender 里的渲染图。每台打印机都不一样，请先打印 Fit test strip，选出转动顺畅又不晃动的间隙。" } },
+      { "@type": "Question", "name": "可以出售打印出来的手办吗？", "acceptedAnswer": { "@type": "Answer", "text": "Pro 仅限个人使用。如果要出售，请选择 Studio（49 美元，可商用，在 Gumroad 购买）。角色本身的版权另当别论，购买的模型请先确认其使用条款。" } }
+    ]
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="菜单">
+        <a class="nav-hide-sm" href="/zh-hant/avatar/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        <a class="nav-hide-sm" href="/avatar/" hreflang="en" lang="en">English</a>
+        <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=zh-hans-avatar&amp;utm_medium=landing&amp;utm_campaign=gratis&amp;utm_content=header" data-umami-event="naar-extensions" data-umami-event-pagina="zh-hans-avatar">免费下载 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Click Joints &middot; Blender 插件</p>
+          <h1 style="margin-bottom: 0.9rem">把你的 VRoid、VRChat 角色，变成能摆姿势的可动手办</h1>
+          <p style="font-size: 1.35rem; line-height: 1.5; font-weight: 700; margin: 0 0 0.8rem">你的角色，从屏幕里走出来，站在你的桌上。手臂、腿和头都能动，由你自己的 3D 打印机打印。</p>
+          <p class="lede">Click Joints 在角色上加上球形关节（Pro 还有带限位的铰链），然后导出每个零件的 STL 或 3MF（单位毫米）。不需要 Blender 经验。适用于 VRoid Studio 导出的 VRM、VRChat 角色、Mixamo 角色，以及其他有两只手臂两条腿的角色。</p>
+        </div>
+        <div class="hero-fig">
+          <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-pose.jpg" alt="渲染图：VRoid 示例角色变成 Click Joints Pro 的零件，用关节摆出姿势：双手叉腰、转头、一侧膝盖弯曲。" width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+          <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="渲染图：同一个角色的零件在颈部、肩部和髋部关节处稍微分开。" width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+        </div>
+        <p class="small" style="max-width: 820px"><strong>渲染图，不是打印照片。</strong>免费的 VRoid 示例角色 AvatarSample_D（CC0），高 30 cm，在 Click Joints Pro 1.2.25 中执行 Make watertight 和 Figure from rig：9 个关节全部放好。</p>
+      </div>
+    </section>
+
+    <section class="band" id="steps">
+      <div class="wrap">
+        <div class="prose">
+          <h2>从角色到手办：5 个步骤</h2>
+          <ol class="steps-list">
+            <li><strong>在 Blender（免费，4.2 或更新）里打开角色。</strong>VRoid 的 .vrm：把扩展名改成 .glb，用 File &gt; Import &gt; glTF 2.0 打开，Bone Dir 选 Temperance。Mixamo 或 VRChat 的 FBX：File &gt; Import &gt; FBX。</li>
+            <li><strong>把高度缩放到约 30 cm。</strong>选中骨架按 S 键缩放，再选中网格按 N 键，看 Dimensions 的 Z 值。动漫角色手臂很细，太小的话肘部关节会被跳过。</li>
+            <li><strong>按 N 键，打开 Click Joints 面板，点 Check mesh</strong>（第一次使用：在 Edit &gt; Preferences &gt; Get Extensions 搜索 joints，点 Install），如果提示不是封闭网格，就点 Make watertight。</li>
+            <li><strong>放关节。</strong>免费版：Shift + 右键把 3D 游标放到关节位置，点 Place joint，一次一个。Pro：点 Figure from rig，根据骨架一次放好肩、颈、髋、肘、膝的关节。列表会显示每个关节能弯多少度，以及跳过某个关节的原因。</li>
+            <li><strong>在面板第 3 步选择 STL 或 3MF，点 Export</strong>，每个零件一个文件，用你自己的打印机打印。建议先打印 <a href="/click-joints/fit-test-strip.stl">Fit test strip</a>（免费 STL），选出合适的间隙。</li>
+          </ol>
+          <figure class="frame" style="max-width: 600px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender 截图：左边是 VRoid 示例角色，右边是 Click Joints 面板，有 Rig found: Armature、Figure from rig 等按钮。" width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small">Blender 中的真实截图（Pro）：找到骨架后显示 Rig found，下面就是 Figure from rig。插件界面为英文。</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="get" style="background: var(--paper-2)">
+      <div class="wrap">
+        <div class="prose">
+          <h2>先试免费版</h2>
+          <p>免费版每次放一个关节，今天就能用你自己的角色试。Pro（19 美元，一次性付款，个人使用）根据骨架一键完成整个角色。要出售打印出来的手办，请选 Studio（49 美元，可商用）。Pro 和 Studio 通过 Gumroad 以美元付款。</p>
+        </div>
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+          <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=zh-hans-avatar&amp;utm_medium=landing&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="zh-hans-avatar">免费版 Click Joints <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=zh-hans-avatar&amp;utm_medium=landing&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="zh-hans-avatar">Click Joints Pro，19 美元</a>
+        </div>
+
+        <div class="prose faq" style="margin-top: 2.2rem">
+          <h2 id="faq">常见问题</h2>
+          <details><summary>没用过 Blender 也可以吗？</summary><p>可以。只需要几个菜单和按键，步骤都写在这一页。插件界面是英文的。</p></details>
+          <details><summary>免费版和 Pro 有什么区别？</summary><p>免费版每次点击放一个球形关节或销钉关节。Pro（19 美元，一次性付款）用 Figure from rig 根据骨架一次放好全身关节，还有带限位的铰链，可选在 90°、115° 或 135° 停住。</p></details>
+          <details><summary>页面上的图片是真实打印的照片吗？</summary><p>不是，是 Blender 里的渲染图。每台打印机都不一样，请先打印 Fit test strip，选出转动顺畅又不晃动的间隙。</p></details>
+          <details><summary>可以出售打印出来的手办吗？</summary><p>Pro 仅限个人使用。如果要出售，请选择 Studio（49 美元，可商用，在 Gumroad 购买）。角色本身的版权另当别论，购买的模型请先确认其使用条款。</p></details>
+          <details><summary>可以用中文联系吗？</summary><p>可以用中文写信，我们会用英文回复：<a href="mailto:thijs@dortus.com">thijs@dortus.com</a>。详细的英文使用说明在 <a href="/click-joints/docs/" hreflang="en" lang="en">Docs</a>。</p></details>
+        </div>
+
+        <p class="lang-row">其他语言：<a href="/zh-hant/avatar/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> &middot; <a href="/ko/avatar/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/ja/avatar/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/avatar/" hreflang="en" lang="en">English</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Click Joints 由 <a href="/">Dortus</a> 制作。Blender 是 Blender Foundation 的商标。VRoid、VRChat、Mixamo 是其各自所有者的商标。Dortus 与 Blender Foundation、pixiv（VRoid）、VRChat、Adobe（Mixamo）无关联。</p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
