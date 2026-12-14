@@ -283,6 +283,29 @@
             <video src="media/demo-pro.mp4" poster="media/demo-pro.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" style="display:block; width:100%; height:auto; border-radius: 10px" aria-label="Screen recording in Blender with Click Joints Pro on the VRoid sample avatar: the avatar is imported, one click on Figure from rig cuts it into parts with joints, an exploded view, the left knee bends up to its 135 degree stop, and Export STL writes one file per part."></video>
             <figcaption class="small" style="margin-top: 0.6rem">Real screen recording in Blender, Click Joints Pro 1.2.25 on the VRoid sample avatar. Processing time cut.</figcaption>
           </figure>
+        <div id="quick-start" style="margin: 0.4rem 0 2rem" aria-labelledby="quick-start-title">
+          <style>
+            .qs-steps { list-style: none; counter-reset: q; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.9rem; }
+            .qs-steps > li { counter-increment: q; display: grid; grid-template-columns: 2.2rem 1fr 160px; gap: 0.9rem; align-items: start; }
+            .qs-steps > li::before { content: counter(q); width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; line-height: 2.2rem; text-align: center; }
+            .qs-steps p { margin: 0; }
+            .qs-steps img { display: block; width: 160px; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+            @media (max-width: 640px) { .qs-steps > li { grid-template-columns: 2.2rem 1fr; } .qs-steps img { grid-column: 2; width: 100%; max-width: 320px; } }
+          </style>
+          <h3 id="quick-start-title" style="margin: 0 0 0.3rem">Quick Start</h3>
+          <p style="margin: 0">No Blender experience needed.</p>
+          <ol class="qs-steps">
+            <li><p><strong>Install:</strong> <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em>, and pick the zip (keep it zipped). Press N for the Click Joints tab.</p><img src="media/quickstart/stap1-install.png" alt="Blender Preferences, Get Extensions: the settings menu with Install from Disk." width="600" height="400" loading="lazy" /></li>
+            <li><p><strong>Test your printer:</strong> Print the Fit test strip first: every printer is different. Click <em>Fit test: ball</em>, then <em>Export STL</em>. Set <em>Clearance</em> to the joint that turns without wobble, and hide the Fit test collection (the eye next to it in the Outliner). <a href="docs/#fittest">How</a>.</p><span aria-hidden="true"></span></li>
+            <li><p><strong>Open:</strong> import your VRoid, VRChat or Mixamo character and scale it to about 30 cm.</p><img src="media/quickstart/stap3-avatar.png" alt="The VRoid sample avatar just after import, with Rig found: Armature and the Figure from rig button in the Click Joints panel." width="600" height="402" loading="lazy" /></li>
+            <li><p><strong>Figure from rig:</strong> one click. Hinges with an end stop at the elbows and knees, joints at the shoulders, neck and hips.</p><img src="media/results/vroid-front.jpg" alt="Render of the VRoid sample avatar after Figure from rig, cut into coloured parts." width="800" height="1000" loading="lazy" /></li>
+            <li><p><strong>Look and bend:</strong> drag <em>Bend</em>. Past the stop, the parts turn red. A skipped joint tells you why.</p><img src="pro-rig.jpg" alt="Click Joints Pro in Blender: a degree number at every joint and the joint list in the panel." width="1600" height="900" loading="lazy" /></li>
+            <li><p><strong>Export:</strong> click <em>Export STL</em>. One file per part, in millimetres.</p><img src="media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" loading="lazy" /></li>
+            <li><p><strong>Print and pose:</strong> your character, on your desk, in your hand.</p><img src="media/results/vroid-pose.jpg" alt="Render, not a print: the VRoid sample avatar as a figure with its hands on its hips, on a desk." width="800" height="1000" loading="lazy" /></li>
+          </ol>
+          <p class="small" style="margin: 0.8rem 0 0">VRoid? Rename the .vrm to .glb and use <em>File &gt; Import &gt; glTF 2.0</em> (Bone Dir: Temperance). On the VRoid sample avatar Pro placed 9 of 9 joints; results differ per model. Pictures are renders in Blender, not prints. Every click in detail: <a href="docs/#first-figure">Click Joints docs</a>.</p>
+          <p style="margin: 0.8rem 0 0"><a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;wanted=true&amp;utm_source=dortus-quickstart&amp;utm_medium=click-joints&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="quick-start">Get Click Joints Pro, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+        </div>
         <p class="lede" style="margin: 0 0 1.4rem"><a href="https://digitalproduction.com/2026/12/10/click-joints-blender-3d-printed-figures/?utm_source=dortus.com" data-umami-event="naar-digitalproduction" data-umami-event-pagina="click-joints">Featured in Digital Production</a>: &ldquo;The Pro edition reads the rig, adds hinge stops and settles the clearance question with five small test joints.&rdquo;</p>
         <div id="will-it-work" style="margin: 0.4rem 0 2rem; padding: 1.2rem 1.4rem; border: 1px solid var(--line); border-radius: 12px" aria-labelledby="will-it-work-title">
           <p class="eyebrow" style="color: var(--violet-deep); margin: 0">Not sure yet?</p>
