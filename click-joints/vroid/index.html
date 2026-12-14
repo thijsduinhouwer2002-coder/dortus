@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>No 3D model yet? Make your VRoid figure, from VRoid Studio to 3D print · Dortus</title>
+  <meta name="description" content="Your character as a poseable figure, even without a 3D model: make it in the free VRoid Studio, export VRM, open it in Blender, add joints with Click Joints and print it on your own 3D printer." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/vroid/" />
+  <meta property="og:title" content="No 3D model yet? Start in VRoid Studio" />
+  <meta property="og:description" content="From your character to a figure you can pose in your hand: VRoid Studio, Blender and Click Joints, then your own 3D printer." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-joints/vroid/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/media/results/vroid-exploded.jpg" />
+  <meta property="og:image:alt" content="Render: the free VRoid sample avatar cut into coloured parts by Click Joints Pro, with the parts pulled apart at the joints." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .first-guide { background: var(--paper-2); }
+    .guide-steps { list-style: none; counter-reset: g; padding: 0; margin: 1.2rem 0 0; }
+    .guide-steps > li { counter-increment: g; position: relative; padding: 0 0 0.6rem 3.1rem; margin: 0 0 1rem; }
+    .guide-steps > li::before { content: counter(g); position: absolute; left: 0; top: 0; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; line-height: 2.2rem; text-align: center; }
+    .guide-steps h3 { margin: 0.2rem 0 0.4rem; font-size: 1.15rem; }
+    .guide-steps p { margin: 0 0 0.6rem; }
+    .vroid-fig { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.8rem; margin: 1.6rem 0 0.4rem; max-width: 980px; align-items: end; }
+    @media (max-width: 640px) { .vroid-fig { grid-template-columns: 1fr 1fr; } .vroid-fig figure:first-child { grid-column: 1 / -1; } }
+    .sources li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "From VRoid Studio to a poseable 3D printed figure",
+    "description": "Make your character in VRoid Studio, export it as VRM, open it in Blender, place joints with Click Joints and export STL or 3MF for your own 3D printer.",
+    "tool": [
+      { "@type": "HowToTool", "name": "VRoid Studio (free)" },
+      { "@type": "HowToTool", "name": "Blender 4.2 or newer (free)" },
+      { "@type": "HowToTool", "name": "Click Joints (free Blender add-on) or Click Joints Pro" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "Make your character in VRoid Studio", "text": "Pick preset items and move the sliders for face, body and outfit; draw hair with the pen tool." },
+      { "@type": "HowToStep", "name": "Export VRM", "text": "In VRoid Studio, click the export icon at the top right, then Export VRM." },
+      { "@type": "HowToStep", "name": "Open it in Blender", "text": "Rename the .vrm to .glb and use File, Import, glTF 2.0 with Bone Dir set to Temperance, or use the free VRM Add-on for Blender." },
+      { "@type": "HowToStep", "name": "Make it about 30 cm tall", "text": "Scale the character to about 30 cm, so thin arms have room for a joint." },
+      { "@type": "HowToStep", "name": "Place the joints", "text": "Click Make watertight. Free: one joint per click at the 3D cursor. Pro: Figure from rig places the main joints from the skeleton." },
+      { "@type": "HowToStep", "name": "Export and print", "text": "Export every part as STL or 3MF in millimetres and print it on your own printer." }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-joints/">Click Joints</a>
+        <a href="/click-joints/#pro">Pro</a>
+        <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=vroid-gids&amp;utm_medium=gids&amp;utm_campaign=gratis&amp;utm_content=header" data-umami-event="naar-extensions" data-umami-event-pagina="vroid-gids">Free download <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; no 3D model yet?</p>
+          <h1 style="margin-bottom: 0.9rem">No 3D model yet? Start in VRoid Studio</h1>
+          <p class="droom" style="font-size: 1.4rem; line-height: 1.35; font-weight: 700; margin: 0 0 0.8rem">Your character, off the screen and in your hand: a figure you print yourself, with arms, legs and a head you can pose.</p>
+          <p class="lede">
+            You know your character by heart and you have a 3D printer. What you are missing is a 3D model.
+            VRoid Studio is a free way to make one, and Click Joints turns it into print parts with real joints.
+            No Blender experience needed: below are the only steps and menus you need.
+          </p>
+        </div>
+          <div class="vroid-fig">
+            <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="Render, side view: the VRoid sample avatar as Click Joints Pro parts, with a knee bent on its hinge." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+            <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="Render of the free VRoid sample avatar cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+            <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+          </div>
+          <p class="small" style="margin: 0 0 1.2rem; max-width: 980px"><strong>Render.</strong> The free VRoid sample avatar AvatarSample_D (CC0) at 30 cm after Make watertight and Figure from rig in Click Joints Pro 1.2.25: 9 of 9 joints. Large: a knee bent on its hinge. Renders in Blender, not prints. <a href="/click-joints/#results">All results</a>.</p>
+      </div>
+    </section>
+
+    <section class="band first-guide" id="steps" aria-labelledby="steps-title">
+      <div class="wrap">
+        <div class="prose">
+          <h2 id="steps-title" style="margin-top: 0.3rem">From your character to a figure in 6 steps</h2>
+
+          <ol class="guide-steps">
+            <li id="make">
+              <h3>Make your character in VRoid Studio</h3>
+              <p>VRoid Studio by pixiv is free, for Windows and Mac. You pick preset hairstyles, outfits and make-up and move sliders for the face and body, and you can draw your own hair bundles with the pen tool. Your own drawings can go on the clothes as textures.</p>
+              <p><strong>Tip for a figure:</strong> a long skirt or coat over the hips leaves no room for a hip joint, and very thin arms leave little room for an elbow. Shorter clothes and slightly fuller limbs give Click Joints more room.</p>
+            </li>
+            <li id="export-vrm">
+              <h3>Export it as VRM</h3>
+              <p>In VRoid Studio, click the export icon at the top right, then <em>Export VRM</em>. You get one <code>.vrm</code> file with the body, the clothes and the skeleton inside.</p>
+            </li>
+            <li id="blender">
+              <h3>Open it in Blender</h3>
+              <p>Download Blender from <a href="https://www.blender.org/download/">blender.org</a>. It is free; you need version 4.2 or newer (Pro works best in 4.5 or newer). There are two free ways to open a <code>.vrm</code>:</p>
+              <p><strong>The way we tested with Click Joints:</strong> rename <em>avatar.vrm</em> to <em>avatar.glb</em> (the import window only shows .glb and .gltf), then <em>File &gt; Import &gt; glTF 2.0</em>. Set <em>Bone Dir</em> to <em>Temperance</em>, so the bones point the right way.<br />
+              <strong>Or the VRM Add-on for Blender</strong> (free, on Blender Extensions). It adds <em>File &gt; Import &gt; VRM (.vrm)</em>, so you can open the file as it is. Not tested with Click Joints yet: if joints are skipped, use the first way.</p>
+            </li>
+            <li id="size">
+              <h3>Make it about 30 cm tall</h3>
+              <p>Select the armature, press <strong>S</strong> and scale it until the character is about 0.3 m tall. To check, select the mesh, press <strong>N</strong> and read <em>Dimensions</em> Z. Thin anime arms need this size for a hinge; much smaller, and the elbows are skipped. If the Click Joints panel shows <a href="/click-joints/docs/#convert">Convert to mm</a>, click it.</p>
+            </li>
+            <li id="joints">
+              <h3>Place the joints with Click Joints</h3>
+              <p>Install Click Joints: in Blender, open <em>Edit &gt; Preferences &gt; Get Extensions</em>, search for <strong>joints</strong> and press <em>Install</em>. Press <strong>N</strong> and open the tab <strong>Click Joints</strong>. Click the body (a VRoid character has a body, a face and hair) and click <a href="/click-joints/docs/#check">Check mesh</a>; if it says the mesh is not watertight, click <em>Make watertight</em>, which joins the rest to it.</p>
+              <p><strong>Free:</strong> one joint per click. <strong>Shift + right click</strong> on a joint to put the 3D cursor there, then click <a href="/click-joints/docs/#place">Place joint</a>. Do this for each joint.<br />
+              <strong>Pro:</strong> your VRoid character already has a skeleton. Pro reads it: click <a href="/click-joints/docs/#from-rig">Figure from rig</a> and it places ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward, and hinges with an end stop at the elbows and knees. The list shows how far each joint bends, in degrees, and why a joint was skipped, so you can place that one by hand.</p>
+            </li>
+            <li id="print">
+              <h3>Export STL or 3MF and print it yourself</h3>
+              <p>Save your <code>.blend</code> file first. In step 3 of the panel, pick <a href="/click-joints/docs/#format">STL or 3MF</a> and click <em>Export</em>: every part becomes its own file, in millimetres. 3MF opens in Bambu Studio, PrusaSlicer and Cura.</p>
+              <p>Every printer is different. Print the <a href="/click-joints/#fit-test">fit test strip</a> first and use the <a href="/click-joints/docs/#clearance">clearance</a> of the joint that turns without wobble.</p>
+            </li>
+          </ol>
+
+          <h3 id="yours">May you print it?</h3>
+          <p>A character you made yourself is yours. Preset items in VRoid Studio and items you bought, for example on BOOTH, come with their own terms: check them before you sell prints.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="prose">
+          <h2 id="start-title">Start with the free Click Joints</h2>
+          <p>The free version places one joint at a time, so you can try it on your own character today. Pro ($19) does your whole VRoid character from its skeleton in one click. Not sure it works on yours? Send it to us for a <a href="/click-joints/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="vroid-gids">free Pro demo</a>: we run Pro on it and send you pictures, with an honest note on which joints worked.</p>
+        </div>
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+          <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=vroid-gids&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="vroid-gids">Get the free Click Joints <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=vroid-gids&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid-gids">Get Click Joints Pro, $19</a>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem">Want to test your printer first? The <a href="/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="vroid-gids">free print kit of a VRoid sample figure</a> is a ready figure to print. Already have a .vrm? See <a href="/avatar/gids/vroid-vrm-to-3d-print/">how to 3D print your VRoid or VRM avatar</a>, with tips for thin hair and clothes. 日本語: <a href="/ja/avatar/" lang="ja">あなたのアバターを、机の上で動かせるフィギュアに</a>.</p>
+
+        <div class="prose" style="margin-top: 2.2rem">
+          <h3 id="sources">Sources (checked 14 December 2026)</h3>
+          <ul class="sources">
+            <li>VRoid Studio: free, Windows 10/11 and macOS 11, presets, sliders and the hair pen tool: <a href="https://store.steampowered.com/app/1486350/">VRoid Studio on Steam</a> (by pixiv Inc.).</li>
+            <li>Export icon at the top right, then Export VRM: <a href="https://vroid.pixiv.help/hc/en-us/articles/15760756822297-I-want-to-learn-more-about-the-VRM-export-feature">VRoid FAQ, I want to learn more about the VRM export feature</a>.</li>
+            <li>VRM Add-on for Blender, free (GPL), File &gt; Import &gt; VRM (.vrm): <a href="https://extensions.blender.org/add-ons/vrm/">Blender Extensions</a> and <a href="https://vrm-addon-for-blender.info/en-us/ui/import_scene.vrm/">the add-on&rsquo;s import page</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender Foundation.
+        VRoid is a trademark of its owner. Dortus is not affiliated with the Blender Foundation or pixiv (VRoid).
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
