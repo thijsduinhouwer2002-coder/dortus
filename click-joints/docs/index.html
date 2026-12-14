@@ -130,7 +130,7 @@
             <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
             <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="Side view render of the avatar with a knee bent on its hinge." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
           </div>
-          <p class="small" style="margin: 0 0 1.2rem">The free VRoid sample avatar (CC0) at 30 cm after Figure from rig in Click Joints Pro 1.2.25: 9 of 9 joints. Renders in Blender, not prints. <a href="/click-joints/#results">All results</a>.</p>
+          <p class="small" style="margin: 0 0 1.2rem">The free VRoid sample avatar (CC0) at 30 cm after Figure from rig in Click Joints Pro 1.2.25: 9 of 9 joints. Renders in Blender, not prints. <a href="#results">All results</a>.</p>
           <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem">
             <a class="btn btn-primary" href="#first-figure" data-umami-event="docs-naar-gids" data-umami-event-pagina="click-joints-docs">Your first figure in 4 steps <span class="arrow" aria-hidden="true">&darr;</span></a>
             <a class="btn btn-line" href="/click-joints/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="click-joints-docs">Not sure? Get a free Pro demo</a>
@@ -231,6 +231,9 @@
             <li><a href="#figure">Figure from rig and Figure joints <span class="pro-tag">PRO</span></a></li>
             <li><a href="#figurine">Make figurine <span class="pro-tag">PRO</span></a></li>
             <li><a href="#fittest">Fit test strip <span class="pro-tag">PRO</span></a></li>
+            <li><a href="#results">Test results on two characters</a></li>
+            <li><a href="#compare-table">Free, Pro or Studio: full comparison</a></li>
+            <li><a href="#privacy">Privacy</a></li>
             <li><a href="#messages">Messages and what to do</a></li>
             <li><a href="#other">Other buttons</a></li>
           </ol>
@@ -537,6 +540,61 @@
             They go into their own collection <em>Fit test</em>; your scene, cursor and selection are left as they were.
             Print all five and set <a href="#clearance">Clearance</a> to the number of the one that turns without wobble.</p>
           </div>
+          <div class="opt" id="fittest-print">
+            <h3>Ready-made fit test strip (free STL)</h3>
+            <p>No Pro yet? Download the <a href="/click-joints/fit-test-strip.stl" download>fit test strip</a> (STL, 3 MB): five ball joints, from 0.10 to 0.30 mm clearance, 140 &times; 52 &times; 45 mm, 10 parts, made with Click Joints Pro.
+            The number on the flat end of both parts is the clearance in hundredths of a millimetre: 10 means 0.10 mm.
+            Print them as they are in the file, flat end down, no supports. Put each pair together and use the clearance of the one that turns smoothly without wobble.
+            Every printer is different. Printed it? Email a photo to <a href="mailto:thijs@dortus.com?subject=Fit%20test%20photo">thijs@dortus.com</a> (subject: Fit test photo) and get a free Pro code.</p>
+          </div>
+
+          <h2 id="results" style="margin-top: 2.5rem">Test results: what Pro did on two characters <span class="pro-tag">PRO</span></h2>
+          <p>Two figures, each scaled to 30 cm, then Make watertight and Figure from rig in Click Joints Pro: the VRoid avatar in 1.2.25 (Blender 5.3.0), the Mixamo test figure in 1.2.21 (Blender 5.2.5). Nothing tuned by hand. On these figures Figure from rig tries 9 joints: neck, both shoulders, elbows, hips and knees. These are renders in Blender, not prints: every part has its own colour so you can see the cuts.</p>
+          <h3 style="margin: 1.6rem 0 0.2rem">VRoid sample avatar: 9 of 9 joints</h3>
+          <p class="small" style="margin: 0">AvatarSample_D from an early VRoid Studio, released by VRoid under CC0.</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1rem 0">
+            <figure style="margin: 0"><img src="/click-joints/media/results/vroid-front.jpg" alt="Render of the VRoid sample avatar cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto; border-radius: 8px" /><figcaption class="small">The figure, cut into parts. Render.</figcaption></figure>
+            <figure style="margin: 0"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the same VRoid avatar with the parts pulled apart, with the head and arms off at the ball joints of neck and shoulders and the legs off at the hip hinges." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto; border-radius: 8px" /><figcaption class="small">Parts pulled apart. Render.</figcaption></figure>
+            <figure style="margin: 0"><img src="/click-joints/media/results/vroid-joints.jpg" alt="Side view render of the VRoid avatar with elbows and knees bent on their hinges." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto; border-radius: 8px" /><figcaption class="small">Side view, elbows and knees bent. Render.</figcaption></figure>
+          </div>
+          <ul>
+            <li><strong>Placed (9):</strong> both elbows and knees as hinges that bend 0 to 135&deg;, both hips as hinges that swing the leg forward, 0 to 56&deg; on the left and 0 to 60&deg; on the right, neck and both shoulders as ball joints (&plusmn;20&deg;).</li>
+            <li><strong>Skipped:</strong> none.</li>
+          </ul>
+          <h3 style="margin: 1.8rem 0 0.2rem">Test figure with a Mixamo rig: 7 joints, hips skipped</h3>
+          <p class="small" style="margin: 0">A MakeHuman body (CC0) with a rig that uses Mixamo bone names, saved as an FBX in centimetres like a Mixamo download. Made by us for testing; not an Adobe Mixamo character.</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1rem 0">
+            <figure style="margin: 0"><img src="/click-joints/media/results/mixamo-rig-front.jpg" alt="Render of a test figure with a Mixamo rig cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto; border-radius: 8px" /><figcaption class="small">The figure, cut into parts. Render.</figcaption></figure>
+            <figure style="margin: 0"><img src="/click-joints/media/results/mixamo-rig-exploded.jpg" alt="Render of the same figure with the parts pulled apart, with the head and upper arms off at the ball joints and the lower legs off at the knee hinges; the hips stay in one piece." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto; border-radius: 8px" /><figcaption class="small">Parts pulled apart. Render.</figcaption></figure>
+            <figure style="margin: 0"><img src="/click-joints/media/results/mixamo-rig-joints.jpg" alt="Side view render of the test figure with elbows and knees bent on their hinges." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto; border-radius: 8px" /><figcaption class="small">Side view, elbows and knees bent. Render.</figcaption></figure>
+          </div>
+          <ul>
+            <li><strong>Placed (7):</strong> both elbows and knees as hinges that bend 0 to 135&deg;, neck and both shoulders as ball joints (&plusmn;20&deg;).</li>
+            <li><strong>Skipped (2):</strong> both hips. Pro&rsquo;s reason: <em>too close to another joint, keep 50 mm apart</em>.</li>
+          </ul>
+          <p>Results differ per model: on one buyer&rsquo;s own Mixamo model Pro placed only the two elbows. Want to see yours first? Send it for a <a href="/click-joints/#pro-demo" data-umami-event="results-demo" data-umami-event-pagina="click-joints-docs">free Pro demo</a>. We only show a customer&rsquo;s result if they say yes.</p>
+
+          <h2 id="compare-table" style="margin-top: 2.5rem">Free, Pro or Studio: full comparison</h2>
+          <table>
+            <thead><tr><th scope="col"></th><th scope="col">Free</th><th scope="col">Pro Personal</th><th scope="col">Studio</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Price</th><td>$0</td><td>$19 once</td><td>$49 once</td></tr>
+              <tr><th scope="row">Ball and pin joints, one at a time, with bend range, fit colour, clearance in mm, Make watertight, STL and 3MF</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Figure from rig: the whole figure in one click</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Hinges with an end stop at elbows and knees</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Body part buttons for models without a rig</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Fit test strip button and Make figurine (one statue with a magnet base)</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Sell the figures, prints and STLs you make</th><td>GPL code; if you sell, we&rsquo;d be glad if you chose Studio</td><td>No, for your own figures and prints</td><td>Yes, also on commission</td></tr>
+              <tr><th scope="row">People</th><td>Anyone</td><td>1</td><td>Up to 5</td></tr>
+              <tr><th scope="row">Updates</th><td>Free, also through Blender Extensions</td><td colspan="2">All Pro 1.x updates on Gumroad; 12 months on Superhive</td></tr>
+            </tbody>
+          </table>
+          <p><strong>What Pro adds, in short.</strong> Figure from rig reads your armature: hinges with an end stop at elbows and knees, ball joints at shoulders, hips and neck. The end stop comes from your rig: a Limit Rotation constraint sets the angle (30&deg; to 150&deg;); no limit on one side takes the other side (mirrored); no limit at all gives a preset per body part. Select a joint to see its degree arc and range; set Labels to All to show every joint at once. The joint list shows name, type, range and where the range came from (from rig, mirror or preset). Pro recognises Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped and Daz bone names, and VRChat avatars with CATS or Unity humanoid bone names. No rig? Six body-part presets: place the 3D cursor and click Shoulder, Hip, Neck, Elbow, Knee or Ankle.</p>
+          <p><strong>Updates.</strong> You pay once, and every version you download is yours to keep. On Gumroad all Pro 1.x updates are included. On Superhive you get 12 months of updates, then you can extend for 25% of the price, or keep the version you have. The free version stays free on Blender Extensions, under the GPL. In Blender 4.2 some Pro joints may need to be placed by hand; the list tells you which.</p>
+          <p><strong>Personal to Studio.</strong> Bought on Gumroad? Email <a href="mailto:thijs@dortus.com?subject=Studio%20upgrade">thijs@dortus.com</a> with your order number and we send you a code to upgrade to Studio for the difference ($30).</p>
+
+          <h2 id="privacy" style="margin-top: 2.5rem">Privacy</h2>
+          <p>Click Joints works offline. It makes no network connections, has no telemetry and needs no account. It writes files only when you press Export, as STL or 3MF, in the folder you choose or next to your .blend file. Make watertight works on a copy, so your original mesh is kept as it was. Nothing is sent to Dortus.</p>
 
           <h2 id="messages" style="margin-top: 2.5rem">Messages and what to do</h2>
           <dl class="opt" style="display: block">
