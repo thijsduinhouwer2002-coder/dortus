@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>VRoid figure that moves: 3D print your VRoid avatar · Dortus</title>
+  <meta name="description" content="Your VRoid Studio avatar as a 3D printed figure with knees, elbows, shoulders and neck that move. Print it at home or at a print service. Free to try, Pro $19." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/avatar/vroid-figure/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/avatar/vroid-figure/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/avatar/gids/vroid-figure-after-pixivfactory/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/avatar/vroid-figure/" />
+  <meta property="og:title" content="Your VRoid avatar, as a figure that moves. On your desk." />
+  <meta property="og:description" content="Turn your VRoid avatar into a 3D printed figure you can pose. Print it yourself or at a print service. No Blender experience needed." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/avatar/vroid-figure/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg" />
+  <meta property="og:image:alt" content="Render, not a print: the free VRoid sample avatar as a figure on a desk, with the words Your avatar. In your hand." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .hero-split { display: grid; grid-template-columns: 1fr; gap: 1.6rem; align-items: center; }
+    @media (min-width: 900px) { .hero-split { grid-template-columns: 1.1fr 1fr; gap: 2.4rem; } }
+    .hero-split h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); }
+    .hero-figure { margin: 0; max-width: 460px; justify-self: center; }
+    .honest, .prose { max-width: 46rem; }
+    .prose p, .prose li { line-height: 1.65; }
+    .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .way { border: 2px solid currentColor; border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .way h3 { margin: 0; }
+    .way p { margin: 0; line-height: 1.55; }
+    .way .btn { margin-top: auto; align-self: flex-start; }
+    .compare-wrap { overflow-x: auto; max-width: 52rem; }
+    table.compare { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    @media (max-width: 560px) { table.compare { font-size: 0.88rem; } table.compare th, table.compare td { padding: 0.5rem 0.35rem; } }
+    table.compare th, table.compare td { text-align: left; vertical-align: top; padding: 0.55rem 0.7rem; border-bottom: 1px solid rgba(127,127,127,0.35); line-height: 1.5; }
+    table.compare thead th { border-bottom: 2px solid currentColor; }
+    .faq details { margin: 0 0 0.7rem; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 0.4rem 0 0.2rem; }
+    .src { font-size: 0.9rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I still order a VRoid figure from pixivFACTORY?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The pixivFACTORY 3D print service for VRoid Studio has ended: its page now goes to an archive page that says the service has ended (checked 15 December 2026). Today you make the print files yourself, or have them made, and print them at home or at a print service." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need my own 3D printer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Click Joints exports every part as STL or 3MF in millimetres. You can print them on your own printer or upload them to any 3D print service that accepts STL files." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need Blender experience?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The beginner guide names every menu and key, from your VRoid file to printable parts. The add-on panel is in English. If you do not want to use Blender at all, we can make the print kit for you ($29) from an avatar you made yourself in VRoid Studio." }
+      },
+      {
+        "@type": "Question",
+        "name": "How big should my VRoid figure be?",
+        "acceptedAnswer": { "@type": "Answer", "text": "About 30 cm tall works best. Anime arms are thin and a hinge needs room. The pixivFACTORY figures were 10, 12 or 15 cm and did not move." }
+      },
+      {
+        "@type": "Question",
+        "name": "Will my figure be in colour?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not by itself. The files are for printing in one colour per part. Eyes and face details are textures in VRoid, so you paint them after printing. The pictures on this page are renders in Blender, not prints." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I print an avatar I bought on BOOTH?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Check its terms first. An avatar you made yourself in VRoid Studio you can print for yourself. For a bought avatar or texture, the terms say whether 3D prints or goods are allowed." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between the free Click Joints and Pro?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The free version places one joint per click, where you put the 3D cursor. Pro ($19, one payment) reads the VRoid skeleton and places all the main joints in one click with Figure from rig, including hinges with an end stop at the elbows and knees." }
+      }
+    ]
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#ways">Three ways</a>
+        <a class="nav-hide-sm" href="#pixivfactory">vs pixivFACTORY</a>
+        <a class="nav-hide-sm" href="#faq">Questions</a>
+        <a class="nav-hide-sm" href="/ja/avatar/gids/vroid-figure-after-pixivfactory/" hreflang="ja" lang="ja">日本語</a>
+        <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-vroid-figure&amp;utm_medium=landing&amp;utm_campaign=menu" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid-figure" data-umami-event-plek="menu">Get Pro <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap hero-split">
+        <div class="hero-text">
+          <p class="eyebrow enter enter-1">VRoid figure &middot; 3D print &middot; Click Joints</p>
+          <h1 class="enter enter-1">Your VRoid avatar, as a figure that moves. On your desk.</h1>
+          <p class="lede enter enter-2">You made them in VRoid Studio. Now pick them up. Bend the knees, swing an arm, tilt the head, and leave them on your desk in the pose that is so them. Click Joints turns your VRoid avatar into a figure you can 3D print, with hinges at the hips, knees and elbows and ball joints at the shoulders and neck. Print it at home or at a print service. No Blender experience needed.</p>
+          <div class="btns enter enter-2">
+            <a class="btn btn-light" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-vroid-figure&amp;utm_medium=landing&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid-figure" data-umami-event-plek="hero">Get Click Joints Pro ($19) <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-line" href="#ways">Other ways, free too</a>
+          </div>
+          <p class="lede enter enter-3 small" style="margin-top: 1rem">$19 once, all Pro 1.x updates included. Price excl. tax; VAT or sales tax is added at checkout where required.</p>
+        </div>
+        <figure class="frame enter hero-figure">
+          <span class="frame-media">
+            <img src="/click-joints/media/results/vroid-pose.jpg" width="800" height="1000" style="display:block; width:100%; height:auto" alt="Render, not a print: the free VRoid sample avatar as a figure with its hands on its hips, standing on a cutting mat on a desk." />
+          </span>
+          <figcaption class="small" style="margin-top: 0.5rem">The free VRoid sample avatar AvatarSample_D (CC0) after Figure from rig in Click Joints Pro. Render in Blender, not a print photo. A print comes out in one colour; you paint it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="ways">
+      <div class="wrap">
+        <div class="head">
+          <h2>Three ways to get your VRoid figure</h2>
+          <p class="lede">Pick the one that fits you. Each ends with STL files you can print.</p>
+        </div>
+        <div class="ways">
+          <div class="way">
+            <h3>Make it yourself with Pro</h3>
+            <p>Export your avatar from VRoid Studio as VRM, open it in Blender (free) and press <strong>Figure from rig</strong>. Pro reads the VRoid skeleton and places the joints in one click. You see how far each joint bends before you print. The <a href="/click-joints/docs/#first-figure" data-umami-event="beginnersgids" data-umami-event-pagina="vroid-figure">beginner guide</a> names every menu.</p>
+            <p><strong>$19 once</strong> (BOOTH &yen;3,000).</p>
+            <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-vroid-figure&amp;utm_medium=landing&amp;utm_campaign=ways-pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid-figure" data-umami-event-plek="ways">Get Pro <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="way">
+            <h3>No Blender? We make the kit</h3>
+            <p>Made your avatar yourself in VRoid Studio, but you don't use Blender? Send it to us. Within 5 days you get a print kit: STL files for every part with the joints in them, plus a Fit test strip.</p>
+            <p><strong>$29</strong>, one avatar.</p>
+            <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/yttrsb?utm_source=dortus-vroid-figure&amp;utm_medium=landing&amp;utm_campaign=ways-kit" data-umami-event="koop-gumroad-kit" data-umami-event-pagina="vroid-figure" data-umami-event-plek="ways">We make your kit <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="way">
+            <h3>Try it free first</h3>
+            <p>Print our <a href="/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="vroid-figure">free kit of the VRoid sample figure</a> (CC0, 10 parts, 9 joints, about 30 cm) and see what your printer makes of it. Or place joints one by one in your own avatar with the free Click Joints add-on.</p>
+            <p><strong>Free.</strong></p>
+            <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-vroid-figure&amp;utm_medium=landing&amp;utm_campaign=ways-free" data-umami-event="naar-extensions" data-umami-event-pagina="vroid-figure" data-umami-event-plek="ways">Free Click Joints <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-deep" id="print">
+      <div class="wrap">
+        <div class="head">
+          <h2>Print it at home, or let a print service do it</h2>
+        </div>
+        <div class="honest">
+          <p>You don't need your own 3D printer. Click Joints exports every part as STL or 3MF, in millimetres. Print them yourself, or upload them to any 3D print service that takes STL files. Then click the parts together and pose your figure.</p>
+          <ul class="plain">
+            <li><strong>Size:</strong> about 30 cm tall works best. Anime arms are thin and a hinge needs room.</li>
+            <li><strong>Colour:</strong> the parts are for printing in one colour. Eyes and face are textures in VRoid, so you paint them after printing.</li>
+            <li><strong>Fit:</strong> every printer is different. Print the <a href="/click-joints/fit-test-strip.stl" download>Fit test strip</a> (STL, 3 MB) first and pick the gap that turns without wobble.</li>
+            <li><strong>Rather a statue?</strong> Pro's Make figurine makes one solid figure in your pose, with a round base and a hole for a magnet.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="pixivfactory">
+      <div class="wrap">
+        <div class="head">
+          <h2>VRoid figure: Click Joints and pixivFACTORY</h2>
+          <p class="lede">From 2021, pixivFACTORY printed VRoid figures to order. That service has ended. Here is how the two compare.</p>
+        </div>
+        <div class="compare-wrap">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col"></th><th scope="col">pixivFACTORY 3D print for VRoid</th><th scope="col">Click Joints</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Can you still order it?</th><td>No: the page now goes to an archive page that says the service has ended (checked 15 Dec 2026)</td><td>Yes</td></tr>
+              <tr><th scope="row">Does the figure move?</th><td>No, one fixed pose you set in VRoid Studio</td><td>Yes: hinges at elbows and knees, ball joints at shoulders and neck</td></tr>
+              <tr><th scope="row">Colour</th><td>Full colour</td><td>One colour per part, you paint it</td></tr>
+              <tr><th scope="row">Size</th><td>10, 12 or 15 cm</td><td>You choose; about 30 cm works best</td></tr>
+              <tr><th scope="row">Price</th><td>&yen;9,900, &yen;15,940 or &yen;21,780 in 2021, printing included</td><td>Free, Pro $19 or kit $29, plus your own print or print service</td></tr>
+              <tr><th scope="row">Who prints</th><td>pixivFACTORY, shipped in about 10 business days, within Japan only in 2021</td><td>You, or any print service that takes STL</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src">Sources for pixivFACTORY: <a href="https://cgworld.jp/news/service/2102-pixivfactoryvroid.html" rel="nofollow noopener">CGWORLD, 24 Feb 2021</a> (sizes, prices); <a href="https://www.moguravr.com/?p=140633" rel="nofollow noopener">MoguLive, 16 Feb 2021</a> (full colour); <a href="https://www.itmedia.co.jp/news/article/2105/31/1210531032/" rel="nofollow noopener">ITmedia, 31 May 2021</a> (about 10 business days, no shipping abroad); <a href="https://factory.pixiv.net/archive/vroid" rel="nofollow noopener">pixivFACTORY archive page</a> (ended). We are not a print service and not linked to pixiv.</p>
+      </div>
+    </section>
+
+    <section class="band band-deep" id="tested">
+      <div class="wrap">
+        <div class="head">
+          <h2>What we tested (honest)</h2>
+        </div>
+        <p class="honest">The free VRoid sample avatar AvatarSample_D (CC0), scaled to 30 cm, then Make watertight and Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0). Nothing tuned by hand: 9 of 9 joints. Renders in Blender, not prints.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; margin: 1.2rem 0; max-width: 46rem">
+          <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the VRoid sample avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption>Parts pulled apart at the joints. Render.</figcaption></figure>
+          <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="Side view render of the avatar with the knees bent on their hinges." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption>Side view, knees bent. Render.</figcaption></figure>
+        </div>
+        <ul class="plain honest">
+          <li>Elbows and knees: hinges that bend 0 to 135&deg;.</li>
+          <li>Hips: hinges that swing the leg forward, 0 to 56&deg; on the left and 0 to 60&deg; on the right. The leg does not move back or sideways.</li>
+          <li>Neck and shoulders: ball joints (&plusmn;20&deg;).</li>
+          <li>A skirt gets a little thickness and stays in the parts; the hip joints cut two small notches into the front hem. Long skirts and coats can cover the hips so a joint has no room.</li>
+          <li>Every avatar is different. A joint that does not fit is skipped, and Pro tells you why.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="faq">
+      <div class="wrap">
+        <div class="prose faq">
+          <h2>Questions</h2>
+          <details><summary>Can I still order a VRoid figure from pixivFACTORY?</summary><p>No. The pixivFACTORY 3D print service for VRoid Studio has ended: its page now goes to an archive page that says the service has ended (checked 15 December 2026). Today you make the print files yourself, or have them made, and print them at home or at a print service.</p></details>
+          <details><summary>Do I need my own 3D printer?</summary><p>No. Click Joints exports every part as STL or 3MF in millimetres. You can print them on your own printer or upload them to any 3D print service that accepts STL files.</p></details>
+          <details><summary>Do I need Blender experience?</summary><p>No. The <a href="/click-joints/docs/#first-figure">beginner guide</a> names every menu and key, from your VRoid file to printable parts. The add-on panel is in English. If you do not want to use Blender at all, <a href="https://duinhouwer8.gumroad.com/l/yttrsb?utm_source=dortus-vroid-figure&amp;utm_medium=landing&amp;utm_campaign=faq-kit" data-umami-event="koop-gumroad-kit" data-umami-event-pagina="vroid-figure" data-umami-event-plek="faq">we can make the print kit for you ($29)</a> from an avatar you made yourself in VRoid Studio.</p></details>
+          <details><summary>How big should my VRoid figure be?</summary><p>About 30 cm tall works best. Anime arms are thin and a hinge needs room. The pixivFACTORY figures were 10, 12 or 15 cm and did not move.</p></details>
+          <details><summary>Will my figure be in colour?</summary><p>Not by itself. The files are for printing in one colour per part. Eyes and face details are textures in VRoid, so you paint them after printing. The pictures on this page are renders in Blender, not prints.</p></details>
+          <details><summary>Can I print an avatar I bought on BOOTH?</summary><p>Check its terms first. An avatar you made yourself in VRoid Studio you can print for yourself. For a bought avatar or texture, the terms say whether 3D prints or goods are allowed.</p></details>
+          <details><summary>What is the difference between the free Click Joints and Pro?</summary><p>The free version places one joint per click, where you put the 3D cursor. Pro ($19, one payment) reads the VRoid skeleton and places all the main joints in one click with Figure from rig, including hinges with an end stop at the elbows and knees.</p></details>
+        </div>
+        <div class="btns" style="margin-top: 1.6rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-vroid-figure&amp;utm_medium=landing&amp;utm_campaign=onder" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid-figure" data-umami-event-plek="onder">Get Click Joints Pro ($19) <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="vroid-figure" data-umami-event-plek="onder">Free print kit</a>
+        </div>
+        <p class="honest" style="margin-top: 1.6rem">More: <a href="/avatar/">Click Joints Pro for avatars</a> &middot; <a href="/avatar/gids/vroid-vrm-to-3d-print/">How to 3D print your VRoid or VRM avatar</a> &middot; <a href="/click-joints/vroid/">No 3D model yet? Start in VRoid Studio</a> &middot; <a href="/avatar/gids/vrchat-avatar-figure/">VRChat avatar figure</a>. A question about your avatar? <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender Foundation. VRoid and pixivFACTORY are trademarks of pixiv, VRChat of VRChat Inc. Dortus is not affiliated with the Blender Foundation, pixiv (VRoid, pixivFACTORY) or VRChat.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

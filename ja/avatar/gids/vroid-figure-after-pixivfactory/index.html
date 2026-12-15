@@ -5,16 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>VRoidフィギュアの作り方：pixivFACTORY終了後、自分のアバターを3Dプリントする · Dortus</title>
-  <meta name="description" content="pixivFACTORYのVRoid Studio向け3Dプリントサービスは終了しました。いま自分のVRoidアバターをフィギュアにするには、データを自分で作って3Dプリントします。VRMからBlender、関節つきのSTLまでの手順と、無料のプリントキット。" />
+  <title>VRoidフィギュアを3Dプリント：動かせる可動フィギュアの作り方（pixivFACTORY終了後） · Dortus</title>
+  <meta name="description" content="pixivFACTORYのVRoid向け3Dプリントサービスは終了しました。いま自分のVRoidアバターをひざやひじが動く可動フィギュアにするには、データを自分で作って、自宅のプリンターかプリントサービスで3Dプリントします。手順、よくある質問、無料のプリントキット。" />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/assets/app-icon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://dortus.com/ja/avatar/gids/vroid-figure-after-pixivfactory/" />
   <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/avatar/gids/vroid-figure-after-pixivfactory/" />
-  <meta property="og:title" content="VRoidフィギュアの作り方：pixivFACTORY終了後、自分で3Dプリントする" />
-  <meta property="og:description" content="自分のVRoidアバターを、関節のあるフィギュアにして机の上に。VRMからBlender、STLまでの手順と、無料のプリントキット。" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/avatar/vroid-figure/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/avatar/vroid-figure/" />
+  <meta property="og:title" content="VRoidフィギュアを3Dプリント：動かせる可動フィギュアの作り方" />
+  <meta property="og:description" content="自分のVRoidアバターを、ひざやひじが動く可動フィギュアにして机の上に。pixivFACTORY終了後の作り方、よくある質問、無料のプリントキット。" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:url" content="https://dortus.com/ja/avatar/gids/vroid-figure-after-pixivfactory/" />
@@ -32,6 +34,9 @@
     .avatar-fig { max-width: 760px; margin: 2rem auto 3rem; }
     .kit-box { border: 2px solid currentColor; border-radius: 12px; padding: 1rem 1.2rem; margin: 1.4rem 0 0.4rem; }
     .kit-box p { margin: 0 0 0.6rem; }
+    .faq details { margin: 0 0 0.7rem; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 0.4rem 0 0.2rem; }
   </style>
   <script type="application/ld+json">
   {
@@ -40,11 +45,69 @@
     "headline": "VRoidフィギュアの作り方：pixivFACTORY終了後、自分のアバターを3Dプリントする",
     "description": "pixivFACTORYのVRoid Studio向け3Dプリントサービス終了後に、自分のVRoidアバターをフィギュアにする方法。VRMからBlender、関節つきのSTLまで。",
     "datePublished": "2026-12-12",
+    "dateModified": "2026-12-15",
     "image": "https://dortus.com/click-joints/media/results/vroid-exploded.jpg",
     "author": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
     "inLanguage": "ja"
   }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "pixivFACTORYでVRoidフィギュアはまだ注文できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。pixivFACTORYのVRoid向け3Dプリントサービスは終了しています。以前のページはアーカイブページに移り、「終了しました」と表示されています（2026年12月15日に確認）。いまは、データを自分で作るか作ってもらい、自宅のプリンターか3Dプリントサービスでプリントします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3Dプリンターを持っていなくても作れますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。Click Joints はパーツごとに STL または 3MF（mm単位）を書き出します。自分のプリンターがなくても、STLデータを受け付ける3Dプリントサービスに入稿できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blenderを使ったことがなくても大丈夫ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。このページの手順で、使うメニューとキーをすべて書いています。アドオンの画面表示は英語です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どのくらいの大きさがいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "高さ約30 cmがおすすめです。アニメ調の腕は細く、ヒンジには場所が必要です。pixivFACTORYのフィギュアは10〜15 cmで、関節はありませんでした。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "色つきでプリントされますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。パーツごとに単色でプリントするデータです。目や顔はテクスチャなので、プリントのあとで塗装します。このページの画像はBlenderのレンダーで、プリントした写真ではありません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "BOOTHで買ったアバターもプリントしていいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "利用規約を確認してください。自分で作ったアバターなら、自分用にプリントできます。購入したアバターやテクスチャは、3Dプリントやグッズ化についての記載があるか確認してください。"
+      }
+    }
+  ]
+}
   </script>
   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
   <script defer src="/utm-door.js"></script>
@@ -69,7 +132,7 @@
         <div class="head">
           <p class="eyebrow">ガイド &middot; VRoidフィギュアの作り方</p>
           <h1 style="margin-bottom: 0.9rem">自分のVRoidアバターを、関節のあるフィギュアに</h1>
-          <p class="lede">VRoid Studioで作った、あなただけのアバター。その子が机の上に立っていて、ひざを曲げたり、腕を上げたり、首をかしげたりできる。いちばんその子らしいポーズで飾っておける。このページでは、そんなフィギュアを自分で作る方法をまとめました。</p>
+          <p class="lede">VRoid Studioで作った、あなただけのアバター。その子が机の上に立っていて、ひざを曲げたり、腕を動かしたり、首をかしげたりできる。いちばんその子らしいポーズで飾っておける。このページでは、そんなフィギュアを自分で作る方法をまとめました。</p>
 
           <div class="kit-box">
             <p><strong>まずは無料で：</strong>VRoidのサンプルアバターを、3Dプリントできる可動フィギュアにしたデータです（CC0、高さ30 cm、10パーツ・関節9か所、STL）。お手持ちのプリンターで、どんな仕上がりになるか試せます。</p>
@@ -113,7 +176,7 @@
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem">
             <span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="Click Joints Pro でパーツに分けた VRoid サンプルアバターのレンダー（正面）。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
             <span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="同じアバターのパーツを首と肩のボールジョイント、股関節のヒンジで離したレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
-            <span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="ひじとひざをヒンジで曲げた横からのレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="ひざをヒンジで曲げた横からのレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
           </div>
           <figcaption><strong>テストした内容。</strong> VRoidの無料サンプルアバター AvatarSample_D（CC0）を高さ30 cmにして、Click Joints Pro 1.2.25（Blender 5.3.0）で Make watertight と Figure from rig を実行しました。9つの関節すべてが入りました。ひじとひざは0〜135度曲がるヒンジ、股関節は脚を前に振れるヒンジ（左は0〜56度、右は0〜60度）、首と両肩はボールジョイント（±20度）です。画像はBlenderのレンダーで、プリントした写真ではありません。スカートの扱いは Pro 1.2.25 で変わりました（下の「正直に」をご覧ください）。</figcaption>
         </figure>
@@ -133,6 +196,15 @@
 
           <h3 id="free-or-pro">無料版と Pro</h3>
           <p>無料版 Click Joints は、関節を1か所ずつ自分で入れます。Pro は Figure from rig のボタンひとつで、リグから全身に関節を入れます。ストッパー付きのヒンジも Pro だけの機能です。</p>
+        </div>
+        <div class="prose faq" style="margin-top: 1.6rem">
+          <h3 id="faq">よくある質問</h3>
+          <details><summary>pixivFACTORYでVRoidフィギュアはまだ注文できますか？</summary><p>いいえ。pixivFACTORYのVRoid向け3Dプリントサービスは終了しています。以前のページはアーカイブページに移り、「終了しました」と表示されています（2026年12月15日に確認）。いまは、データを自分で作るか作ってもらい、自宅のプリンターか3Dプリントサービスでプリントします。</p></details>
+          <details><summary>3Dプリンターを持っていなくても作れますか？</summary><p>はい。Click Joints はパーツごとに STL または 3MF（mm単位）を書き出します。自分のプリンターがなくても、STLデータを受け付ける3Dプリントサービスに入稿できます。</p></details>
+          <details><summary>Blenderを使ったことがなくても大丈夫ですか？</summary><p>はい。このページの手順で、使うメニューとキーをすべて書いています。アドオンの画面表示は英語です。</p></details>
+          <details><summary>どのくらいの大きさがいいですか？</summary><p>高さ約30 cmがおすすめです。アニメ調の腕は細く、ヒンジには場所が必要です。pixivFACTORYのフィギュアは10〜15 cmで、関節はありませんでした。</p></details>
+          <details><summary>色つきでプリントされますか？</summary><p>いいえ。パーツごとに単色でプリントするデータです。目や顔はテクスチャなので、プリントのあとで塗装します。このページの画像はBlenderのレンダーで、プリントした写真ではありません。</p></details>
+          <details><summary>BOOTHで買ったアバターもプリントしていいですか？</summary><p>利用規約を確認してください。自分で作ったアバターなら、自分用にプリントできます。購入したアバターやテクスチャは、3Dプリントやグッズ化についての記載があるか確認してください。</p></details>
         </div>
         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
           <a class="btn btn-primary" href="https://dortus.booth.pm/items/9296907?utm_source=ja-vroid-gids&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-gids-pixivfactory">BOOTHで Click Joints Pro（¥3,000） <span class="arrow" aria-hidden="true">&rarr;</span></a>
