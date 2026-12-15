@@ -21,10 +21,21 @@
   if (film && film.play) { var p = film.play(); if (p && p.catch) p.catch(function () {}); }
 })();
 
-// Hoofdvideo: bij prefers-reduced-motion niet afspelen, alleen de poster tonen.
+// Demovideo (onder Quick Start): pas laden en afspelen als hij in beeld komt, zodat het droombeeld bovenaan snel laadt.
+// Bij prefers-reduced-motion niet vanzelf afspelen, alleen de poster tonen (de knoppen blijven).
 (function () {
   var v = document.getElementById("demo-video");
-  if (v && v.tagName === "VIDEO" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    v.removeAttribute("autoplay"); v.pause(); v.preload = "none"; v.load();
+  if (!v || v.tagName !== "VIDEO") return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (v.autoplay) { v.removeAttribute("autoplay"); v.pause(); v.preload = "none"; v.load(); }
+    return;
   }
+  if (v.autoplay || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (items) {
+    items.forEach(function (it) {
+      if (it.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else if (!v.paused) { v.pause(); }
+    });
+  }, { threshold: 0.4 });
+  io.observe(v);
 })();

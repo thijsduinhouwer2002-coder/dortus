@@ -123,6 +123,17 @@ footer .tm { margin-top: 12px; font-size: 13px; }
 .cj-hero .lead { margin: 0 auto 26px; color: var(--ink-2); font-size: 19px; max-width: 58ch; }
 .cj-hero .cta { justify-content: center; }
 .cj-hero .note { margin: 14px auto 0; max-width: 70ch; }
+.droom { margin: 8px auto 28px; max-width: 880px; }
+.droom img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; border: 1px solid var(--line); background: #2a1f1a; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+.droom figcaption { margin: 8px 2px 0; font-size: 13px; color: var(--ink-3); text-align: center; }
+@media (min-width: 980px) {
+  .cj-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto auto auto 1fr; column-gap: 44px; text-align: left; align-items: start; }
+  .cj-hero h1 { grid-column: 1; grid-row: 1; margin: 8px 0 16px; font-size: clamp(36px, 3.8vw, 54px); max-width: none; }
+  .cj-hero .lead { grid-column: 1; grid-row: 2; margin: 0 0 22px; font-size: 18px; max-width: none; }
+  .cj-hero .cta { grid-column: 1; grid-row: 3; justify-content: flex-start; }
+  .cj-hero .note { grid-column: 1; grid-row: 4; margin: 14px 0 0; max-width: none; }
+  .cj-hero .droom { grid-column: 2; grid-row: 1 / 5; margin: 0; max-width: none; align-self: center; }
+}
 .demo { margin: 36px 0 0; }
 .demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; border: 1px solid var(--line); background: #0d0a14; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
 .demo figcaption { margin: 10px 2px 0; font-size: 14px; color: var(--ink-3); text-align: center; }

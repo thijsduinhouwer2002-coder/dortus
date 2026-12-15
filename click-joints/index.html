@@ -103,16 +103,19 @@
 
     <section class="cj-hero" id="pro" aria-labelledby="kop">
       <h1 id="kop">Your own character, as a figure you can <em>hold and pose.</em></h1>
+      <figure class="droom" id="droom">
+        <picture>
+          <source type="image/webp" srcset="media/droom-hero-960.webp 960w, media/droom-hero-1600.webp 1600w" sizes="(min-width: 980px) 600px, calc(100vw - 48px)" />
+          <img src="media/droom-hero-1280.jpg" width="1600" height="900" fetchpriority="high" alt="Render, not a print: a figure made with Click Joints Pro from the free VRoid sample avatar, hands on hips, standing on a cutting mat on a desk next to a teacup and a keyboard." />
+        </picture>
+        <figcaption>Render, not a print. Figure made with Click Joints Pro from the free VRoid sample avatar (CC0).</figcaption>
+      </figure>
       <p class="lead">Click Joints for Blender cuts your VRoid, VRChat or Mixamo character into parts with ball joints and hinges, so you can 3D print it and pose it. Pro does the whole figure in one click. No Blender experience needed.</p>
       <div class="cta">
         <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;wanted=true&amp;utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Get Click Joints Pro, $19</a>
         <a class="btn big" href="#install" data-umami-event="naar-gratis" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Try it free</a>
       </div>
       <p class="note">$19 once, 14-day money back guarantee on Gumroad. Selling what you make? <a href="#compare">Studio, $49</a>. <a class="only-phone" data-umami-event="mail-link" href="mailto:?subject=Click%20Joints%20Pro&amp;body=https%3A%2F%2Fdortus.com%2Fclick-joints%2F">On your phone? Email yourself the link.</a></p>
-      <figure class="demo" id="demo-pro">
-        <video id="demo-video" src="media/demo-pro.mp4" poster="media/demo-pro.jpg" width="1920" height="1080" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen recording in Blender with Click Joints Pro on the VRoid sample avatar: the avatar is imported, one click on Figure from rig cuts it into parts with joints, an exploded view, the left knee bends up to its 135 degree stop, and Export STL writes one file per part."></video>
-        <figcaption>Real screen recording in Blender, Click Joints Pro 1.2.25 on the VRoid sample avatar. Processing time cut.</figcaption>
-      </figure>
     </section>
 
     <section id="quick-start" aria-labelledby="quick-start-title">
@@ -120,6 +123,10 @@
         <h2 id="quick-start-title">Quick Start</h2>
         <p>No Blender experience needed.</p>
       </div>
+      <figure class="demo" id="demo-pro">
+        <video id="demo-video" src="media/demo-pro.mp4" poster="media/demo-pro.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Screen recording in Blender with Click Joints Pro on the VRoid sample avatar: the avatar is imported, one click on Figure from rig cuts it into parts with joints, an exploded view, the left knee bends up to its 135 degree stop, and Export STL writes one file per part."></video>
+        <figcaption>Real screen recording in Blender, Click Joints Pro 1.2.25 on the VRoid sample avatar. Processing time cut.</figcaption>
+      </figure>
       <ol class="qs">
         <li><p><strong>Install:</strong> <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em>, and pick the zip (keep it zipped). Press N for the Click Joints tab.</p><img src="media/quickstart/stap1-install.png" alt="Blender Preferences, Get Extensions: the settings menu with Install from Disk." width="600" height="400" loading="lazy" /></li>
         <li><p><strong>Test your printer:</strong> Print the Fit test strip first: every printer is different. Click <em>Fit test: ball</em>, then <em>Export STL</em>. Set <em>Clearance</em> to the joint that turns without wobble, and hide the Fit test collection (the eye next to it in the Outliner). <a href="docs/#fittest">How</a>.</p></li>
