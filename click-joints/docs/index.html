@@ -173,7 +173,7 @@
             <li>
               <h3>Place the joints</h3>
               <p>Press <strong>N</strong> and open the tab <strong>Click Joints</strong>. Select your character (a VRoid avatar has a body, a face and hair: click the body, Make watertight joins the rest to it) and click <a href="#check">Check mesh</a>; if it says the mesh is not watertight, click <em>Make watertight</em>.</p>
-              <p><strong>Pro:</strong> click <a href="#from-rig">Figure from rig</a>. Pro places the main joints at once (on a full figure this takes a few minutes): ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward, and hinges with an end stop at the elbows and knees. Check the list: each joint shows how far it bends. Missing a joint, or no rig? Put the 3D cursor on a joint and click <a href="#presets">Shoulder, Elbow, Hip, Knee, Ankle or Neck</a>.<br />
+              <p><strong>Pro:</strong> click <a href="#from-rig">Figure from rig</a>. Pro tries to place the main joints at once (on a full figure this takes a few minutes): ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward, and hinges with an end stop at the elbows and knees. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning. The list shows how far each joint bends. Missing a joint, or no rig? Put the 3D cursor on a joint and click <a href="#presets">Shoulder, Elbow, Hip, Knee, Ankle or Neck</a>.<br />
               <strong>Free:</strong> <strong>Shift + right click</strong> on the joint to put the 3D cursor there, then click <a href="#place">Place joint</a>. Do this for each joint.</p>
             </li>
             <li>
@@ -488,7 +488,7 @@
           <div class="opt" id="from-rig">
             <h3>Figure from rig</h3>
             <p class="where">Top of the panel, only when the selected mesh has a rig (<em>Rig found: name</em>).</p>
-            <p>Reads the rig and places a joint on each main bone: ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward when no ball fits, hinges with an end stop at the elbows and knees.
+            <p>Reads the rig and tries to place a joint on each main bone: ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward when no ball fits, hinges with an end stop at the elbows and knees.
             It recognises bone names from Rigify, Mixamo, MMD and common names (upper_arm, forearm, thigh, shin and so on), left and right.
             For a hinge, the end stop comes from a <em>Limit Rotation</em> constraint (X axis) or the IK limits of the bone, rounded and kept between 30&deg; and 150&deg;.
             Without a limit in the rig, it uses the preset: 135&deg; for elbows and knees. The rig is read as it is posed.
