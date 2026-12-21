@@ -12,7 +12,7 @@
   <link rel="alternate icon" href="/assets/app-icon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/" />
-  <meta property="og:title" content="Articulated figure in Blender for 3D printing: every joint from your rig" />
+  <meta property="og:title" content="Articulated figure in Blender for 3D printing: the joints from your rig" />
   <meta property="og:description" content="One click on a rigged character: hinges with an end stop at elbows and knees, ball joints at shoulders and neck, a ball or a hinge at the hips, each part watertight." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/" />
@@ -66,7 +66,7 @@
       <div class="wrap">
         <div class="head">
           <p class="eyebrow">Guide &middot; Blender for 3D printing</p>
-          <h1 style="margin-bottom: 0.9rem">Articulated figure in Blender for 3D printing: every joint from your rig</h1>
+          <h1 style="margin-bottom: 0.9rem">Articulated figure in Blender for 3D printing: the joints from your rig</h1>
           <p class="droom" style="font-size: 1.4rem; line-height: 1.35; font-weight: 700; margin: 0 0 0.8rem">Your own character on your desk as an action figure, with arms, legs and head that move.</p>
           <p class="lede">
             You have a character with a rig and you want it as a poseable action figure.
@@ -139,7 +139,7 @@
           <h3 id="numbers">What gap to use</h3>
           <ul>
             <li><strong>Clearance: start at 0.20 mm.</strong> Every joint of the figure keeps that gap between its parts. Between 0.1 and 0.3 mm is typical for FDM and resin; a looser printer needs more.</li>
-            <li><strong>Size matters.</strong> We test figures at 30 cm. On a much smaller figure a limb can get too thin for a joint; then that joint is skipped instead of made weak, and the message in the status bar says which one and why (for example <em>too close to another joint, keep 50 mm apart</em> for both hips of our test figure with a Mixamo rig).</li>
+            <li><strong>Size matters.</strong> We test figures at 30 cm. On a much smaller figure a limb can get too thin for a joint; then that joint is skipped instead of made weak (for example both hips of our test figure with a Mixamo rig: <em>too close to another joint, keep 50 mm apart</em>). Results vary by model: some joints may be skipped, so check every joint, even if you see no warning.</li>
             <li><strong>Every part is one closed piece.</strong> Each cut gives watertight parts, so the slicer sees them as solid.</li>
           </ul>
           <p>These numbers are measured in Blender. Print the <a href="/click-joints/#fit-test">Fit test strip</a> first: every printer is different.</p>
