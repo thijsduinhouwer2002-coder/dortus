@@ -166,7 +166,7 @@
             <li><strong>Blenderで開く（無料）。</strong>Blender 4.2以降を使います。拡張子を .vrm から .glb に変えて、File、Import、glTF 2.0 で開きます。Bone Dir は「Temperance」にします。</li>
             <li><strong>高さ約30 cmにする。</strong>アーマチュアを選んで S キーで拡大・縮小し、メッシュの高さを約0.3 mにします（N キーの Item タブ、Dimensions Z で確認）。</li>
             <li><strong>メッシュを閉じる。</strong>Click Joints タブ（N キー）で Check mesh を押し、not watertight と出たら Make watertight を押します。</li>
-            <li><strong>関節を入れる。</strong><a href="https://dortus.booth.pm/items/9296907?utm_source=ja-pixivgids-pro-stap&amp;utm_medium=gids&amp;utm_campaign=pro-stap" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-gids-pixivfactory">Click Joints Pro</a> の Figure from rig を押すと、VRoidのリグを読み取って関節を入れます。各関節の可動域と、入らなかった関節の理由が一覧に出ます。</li>
+            <li><strong>関節を入れる。</strong><a href="https://dortus.booth.pm/items/9296907?utm_source=ja-pixivgids-pro-stap&amp;utm_medium=gids&amp;utm_campaign=pro-stap" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-gids-pixivfactory">Click Joints Pro</a> の Figure from rig を押すと、VRoidのリグを読み取って関節を入れます。各関節の可動域が一覧に出ます。</li>
             <li><strong>書き出す。</strong>Export で、パーツごとに STL または 3MF（mm単位）を書き出します。</li>
             <li><strong>プリントする。</strong>フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。プリンターごとに合うすき間は違います。</li>
           </ol>
@@ -186,8 +186,8 @@
           <h3 id="honest">正直に：うまくいかないこと</h3>
           <ul>
             <li><strong>スカートのような厚みのない服</strong>は、Pro 1.2.25 から、消えずにパーツに残るようになりました。Make watertight と Figure from rig のときに、少しだけ厚み（高さ300 mmで約0.75 mm）を付けます。VRoidのサンプルアバター AvatarSample_D では、スカートがSTLに残り、9つの関節すべてが入りました。ただし、股関節のヒンジがスカートを切るので、前の裾に小さな切れ込みが2か所できます。</li>
-            <li><strong>ワンピースの場合。</strong>ワンピースを着たサンプルアバター2体では、ワンピースは残りますが、関節は9つ中8つで、首の関節は手で入れる必要があります。約0.75 mmはとても薄いので、そのままプリントできるかはプリンターと設定しだいです。厚みを付けたくない場合は、パネルの「Thin clothing」で Leave it out を選べます。無料キットは 1.2.25 より前に作ったもので、スカートは元のアバターより短くなっています。</li>
-            <li><strong>結果はアバターごとに違います。</strong>入らない関節はスキップされ、その理由が一覧に表示されます。</li>
+            <li><strong>ワンピースの場合。</strong>ワンピースを着たサンプルアバター2体では、ワンピースは残りますが、関節は9つ中8つで、首の関節は入りませんでした（自分で選んだ位置に、手で入れてみることはできます）。約0.75 mmはとても薄いので、そのままプリントできるかはプリンターと設定しだいです。厚みを付けたくない場合は、パネルの「Thin clothing」で Leave it out を選べます。無料キットは 1.2.25 より前に作ったもので、スカートは元のアバターより短くなっています。</li>
+            <li><strong>結果はアバターごとに違います。</strong>一部の関節がスキップされることがあるので、警告が出ていなくても、プリントする前にすべての関節を確認してください。</li>
             <li><strong>長いスカートやコート</strong>は脚を覆うので、股関節を入れる場所がないことがあります。</li>
             <li><strong>アドオンの画面表示は英語です。</strong>Blenderを少しだけ使います。</li>
           </ul>

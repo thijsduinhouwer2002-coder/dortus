@@ -123,7 +123,7 @@
 
           <h3 id="poseable">手順5b：可動フィギュアとしてプリントする</h3>
           <p>VRoidのアバターには、最初から人型のリグがあります。ひじ、ひざ、肩、股関節、首にボーンがあります。手作業で可動フィギュアにするには、関節ごとにメッシュを切り、ヒンジやボールジョイントを正しい隙間で作る必要があります。1日かかることもあり、ひざが逆に曲がるかどうかはプリントするまで分かりません。</p>
-          <p>私たちは <a href="/ja/avatar/">Click Joints Pro</a> という Blender アドオンを作っています。<em>Figure from rig</em> を押すと、リグを読み取り、ひじとひざには、リグに曲がる範囲の設定があればその角度、なければ135度で止まるヒンジ、肩と首にはボールジョイントを入れます（股関節は、ボールジョイントが入らないときは脚を前に振るヒンジになります）。隙間はmm単位で設定できます。同じリグについている服や髪も、体と一緒に切られます。プリントする前に、各関節がどこまで曲がるかを角度で確認できます。入らない関節はスキップされ、その理由が一覧に表示されます。最後に、すべてのパーツを STL または 3MF で書き出します。アドオンの画面表示は英語です。</p>
+          <p>私たちは <a href="/ja/avatar/">Click Joints Pro</a> という Blender アドオンを作っています。<em>Figure from rig</em> を押すと、リグを読み取り、ひじとひざには、リグに曲がる範囲の設定があればその角度、なければ135度で止まるヒンジ、肩と首にはボールジョイントを入れます（股関節は、ボールジョイントが入らないときは脚を前に振るヒンジになります）。隙間はmm単位で設定できます。同じリグについている服や髪も、体と一緒に切られます。各関節がどこまで曲がるかは、角度で表示されます。結果はモデルによって違います。一部の関節がスキップされることがあるので、警告が出ていなくても、プリントする前にすべての関節を確認してください。最後に、すべてのパーツを STL または 3MF で書き出します。アドオンの画面表示は英語です。</p>
         </div>
 
         <figure class="frame avatar-fig">
@@ -132,13 +132,13 @@
             <span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="同じアバターのパーツを首と肩のボールジョイント、股関節のヒンジで離したレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
             <span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="ひじとひざをヒンジで曲げた横からのレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
           </div>
-          <figcaption><strong>テストした内容。</strong> VRoidの無料サンプルアバター AvatarSample_D（CC0）を高さ30 cmにして、Click Joints Pro 1.2.25（Blender 5.3.0）で Make watertight と Figure from rig を実行しました。9つの関節すべてが入りました。ひざは0〜135度、ひじは0〜約130度曲がるヒンジ、股関節は脚を前に振れるヒンジ（左は0〜56度、右は0〜60度）、首と両肩はボールジョイント（±20度）です。画像はBlenderのレンダーで、プリントした写真ではありません。Pro 1.2.25 から、スカートのような厚みのない服には少しだけ厚み（高さ30 cmで約0.75 mm）が付き、パーツに残ります。このアバターでは、股関節が前の裾に小さな切れ込みを2か所作ります。「Thin clothing」で Leave it out も選べます。アバターごとに結果は違います。入らない関節はスキップされ、Pro の一覧に理由が表示されます。<a href="/click-joints/#results">すべての結果（英語）</a></figcaption>
+          <figcaption><strong>テストした内容。</strong> VRoidの無料サンプルアバター AvatarSample_D（CC0）を高さ30 cmにして、Click Joints Pro 1.2.25（Blender 5.3.0）で Make watertight と Figure from rig を実行しました。9つの関節すべてが入りました。ひざは0〜135度、ひじは0〜約130度曲がるヒンジ、股関節は脚を前に振れるヒンジ（左は0〜56度、右は0〜60度）、首と両肩はボールジョイント（±20度）です。画像はBlenderのレンダーで、プリントした写真ではありません。Pro 1.2.25 から、スカートのような厚みのない服には少しだけ厚み（高さ30 cmで約0.75 mm）が付き、パーツに残ります。このアバターでは、股関節が前の裾に小さな切れ込みを2か所作ります。「Thin clothing」で Leave it out も選べます。アバターごとに結果は違います。一部の関節がスキップされることがあるので、警告が出ていなくても、プリントする前にすべての関節を確認してください。<a href="/click-joints/#results">すべての結果（英語）</a></figcaption>
         </figure>
 
         <div class="prose">
           <h3 id="numbers">知っておくと便利なこと</h3>
           <ul>
-            <li><strong>大きさは約30 cm。</strong>アニメ調の腕は細く、ヒンジには場所が必要です。小さいフィギュアでは、ひじがスキップされることがあります。一覧に理由が表示されます。</li>
+            <li><strong>大きさは約30 cm。</strong>アニメ調の腕は細く、ヒンジには場所が必要です。小さいフィギュアでは、ひじがスキップされることがあります。警告が出ていなくても、プリントする前にすべての関節を確認してください。</li>
             <li><strong>隙間は0.20 mmから。</strong>フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。プリンターごとに合う隙間は違います。</li>
             <li><strong>長いスカートやコート</strong>は脚を覆うので、股関節を入れる場所がないことがあります。ひざは入る場合があります。</li>
             <li><strong>まず試したい方へ：</strong>無料版 Click Joints は、ボールジョイントとピンジョイントを1つずつ作れます。Figure from rig とストッパー付きヒンジは Pro だけの機能です。</li>
@@ -148,7 +148,7 @@
 
         <div class="prose" style="padding-block: 0; margin-top: 2rem">
           <h3 id="demo">あなたのアバターでうまくいくか不安ですか？</h3>
-          <p>モデルを送ってください。Blender で Click Joints Pro を実行し、あなたのフィギュアをパーツに分けた画像と、どの関節がうまく入り、どれを手で入れるかの正直なメモをお送りします。購入前に無料でお試しいただけます。</p>
+          <p>モデルを送ってください。Blender で Click Joints Pro を実行し、あなたのフィギュアをパーツに分けた画像と、どの関節がうまく入り、どれが入らなかったかの正直なメモをお送りします。購入前に無料でお試しいただけます。</p>
         </div>
         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
           <a class="btn btn-primary" href="/ja/avatar/?utm_source=dortus-gids-ja-vroid&amp;utm_medium=gids&amp;utm_campaign=demo#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="ja-gids-vroid-figure">無料の Pro デモを申し込む <span class="arrow" aria-hidden="true">&rarr;</span></a>
