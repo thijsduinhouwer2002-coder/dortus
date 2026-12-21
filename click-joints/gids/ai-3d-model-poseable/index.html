@@ -107,8 +107,8 @@
           <ol>
             <li><strong>Install it</strong> (Blender 4.2 or newer): Edit, Preferences, Get Extensions, then in the menu at the top right Install from Disk, and pick the zip. Press N in the 3D viewport and open the Click Joints tab.</li>
             <li><strong>Make it watertight.</strong> Select the character and click <em>Check mesh</em>. Generated models often have small holes or loose bits; each part has to be watertight to print as a solid, and <em>Make watertight</em> does that.</li>
-            <li><strong>Click Figure from rig.</strong> It reads the bones and places a hinge with an end stop at every elbow and knee and a ball joint at the shoulders and neck, with the clearance you set in millimetres (0.20 mm by default). The hips get a joint when there is room for one.</li>
-            <li><strong>Check the list.</strong> Every joint is listed with its type and its range in degrees. A joint that does not fit is skipped, and the list says why. You can add it by hand: put the 3D cursor on the joint and click a preset (Shoulder, Hip, Neck, Elbow, Knee or Ankle).</li>
+            <li><strong>Click Figure from rig.</strong> It reads the bones and places hinges with an end stop at the elbows and knees and a ball joint at the shoulders and neck, with the clearance you set in millimetres (0.20 mm by default). The hips get a joint when there is room for one.</li>
+            <li><strong>Check the list.</strong> Every joint is listed with its type and its range in degrees. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. A joint missing? Put the 3D cursor on the joint and click a preset (Shoulder, Hip, Neck, Elbow, Knee or Ankle) to try it by hand, at a spot you pick.</li>
           </ol>
 
           <h3 id="export">4. Export STL and print</h3>
@@ -137,7 +137,7 @@
           <ul>
             <li><strong>Not yet tested:</strong> we have not put a model made in Meshy or Tripo through Click Joints Pro ourselves. We have also not tested Meshy&rsquo;s own default skeleton. If Pro does not recognise a bone name, that joint is skipped and the list says so.</li>
             <li><strong>Tested:</strong> the VRoid sample avatar above got 9 of 9 joints. A test figure with a Mixamo rig got 7: both hips were skipped as too close to another joint. One real Mixamo character from a customer got only its elbows. See <a href="/click-joints/#results">all results</a>.</li>
-            <li><strong>What tends to go wrong:</strong> arms that touch the body, legs joined by a coat or a skirt, and very thin wrists. Then there is no room for a joint, and Pro skips it and says why.</li>
+            <li><strong>What tends to go wrong:</strong> arms that touch the body, legs joined by a coat or a skirt, and very thin wrists. Then there is no room for a joint, and Pro skips it.</li>
           </ul>
 
           <h3 id="different">Joints from your rig, under your control</h3>
