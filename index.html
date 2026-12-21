@@ -7,14 +7,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Click Joints: your VRoid avatar or 3D character as a poseable 3D printed figure · Dortus</title>
-  <meta name="description" content="Click Joints for Blender turns a VRoid avatar (.vrm), a Blender rig or a model from tools like Meshy or Tripo into a poseable, 3D printable action figure with ball joints and hinges. Free version, Pro $19, Studio $49." />
+  <meta name="description" content="Build a poseable figure from a supported VRoid or Blender rig with Click Joints Pro. Preview bends and export separate STL or 3MF parts. Try one joint at a time for free." />
   <meta name="theme-color" content="#1d1426" />
   <link rel="icon" href="/assets/dortus-door-small.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/dortus-door-512.png" />
   <link rel="canonical" href="https://dortus.com/" />
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <meta property="og:title" content="Your VRoid avatar or 3D character as a poseable, 3D printed action figure" />
-  <meta property="og:description" content="Click Joints for Blender: rig in, joints out. Ball joints and hinges with end stops, exported as STL or 3MF. Free version, Pro $19, Studio $49." />
+  <meta property="og:description" content="Preview how a joint bends in Blender before exporting STL or 3MF parts. Pro works with supported rigs. Free places one joint at a time." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dortus.com/" />
   <meta property="og:site_name" content="Dortus" />
@@ -34,7 +34,7 @@
         "url": "https://dortus.com/",
         "logo": "https://dortus.com/assets/dortus-door-512.png",
         "email": "thijs@dortus.com",
-        "description": "Dortus makes Click Joints, a Blender add-on that turns a VRoid avatar, a rigged Blender character or a model from tools like Meshy or Tripo into a poseable, 3D printable action figure with ball joints and hinges.",
+        "description": "Dortus makes Click Joints, a Blender add-on for designing joints in 3D printed figures.",
         "founder": { "@type": "Person", "name": "Thijs" },
         "sameAs": ["https://github.com/thijsduinhouwer2002-coder"]
       },
@@ -53,22 +53,26 @@
         "url": "https://dortus.com/click-joints/",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Windows, macOS, Linux (Blender 4.2 or newer)",
-        "description": "Blender add-on that turns a VRoid avatar (.vrm), a Blender rig or a model from tools like Meshy or Tripo into a poseable, 3D printable action figure: ball joints and hinges with end stops, exported as STL or 3MF in millimetres.",
+        "description": "Click Joints adds ball and pin joints in Blender. Pro adds hinges and reads supported rigs. Results vary by model.",
         "publisher": { "@id": "https://dortus.com/#org" },
         "offers": [
           { "@type": "Offer", "name": "Click Joints (free)", "price": "0", "priceCurrency": "USD", "url": "https://extensions.blender.org/add-ons/click-joints/" },
-          { "@type": "Offer", "name": "Click Joints Pro, Personal", "price": "19", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro" },
+          { "@type": "Offer", "name": "Click Joints Pro, Personal", "price": "19", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D" },
           { "@type": "Offer", "name": "Click Joints Pro, Studio (commercial licence)", "price": "49", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D" }
         ]
       }
     ]
   }
   </script>
+  <link rel="preload" href="/assets/home-joints.jpg" as="image" />
   <link rel="stylesheet" href="/dortus.css" />
+  <link rel="stylesheet" href="/home-opening.css" />
+  <script defer src="/home-opening.js"></script>
   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
   <script defer src="/utm-door.js"></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap">
       <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
@@ -76,30 +80,48 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="hero" aria-labelledby="kop">
-      <div>
-        <p class="eyebrow">Click Joints &middot; add-on for Blender</p>
-        <h1 id="kop">Turn any VRoid avatar or 3D character into a <em>poseable, 3D-printed action figure.</em> In 3 clicks.</h1>
-        <p class="lead">Rig in. Joints out. Works with VRoid (.vrm), Blender rigs and models from tools like Meshy or Tripo. No Blender experience needed.</p>
-        <div class="cta">
-          <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="hero">Get Click Joints Pro, $19</a>
-          <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home" data-umami-event-plek="hero">Try it free <span class="sub">on Blender Extensions</span></a>
-        </div>
-        <p class="note">$19 once, 14-day money back guarantee on Gumroad. Selling the figures you make? <a href="#pricing">Studio, $49</a>. Never opened Blender? Start with the <a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="home" data-umami-event-plek="hero">beginner guide</a>.</p>
+      <div class="home-heading">
+        <p class="eyebrow">Click Joints &middot; Blender add-on</p>
+        <h1 id="kop">3D print a figure <em>you can pose.</em></h1>
       </div>
-      <div>
-        <a class="stage" href="/avatar/" aria-label="See how a VRoid avatar becomes a figure">
-          <img src="/avatar/figuren-2.jpg" width="1080" height="830" fetchpriority="high" alt="Render: on the left a free VRoid sample avatar as it comes from VRoid, on the right the figure Click Joints Pro makes from it, 10 parts with 9 joints, pulled apart: ball joints at the neck and shoulders, hinges at the elbows, hips and knees." />
-        </a>
-        <p class="stage-cap">A free VRoid sample avatar (CC0), rendered in Blender with the add-on's own joints.</p>
+      <figure class="home-demo">
+        <div class="home-controls" hidden>
+          <div role="group" aria-label="Choose a demonstration">
+            <button type="button" aria-controls="home-player" aria-pressed="true" data-mode="pro">Pro demo</button>
+            <button type="button" aria-controls="home-player" aria-pressed="false" data-mode="free">Free demo</button>
+          </div>
+          <button type="button" aria-controls="home-player" class="home-play">Play</button>
+        </div>
+        <div class="home-screen">
+          <video id="home-player" controls muted loop playsinline preload="none" width="1260" height="560" src="/assets/home-joints.mp4" poster="/avatar/figuren-2.jpg" aria-label="Click Joints Pro in Blender" aria-describedby="home-pro-summary"></video>
+        </div>
+        <figcaption aria-live="polite">
+          <div id="home-pro-summary">
+            <div class="home-key" aria-hidden="true"><span>Rig to joints</span><span>135° knee</span><span>15° past limit</span></div>
+            <span class="home-sr">A VRoid avatar gains joints. A knee bends to its 135 degree stop. In a separate preview the lower leg turns red 15 degrees beyond that limit.</span>
+            <span class="home-source">Blender recordings &middot; processing time cut</span>
+          </div>
+          <div id="home-free-summary" hidden>Free adds one joint at a time. This Blender recording shows the ball and socket inside a wooden mannequin’s arm.</div>
+        </figcaption>
+        <a class="home-tour" href="/click-joints/#demo-pro" data-umami-event="naar-click-joints" data-umami-event-pagina="home" data-umami-event-plek="home-demo">Watch the full Pro demo <span aria-hidden="true">→</span></a>
+      </figure>
+      <div class="home-copy">
+        <p class="lead">Pro adds ball joints and hinges to supported rigs in Blender. Preview the bend and export STL or 3MF parts.</p>
+        <div class="cta">
+          <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="hero">Get Pro · $19</a>
+          <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home" data-umami-event-plek="hero">Try it free</a>
+        </div>
+        <p class="note">One payment on Gumroad. <a href="#pricing">Compare licences</a></p>
+        <p class="home-check">Some joints may be skipped. Check every joint before you print, even if you see no warning. See the <a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="home" data-umami-event-plek="hero">beginner guide</a>.</p>
       </div>
     </section>
 
     <section id="pricing" aria-labelledby="prijzen">
       <div class="section-head">
         <h2 id="prijzen">Free, Pro or Studio</h2>
-        <p>Start free with one joint at a time. Pro places the joints from your character's rig. Studio is the same download, with the right to sell what you make.</p>
+        <p>Free places ball and pin joints one at a time. Choose Pro for hinges and placement from a supported rig. Studio adds a commercial licence.</p>
       </div>
       <div class="plans">
         <article class="plan">
@@ -122,7 +144,7 @@
           <ul>
             <li>Everything in Free</li>
             <li>Figure from rig: joints from your rig in one click</li>
-            <li>Hinges with end stops at 90, 115 or 135 degrees</li>
+            <li>Hinge presets at 90°, 115° or 135°</li>
             <li>VRoid avatar support, six body-part buttons for models without a rig</li>
             <li>Fit test buttons and Make figurine (a statue with a magnet base)</li>
           </ul>
@@ -135,7 +157,7 @@
           <ul>
             <li>The same download as Pro</li>
             <li>Commercial licence: sell the figures, prints and articulated STLs you make</li>
-            <li>Commissions allowed</li>
+            <li>Commissions allowed. You still need rights to the original model.</li>
           </ul>
           <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=pricing&amp;utm_content=studio" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="home" data-umami-event-plek="prijzen">Get Studio, $49</a>
         </article>
@@ -145,27 +167,27 @@
 
     <section id="how" aria-labelledby="hoe">
       <div class="section-head">
-        <h2 id="hoe">Your character on your desk, not just on your screen</h2>
-        <p>You made the character. Click Joints cuts it into parts that fit together with ball joints and hinges, so you can print it and pose it.</p>
+        <h2 id="hoe">From VRoid to printable parts</h2>
+        <p>On this 30 cm VRoid sample, Pro placed nine joints. Results vary by model. <a href="/click-joints/docs/#results">Compare two test results</a>.</p>
       </div>
       <div class="how">
         <ol class="steps">
-          <li><strong>Bring in your character</strong>A VRoid avatar, a rigged character in Blender, or a model from a tool like Meshy or Tripo. Scale it to about 30 cm.</li>
-          <li><strong>Click Figure from rig</strong>Pro reads the rig: ball joints at the shoulders, hips and neck, hinges with an end stop at the elbows and knees. You see how far each joint bends, in degrees.</li>
-          <li><strong>Export and print</strong>One STL or 3MF per part, in millimetres. 3MF opens in Bambu Studio, PrusaSlicer and Cura.</li>
+          <li><strong>Import your character</strong>Open a supported rig in Blender. Start at about 30 cm tall with the arms and legs apart.</li>
+          <li><strong>Choose Figure from rig</strong>Look for ball joints at the shoulders and hinges at the knees. Check every joint in Blender. The Bend control previews the range of motion.</li>
+          <li><strong>Test one joint</strong>Export one STL or 3MF per part in millimetres. Try one joint on your printer before making the whole figure. The fit depends on your printer and material.</li>
         </ol>
         <div>
-          <div class="film">
-            <video src="/click-joints/pro-rig-loop.mp4" poster="/click-joints/pro-rig.jpg" width="1920" height="1080" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording in Blender with Click Joints Pro: a rigged robot figure, one click on Figure from rig, and every joint gets a type and a bend range, for example the left knee bends 0 to 120 degrees."></video>
-          </div>
-          <p class="film-cap">Recorded in Blender: one click on Figure from rig, every joint gets a type and a bend range.</p>
+          <a class="stage" href="/avatar/" data-umami-event="naar-avatar" data-umami-event-pagina="home" data-umami-event-plek="home-example">
+            <img src="/avatar/figuren-2.jpg" width="1080" height="830" loading="lazy" alt="Blender render of a VRoid sample avatar beside the ten parts that Click Joints Pro made from it." />
+          </a>
+          <p class="stage-cap">Blender render of AvatarSample_D (CC0). <a href="/avatar/">See the VRoid example</a></p>
         </div>
       </div>
     </section>
 
     <section aria-labelledby="werkt">
       <div class="section-head">
-        <h2 id="werkt">Works with the character you already have</h2>
+        <h2 id="werkt">Which characters can you use?</h2>
       </div>
       <div class="works">
         <div>
@@ -174,11 +196,11 @@
         </div>
         <div>
           <h3>Blender rigs</h3>
-          <p>Figure from rig recognises bone names from Rigify, Mixamo, MMD and common names, left and right. End stops come from your rig's limits.</p>
+          <p>Figure from rig recognises bone names from Rigify, Mixamo, MMD and common names, left and right. Pro uses recognised rotation limits or a preset for the joint.</p>
         </div>
         <div>
           <h3>Models from Meshy, Tripo and others</h3>
-          <p>With a rig, use Figure from rig. Without a rig, put the 3D cursor on a joint and click Shoulder, Elbow, Hip, Knee, Ankle or Neck.</p>
+          <p>With a supported rig, use Figure from rig. Without a rig, put the 3D cursor on a joint and click Shoulder, Elbow, Hip, Knee, Ankle or Neck.</p>
         </div>
       </div>
       <p class="plans-note">Character won't follow its rig in Blender (&ldquo;Bone Heat Weighting: failed to find solution&rdquo;)? <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="home" data-umami-event-plek="werkt">Click Bind</a> binds it to the rig you already have.</p>
@@ -195,7 +217,7 @@
         </div>
         <div>
           <h3>Will every joint fit?</h3>
-          <p>Every character is different. You see the fit and bend range of each joint before you print. Pro skips a joint it cannot fit; you can try that one by hand, at a spot you pick. Results vary by model.</p>
+          <p>Results vary by model. Pro may skip a joint. You can try placing it by hand at a different spot. Check every joint, even if you see no warning.</p>
         </div>
         <div>
           <h3>Pro or Studio?</h3>
@@ -203,13 +225,13 @@
         </div>
         <div>
           <h3>Which Blender do I need?</h3>
-          <p>Blender 4.2 or newer. Pro works best in Blender 4.5 or newer, on figures with separate arms and legs. We test figures at about 30 cm and have not tested smaller ones yet.</p>
+          <p>Blender 4.2 or newer. Pro works best in Blender 4.5 or newer, on figures with separate arms and legs. In Blender 4.2, some joints may need manual placement.</p>
         </div>
       </div>
     </section>
 
     <section class="final" aria-label="Get Click Joints">
-      <h2>Your own character, poseable, on your desk.</h2>
+      <h2>Ready to add your first joint?</h2>
       <div class="cta">
         <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=bottom" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="onder">Get Pro, $19</a>
         <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home" data-umami-event-plek="onder">Try it free</a>

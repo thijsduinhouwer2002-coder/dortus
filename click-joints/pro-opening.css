@@ -1,0 +1,77 @@
+/* English Click Joints page. Keep the shared site and localized pages intact. */
+.pro-opening {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  grid-template-areas: "intro video" "buy video";
+  gap: 23px 42px;
+  padding: clamp(24px, 4vw, 58px) 0 16px;
+  align-items: center;
+}
+body.cj { background: radial-gradient(800px 490px at 67% 315px, #6c46b240, transparent), var(--bg); }
+.pro-intro { grid-area: intro; align-self: end; }
+.pro-opening .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13px; }
+.pro-opening .eyebrow span { color: var(--ink-2); border-left: 1px solid #8d78ad; padding-left: 12px; }
+.pro-opening h1 { margin: 0 0 18px; font: 800 clamp(40px, 4.5vw, 58px)/1.02 var(--head); letter-spacing: -.04em; }
+.pro-opening h1 em { font-style: normal; color: var(--gold); }
+.pro-opening .lead { text-wrap: pretty; font-size: 18px; color: var(--ink-2); line-height: 1.52; margin: 0; }
+.pro-check { color: var(--ink-2); font-size: 14px; line-height: 1.45; margin: 11px 0 0; }
+.pro-opening .demo { grid-area: video; margin: 0; scroll-margin-top: 20px; }
+.pro-opening .demo video { border: 1px solid #816ba5; border-radius: 18px; box-shadow: 0 24px 70px -32px #000b; }
+.pro-opening .demo figcaption { margin-top: 13px; color: var(--ink-2); font-size: 13px; line-height: 1.4; }
+.pro-steps:not([hidden]) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.pro-steps button {
+  min-height: 50px;
+  font: 600 15px/1.35 var(--text);
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 0 4px;
+  cursor: pointer;
+  border: 0;
+  border-top: 3px solid #9986b6;
+}
+.pro-steps button span { display: block; font-size: 12px; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pro-steps button[aria-current] { color: var(--gold); border-top-color: var(--gold); font-weight: 800; }
+.pro-steps button[aria-current] span { color: inherit; }
+.pro-steps button:hover { color: var(--gold-2); border-top-color: var(--gold-2); }
+.pro-steps button:focus-visible, .pro-opening video:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.pro-buy { grid-area: buy; align-self: start; }
+.pro-buy .btn.big { font-size: 16px; border-radius: 12px; padding: 10px 20px; min-height: 50px; box-shadow: none; flex: 0 1 auto; }
+.pro-buy .btn:not(.gold) { border-color: #8d78ad; }
+.pro-buy .btn:not(.gold):hover { background: var(--card); border-color: var(--ink-2); }
+.pro-buy .note, .pro-license, .pro-buy .only-phone { margin: 11px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.pro-license a { display: inline-block; }
+.pro-license a + a { margin-left: 10px; }
+.pro-buy .only-phone { padding: 2px 0; }
+#quick-start .qs { margin-top: 24px; }
+@media (max-width: 899px) {
+  .pro-opening { grid-template-columns: 1fr; grid-template-areas: "intro" "video" "buy"; gap: 17px; padding: 12px 0; max-width: 640px; margin-inline: auto; }
+  .pro-opening .eyebrow { font-size: 12px; margin-bottom: 8px; }
+  .pro-opening h1 { font-size: clamp(34px, 10.3vw, 48px); margin-bottom: 12px; }
+  .pro-opening .lead { font-size: 16px; line-height: 1.45; }
+  .pro-check { margin-top: 7px; }
+  .pro-opening .demo figcaption { margin-top: 6px; text-wrap: balance; }
+  .pro-steps:not([hidden]) { gap: 5px; margin-top: 9px; }
+  .pro-steps button { font-size: 14px; padding-top: 6px; }
+  .pro-buy .cta { gap: 9px; }
+  .pro-buy .btn.big { padding: 10px 12px; }
+}
+@media (max-width: 540px) {
+  .pro-buy .btn.gold { flex: 1 1 0; }
+  .pro-buy .btn:not(.gold) { flex: 0 0 auto; padding-inline: 18px; }
+}
+@media (max-width: 385px) {
+  .site-header { padding-block: 12px; }
+  .pro-opening { gap: 10px; padding-top: 0; }
+  .pro-opening .eyebrow { font-size: 11px; gap: 8px; }
+  .pro-opening .eyebrow span { padding-left: 8px; }
+  .pro-opening h1 { margin-bottom: 8px; }
+  .pro-opening .lead { font-size: 15px; }
+  .pro-steps button { font-size: 13px; }
+  .pro-buy .btn.big { font-size: 14px; padding-inline: 9px; }
+}
+
+@media (min-width: 386px) and (max-width: 899px) and (max-height: 760px) {
+  .site-header { padding-block: 12px; }
+  .pro-opening { padding-top: 0; gap: 12px; }
+  .pro-opening .demo { max-width: 430px; justify-self: center; }
+}

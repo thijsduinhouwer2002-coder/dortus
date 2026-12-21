@@ -92,8 +92,10 @@
   </script>
   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
   <script defer src="/utm-door.js"></script>
+  <link rel="stylesheet" href="/avatar/figure-view.css" />
+  <script defer src="/avatar/figure-view.js"></script>
 </head>
-<body>
+<body class="figure-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -110,24 +112,30 @@
   </header>
 
   <main id="main">
-    <section class="world-hero world-hero-blue">
+    <section class="avatar-opening" aria-labelledby="sample-title">
       <div class="wrap hero-split">
-        <div class="hero-text">
-          <p class="eyebrow enter enter-1">VRoid figure &middot; 3D print &middot; Click Joints</p>
-          <h1 class="enter enter-1">Your VRoid avatar, as a figure that moves. On your desk.</h1>
-          <p class="lede enter enter-2">You made them in VRoid Studio. Now pick them up: a 3D printed figure of your avatar, as STL parts ready to print. Bend the knees, swing an arm, tilt the head, and leave them on your desk in the pose that is so them. Click Joints turns your VRoid avatar into a figure you can 3D print, with hinges at the hips, knees and elbows and ball joints at the shoulders and neck. Print it at home or at a print service. No Blender experience needed.</p>
-          <div class="btns enter enter-2">
-            <a class="btn btn-light" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-vroid-figure&amp;utm_medium=landing&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid-figure" data-umami-event-plek="hero">Get Click Joints Pro ($19) <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            <a class="btn btn-line" href="#ways">Other ways, free too</a>
-          </div>
-          <p class="lede enter enter-3 small" style="margin-top: 1rem">$19 once, all Pro 1.x updates included. Price excl. tax; VAT or sales tax is added at checkout where required.</p>
+        <div class="avatar-intro">
+          <p class="product-tag">Click Joints Pro · Blender add-on</p>
+          <h1 id="sample-title">Your VRoid avatar, <em>ready to pose.</em></h1>
+          <p class="description">Click Joints Pro reads your VRoid rig in Blender and places hinges and ball joints. Check the fit, then export each part as an STL for 3D printing.</p>
         </div>
-        <figure class="frame enter hero-figure">
-          <span class="frame-media">
-            <img src="/click-joints/media/results/vroid-pose.jpg" width="800" height="1000" style="display:block; width:100%; height:auto" alt="Render, not a print: the free VRoid sample avatar as a figure with its hands on its hips, standing on a cutting mat on a desk." />
-          </span>
-          <figcaption class="small" style="margin-top: 0.5rem">The free VRoid sample avatar AvatarSample_D (CC0) after Figure from rig in Click Joints Pro. Render in Blender, not a print photo. A print comes out in one colour; you paint it.</figcaption>
-        </figure>
+        <div class="viewer">
+          <div class="view-switch" role="group" aria-label="View the VRoid sample" hidden>
+            <button type="button" aria-controls="view-1" aria-pressed="true" data-umami-event="avatar-view" data-umami-event-pagina="vroid-figure" data-umami-event-plek="view-1">Pose</button>
+            <button type="button" aria-controls="view-2" aria-pressed="false" data-umami-event="avatar-view" data-umami-event-pagina="vroid-figure" data-umami-event-plek="view-2">Knee demo</button>
+            <button type="button" aria-controls="view-3" aria-pressed="false" data-umami-event="avatar-view" data-umami-event-pagina="vroid-figure" data-umami-event-plek="view-3">Parts</button>
+          </div>
+          <figure id="view-1"><div class="figure-stage"><img src="/click-joints/media/results/vroid-pose.jpg" width="800" height="1000" fetchpriority="high" alt="Blender render of the sample character with hands posed on hips." /></div><figcaption>Blender render · Sample D · 10 parts, 9 joints</figcaption></figure>
+          <figure id="view-2"><div class="figure-stage"><video controls playsinline muted preload="none" poster="/click-joints/media/results/vroid-joints.jpg" src="/click-joints/media/clips/clip-2-knee-stop.mp4" aria-label="In Blender, the sample knee bends to the preset 135 degree stop.">Blender knee demo</video><div class="hinge-note"><strong>135°</strong><span>Knee hinge</span><p>The stop on this rig in Blender. Actual movement depends on the print.</p></div></div><figcaption>Blender recording · 10 seconds · No sound</figcaption></figure>
+          <figure id="view-3"><div class="figure-stage"><img src="/avatar/figuren-2.jpg" width="1080" height="830" loading="lazy" alt="The same VRoid sample avatar before and after separation into ten parts in Blender." /></div><figcaption>Blender render · Colours are illustrative</figcaption></figure>
+        </div>
+        <div class="avatar-actions">
+          <div class="actions-row"><a class="btn btn-light" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-vroid-figure&amp;utm_medium=landing&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid-figure" data-umami-event-plek="hero">Get Pro · $19 <span aria-hidden="true">→</span></a>
+          <a class="btn trial" href="/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="vroid-figure" data-umami-event-plek="hero">Free sample kit</a></div>
+          <p>Personal · One payment · Pro 1.x updates included. Tax may apply. <a href="/click-joints/#compare">Compare licences</a></p>
+          <p>Results vary by rig. Check every joint before printing.</p>
+          <div class="more-links"><a class="btn btn-line" href="#ways">Other ways, free too</a> </div>
+        </div>
       </div>
     </section>
 
@@ -199,7 +207,7 @@
     <section class="band band-deep" id="tested">
       <div class="wrap">
         <div class="head">
-          <h2>What we tested (honest)</h2>
+          <h2>What we tested in Blender</h2>
         </div>
         <p class="honest">The free VRoid sample avatar AvatarSample_D (CC0), scaled to 30 cm, then Make watertight and Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0). Nothing tuned by hand: 9 of 9 joints. Renders in Blender, not prints.</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; margin: 1.2rem 0; max-width: 46rem">
