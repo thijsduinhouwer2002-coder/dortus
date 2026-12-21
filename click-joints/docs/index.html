@@ -179,7 +179,7 @@
             <li>
               <h3>Export STL or 3MF and print</h3>
               <p>Save your <code>.blend</code> file first. In step 3 of the panel, pick <a href="#format">STL or 3MF</a> and click <em>Export</em>: every part becomes its own file, in millimetres, in a folder <code>click_joints</code> next to your .blend. 3MF opens in Bambu Studio, PrusaSlicer and Cura.</p>
-              <p>Test one joint from your model to choose a <a href="#clearance">clearance</a>. The <a href="/click-joints/#fit-test">older strip</a> uses a narrower socket opening.</p>
+              <p>Test one joint from your model to choose a <a href="#clearance">clearance</a>. The free fit test strip is being updated to the current joint shape.</p>
             </li>
           </ol>
 
@@ -343,7 +343,7 @@
               <dt>Default</dt><dd>0.20 mm</dd>
               <dt>Range</dt><dd>0.05 to 1.00 mm</dd>
               <dt>What it does</dt><dd>The gap between ball and socket (or pin and hole, or between the two halves of a hinge). It is used for every joint you place after you change it, including hinges in Pro.</dd>
-              <dt>When to change</dt><dd>Test with your printer and material. In Pro, the Fit test buttons offer clearances from 0.10 to 0.30 mm. The <a href="/click-joints/#fit-test">older free strip</a> uses a different socket opening.</dd>
+              <dt>When to change</dt><dd>Test with your printer and material. In Pro, the Fit test buttons offer clearances from 0.10 to 0.30 mm. The free fit test strip is being updated to the current joint shape.</dd>
               <dt>Typical problem</dt><dd>Printed joint is stuck or fused: more clearance. Joint is loose and the figure will not hold a pose: less clearance.</dd>
             </dl>
           </div>
@@ -541,12 +541,8 @@
             Print all five and set <a href="#clearance">Clearance</a> to the number of the one that turns without wobble.</p>
           </div>
           <div class="opt" id="fittest-print">
-            <h3>Older fit test strip (free STL)</h3>
-            <p><strong>Check rotation only.</strong> The socket opening on this strip is 85% of the ball diameter. The current default is 98%. This strip cannot tell you how easily a new joint will push in or how strong it will be. If a pair resists, do not force it. Test one joint from your own model before printing the whole figure.</p>
-            <p>No Pro yet? Download the <a href="/click-joints/fit-test-strip.stl" download>fit test strip</a> (STL, 3 MB): five ball joints, from 0.10 to 0.30 mm clearance, 140 &times; 52 &times; 45 mm, 10 parts, made with Click Joints Pro.
-            The number on the flat end of both parts is the clearance in hundredths of a millimetre: 10 means 0.10 mm.
-            Print flat end down without supports. Compare rotation only for pairs that fit together easily.
-            Every printer is different. Printed it? Email a photo to <a href="mailto:thijs@dortus.com?subject=Fit%20test%20photo">thijs@dortus.com</a> (subject: Fit test photo) and get a free Pro code.</p>
+            <h3>Fit test strip</h3>
+            <p>The free fit test strip is being updated to the current joint shape. Until then, test one joint from your own model before printing the whole figure.</p>
           </div>
 
           <h2 id="results" style="margin-top: 2.5rem">Test results: what Pro did on two characters <span class="pro-tag">PRO</span></h2>
