@@ -42,7 +42,7 @@
     "inLanguage": "zh-Hans",
     "mainEntity": [
       { "@type": "Question", "name": "没用过 Blender 也可以吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。只需要几个菜单和按键，步骤都写在这一页。插件界面是英文的。" } },
-      { "@type": "Question", "name": "免费版和 Pro 有什么区别？", "acceptedAnswer": { "@type": "Answer", "text": "免费版每次点击放一个球形关节或销钉关节。Pro（19 美元，一次性付款）用 Figure from rig 根据骨架一次放好全身关节，还有带限位的铰链，可选在 90°、115° 或 135° 停住。" } },
+      { "@type": "Question", "name": "免费版和 Pro 有什么区别？", "acceptedAnswer": { "@type": "Answer", "text": "免费版每次点击放一个球形关节或销钉关节。Pro（19 美元，一次性付款）用 Figure from rig 根据骨架一次放置主要关节，还有带限位的铰链，可选在 90°、115° 或 135° 停住。结果因模型而异，打印前请检查每个关节。" } },
       { "@type": "Question", "name": "页面上的图片是真实打印的照片吗？", "acceptedAnswer": { "@type": "Answer", "text": "不是，是 Blender 里的渲染图。" } },
       { "@type": "Question", "name": "可以出售打印出来的手办吗？", "acceptedAnswer": { "@type": "Answer", "text": "Pro 仅限个人使用。如果要出售，请选择 Studio（49 美元，可商用，在 Gumroad 购买）。角色本身的版权另当别论，购买的模型请先确认其使用条款。" } }
     ]
@@ -90,7 +90,7 @@
             <li><strong>在 Blender（免费，4.2 或更新）里打开角色。</strong>VRoid 的 .vrm：把扩展名改成 .glb，用 File &gt; Import &gt; glTF 2.0 打开，Bone Dir 选 Temperance。Mixamo 或 VRChat 的 FBX：File &gt; Import &gt; FBX。</li>
             <li><strong>把高度缩放到约 30 cm。</strong>选中骨架按 S 键缩放，再选中网格按 N 键，看 Dimensions 的 Z 值。动漫角色手臂很细，太小的话肘部关节会被跳过。</li>
             <li><strong>按 N 键，打开 Click Joints 面板，点 Check mesh</strong>（第一次使用：在 Edit &gt; Preferences &gt; Get Extensions 搜索 joints，点 Install），如果提示不是封闭网格，就点 Make watertight。</li>
-            <li><strong>放关节。</strong>免费版：Shift + 右键把 3D 游标放到关节位置，点 Place joint，一次一个。Pro：点 Figure from rig，根据骨架一次放好肩、颈、髋、肘、膝的关节。列表会显示每个关节能弯多少度，以及跳过某个关节的原因。</li>
+            <li><strong>放关节。</strong>免费版：Shift + 右键把 3D 游标放到关节位置，点 Place joint，一次一个。Pro：点 Figure from rig，根据骨架一次放置肩、颈、髋、肘、膝的关节。列表会显示每个关节能弯多少度。有些关节可能被跳过而没有提示，打印前请检查每个关节。</li>
             <li><strong>在面板第 3 步选择 STL 或 3MF，点 Export</strong>，每个零件一个文件，用你自己的打印机打印。</li>
           </ol>
           <figure class="frame" style="max-width: 600px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender 截图：左边是 VRoid 示例角色，右边是 Click Joints 面板，有 Rig found: Armature、Figure from rig 等按钮。" width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small">Blender 中的真实截图（Pro）：找到骨架后显示 Rig found，下面就是 Figure from rig。插件界面为英文。</figcaption></figure>
@@ -102,7 +102,7 @@
       <div class="wrap">
         <div class="prose">
           <h2>先试免费版</h2>
-          <p>免费版每次放一个关节，今天就能用你自己的角色试。Pro（19 美元，一次性付款，个人使用）根据骨架一键完成整个角色。要出售打印出来的手办，请选 Studio（49 美元，可商用）。Pro 和 Studio 通过 Gumroad 以美元付款。</p>
+          <p>免费版每次放一个关节，今天就能用你自己的角色试。Pro（19 美元，一次性付款，个人使用）根据骨架一键放置关节，结果因模型而异。要出售打印出来的手办，请选 Studio（49 美元，可商用）。Pro 和 Studio 通过 Gumroad 以美元付款。</p>
         </div>
         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
           <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=zh-hans-avatar&amp;utm_medium=landing&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="zh-hans-avatar">免费版 Click Joints <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -112,7 +112,7 @@
         <div class="prose faq" style="margin-top: 2.2rem">
           <h2 id="faq">常见问题</h2>
           <details><summary>没用过 Blender 也可以吗？</summary><p>可以。只需要几个菜单和按键，步骤都写在这一页。插件界面是英文的。</p></details>
-          <details><summary>免费版和 Pro 有什么区别？</summary><p>免费版每次点击放一个球形关节或销钉关节。Pro（19 美元，一次性付款）用 Figure from rig 根据骨架一次放好全身关节，还有带限位的铰链，可选在 90°、115° 或 135° 停住。</p></details>
+          <details><summary>免费版和 Pro 有什么区别？</summary><p>免费版每次点击放一个球形关节或销钉关节。Pro（19 美元，一次性付款）用 Figure from rig 根据骨架一次放置主要关节，还有带限位的铰链，可选在 90°、115° 或 135° 停住。结果因模型而异，打印前请检查每个关节。</p></details>
           <details><summary>页面上的图片是真实打印的照片吗？</summary><p>不是，是 Blender 里的渲染图。</p></details>
           <details><summary>可以出售打印出来的手办吗？</summary><p>Pro 仅限个人使用。如果要出售，请选择 Studio（49 美元，可商用，在 Gumroad 购买）。角色本身的版权另当别论，购买的模型请先确认其使用条款。</p></details>
           <details><summary>可以用中文联系吗？</summary><p>可以用中文写信，我们会用英文回复：<a href="mailto:thijs@dortus.com">thijs@dortus.com</a>。详细的英文使用说明在 <a href="/click-joints/docs/" hreflang="en" lang="en">Docs</a>。</p></details>

@@ -83,7 +83,7 @@
         <div class="prose">
 
           <h3 id="why">Why a generated model prints as a statue</h3>
-          <p>A figure that poses needs a cut at every joint and a hinge or a ball and socket in each cut, with the right gap for your printer. For a full figure that is nine joints. By hand that is an evening of modelling per character, and you only find out after the print that a knee bends the wrong way. With a rig, a tool can read where those nine joints are and place them for you.</p>
+          <p>A figure that poses needs a cut at every joint and a hinge or a ball and socket in each cut, with the right gap for your printer. For a full figure that is nine joints. By hand that is an evening of modelling per character, and you only find out after the print that a knee bends the wrong way. With a rig, a tool can read where the joints belong and try to place them for you. Results vary by model.</p>
 
           <h3 id="rig">1. Export your character with a rig</h3>
           <ul>
@@ -135,7 +135,7 @@
         <div class="prose">
           <h3 id="tested">What we tested, and what not yet</h3>
           <ul>
-            <li><strong>Not yet tested:</strong> we have not put a model made in Meshy or Tripo through Click Joints Pro ourselves. We have also not tested Meshy&rsquo;s own default skeleton. If Pro does not recognise a bone name, that joint is skipped and the list says so.</li>
+            <li><strong>Not yet tested:</strong> we have not put a model made in Meshy or Tripo through Click Joints Pro ourselves. We have also not tested Meshy&rsquo;s own default skeleton. If Pro does not recognise a bone name, it may skip that joint without a warning, so check every joint before you print.</li>
             <li><strong>Tested:</strong> the VRoid sample avatar above got 9 of 9 joints. A test figure with a Mixamo rig got 7: both hips were skipped as too close to another joint. One real Mixamo character from a customer got only its elbows. See <a href="/click-joints/#results">all results</a>.</li>
             <li><strong>What tends to go wrong:</strong> arms that touch the body, legs joined by a coat or a skirt, and very thin wrists. Then there is no room for a joint, and Pro skips it.</li>
           </ul>

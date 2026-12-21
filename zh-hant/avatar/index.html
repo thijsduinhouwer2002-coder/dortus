@@ -42,7 +42,7 @@
     "inLanguage": "zh-Hant",
     "mainEntity": [
       { "@type": "Question", "name": "沒用過 Blender 也可以嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。只需要幾個選單和按鍵，步驟都寫在這一頁。附加元件的介面是英文的。" } },
-      { "@type": "Question", "name": "免費版和 Pro 有什麼不同？", "acceptedAnswer": { "@type": "Answer", "text": "免費版每次點擊放一個球形關節或插銷關節。Pro（19 美元，一次付清）用 Figure from rig 依照骨架一次放好全身關節，還有附限位的鉸鏈，可選在 90°、115° 或 135° 停住。" } },
+      { "@type": "Question", "name": "免費版和 Pro 有什麼不同？", "acceptedAnswer": { "@type": "Answer", "text": "免費版每次點擊放一個球形關節或插銷關節。Pro（19 美元，一次付清）用 Figure from rig 依照骨架一次放置主要關節，還有附限位的鉸鏈，可選在 90°、115° 或 135° 停住。結果因模型而異，列印前請檢查每個關節。" } },
       { "@type": "Question", "name": "頁面上的圖片是實際列印的照片嗎？", "acceptedAnswer": { "@type": "Answer", "text": "不是，是 Blender 裡的算圖。" } },
       { "@type": "Question", "name": "可以販售印出來的公仔嗎？", "acceptedAnswer": { "@type": "Answer", "text": "Pro 僅限個人使用。若要販售，請選擇 Studio（49 美元，可商用，在 Gumroad 購買）。角色本身的權利另當別論，購買的模型請先確認其使用條款。" } }
     ]
@@ -90,7 +90,7 @@
             <li><strong>在 Blender（免費，4.2 或更新版本）裡開啟角色。</strong>VRoid 的 .vrm：把副檔名改成 .glb，用 File &gt; Import &gt; glTF 2.0 開啟，Bone Dir 選 Temperance。Mixamo 或 VRChat 的 FBX：File &gt; Import &gt; FBX。</li>
             <li><strong>把高度縮放到約 30 cm。</strong>選取骨架按 S 鍵縮放，再選取網格按 N 鍵，看 Dimensions 的 Z 值。動漫角色的手臂很細，太小的話手肘關節會被略過。</li>
             <li><strong>按 N 鍵，開啟 Click Joints 面板，點 Check mesh</strong>（第一次使用：在 Edit &gt; Preferences &gt; Get Extensions 搜尋 joints，點 Install），如果顯示不是封閉網格，就點 Make watertight。</li>
-            <li><strong>放關節。</strong>免費版：Shift + 右鍵把 3D 游標放到關節位置，點 Place joint，一次一個。Pro：點 Figure from rig，依照骨架一次放好肩、頸、髖、肘、膝的關節。清單會顯示每個關節能彎幾度，以及略過某個關節的原因。</li>
+            <li><strong>放關節。</strong>免費版：Shift + 右鍵把 3D 游標放到關節位置，點 Place joint，一次一個。Pro：點 Figure from rig，依照骨架一次放置肩、頸、髖、肘、膝的關節。清單會顯示每個關節能彎幾度。有些關節可能被略過而沒有提示，列印前請檢查每個關節。</li>
             <li><strong>在面板第 3 步選擇 STL 或 3MF，點 Export</strong>，每個零件一個檔案，用你自己的印表機列印。</li>
           </ol>
           <figure class="frame" style="max-width: 600px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender 截圖：左邊是 VRoid 範例角色，右邊是 Click Joints 面板，有 Rig found: Armature、Figure from rig 等按鈕。" width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small">Blender 中的實際截圖（Pro）：找到骨架後顯示 Rig found，下面就是 Figure from rig。附加元件的介面為英文。</figcaption></figure>
@@ -102,7 +102,7 @@
       <div class="wrap">
         <div class="prose">
           <h2>先試試免費版</h2>
-          <p>免費版每次放一個關節，今天就能用你自己的角色試試看。Pro（19 美元，一次付清，個人使用）依照骨架一鍵完成整個角色。若要販售印出來的公仔，請選 Studio（49 美元，可商用）。Pro 和 Studio 透過 Gumroad 以美元付款。</p>
+          <p>免費版每次放一個關節，今天就能用你自己的角色試試看。Pro（19 美元，一次付清，個人使用）依照骨架一鍵放置關節，結果因模型而異。若要販售印出來的公仔，請選 Studio（49 美元，可商用）。Pro 和 Studio 透過 Gumroad 以美元付款。</p>
         </div>
         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
           <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=zh-hant-avatar&amp;utm_medium=landing&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="zh-hant-avatar">免費版 Click Joints <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -112,7 +112,7 @@
         <div class="prose faq" style="margin-top: 2.2rem">
           <h2 id="faq">常見問題</h2>
           <details><summary>沒用過 Blender 也可以嗎？</summary><p>可以。只需要幾個選單和按鍵，步驟都寫在這一頁。附加元件的介面是英文的。</p></details>
-          <details><summary>免費版和 Pro 有什麼不同？</summary><p>免費版每次點擊放一個球形關節或插銷關節。Pro（19 美元，一次付清）用 Figure from rig 依照骨架一次放好全身關節，還有附限位的鉸鏈，可選在 90°、115° 或 135° 停住。</p></details>
+          <details><summary>免費版和 Pro 有什麼不同？</summary><p>免費版每次點擊放一個球形關節或插銷關節。Pro（19 美元，一次付清）用 Figure from rig 依照骨架一次放置主要關節，還有附限位的鉸鏈，可選在 90°、115° 或 135° 停住。結果因模型而異，列印前請檢查每個關節。</p></details>
           <details><summary>頁面上的圖片是實際列印的照片嗎？</summary><p>不是，是 Blender 裡的算圖。</p></details>
           <details><summary>可以販售印出來的公仔嗎？</summary><p>Pro 僅限個人使用。若要販售，請選擇 Studio（49 美元，可商用，在 Gumroad 購買）。角色本身的權利另當別論，購買的模型請先確認其使用條款。</p></details>
           <details><summary>可以用中文聯絡嗎？</summary><p>可以用中文寫信，我們會以英文回覆：<a href="mailto:thijs@dortus.com">thijs@dortus.com</a>。詳細的英文說明在 <a href="/click-joints/docs/" hreflang="en" lang="en">Docs</a>。</p></details>
