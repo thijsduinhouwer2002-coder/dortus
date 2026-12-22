@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>リグなしのドールに球体関節を入れる：Click Joints Pro はじめかた｜Blenderアドオン</title>
+  <meta name="description" content="リグのないドールの3Dモデルに、Blenderで球体関節を1か所入れるまでの8つの手順。Click Joints Pro 1.2.30 のボタン名、先にプリントする Fit test、よく出るメッセージと対処をまとめました。" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/ja/click-joints/docs/" />
+  <meta property="og:title" content="自分のドールに、動く関節を。Click Joints Pro はじめかた" />
+  <meta property="og:description" content="リグのない3Dモデルに、球体関節を1か所入れるまでの8つの手順。Blenderアドオン。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://dortus.com/ja/click-joints/docs/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/ja/click-joints/docs/cursor.jpg" />
+  <meta property="og:image:alt" content="Blenderの画面。脚のメッシュの、ひざの位置に3Dカーソルがある。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.35; }
+    html[lang="ja"] .eyebrow { letter-spacing: 0.04em; }
+    .lang-link { font-size: 0.9rem; }
+    .honest { max-width: 46rem; line-height: 1.8; }
+    .pair { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.2rem; max-width: 60rem; }
+    @media (min-width: 760px) { .pair { grid-template-columns: 1fr 1fr; } }
+    .card { border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.3rem; background: #fff; line-height: 1.75; }
+    .card h3 { margin: 0.5rem 0 0.5rem; font-size: 1.15rem; }
+    .card p { margin: 0 0 0.7rem; }
+    .card ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+    .tag { display: inline-block; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 0.15rem 0.8rem; }
+    .tag-ok { background: #d9f2e3; color: #0f5132; }
+    .tag-no { background: #fde8c8; color: #6b3d00; }
+    .guide-steps { list-style: none; counter-reset: g; padding: 0; margin: 1.2rem 0 0; max-width: 60rem; }
+    .guide-steps > li { counter-increment: g; position: relative; padding: 0 0 0.6rem 3.1rem; margin: 0 0 1.6rem; line-height: 1.8; scroll-margin-top: 5rem; }
+    .guide-steps > li::before { content: counter(g); position: absolute; left: 0; top: 0; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; line-height: 2.2rem; text-align: center; }
+    .guide-steps h3 { margin: 0.2rem 0 0.5rem; font-size: 1.15rem; }
+    .guide-steps p { margin: 0 0 0.6rem; max-width: 46rem; }
+    .guide-steps ul { margin: 0 0 0.6rem; padding-left: 1.3rem; }
+    .shot { margin: 0.8rem 0 0.8rem; }
+    .shot img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .shot figcaption { font-size: 0.88rem; margin-top: 0.35rem; line-height: 1.6; }
+    .shot-panel { max-width: 340px; }
+    .shot-wide { max-width: 600px; }
+    @media (max-width: 480px) { .guide-steps > li { padding-left: 0; } .guide-steps > li::before { position: static; display: block; margin-bottom: 0.4rem; } }
+    .msg { max-width: 46rem; margin: 0 0 1.3rem; line-height: 1.8; }
+    .msg dt { font-weight: 700; overflow-wrap: anywhere; }
+    .msg dd { margin: 0.2rem 0 1.1rem; }
+  </style>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="メニュー">
+        <a href="#steps">手順</a>
+        <a href="#messages">メッセージ</a>
+        <a class="nav-hide-sm lang-link" href="/click-joints/docs/" hreflang="en" lang="en">English docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow enter enter-1">Click Joints Pro 1.2.30 &middot; はじめかた</p>
+        <h1 class="enter enter-1">自分のドールに、動く関節を。</h1>
+        <p class="lede enter enter-2">リグのない3Dモデルに、球体関節を入れるための短いガイドです。まず1か所だけ、8つの手順で作ります。</p>
+        <p class="lede enter enter-3">ボール関節の作成からSTLの書き出しまでは、Blenderで確認しました。はめ合いはプリンターや素材で変わるので、まず関節1か所だけをテストプリントしてください。</p>
+      </div>
+    </section>
+
+    <section class="band" id="choose">
+      <div class="wrap">
+        <div class="head">
+          <h2>はじめる前に：どちらを作りますか？</h2>
+        </div>
+        <div class="pair">
+          <div class="card">
+            <span class="tag tag-ok">Blenderで確認済み</span>
+            <h3>A. つながったパーツに、新しい関節を入れる</h3>
+            <p>穴のない閉じたメッシュを、選んだ位置で2つに分けます。片方にボール、もう片方に受けができます。ゴム紐は使わず、ボールを受けに押し込んで組み立てる作りです。</p>
+            <p><a href="#step-1">手順1へ進む</a></p>
+          </div>
+          <div class="card">
+            <span class="tag tag-no">未確認</span>
+            <h3>B. 手元のドールの片側に合わせる</h3>
+            <p>Proは、ボール側と受け側の両方を新しく作ります。残したい側のボールや受けの大きさは測りません。ゴムを通す穴を作る機能もありません。</p>
+            <p>合うかどうかは確認していません。まず関節1か所だけをテストプリントして確かめてください。相談するときに必要な情報は<a href="#step-8">手順8</a>にあります。</p>
+          </div>
+        </div>
+        <p class="honest" style="margin-top:1.2rem">必要なもの：Blender 4.2以降（おすすめは4.5以降）、Click Joints Pro のzip。大きさの目安は、高さ約25 cm以上です。細い腕や脚には、関節が入らないことがあります。</p>
+        <p class="honest">Blenderのメニューは「日本語（英語）」、Click Jointsのボタンは英語で書いています。Blenderを日本語で使っている場合、一部のボタンは日本語で表示されます（Ball＝ボール、Auto＝自動、Bend＝ベンド、Export STL＝STLをエクスポート）。</p>
+      </div>
+    </section>
+
+    <section class="band band-grey" id="steps">
+      <div class="wrap">
+        <div class="head">
+          <h2>最初の関節を作る、8つの手順</h2>
+        </div>
+        <ol class="guide-steps">
+          <li id="step-1">
+            <h3>インストールして、パネルを開く</h3>
+            <p>Blenderで <strong>編集 &gt; プリファレンス &gt; エクステンションを入手</strong>（Edit &gt; Preferences &gt; Get Extensions）を開きます。右上の矢印から <strong>ディスクからインストール</strong>（Install from Disk）を選び、Proのzipを指定します。zipは解凍しないでください。</p>
+            <p>3Dビューで <strong>N</strong> キーを押し、<strong>Click Joints</strong> タブを開きます。無料版が入っている場合は、Proが自動でオフにします。</p>
+            <figure class="shot shot-wide"><img src="/click-joints/media/quickstart/stap1-install.png" width="600" height="400" alt="Get Extensionsの右上の矢印を開き、Install from Diskにマウスを合わせた画面。" loading="lazy" /></figure>
+          </li>
+          <li id="step-2">
+            <h3>先に「Fit test: ball opening」をプリントする</h3>
+            <p>新しいファイルを開き、3Dビューの上で <strong>A</strong> キー、<strong>Delete</strong> キーの順に押して、最初からあるもの（立方体、カメラ、ライト）をすべて消します。<strong>2 Joint</strong> で <strong>Ball</strong> を選び、<strong>Fit test: ball opening</strong> を押します。受けの口がボールの96%・98%・100%のテスト関節が、3組（6パーツ）できます。見えないときは、3Dビューの上で <strong>Home</strong> キーを押してください。</p>
+            <figure class="shot shot-panel"><img src="fit-test.png" width="454" height="130" alt="Fit test: ball、Fit test: hinge、Fit test: ball openingの3つのボタン。" loading="lazy" /></figure>
+            <p>ファイルを保存し、<strong>Export STL</strong> で書き出します（<a href="#step-7">手順7</a>）。本番と同じプリンター、素材、設定でプリントしてください。手で押し込めて、抜けにくいものを選びます。無理に押し込むと割れることがあります。</p>
+            <p>選んだ数字は、手順5で <strong>Opening</strong> に入れます（96%なら0.96）。</p>
+          </li>
+          <li id="step-3">
+            <h3>別のファイルでモデルを開き、大きさを確認する</h3>
+            <p>モデルはコピーを使い、テスト関節とは別のファイルで開きます。新しいファイルなら、手順2と同じように、最初からあるものを消しておきます。STLなどは、<strong>ファイル &gt; インポート</strong>（File &gt; Import）で読み込みます。<strong>オブジェクトモード</strong>（Object Mode）で、関節を入れたいメッシュを1つクリックして選びます。</p>
+            <p><strong>N</strong> キーのパネルで <strong>アイテム</strong>（Item）タブを開き、<strong>寸法</strong>（Dimensions）の <strong>Z</strong> で高さを確認します。30 cmのドールなら、0.3 mまたは300 mmです。腕を広げたモデルは、横幅のほうが大きくなります。</p>
+            <p>単位が違うと、<strong>Convert to mm</strong> が出ることがあります。押したあと、もう一度高さを確認してください。作りたいドールの高さか横幅が50 cmを超える場合は、単位が正しくても出ます。その場合は押さないでください。</p>
+            <p>最後に <strong>Check mesh</strong> を押します。画面の下に「... is watertight」と出れば、メッシュは閉じています。「not watertight」と出たときは、<a href="#messages">メッセージの説明</a>を見てください。</p>
+          </li>
+          <li id="step-4">
+            <h3>分けたい位置に、3Dカーソルを置く</h3>
+            <p>腕や脚を正面から見て、分けたい場所で <strong>Shift + 右クリック</strong> します。カーソルは表面につきますが、そのままで大丈夫です。<strong>Place joint</strong> を押すと、Proが腕や脚の中心に合わせます。</p>
+            <figure class="shot shot-wide"><img src="cursor.jpg" width="960" height="440" alt="Blenderの画面。脚のメッシュの、ひざの位置に3Dカーソルがある。" loading="lazy" /><figcaption>赤と白の小さな円が3Dカーソルです。この例の脚は横向きに寝ています。</figcaption></figure>
+            <p><strong>1 Place</strong> で <strong>3D cursor</strong> を選びます。次に <strong>N</strong> キーのパネルで <strong>ビュー</strong>（View）タブを開き、<strong>3Dカーソル</strong>（3D Cursor）の <strong>回転</strong>（Rotation）を確認します。カーソルのZ軸を、腕や脚の長い方向に合わせます。まっすぐ下ろした脚なら、X・Y・Zをすべて0にします。上の画像のように左右にまっすぐ伸びた腕や脚なら、Yだけを90にし、XとZは0にします。</p>
+            <p>ボールの中心は、カーソルからZ軸の方向へ少し進んだ位置になります。</p>
+          </li>
+          <li id="step-5">
+            <h3>Place joint で、ボールを1か所入れる</h3>
+            <p><strong>Ball</strong> を選び、<strong>Auto</strong> をオンにします。<strong>Clearance (mm)</strong> は0.20のまま、<strong>Opening</strong> には手順2で選んだ値を入れます。<strong>Collar gap (short neck)</strong> もオンのままにします。</p>
+            <p><strong>Place joint</strong> を押します。大きなモデルでは、数分かかることがあります。</p>
+            <p><strong>3 Fit and export</strong> に <strong>Good fit</strong> と出て、名前の最後が _A と _B のパーツが2つできれば成功です。元のメッシュは、非表示で残ります。<strong>Tight</strong> は壁が薄いという意味です。<strong>Ctrl + Z</strong> で戻し、もっと太い場所か、小さい <strong>Diameter (mm)</strong> で試してください。</p>
+            <figure class="shot shot-panel"><img src="joint.png" width="454" height="875" alt="Click Jointsパネルの「2 Joint」。Ball、Diameter、Auto、Clearance、Opening、Collar gap、Fit test、Place joint、90°・115°・135°、Flip bend、Exploded viewが並ぶ。" loading="lazy" /><figcaption>「2 Joint」の画面。数字は別のモデルの例です。</figcaption></figure>
+          </li>
+          <li id="step-6">
+            <h3>Bend で、動きを確認する</h3>
+            <p><strong>Place joint</strong> のあと、ほかの場所をクリックせずに <strong>Exploded view</strong> をオフにします。クリックしてしまったら、関節のパーツを選び直してください。<strong>Bend</strong> を少しずつ動かしてください。赤くなったところは、パーツどうしがぶつかっています。確認したら0に戻します。</p>
+            <figure class="shot shot-panel"><img src="bend.png" width="454" height="277" alt="「3 Fit and export」の画面。Good fit、Hinge placed、Bends 0° to 60°、Show bend range、Bend。" loading="lazy" /><figcaption>「3 Fit and export」の画面。これはヒンジの例です。ボールでは「Bends ±」と角度が出ます。</figcaption></figure>
+            <p>これは画面上の確認です。プリントしたドールが同じ角度まで動くことは、お約束できません。</p>
+          </li>
+          <li id="step-7">
+            <h3>Export STL で書き出し、その関節だけを試す</h3>
+            <p>先に .blend ファイルを保存します。<strong>Folder</strong> で空のフォルダーを選び、<strong>STL</strong>、<strong>Export STL</strong> の順に押します。</p>
+            <figure class="shot shot-panel"><img src="export.png" width="344" height="182" alt="Folder、STLと3MFの切り替え、Export STLボタン。" loading="lazy" /></figure>
+            <p><strong>Export STL</strong> は、画面に見えている関節パーツをすべて書き出します。いらないパーツは、先に非表示にしてください。</p>
+            <p>スライサーで、大きさと断面を確認します。ドール全体の前に、まず関節のまわりだけをプリントして、はめ合いを確かめてください。</p>
+          </li>
+          <li id="step-8">
+            <h3>次の関節へ。困ったら相談する</h3>
+            <p>うまくいったら、次に分けたいパーツをクリックして選び、手順4から7を繰り返します。その前に <strong>Exploded view</strong> をオフ、<strong>Bend</strong> を0に戻してください。ずれた表示のままだと、カーソルの位置が合いません。</p>
+            <p>ひじやひざを一方向だけに曲げたいときは、ストッパー付きヒンジの <strong>90°</strong>、<strong>115°</strong>、<strong>135°</strong> も使えます。ヒンジは <strong>View direction</strong> にして、関節を真横から見て置きます。逆に曲がるときは <strong>Ctrl + Z</strong> で戻し、<strong>Flip bend</strong> をオンにしてやり直します。</p>
+            <p>困ったときは <a href="mailto:thijs@dortus.com?subject=Click%20Joints%20Pro%20(doll%20without%20rig)" data-umami-event="mail-link" data-umami-event-plek="ja-docs-stap8">thijs@dortus.com</a> へどうぞ。返信は英語になります。次の4つがあると、早くお答えできます。</p>
+            <ul>
+              <li>出たメッセージの全文</li>
+              <li>パネルとモデルのスクリーンショット</li>
+              <li>Blenderのバージョンと、モデルの高さ</li>
+              <li>手元のドールに合わせる場合：残す側、ボールの直径、受けの口の大きさ、ゴムを通すかどうか</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" id="messages">
+      <div class="wrap">
+        <div class="head">
+          <h2>このメッセージが出たら</h2>
+        </div>
+        <dl class="msg">
+          <dt lang="en">Too thin here for a ball joint. Try a thicker spot.</dt>
+          <dd>その場所にはボールが入りません。まだ何も切られていません。カーソルがパーツの表面か中にあるか、Z軸の向きが合っているかを確認し、もっと太い場所で試してください。赤い線の球は目印です。ゴム用の穴などで中が空洞のパーツでも出ます。必要な穴は埋めないでください。どこで試しても出るときは、<a href="#step-3">手順3</a>の大きさを確認してください。</dd>
+          <dt lang="en">There are no joint parts to export yet</dt>
+          <dd>書き出せる関節パーツが、画面にありません。先に <strong>Place joint</strong> で関節を入れます。もう入れてある場合は、パーツが非表示になっていないか確認してください。</dd>
+          <dt lang="en">The mesh ... is not watertight (... edges without exactly 2 faces). Click Make watertight first.</dt>
+          <dd>メッシュに穴やすき間があります（「...」には、メッシュ名と数字が入ります）。<strong>Check mesh</strong> を押すと、<strong>Make watertight</strong> が出るので、押します。閉じたコピーが作られ、元のメッシュは非表示で残ります。細かい造形がつぶれることがあるので、顔や指先、必要な穴が残っているか確認してください。</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="band band-grey" id="free-pro">
+      <div class="wrap">
+        <div class="head">
+          <h2>無料版で試せること、Proが必要なこと</h2>
+        </div>
+        <div class="pair">
+          <div class="card">
+            <h3>無料版</h3>
+            <ul>
+              <li>リグなしのモデルに、ボールとピンを1か所ずつ</li>
+              <li><strong>Clearance</strong> と <strong>Opening</strong> の調整</li>
+              <li><strong>Bend</strong> で動きの確認</li>
+              <li>STLと3MFの書き出し</li>
+            </ul>
+            <p style="margin:0.9rem 0 0"><a href="https://dortus.booth.pm/items/9296940?utm_source=ja-docs&amp;utm_medium=site&amp;utm_campaign=startpagina-free" data-umami-event="naar-gratis" data-umami-event-pagina="ja-docs">無料版（BOOTH）</a></p>
+          </div>
+          <div class="card">
+            <h3>Pro</h3>
+            <ul>
+              <li>テスト関節を作る <strong>Fit test</strong> の3つのボタン</li>
+              <li>90°・115°・135°のストッパー付きヒンジ</li>
+              <li>肩、ひじ、股関節、ひざ、足首、首のボタン（<strong>Figure joints</strong>、リグなしでも使えます）</li>
+              <li>リグ付きのモデルから関節を配置する <strong>Figure from rig</strong>（結果はモデルによって違います）</li>
+            </ul>
+          </div>
+        </div>
+        <div class="btns" style="margin-top:1.4rem">
+          <a class="btn btn-primary" href="https://booth.pm/ja/items/9296907?utm_source=ja-docs&amp;utm_medium=site&amp;utm_campaign=startpagina" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-docs" data-umami-event-plek="na-stappen">BOOTHでProを見る <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+        <p class="honest" style="margin-top:1.4rem">すべての設定の説明は、<a href="/click-joints/docs/" hreflang="en">英語のドキュメント</a>にあります。リグ付きのアバターから作る方は、<a href="/ja/avatar/">アバターのページ</a>をご覧ください。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints は <a href="/">Dortus</a> が作っています。Blender は Blender Foundation の商標です。Dortus は Blender Foundation とは関係ありません。
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
