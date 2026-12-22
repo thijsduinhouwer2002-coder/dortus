@@ -169,18 +169,22 @@
               <p><strong>VRoid avatar:</strong> rename your <code>.vrm</code> file to <code>.glb</code> (the import window only shows .glb and .gltf), then <em>File &gt; Import &gt; glTF 2.0</em>. Set <em>Bone Dir</em> to <em>Temperance</em>, so the bones point the right way.<br />
               <strong>Other characters:</strong> <em>File &gt; Import &gt; FBX</em>, or open your <code>.blend</code> file.<br />
               <strong>No 3D model yet?</strong> <a href="/click-joints/vroid/" data-umami-event="naar-vroid-gids" data-umami-event-pagina="click-joints-docs">Start in VRoid Studio</a>: free, and you make your character with sliders.</p>
-              <p>Select the armature, press <strong>S</strong> and scale it until the mesh is about 0.3 m tall. To check the height, select the mesh, press <strong>N</strong> and read <em>Dimensions</em> Z in the <em>Item</em> tab. Thin arms need some size for a hinge. If the Click Joints panel shows <a href="#convert">Convert to mm</a>, click it.</p>
+              <p>Select the armature, press <strong>S</strong> and scale it until the mesh is about 0.3 m tall. To check the height, select the mesh, press <strong>N</strong> and read <em>Dimensions</em> Z in the <em>Item</em> tab. Thin arms need some size for a hinge.<br />
+              <strong>No rig?</strong> Then there is no armature. Select the mesh itself, press <strong>S</strong> to scale it and check <em>Dimensions</em> Z the same way.</p>
+              <p><strong>Height already right?</strong> Skip <a href="#convert">Convert to mm</a>, even if the Click Joints panel shows it: a wide model, for example with wings, can trigger the warning. Only click it when the unit is wrong, for example 300 m instead of 300 mm, and check the height again.</p>
             </li>
             <li>
               <h3>Place the joints</h3>
               <p>Press <strong>N</strong> and open the tab <strong>Click Joints</strong>. Select your character (a VRoid avatar has a body, a face and hair: click the body, Make watertight joins the rest to it) and click <a href="#check">Check mesh</a>; if it says the mesh is not watertight, click <em>Make watertight</em>.</p>
-              <p><strong>Pro:</strong> click <a href="#from-rig">Figure from rig</a>. Pro tries to place the main joints at once (on a full figure this takes a few minutes): ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward, and hinges with an end stop at the elbows and knees. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning. The list shows how far each joint bends. Missing a joint, or no rig? Put the 3D cursor on a joint and click <a href="#presets">Shoulder, Elbow, Hip, Knee, Ankle or Neck</a>.<br />
+              <p><strong>Before you place a joint:</strong> save a copy of your file (<em>File &gt; Save Copy</em>) and set <a href="#clearance">Clearance</a> and <a href="#fittest-opening">Opening</a> in step 2 of the panel. Changing them later does nothing to joints you already cut. In Pro, print <a href="#fittest">Fit test: ball</a> and <a href="#fittest-opening">Fit test: ball opening</a> first to pick both. In the free version, keep the defaults and test one joint of your model first.</p>
+              <p><strong>Pro:</strong> click <a href="#from-rig">Figure from rig</a>. Pro tries to place the main joints at once (on a full figure this takes a few minutes): ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward, and hinges with an end stop at the elbows and knees. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning. The list shows how far each joint bends. Missing a joint, or no rig (then you do not see <em>Figure from rig</em>)? Put the 3D cursor on a joint with <strong>Shift + right click</strong> and click <a href="#presets">Shoulder, Elbow, Hip, Knee, Ankle or Neck</a> in the panel <em>Figure joints</em>.<br />
               <strong>Free:</strong> <strong>Shift + right click</strong> on the joint to put the 3D cursor there, then click <a href="#place">Place joint</a>. Do this for each joint.</p>
             </li>
             <li>
               <h3>Export STL or 3MF and print</h3>
-              <p>Save your <code>.blend</code> file first. In step 3 of the panel, pick <a href="#format">STL or 3MF</a> and click <em>Export</em>: every part becomes its own file, in millimetres, in a folder <code>click_joints</code> next to your .blend. 3MF opens in Bambu Studio, PrusaSlicer and Cura.</p>
-              <p>Test one joint from your model to choose a <a href="#clearance">clearance</a>. The free fit test strip is being updated to the current joint shape.</p>
+              <p><strong>Made a fit test in Pro?</strong> Before you export your figure, hide every <em>Fit test</em> collection. Each test makes its own: <em>Fit test</em>, <em>Fit test.001</em> and so on. Click the eye next to each name, in the list at the top right. Then pick an empty <a href="#folder">Folder</a>. Export writes every visible joint part, even if you did not select it.</p>
+              <p>Save your <code>.blend</code> file first. In step 3 of the panel, pick <a href="#format">STL or 3MF</a> and click <em>Export</em>: every part becomes its own file, in millimetres, in a folder <code>click_joints</code> next to your .blend, or in the Folder you picked. 3MF opens in Bambu Studio, PrusaSlicer and Cura.</p>
+              <p>Print one joint of your figure before the rest. Stuck or loose? Go back to your saved copy, change <a href="#clearance">Clearance</a> and place the joints again. Ball does not go in, or falls out? Change <a href="#fittest-opening">Opening</a> the same way.</p>
             </li>
           </ol>
 
@@ -267,13 +271,14 @@
 
           <div class="opt" id="convert">
             <h3>Convert to mm</h3>
-            <p class="where">Only shown when the mesh is smaller than 5 mm or larger than 500 mm.</p>
-            <p>Your mesh is probably in the wrong unit, for example a figure in metres or an STL in millimetres
+            <p class="where">Only shown when the longest side of the mesh is smaller than 5 mm or larger than 500 mm.</p>
+            <p>Your mesh may be in the wrong unit, for example a figure in metres or an STL in millimetres
             loaded into a scene in metres. The button changes the <em>unit scale of the scene</em> (1 unit becomes 1 mm, 1 cm,
             10 cm or 1 m), picking the largest one that puts the mesh between 5 and 500 mm. The mesh itself is not scaled.</p>
             <dl>
-              <dt>When to use</dt><dd>Whenever the red size warning shows. A figure of 1.65 m becomes 165 mm.</dd>
-              <dt>Typical problem</dt><dd>Every joint says <em>Too thin here</em>: check the size line in step 1 first; a wrong unit is the most common cause.</dd>
+              <dt>When to use</dt><dd>Only when the unit is wrong. A figure of 1.65 m becomes 165 mm. Check <em>Dimensions</em> Z again afterwards.</dd>
+              <dt>When to skip</dt><dd>When <em>Dimensions</em> Z already shows the height you want. The warning looks at the longest side, so a figure of 300 mm with wide wings can trigger it too. Converting can then make it ten times smaller, too thin for joints. Clicked it by mistake? Press <strong>Ctrl + Z</strong>.</dd>
+              <dt>Typical problem</dt><dd>Every joint says <em>Too thin here</em>: check <em>Dimensions</em> Z first; a wrong unit is the most common cause.</dd>
             </dl>
           </div>
 
@@ -345,7 +350,7 @@
               <dt>Range</dt><dd>0.05 to 1.00 mm</dd>
               <dt>What it does</dt><dd>The gap between ball and socket (or pin and hole, or between the two halves of a hinge). It is used for every joint you place after you change it, including hinges in Pro.</dd>
               <dt>When to change</dt><dd>Test with your printer and material. In Pro, the Fit test buttons offer clearances from 0.10 to 0.30 mm. The free fit test strip is being updated to the current joint shape.</dd>
-              <dt>Typical problem</dt><dd>Printed joint is stuck or fused: more clearance. Joint is loose and the figure will not hold a pose: less clearance.</dd>
+              <dt>Typical problem</dt><dd>Printed joint is stuck or fused: more clearance. Joint is loose and the figure will not hold a pose: less clearance. Then place the joints again from your saved copy; parts that are already cut do not change.</dd>
             </dl>
           </div>
 
@@ -404,7 +409,7 @@
             <h3>Format: STL / 3MF, and Export</h3>
             <dl>
               <dt>Default</dt><dd>STL</dd>
-              <dt>What it does</dt><dd><em>Export STL</em> or <em>Export 3MF</em> writes every visible joint part as its own file, in millimetres, named after the part. Hidden parts and the hidden original are skipped. 3MF opens in Bambu Studio, PrusaSlicer and Cura.</dd>
+              <dt>What it does</dt><dd><em>Export STL</em> or <em>Export 3MF</em> writes every visible joint part as its own file, in millimetres, named after the part, even if you did not select it. Visible <a href="#fittest">fit test</a> pieces are exported too. Hidden parts and the hidden original are skipped. 3MF opens in Bambu Studio, PrusaSlicer and Cura.</dd>
               <dt>Typical problem</dt><dd><em>There are no joint parts to export yet</em>: place a joint first, or unhide the parts. A part is missing: it was hidden.</dd>
             </dl>
           </div>
@@ -538,8 +543,20 @@
             <h3>Fit test: ball / Fit test: hinge</h3>
             <p class="where">Step 2, under Clearance.</p>
             <p>Makes five small bars, each with one joint, at 0.10, 0.15, 0.20, 0.25 and 0.30 mm clearance, with the number on top.
-            They go into their own collection <em>Fit test</em>; your scene, cursor and selection are left as they were.
+            Each click makes a new collection: <em>Fit test</em>, <em>Fit test.001</em> and so on. Your model, cursor and selection are left as they were.
             Print all five and set <a href="#clearance">Clearance</a> to the number of the one that turns without wobble.</p>
+          </div>
+          <div class="opt" id="fittest-opening">
+            <h3>Fit test: ball opening</h3>
+            <p class="where">Step 2, under Clearance. Only shown when the type is Ball.</p>
+            <p>Makes three ball joints with a socket opening of 96, 98 and 100% of the ball, all at 0.20 mm clearance, with the number on top.
+            Print all three and pick the one where the ball goes in by hand and stays in. Set <em>Opening</em>, the slider under Clearance, to that number: 98% is 0.98, the default.
+            The slider is in the free version too; this button is only in Pro.</p>
+          </div>
+          <div class="opt" id="fittest-order">
+            <h3>Test first, then place, and export separately</h3>
+            <p>Set Clearance and Opening before you place joints on your figure. If you change them later, cut again from your saved copy.</p>
+            <p>Export the test pieces on their own, before you place joints on your figure. Then hide every <em>Fit test</em> collection and pick an empty folder before you export the figure: Export includes all visible joint parts, even if they are not selected.</p>
           </div>
           <div class="opt" id="fittest-print">
             <h3>Fit test strip</h3>
