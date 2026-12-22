@@ -130,7 +130,7 @@
             <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
             <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="Side view render of the avatar with a knee bent on its hinge." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
           </div>
-          <p class="small" style="margin: 0 0 1.2rem">The free VRoid sample avatar (CC0) at 30 cm after Figure from rig in Click Joints Pro 1.2.25: 9 of 9 joints. Renders in Blender, not prints. <a href="#results">All results</a>.</p>
+          <p class="small" style="margin: 0 0 1.2rem">The free VRoid sample avatar (CC0) at 30 cm after Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0): 9 of 9 joints. Renders in Blender, not prints. <a href="#results">All results</a>.</p>
           <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem">
             <a class="btn btn-primary" href="#first-figure" data-umami-event="docs-naar-gids" data-umami-event-pagina="click-joints-docs">Your first figure in 4 steps <span class="arrow" aria-hidden="true">&darr;</span></a>
             <a class="btn btn-line" href="/click-joints/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="click-joints-docs">Not sure? Get a free Pro demo</a>
@@ -160,7 +160,7 @@
           <ol class="guide-steps">
             <li>
               <h3>Install Blender and add Click Joints</h3>
-              <p>Download Blender from <a href="https://www.blender.org/download/">blender.org</a>. It is free; you need version 4.2 or newer (Pro works best in 4.5 or newer).</p>
+              <p>Download Blender from <a href="https://www.blender.org/download/">blender.org</a>. It is free; you need version 4.2 or newer. For Pro we recommend 4.5 or newer: in 4.2 it can skip many joints. Already have an older Blender? A newer one installs next to it; install Click Joints there too.</p>
               <p><strong>Free version:</strong> <a href="/click-joints/click-joints-free.zip" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-docs" data-umami-event-plek="docs-install" data-umami-event-versie="0.1.14">download the free zip</a>. In Blender, open <em>Edit &gt; Preferences &gt; Get Extensions</em>, click the arrow at the top right, choose <em>Install from Disk</em> and pick the zip. Also on <a href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="click-joints-docs" data-umami-event-plek="docs-install">Blender Extensions</a>: in the same window, search for <strong>joints</strong> and press <em>Install</em>.<br />
               <strong>Pro or Studio:</strong> in the same window, click the arrow at the top right, choose <em>Install from Disk</em> and pick the zip you downloaded from the store where you bought it. Enabling Pro turns the free Click Joints off for you.</p>
             </li>
@@ -575,6 +575,7 @@
           <ul>
             <li><strong>Placed (9):</strong> both knees as hinges that bend 0 to 135&deg; and both elbows as hinges that bend 0 to about 130&deg;, both hips as hinges that swing the leg forward, 0 to 56&deg; on the left and 0 to 60&deg; on the right, neck and both shoulders as ball joints (&plusmn;20&deg;).</li>
             <li><strong>Skipped:</strong> none.</li>
+            <li><strong>In Blender 4.2.0:</strong> on the same avatar, Pro 1.2.30 placed only 2 of the 9 joints, the left elbow and the left knee. We recommend Blender 4.5 or newer.</li>
           </ul>
           <h3 style="margin: 1.8rem 0 0.2rem">Test figure with a Mixamo rig: 7 joints, hips skipped</h3>
           <p class="small" style="margin: 0">A MakeHuman body (CC0) with a rig that uses Mixamo bone names, saved as an FBX in centimetres like a Mixamo download. Made by us for testing; not an Adobe Mixamo character.</p>
@@ -605,7 +606,7 @@
             </tbody>
           </table>
           <p><strong>What Pro adds, in short.</strong> Figure from rig reads your armature and tries to place hinges with an end stop at the elbows and knees, ball joints at the shoulders and neck, and at the hips a ball joint or a hinge that swings the leg forward when no ball fits; results vary by model. The end stop comes from your rig: a Limit Rotation constraint sets the angle (30&deg; to 150&deg;); no limit on one side takes the other side (mirrored); no limit at all gives a preset per body part. Select a joint to see its degree arc and range; set Labels to All to show every joint at once. The joint list shows name, type, range and where the range came from (from rig, mirror or preset). Pro recognises Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped and Daz bone names, and VRChat avatars with CATS or Unity humanoid bone names. No rig? Six body-part presets: place the 3D cursor and click Shoulder, Hip, Neck, Elbow, Knee or Ankle.</p>
-          <p><strong>Updates.</strong> You pay once, and every version you download is yours to keep. On Gumroad all Pro 1.x updates are included. On Superhive you get 12 months of updates, then you can extend for 25% of the price, or keep the version you have. The free version stays free on Blender Extensions, under the GPL. In Blender 4.2 some Pro joints may need to be placed by hand.</p>
+          <p><strong>Updates.</strong> You pay once, and every version you download is yours to keep. On Gumroad all Pro 1.x updates are included. On Superhive you get 12 months of updates, then you can extend for 25% of the price, or keep the version you have. The free version stays free on Blender Extensions, under the GPL. In Blender 4.2 Pro can skip many joints, so we recommend 4.5 or newer.</p>
           <p><strong>Personal to Studio.</strong> Bought on Gumroad? Email <a href="mailto:thijs@dortus.com?subject=Studio%20upgrade">thijs@dortus.com</a> with your order number and we send you a code to upgrade to Studio for $30.</p>
 
           <h2 id="privacy" style="margin-top: 2.5rem">Privacy</h2>
@@ -629,7 +630,7 @@
             <dt>Free and Pro together</dt><dd>Enabling Pro turns the free Click Joints off for you and removes nothing; your settings stay in the .blend file.</dd>
           </dl>
           <p><strong>Using the free version?</strong> Tell us how far you got, in one click: <a href="/click-joints/feedback/?utm_source=docs-feedback&amp;utm_medium=docs&amp;utm_campaign=feedback-gratis" data-umami-event="naar-feedback" data-umami-event-pagina="click-joints-docs">did you get a print out of Click Joints?</a></p>
-          <p>Click Joints works in Blender 4.2 or newer. Pro works best on figures with separate arms and legs, in Blender 4.5 or newer. Start at about 25 to 30 cm tall: on the VRoid sample avatar, Pro placed all nine joints in Blender at both sizes, but only four at 17 cm. Other models can differ, so check every joint before you print.</p>
+          <p>Click Joints works in Blender 4.2 or newer. Pro works best on figures with separate arms and legs, in Blender 4.5 or newer. Start at about 25 to 30 cm tall: on the VRoid sample avatar, Pro placed all nine joints in Blender 5.3 at both sizes, but only four at 17 cm. Other models can differ, so check every joint before you print.</p>
         </div>
 
         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">

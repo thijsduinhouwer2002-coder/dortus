@@ -121,7 +121,7 @@
 
           <h3 id="poseable">Step 5b: print it as a poseable figure</h3>
           <p>Your MMD model already has a rig: every elbow, knee, shoulder and the neck has a bone. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
-          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. Then you export every part as STL or 3MF.</p>
+          <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. We recommend Blender 4.5 or newer: in 4.2 Pro can skip many joints. Then you export every part as STL or 3MF.</p>
           <p><strong>Will it read MMD bones?</strong> Figure from rig reads MMD bone names in Japanese and English. We tested it on a VRoid sample avatar and on our test figures, not yet on an MMD model. If a bone is not recognised, Pro may skip that joint without a warning, so check every joint. You can try a missing one by hand: put the 3D cursor on the knee or elbow and click a preset.</p>
         </div>
 
@@ -137,7 +137,7 @@
         <div class="prose">
           <h3 id="numbers">Good to know</h3>
           <ul>
-            <li><strong>Size: about 30 cm.</strong> Anime arms are thin and a hinge needs room. We test figures at about 30 cm; on a smaller figure the elbows may be skipped, and the list says so.</li>
+            <li><strong>Size: about 30 cm.</strong> Anime arms are thin and a hinge needs room. Start at about 25 to 30 cm; on a smaller figure the elbows may be skipped, so check every joint.</li>
             <li><strong>Clearance: start at 0.20 mm.</strong> Every printer is different: before printing the whole figure, print one joint from your model and check how it fits.</li>
             <li><strong>Long skirts and coats</strong> cover the legs, so there is no room for a hip joint. Hips are then skipped with a reason; knees still work.</li>
             <li><strong>Try before you buy:</strong> the free Click Joints on Blender Extensions makes ball and pin joints one at a time. Figure from rig and hinges with end stops are in Pro only.</li>
