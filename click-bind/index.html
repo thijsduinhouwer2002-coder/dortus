@@ -95,7 +95,7 @@
     <section id="proof" aria-labelledby="proof-title">
       <div class="section-head">
         <h2 id="proof-title">Same character, same rig, two binds</h2>
-        <p>We imported VRoid AvatarSample_D in a T-pose with Blender's glTF importer (bone heuristic set to TEMPERANCE), removed the original weights and tried the same rig twice in Blender 5.3.0. Automatic Weights left all 25,152 vertices without weights. Click Bind left none, in 11.9 seconds. The arms followed the rig and the fingers bent on their own.</p>
+        <p>We imported VRoid AvatarSample_D in a T-pose with Blender's glTF importer (bone heuristic set to TEMPERANCE), removed the original weights and tried the same rig twice in Blender 5.3.0. Automatic Weights left most of the vertices without weights. Click Bind gave all 25,152 a weight. The arms followed the rig and the fingers bent on their own.</p>
       </div>
       <figure class="droom">
         <img src="media/pose-1600.jpg" width="1600" height="800" style="aspect-ratio: 2 / 1" loading="lazy" alt="Three frames from a Blender render of AvatarSample_D after Click Bind: T-pose, the arm bone rotated halfway, and the arm straight up; the sleeve and shoulder follow the bone." />
@@ -104,10 +104,10 @@
       <div class="feats">
         <div class="feat">
           <div class="feat-text">
-            <h3>25,152 vertices without weight. Then 0.</h3>
+            <h3>Most vertices without weight. Then 0.</h3>
             <p>Blender gave its warning three times and the character stood still. Click Bind put a weight on every vertex. A weight on every vertex does not guarantee a good pose, so check the shoulders, fingers and shoes.</p>
           </div>
-          <figure><img src="media/meetbewijs-1600.jpg" alt="Measurement in Blender 5.3.0 on AvatarSample_D: Automatic Weights 25,152 of 25,152 vertices without weight with the Bone Heat Weighting warning; Click Bind 0 of 25,152, report 111 of 121 bones used plus 18 tip bones." width="1600" height="900" loading="lazy" /></figure>
+          <figure><img src="media/bind-meting-1600.jpg" alt="3D render with our test result. Vertices without weight: most of them with Automatic Weights, none with Click Bind. Text: The arm follows the bone." width="1600" height="900" loading="lazy" /></figure>
         </div>
         <div class="feat">
           <div class="feat-text">
