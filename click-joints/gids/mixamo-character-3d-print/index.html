@@ -67,7 +67,7 @@
       "name": "How big should the figure be?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We test figures at about 300 mm. On smaller figures the arms can get too thin for a hinge; we have not tested smaller sizes yet."
+        "text": "We test figures at about 300 mm. On smaller figures the arms can get too thin for a hinge: at 170 mm, our VRoid sample avatar got only four of its nine joints in Blender."
       }
     },
     {
@@ -154,7 +154,7 @@
             <li><strong>Import:</strong> File, Import, FBX (.fbx), and pick the file. You get an armature with the mesh on it. Select a bone in the Outliner and you see the <code>mixamorig:</code> names.</li>
             <li><strong>Scale to the height you want to print.</strong> The character comes in at its real size. Select the armature, press S and scale it until the mesh is about 0.3 m tall (select the mesh, press N and read Dimensions Z in the Item tab): in Blender's default scene that is a 300 mm figure. The mesh follows the armature. Skipped this step? Then the Click Joints panel shows <em>Convert to mm</em>, which makes a 1.65 m character 165 mm; for a figure with joints, scale it up to about 300 mm after that.</li>
             <li><strong>Apply the scale.</strong> Select the armature and the mesh, press Ctrl+A and choose <em>All Transforms</em>. Now the size you see is the size you print.</li>
-            <li><strong>Pick a size that leaves room for joints.</strong> Arms and legs have to be thick enough to hold a hinge. We test figures at about 300 mm. We have not tested smaller figures yet; on a small, realistic figure the arms can get too thin for a hinge. Slim, realistic Mixamo characters need the bigger end.</li>
+            <li><strong>Pick a size that leaves room for joints.</strong> Arms and legs have to be thick enough to hold a hinge. We test figures at about 300 mm. On a small, realistic figure the arms can get too thin for a hinge. Slim, realistic Mixamo characters need the bigger end.</li>
           </ol>
 
           <h3 id="joints">3. Put joints at the elbows, knees, shoulders and hips</h3>
@@ -219,7 +219,7 @@
         <div class="prose faq" style="margin-top: 2.2rem">
           <h2 id="faq">Questions</h2>
           <details><summary>Can you 3D print a Mixamo character?</summary><p>Yes. Adobe&rsquo;s Mixamo FAQ names 3D printing as one of the uses of its characters, royalty free for personal, commercial and non-profit projects (read on 7 Dec 2026).</p></details>
-          <details><summary>How big should the figure be?</summary><p>We test figures at about 300 mm. On smaller figures the arms can get too thin for a hinge; we have not tested smaller sizes yet.</p></details>
+          <details><summary>How big should the figure be?</summary><p>We test figures at about 300 mm. On smaller figures the arms can get too thin for a hinge: at 170 mm, our VRoid sample avatar got only four of its nine joints in Blender.</p></details>
           <details><summary>Why were the hips skipped?</summary><p>Usually the legs touch (coats, skirts, wide trousers) or the hip joints are too close to another joint. Pro lists the reason; put the 3D cursor on the hip and add the joint by hand with the Hip preset.</p></details>
           <details><summary>What is the difference between the free Click Joints and Pro?</summary><p>The free version places one ball or pin joint per click, at the 3D cursor. Pro ($19, one payment) reads the skeleton: Figure from rig places the main joints in one click, with hinges that have an end stop (135&deg; by default, or the limit set in your rig; 90&deg; and 115&deg; are presets too). Results vary by model.</p></details>
           <details><summary>Are the pictures on this page real prints?</summary><p>No. They are renders in Blender. Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits.</p></details>
