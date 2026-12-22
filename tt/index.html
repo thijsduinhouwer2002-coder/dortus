@@ -7,7 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="robots" content="noindex, follow" />
   <title>Click Joints Pro for Blender: rig to printable figure</title>
-  <meta name="description" content="Click Joints Pro for Blender turns a rigged figure into printable parts, with a hinge and end stop at every elbow and knee. One-time license. Free version on Blender Extensions." />
+  <meta name="description" content="Turn your rigged character into a figure you can 3D print, with joints that move. Click Joints Pro for Blender tries to place up to nine joints in one click; results vary by model." />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/assets/app-icon.png" />
@@ -30,19 +30,25 @@
     <section class="world-hero world-hero-blue">
       <div class="wrap">
         <p class="eyebrow enter enter-1">Click Joints Pro &middot; Blender add-on for 3D printing</p>
-        <h1 class="enter enter-1">Rig to printable figure: elbows and knees stop where your rig stops.</h1>
+        <h1 class="enter enter-1">Turn your rigged character into a figure you can 3D print, with joints that move.</h1>
+        <p class="lede enter enter-2">Your avatar, your game hero, your own design: in parts that move.</p>
         <p class="lede enter enter-2">
-          Pick your rigged figure, press one button, and Click Joints Pro cuts it into printable parts with a joint at every shoulder, elbow, hip, knee and neck. Elbows and knees get a hinge with an end stop; shoulders, hips and neck get a ball joint. Next to each joint you see how far it bends, in degrees, before you print.
+          Select a character with a supported rig and press one button: Click Joints Pro tries to place up to nine joints, with hinges that stop at the elbows and knees and ball joints at the shoulders and neck. Next to each joint you see how far it bends, in degrees. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning.
         </p>
         <div class="btns enter enter-2">
           <a class="btn btn-light" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=tiktok&amp;utm_medium=landing&amp;utm_campaign=top">Get Click Joints Pro, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/">Try the free version first</a>
         </div>
+        <p class="small" style="margin: 0.7rem 0 0">Prices exclude tax. Sales tax or VAT is added at checkout where it applies. Works in Blender 4.2 or newer. We recommend 4.5 or newer: in 4.2 Pro can skip many joints.</p>
         <p class="lede enter enter-3" style="margin-top: 1rem">Made your avatar in VRoid Studio, also the one you wear in VRChat? <a href="/avatar/?utm_source=tiktok&amp;utm_medium=avatar&amp;utm_campaign=tt-landing">See what Pro does with your avatar</a>, or <a href="/avatar/free-kit/?utm_source=tiktok&amp;utm_medium=avatar&amp;utm_campaign=tt-landing">download the free print kit</a> of a VRoid sample figure (CC0).</p>
         <figure class="frame enter enter-3" style="margin: 2.4rem 0 0">
           <span class="frame-media">
-            <img src="/click-joints/pro-rig.jpg" alt="Click Joints Pro in Blender: a rigged figure with a hinge at each elbow and knee and a ball joint at shoulders, hips and neck, a degree number at every joint, and the joint list in the panel." width="1600" height="900" style="display:block; width:100%; height:auto" />
+            <picture>
+              <source media="(max-width: 680px)" srcset="/click-joints/creators/click-joints-en-1x1.jpg?v=2212" width="1200" height="1200" />
+              <img src="/click-joints/creators/click-joints-en-16x9.jpg?v=2212" alt="3D render: a dog, a VRoid sample avatar and a robot side by side, each pulled apart at its joints. Text: Your character, made to pose. Blender add-on." width="1920" height="1080" style="display:block; width:100%; height:auto" />
+            </picture>
           </span>
+          <figcaption>3D render. Our own dog and robot, with a VRoid sample avatar. Colors, eyes and clothing patterns are painted on. The dog's front legs use arm bone names. Results vary by model.</figcaption>
         </figure>
       </div>
     </section>
@@ -51,14 +57,18 @@
       <div class="wrap">
         <div class="prose" style="padding-block: 0">
           <ul>
-            <li><strong>Figure from rig.</strong> One button reads your armature: hinges with an end stop at elbows and knees, ball joints at shoulders, hips and neck.</li>
-            <li><strong>The end stop comes from your rig.</strong> A Limit Rotation constraint sets the angle (30&deg; to 150&deg;). No limit gives a preset per body part.</li>
+            <li><strong>Figure from rig.</strong> Hinges with an end stop at elbows and knees, ball joints at shoulders and neck, and at the hips a ball joint or a hinge that swings the leg forward when no ball fits. Results vary by model.</li>
+            <li><strong>End stops from your rig, if it sets them.</strong> A Limit Rotation constraint sets the angle (30&deg; to 150&deg;). No limit? You get a preset per body part.</li>
             <li><strong>Every range in one view:</strong> a degree number at each joint, and a list with where each range came from.</li>
             <li><strong>Recognises common bone names:</strong> Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped and Daz.</li>
             <li><strong>No rig?</strong> Six body-part presets: place the 3D cursor and click Shoulder, Hip, Neck, Elbow, Knee or Ankle.</li>
             <li><strong>Hinge with pose slider</strong>, red where parts hit past the stop, and spacing checks between joints.</li>
             <li><strong>Everything from the free Click Joints</strong>: ball and pin joints, fit colour, bend range, STL and 3MF.</li>
           </ul>
+          <figure class="frame" style="margin: 1.4rem 0">
+            <span class="frame-media"><img src="/click-joints/pro-rig.jpg" alt="Click Joints Pro in Blender: a rigged figure with a hinge at each elbow and knee and a ball joint at shoulders, hips and neck, a degree number at every joint, and the joint list in the panel." loading="lazy" width="1600" height="900" style="display:block; width:100%; height:auto" /></span>
+            <figcaption>A rigged test figure in Blender 5.3, with an earlier Pro version: 9 joints placed. Results vary by model.</figcaption>
+          </figure>
           <p>Measured in Blender. Before printing the whole figure, print one joint from your model and check how it fits. Works best on figures with separate arms and legs. Start at about 25 to 30 cm tall. Personal license $19 once, all Pro 1.x updates included.</p>
         </div>
         <div class="btns" style="margin-top: 1.6rem">
