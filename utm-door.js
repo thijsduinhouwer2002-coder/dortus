@@ -16,6 +16,12 @@
     if (q.get("utm_source") && !own(document.referrer)) {
       got = {};
       KEYS.forEach(function (k) { if (q.get(k)) got[k] = q.get(k); });
+      // The Digital Production article links to Click Joints with only utm_source.
+      if (location.pathname === "/click-joints/" && q.get("van") === "digitalproduction" &&
+          got.utm_source === "digitalproduction.com" && !got.utm_medium && !got.utm_campaign) {
+        got.utm_medium = "referral";
+        got.utm_campaign = "click-joints-article";
+      }
       sessionStorage.setItem(STORE, JSON.stringify(got));
     } else {
       got = JSON.parse(sessionStorage.getItem(STORE) || "null");
