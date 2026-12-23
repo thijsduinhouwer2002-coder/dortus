@@ -17,6 +17,7 @@
 
 - [Articulated figure in Blender for 3D printing](https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/)
 - [Make a ball joint in Blender for 3D printing](https://dortus.com/click-joints/gids/ball-joint-3d-print-blender/)
+- [3D printed ball joints too loose or too tight? How to fix it](https://dortus.com/click-joints/gids/loose-ball-joint-3d-print/): repair a printed joint, a gap calculator for scaled models, and the clearance for the next print.
 - [Hinge joint in Blender for 3D printing (end stop)](https://dortus.com/click-joints/gids/hinge-joint-3d-print-blender/)
 - [How to make a 3D model poseable for 3D printing](https://dortus.com/click-joints/gids/make-model-poseable-3d-print/)
 - [Mixamo character to 3D printed action figure](https://dortus.com/click-joints/gids/mixamo-character-3d-print/)
