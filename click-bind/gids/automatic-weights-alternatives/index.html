@@ -46,7 +46,7 @@
       "name": "Is there a free alternative to Voxel Heat Diffuse Skinning?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "There are three to try. You can do the voxel copy by hand with the tools in Blender. SkinReady Lite is free for up to 15,000 vertices per run. And Mesh Online, the maker of Voxel Heat Diffuse Skinning, offers Surface Heat Diffuse Skinning for free. We tested the voxel copy and Surface Heat on 64 characters."
+        "text": "There are three to try. You can do the voxel copy by hand with the tools in Blender. SkinReady Lite is free for up to 15,000 vertices per run. And Mesh Online, the maker of Voxel Heat Diffuse Skinning, offers Surface Heat Diffuse Skinning for free. We tested the voxel copy and Surface Heat on 98 characters. Each came closer to the original weights about as often as Click Bind."
       }
     },
     {
@@ -95,7 +95,7 @@
           <p class="droom" style="font-size: 1.4rem; line-height: 1.35; font-weight: 700; margin: 0 0 0.8rem">Eight ways to get your character moving with its rig. Four cost nothing.</p>
           <p class="lede">
             <strong>We make Click Bind, one of the eight</strong>, so keep that in mind while you read.
-            What we say about the other add-ons comes from their makers&rsquo; own pages, read on 23 December 2026, except for Surface Heat Diffuse Skinning, which we also ran on 64 characters.
+            What we say about the other add-ons comes from their makers&rsquo; own pages, read on 23 December 2026, except for Surface Heat Diffuse Skinning, which we also ran on 98 characters.
             We have not run the other four add-ons.
           </p>
         </div>
@@ -125,18 +125,18 @@
 
           <h3 id="auto">1. Automatic Weights</h3>
           <p><strong>What it does:</strong> works out how much each bone moves each vertex, from the distance between them. The <a href="https://docs.blender.org/manual/en/latest/animation/armatures/skinning/parenting.html?utm_source=gids-weights-compare&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Blender manual</a> adds that you may have to correct weights by hand.</p>
-          <p><strong>Fits when:</strong> your mesh is clean and closed. If the result is good, you do not need anything else on this page. On the 15 test characters where it reached almost every vertex, Click Bind did no better overall.</p>
-          <p><strong>Our test:</strong> on 64 characters, it left more than 1% of the vertices without a weight on 49.</p>
+          <p><strong>Fits when:</strong> your mesh is clean and closed. If the result is good, you do not need anything else on this page. On the 16 test characters where it reached almost every vertex, Click Bind did no better overall.</p>
+          <p><strong>Our test:</strong> on 98 characters, it left more than 1% of the vertices without a weight on 82.</p>
 
           <h3 id="voxel">2. A voxel copy by hand</h3>
           <p><strong>What it does:</strong> you make a simple closed copy of the character, let Blender weight that, and transfer the weights to the original. The steps are in <a href="/click-bind/gids/bone-heat-weighting-failed/#voxel">step 6 of our guide</a>.</p>
           <p><strong>Fits when:</strong> your character has many layers, you want to spend nothing and you do not mind handwork.</p>
-          <p><strong>Our test:</strong> it worked on both small models we made for this error. On one we first had to delete a loose crumb from the copy. A script also did these steps on 64 characters. It left more than 1% of the vertices without a weight on 2 of them.</p>
+          <p><strong>Our test:</strong> it worked on both small models we made for this error. On one we first had to delete a loose crumb from the copy. A script also did these steps on 98 characters. The result came closer to the original weights than Click Bind on 33, about even on 34 and further off on 31. A <a href="/click-bind/#faq">usable start</a>: 40 of 98, against 45 with Click Bind.</p>
 
           <h3 id="surfaceheat">3. Surface Heat Diffuse Skinning</h3>
           <p><strong>What it does:</strong> spreads the heat of the bones over the surface of your mesh in another way than Blender does. Mesh Online, the maker of Voxel Heat Diffuse Skinning, made it for when Automatic Weights fail to find a solution.</p>
           <p><strong>Fits when:</strong> Automatic Weights fail and you want to try a free add-on first.</p>
-          <p><strong>Our test:</strong> we ran it on 64 characters. It left no character with more than 1% of the vertices without a weight, and it was faster than Click Bind on all 64. We built it ourselves from the public source code. We did not try the ready-made download, which the maker last updated in April 2022.</p>
+          <p><strong>Our test:</strong> on 98 characters it came closer to the original weights than Click Bind on 49, about even on 5 and further off on 44. Closer means fewer vertices in the wrong place, or less stretching when that was about even. It had fewer vertices in the wrong place on 64 characters, Click Bind on 33, but it usually stretched the mesh more. A <a href="/click-bind/#faq">usable start</a>: 30 of 98, against 45 with Click Bind. It left no character with more than 1% of the vertices without a weight, and it was faster on 97. We built it ourselves from the public source code. We did not try the ready-made download, which the maker last updated in April 2022.</p>
           <p><strong>Price:</strong> free, on <a href="https://github.com/meshonline/Surface-Heat-Diffuse-Skinning?utm_source=gids-weights-compare&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">GitHub</a>.</p>
 
           <h3 id="robust">4. Robust Weight Transfer</h3>
@@ -166,8 +166,8 @@
           <h3 id="clickbind">8. Click Bind, our own add-on</h3>
           <p><strong>What it does:</strong> does the voxel copy, the weights and the transfer from one button, with a finer copy around the hands, and reports which vertices and bones got nothing.</p>
           <p><strong>Fits when:</strong> Automatic Weights fail, the free options did not help or take you too long, and your rig already fits.</p>
-          <p><strong>Our test:</strong> on 64 characters, a <a href="/click-bind/#faq">usable start</a> came out 32 times, against 7 with Automatic Weights. It left more than 1% of the vertices without a weight on 5 characters, Automatic Weights on 49.</p>
-          <p><strong>Where it falls short:</strong> on three characters, two of them VRoid avatars, it left 90% or more of the vertices without a weight. On three other VRoid avatars, bending the knee about 80 degrees pinched the leg just above the knee and stretched the shoe out of shape, so expect some weight painting there. It refuses a mesh with a Mirror modifier. There is no trial version. We did not test the import into a game engine.</p>
+          <p><strong>Our test:</strong> on 98 characters, a <a href="/click-bind/#faq">usable start</a> came out 45 times, against 8 with Automatic Weights. It left more than 1% of the vertices without a weight on 8 characters, Automatic Weights on 82.</p>
+          <p><strong>Where it falls short:</strong> on five characters, two of them VRoid avatars, it left 90% or more of the vertices without a weight. On three other VRoid avatars, bending the knee about 80 degrees pinched the leg just above the knee and stretched the shoe out of shape, so expect some weight painting there. It refuses a mesh with a Mirror modifier. There is no trial version. We did not test the import into a game engine.</p>
           <p><strong>Price and versions:</strong> $14.99 once, Blender 4.2 and newer, GPL-3.0, with a full refund within 30 days if you cannot use it on your character. Read <a href="/click-bind/#limits" data-umami-event="naar-click-bind" data-umami-event-pagina="weights-compare" data-umami-event-plek="grenzen">what it can and cannot do</a> first.</p>
           <figure class="frame" style="margin: 1.2rem 0">
             <span class="frame-media"><img src="/click-bind/media/hero-960.jpg" alt="Render in Blender of the VRoid sample avatar twice. Left, Automatic Weights: the arm bone rises, the mesh stays put. Right, Click Bind: the arm follows the rig." width="960" height="540" loading="lazy" /></span>
@@ -182,7 +182,7 @@
         <div class="prose faq" style="margin-top: 1rem">
           <h2 id="faq">Questions</h2>
           <details><summary>What can I use when Automatic Weights fail?</summary><p>Start with the free fixes in our <a href="/click-bind/gids/bone-heat-weighting-failed/">Bone Heat Weighting guide</a>. If they do not help, calculate the weights on a voxel copy, or use an add-on that binds in another way: the free Surface Heat Diffuse Skinning, Voxel Heat Diffuse Skinning, Adaptive Auto Skinning, SkinReady or our own Click Bind. All of them need a rig that already fits your character.</p></details>
-          <details><summary>Is there a free alternative to Voxel Heat Diffuse Skinning?</summary><p>There are three to try. You can do the voxel copy by hand with the tools in Blender. SkinReady Lite is free for up to 15,000 vertices per run. And Mesh Online, the maker of Voxel Heat Diffuse Skinning, offers Surface Heat Diffuse Skinning for free. We tested the voxel copy and Surface Heat on 64 characters.</p></details>
+          <details><summary>Is there a free alternative to Voxel Heat Diffuse Skinning?</summary><p>There are three to try. You can do the voxel copy by hand with the tools in Blender. SkinReady Lite is free for up to 15,000 vertices per run. And Mesh Online, the maker of Voxel Heat Diffuse Skinning, offers Surface Heat Diffuse Skinning for free. We tested the voxel copy and Surface Heat on 98 characters. Each came closer to the original weights about as often as Click Bind.</p></details>
           <details><summary>Adaptive Auto Skinning vs Voxel Heat Diffuse Skinning: what is the difference?</summary><p>According to its maker, Adaptive Auto Skinning runs on the graphics card and uses a finer grid only where two surfaces come close. Mesh Online says Voxel Heat Diffuse Skinning runs on the processor, and it can be combined with Blender&rsquo;s Automatic Weights for fingers and toes. We have not run either add-on, so we cannot say which one suits your character.</p></details>
           <details><summary>Is Robust Weight Transfer an alternative to Automatic Weights?</summary><p>Only in part. It copies weights from a mesh that already has them, such as a body, to another mesh, such as a jacket. If nothing on your character has weights yet, you need one of the other options first.</p></details>
           <p class="small" style="margin-top: 1.4rem">Do you make one of these add-ons and is something wrong or out of date? Mail <a href="mailto:thijs@dortus.com">thijs@dortus.com</a> and we will correct it. We earn nothing from the links to other makers.</p>
