@@ -20,10 +20,16 @@
   <meta property="og:image" content="https://dortus.com/click-joints/poster-1200.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
-  <style>.prose ol { padding-left: 1.6rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.5rem; }</style>
+  <style>.prose ol { padding-left: 1.6rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.5rem; }
+    .vs { display: grid; gap: 1.1rem; margin-bottom: 1.4rem; }
+    .vs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; max-width: 15rem; }
+    .vs figure { margin: 0; }
+    .vs img { width: 100%; border-radius: 10px; }
+    .vs figcaption { margin-top: 0.45rem; font-size: 0.88rem; font-weight: 600; line-height: 1.35; }
+    .vs-text p { font-size: 0.95rem; color: var(--ink-2); }
+    @media (min-width: 700px) { .vs { grid-template-columns: 15rem 1fr; gap: 1.8rem; align-items: center; } }</style>
   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
   <script defer src="/utm-door.js"></script>
-  <script src="/sale-2212.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -44,7 +50,8 @@
         <div class="head">
           <p class="eyebrow">Click Joints &middot; free version</p>
           <h1 style="margin-bottom: 0.9rem">Your first figure with knees that move</h1>
-          <p class="lede">These 9 steps are for the free Click Joints add-on in Blender 4.2 or newer. Not installed yet? <a href="/click-joints/#install" data-umami-event="naar-gratis" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="lede">Get it here</a>. The steps take you from an empty file to three STL files. The sample character comes with the add-on, so you do not need a model of your own yet.</p>
+          <p class="lede">These 9 steps are for the free Click Joints add-on in Blender 4.2 or newer. Not installed yet? <a href="/click-joints/#install" data-umami-event="naar-gratis" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="lede">Get it here</a>. <a href="#steps">The steps</a> take you from an empty file to three STL files. The sample character comes with the add-on, so you do not need a model of your own yet.</p>
+          <p>Does your character already have a rig? <a href="#pro" data-umami-event="hulp-naar-pro" data-umami-event-pagina="gratis-hulp">See what Pro does differently</a>.</p>
         </div>
       </div>
     </section>
@@ -61,12 +68,12 @@
           <ol>
             <li>Choose <em>File &gt; New &gt; General</em>. Click the grey start cube and press <strong>H</strong> to hide it.</li>
             <li>Choose <em>File &gt; Save As</em> and save the file in a new folder. Your STL files will go into a folder <code>click_joints</code> next to it.</li>
-            <li>With the mouse over the 3D view, press <strong>N</strong>. Open the <em>Click Joints</em> tab and click <em>Load sample character</em>.</li>
+            <li>With the mouse over the 3D view, press <strong>N</strong> if the sidebar is hidden. Open the <em>Click Joints</em> tab and click <em>Load sample character</em>.</li>
             <li>In the menu above the 3D view, choose <em>View &gt; Frame Selected</em>, then <em>View &gt; Viewpoint &gt; Front</em>.</li>
-            <li>Hold <strong>Shift</strong> and right click on a knee (1 in the drawing), about a quarter of the way up the figure. Click <em>Place joint</em>.</li>
+            <li>Hold <strong>Shift</strong> and right click on a knee (1 in the drawing), about a quarter of the way up the figure. Scroll down to <em>Place joint</em> and click it.</li>
             <li>Turn off <em>Exploded view</em>, so both parts are back in place.</li>
             <li>The lower leg is still active. Left-click the chest (2) to select the body instead.</li>
-            <li>Hold <strong>Shift</strong> and right click on the other knee (3). Click <em>Place joint</em> again.</li>
+            <li>Hold <strong>Shift</strong> and right click on the other knee (3). Scroll down and click <em>Place joint</em> again.</li>
             <li>Scroll down in the <em>Click Joints</em> tab and click <em>Export STL</em>. The folder <code>click_joints</code> now has three files: two lower legs and the rest of the figure.</li>
           </ol>
 
@@ -80,17 +87,28 @@
 
           <h2 id="own">Now your own character</h2>
           <p>Save a copy of your file, scale the character to about 30 cm and click <em>Check mesh</em>. If it says the mesh is not watertight, click <em>Make watertight</em>. Then do the same round for every joint: cursor, <em>Place joint</em>, <em>Exploded view</em> off, click the next part. Print one joint before you print the whole figure. Every setting is in the <a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="eigen-figuur">docs</a>.</p>
+          <p><strong>Tabletop miniature?</strong> A figure of about 32 mm is too small for these joints, in the free version and in Pro. They work best on figures of about 25 cm or taller.</p>
 
           <h2 id="pro">Does your character have a rig? Skip the rounds.</h2>
-          <p>A VRoid, VRChat or Mixamo character already has a skeleton. Click Joints Pro reads it and adds the joints in one click, with end stops on the knee and elbow hinges. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning.</p>
+
+          <div class="vs">
+            <div class="vs-pair">
+              <figure><img src="/click-joints/free/free-one-joint.jpg" alt="3D render: a robot with one ball joint open at the shoulder." width="400" height="753" /><figcaption>Free: one joint at a time</figcaption></figure>
+              <figure><img src="/click-joints/free/pro-nine-joints.jpg" alt="3D render: the same robot pulled apart at nine joints: neck, shoulders, elbows, hips and knees." width="400" height="753" /><figcaption>Pro: joints from your rig in one click</figcaption></figure>
+            </div>
+            <div class="vs-text">
+              <p>On one VRoid sample avatar at 30 cm, Pro placed all 9 joints with one click on <em>Figure from rig</em>. On another it placed 8 and skipped the neck. Yours may get fewer.</p>
+              <p class="small">Pictures: 3D renders of our sample robot. STL files have no color.</p>
+            </div>
+          </div>
+          <p>A VRoid, VRChat or Mixamo character already has a skeleton. Scale it to about 30 cm and click <em>Make watertight</em>. Then one click on <em>Figure from rig</em> in Click Joints Pro reads the skeleton and adds the joints, with end stops on the knee and elbow hinges. That can take ten minutes or more. Pro works best in Blender 4.5 or newer. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning.</p>
           <p>Coming from the free version, just enable Pro. It turns the free one off and removes nothing.</p>
+          <p><strong>Want to sell what you make with Pro?</strong> There is a Studio version for that: the same download, with the right to sell the figures, prints and STLs you make, also on commission. Is the character not yours? Then its own licence counts too.</p>
         </div>
         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
-          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gratis-hulp&amp;utm_medium=click-joints&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="gratis-hulp">Get Click Joints Pro, $19</a>
+          <a class="btn btn-primary" href="/click-joints/" data-umami-event="hulp-pro-rig" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="onder">See what Pro does with a rig</a>
           <a class="btn btn-line" href="/click-joints/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="gratis-hulp">Not sure? Send us your character first</a>
         </div>
-        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=free&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="free" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
-        <p style="margin-top: 0.8rem; font-size: 0.9rem">Regular price $19 once, for your own figures. 14-day money back guarantee on Gumroad. Price excludes tax.</p>
       </div>
     </section>
   </main>
