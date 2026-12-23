@@ -1,7 +1,9 @@
 // Expire the Gumroad prices with XMAS30, even on a cached page.
 (() => {
   const end = Date.parse('2026-12-27T05:59:00Z');
-  if (Date.now() >= end || !document.querySelector('.sale-xmas')) return;
+  const hideSale = () => document.querySelectorAll('.sale-xmas').forEach(el => el.remove());
+  if (Date.now() >= end) return hideSale();
+  if (!document.querySelector('.sale-xmas')) return;
   const changes = [];
   const notes = [];
   document.querySelectorAll('a[href*="gumroad.com/l/click-joints-pro"], p.price, p:has(> a[href*="gumroad.com/l/click-joints-pro"])').forEach(el => {
@@ -26,6 +28,7 @@
     if (Date.now() < end) return;
     changes.forEach(([node, text]) => { node.nodeValue = text; });
     notes.forEach(note => note.remove());
+    hideSale();
   };
   setTimeout(restore, end - Date.now() + 100);
   window.addEventListener('pageshow', restore);
