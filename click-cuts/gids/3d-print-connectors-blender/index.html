@@ -109,11 +109,11 @@
             <li><strong>Pin diameter:</strong> the pictures below use 5 mm round pins on a statue. Smaller cut faces need a smaller pin, or glue only.</li>
             <li><strong>Wall around the hole:</strong> leave material around every hole, so the wall does not split or show through. For magnets, leave at least about 1.2 mm.</li>
             <li><strong>Depth:</strong> make each hole a little deeper than half the pin, so the pin bottoms out in neither hole and the cut faces close flat.</li>
-            <li><strong>Magnet holes:</strong> the magnet size plus your clearance on the diameter, and a little extra depth for glue (0.3 mm is a good start).</li>
+            <li><strong>Magnet holes:</strong> the magnet size plus your clearance on the diameter, half on each side, and a little extra depth for glue (0.3 mm is a good start). That is tighter than a pin hole.</li>
           </ul>
 
           <h3 id="clearance">How loose: the clearance</h3>
-          <p>Clearance is the gap between pin and hole, here counted on the diameter. Too small and the pin does not go in; too big and the parts wobble.</p>
+          <p>Clearance is the gap between pin and hole on every side. 0.2 mm all round means the hole is 0.4 mm wider than the pin: a 5 mm pin gets a 5.4 mm hole. Too small and the pin does not go in; too big and the parts wobble.</p>
           <ul>
             <li><strong>Start points:</strong> about 0.10 mm for resin, 0.20 mm for PLA, up to 0.30 mm for TPU.</li>
             <li><strong>Every printer is different.</strong> The same file fits on one printer and is stuck on the next. Before you print ten parts, print one small block with your pin at four clearances, try them, and use the one that fits on every cut.</li>
@@ -124,7 +124,7 @@
           <p>Start with the parts already cut. Our guide <a href="/click-cuts/gids/split-model-3d-print-blender/">How to split a model for 3D printing in Blender</a> shows the cut itself.</p>
           <ol>
             <li>Set the scene unit to millimetres (Scene properties, Units: Unit Scale 0.001, Length Millimeters).</li>
-            <li>Shift A, Mesh, Cylinder. In the panel that opens, set Radius to half of the pin plus the clearance (for a 5 mm pin and 0.20 mm clearance: Radius 2.6 mm) and Depth to two holes. The panel asks for the radius, not the diameter.</li>
+            <li>Shift A, Mesh, Cylinder. In the panel that opens, set Radius to half of the pin plus the clearance (for a 5 mm pin and 0.20 mm clearance: Radius 2.7 mm) and Depth to two holes. The panel asks for the radius, not the diameter.</li>
             <li>Move it so it stands across the cut, half in each part, at right angles to the cut face. Snapping to the face helps.</li>
             <li>On the first part, add a Boolean modifier, set it to Difference, and pick the cylinder. Do the same on the second part. Apply both, then delete the cylinder so it is not exported with the parts.</li>
             <li>Make the pin: one more cylinder with Radius 2.5 mm (a 5 mm pin), a little shorter than both holes together. Export it with the parts.</li>
@@ -156,7 +156,7 @@
           <span class="frame-media">
             <img src="/click-cuts/magnets.jpg" alt="The horse statue in 12 parts with 90 magnet holes. A close-up of the cut face where part 9 sits on part 5: a 6 x 2 mm magnet in a 6.2 mm hole, next to the engraved number 5-9. 5 sizes, 5x2 to 10x3 mm, magnets not included." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
           </span>
-          <figcaption><strong>Or magnets.</strong> A 6 x 2 mm magnet in a 6.2 mm hole: the magnet plus 0.2 mm clearance.</figcaption>
+          <figcaption><strong>Or magnets.</strong> A 6 x 2 mm magnet in a 6.2 mm hole: the magnet plus 0.2 mm on the diameter, 0.1 mm on each side.</figcaption>
         </figure>
 
         <figure class="frame" style="margin: 0 0 3rem">
