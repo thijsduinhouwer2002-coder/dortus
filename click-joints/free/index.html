@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>First steps with the free Click Joints for Blender · Dortus</title>
+  <meta name="description" content="From a new Blender file to three STL files: cut a ball joint at both knees of the sample character with the free Click Joints add-on, in 9 steps." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/free/" />
+  <meta property="og:title" content="First steps with the free Click Joints for Blender" />
+  <meta property="og:description" content="From a new Blender file to three STL files: cut a ball joint at both knees of the sample character with the free Click Joints add-on, in 9 steps." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-joints/free/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/poster-1200.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>.prose ol { padding-left: 1.6rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.5rem; }</style>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-joints/">Click Joints</a>
+        <a href="/click-joints/docs/" data-umami-event="naar-docs" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="nav">Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Click Joints &middot; free version</p>
+          <h1 style="margin-bottom: 0.9rem">Your first figure with knees that move</h1>
+          <p class="lede">These 9 steps are for the free Click Joints add-on in Blender 4.2 or newer. Not installed yet? <a href="/click-joints/#install" data-umami-event="naar-gratis" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="lede">Get it here</a>. The steps take you from an empty file to three STL files. The sample character comes with the add-on, so you do not need a model of your own yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <figure class="frame" style="margin: 0 0 2rem; padding: 1.2rem">
+          <svg viewBox="-75 0 150 126" role="img" aria-label="Drawing of the sample character from the front. 1: the first knee. 2: the chest. 3: the other knee." style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto"><g fill="#9fb0cc"><ellipse cx="0" cy="18" rx="13" ry="13"/><ellipse cx="0" cy="52" rx="17" ry="20"/><ellipse cx="0" cy="72" rx="14" ry="10"/><ellipse cx="16" cy="42" rx="7" ry="7"/><ellipse cx="-16" cy="42" rx="7" ry="7"/><ellipse cx="36" cy="42" rx="5.5" ry="5.5"/><ellipse cx="-36" cy="42" rx="5.5" ry="5.5"/><ellipse cx="62" cy="42" rx="6" ry="6"/><ellipse cx="-62" cy="42" rx="6" ry="6"/><ellipse cx="11" cy="96" rx="7.5" ry="7.5"/><ellipse cx="-11" cy="96" rx="7.5" ry="7.5"/><ellipse cx="11" cy="118" rx="6" ry="4"/><ellipse cx="-11" cy="118" rx="6" ry="4"/><path d="M0 36L0 27" stroke="#9fb0cc" stroke-width="11" stroke-linecap="round"/><path d="M16 42L60 42" stroke="#9fb0cc" stroke-width="10.6" stroke-linecap="round"/><path d="M-16 42L-60 42" stroke="#9fb0cc" stroke-width="10.6" stroke-linecap="round"/><path d="M10 72L11 96" stroke="#9fb0cc" stroke-width="15" stroke-linecap="round"/><path d="M-10 72L-11 96" stroke="#9fb0cc" stroke-width="15" stroke-linecap="round"/><path d="M11 96L11 117" stroke="#9fb0cc" stroke-width="13" stroke-linecap="round"/><path d="M-11 96L-11 117" stroke="#9fb0cc" stroke-width="13" stroke-linecap="round"/></g><path d="M-11 96L-40 96" stroke="#13213a" stroke-width="0.8"/><circle cx="-11" cy="96" r="1.8" fill="#13213a"/><circle cx="-40" cy="96" r="6" fill="#13213a"/><text x="-40" y="98.8" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">1</text><path d="M0 52L40 70" stroke="#13213a" stroke-width="0.8"/><circle cx="0" cy="52" r="1.8" fill="#13213a"/><circle cx="40" cy="70" r="6" fill="#13213a"/><text x="40" y="72.8" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">2</text><path d="M11 96L40 96" stroke="#13213a" stroke-width="0.8"/><circle cx="11" cy="96" r="1.8" fill="#13213a"/><circle cx="40" cy="96" r="6" fill="#13213a"/><text x="40" y="98.8" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">3</text></svg>
+          <figcaption>Where to click on the sample character, seen from the front: first knee (1), chest (2), other knee (3). A drawing, not a screenshot.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h2 id="steps">Two knees in 9 steps</h2>
+          <ol>
+            <li>Choose <em>File &gt; New &gt; General</em>. Click the grey start cube and press <strong>H</strong> to hide it.</li>
+            <li>Choose <em>File &gt; Save As</em> and save the file in a new folder. Your STL files will go into a folder <code>click_joints</code> next to it.</li>
+            <li>With the mouse over the 3D view, press <strong>N</strong>. Open the <em>Click Joints</em> tab and click <em>Load sample character</em>.</li>
+            <li>In the menu above the 3D view, choose <em>View &gt; Frame Selected</em>, then <em>View &gt; Viewpoint &gt; Front</em>.</li>
+            <li>Hold <strong>Shift</strong> and right click on a knee (1 in the drawing), about a quarter of the way up the figure. Click <em>Place joint</em>.</li>
+            <li>Turn off <em>Exploded view</em>, so both parts are back in place.</li>
+            <li>The lower leg is still active. Left-click the chest (2) to select the body instead.</li>
+            <li>Hold <strong>Shift</strong> and right click on the other knee (3). Click <em>Place joint</em> again.</li>
+            <li>Scroll down in the <em>Click Joints</em> tab and click <em>Export STL</em>. The folder <code>click_joints</code> now has three files: two lower legs and the rest of the figure.</li>
+          </ol>
+
+          <h2 id="stuck">Stuck?</h2>
+          <ul>
+            <li><strong>Too close or too thin at the second knee?</strong> Repeat steps 6 to 8. Skip step 6 if <em>Exploded view</em> is already off.</li>
+            <li><strong>Made a cut in the wrong place?</strong> Press <strong>Ctrl + Z</strong> immediately, then set the 3D cursor again. Do not undo a refused cut.</li>
+            <li><strong>Something else?</strong> Tell us where it stopped: <a href="/click-joints/feedback/?utm_source=gratis-hulp" data-umami-event="naar-feedback" data-umami-event-pagina="gratis-hulp">one question, one click</a>.</li>
+          </ul>
+          <p>Did it work? <a href="https://extensions.blender.org/add-ons/click-joints/reviews/new/" data-umami-event="beoordeel-extensions" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="na-stappen">An honest rating on Blender Extensions</a> tells other makers what to expect.</p>
+
+          <h2 id="own">Now your own character</h2>
+          <p>Save a copy of your file, scale the character to about 30 cm and click <em>Check mesh</em>. If it says the mesh is not watertight, click <em>Make watertight</em>. Then do the same round for every joint: cursor, <em>Place joint</em>, <em>Exploded view</em> off, click the next part. Print one joint before you print the whole figure. Every setting is in the <a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="eigen-figuur">docs</a>.</p>
+
+          <h2 id="pro">Does your character have a rig? Skip the rounds.</h2>
+          <p>A VRoid, VRChat or Mixamo character already has a skeleton. Click Joints Pro reads it and adds the joints in one click, with end stops on the knee and elbow hinges. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning.</p>
+          <p>Coming from the free version, just enable Pro. It turns the free one off and removes nothing.</p>
+        </div>
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gratis-hulp&amp;utm_medium=click-joints&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="gratis-hulp">Get Click Joints Pro, $19</a>
+          <a class="btn btn-line" href="/click-joints/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="gratis-hulp">Not sure? Send us your character first</a>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem">$19 once, for your own figures. 14-day money back guarantee on Gumroad. Price excludes tax.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
