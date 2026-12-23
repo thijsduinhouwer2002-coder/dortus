@@ -392,14 +392,14 @@ function readme(r, b, clearance, po = {}) {
     "",
     ...(po.magnets || po.flat || po.labels ? [
       "Split with Split Pro by Dortus. Want your own cut lines?",
-      "Click Cuts for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=webtool-zip&utm_medium=split-pro",
+      "Click Cuts for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&utm_source=webtool-zip&utm_medium=split-pro",
     ] : [
       "Split with the free split tool by Dortus. Want matching numbers engraved on both cut faces, magnet holes and parts laid flat? Split Pro adds them to this tool:",
       "https://duinhouwer8.gumroad.com/l/split-pro?utm_source=webtool-zip&utm_medium=split-gratis",
       "Want your own cut lines? Click Cuts for Blender:",
-      "https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=webtool-zip&utm_medium=split-proef",
+      "https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&utm_source=webtool-zip&utm_medium=split-proef",
     ]),
-    "Going on in Blender? click_cuts_settings.json holds your printer, size and clearance. In Click Cuts, open More settings and press Load web tool settings, pick this zip or the file, then Split to fit: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=splittool-zip",
+    "Going on in Blender? click_cuts_settings.json holds your printer, size and clearance. In Click Cuts, open More settings and press Load web tool settings, pick this zip or the file, then Split to fit: https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&utm_source=splittool-zip",
     "",
   ].join("\r\n");
 }

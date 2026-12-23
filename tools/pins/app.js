@@ -145,7 +145,7 @@ function readme(set) {
     "",
     "Made with the free pin maker by Dortus: https://dortus.com/tools/pins/",
     "Model too big for your bed? The free split tool cuts it and adds these pin holes: https://dortus.com/tools/split/?utm_source=tool-pins-zip",
-    "Click Cuts for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=tool-pins-zip&utm_medium=webtool",
+    "Click Cuts for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&utm_source=tool-pins-zip&utm_medium=webtool",
     "",
   ].join("\r\n");
 }
