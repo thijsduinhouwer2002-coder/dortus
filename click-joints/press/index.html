@@ -73,7 +73,7 @@
           <p class="lede">
             Everything for an article or video: texts to copy, images, films, facts and limits.
             <strong>Click Joints</strong> cuts joints into a 3D character, so you can print it as a figure you can pose.
-            <strong>Click Bind</strong> binds a character to the rig it already has when Blender&rsquo;s Automatic Weights fails.
+            <strong>Click Bind</strong> tries another way to bind a character to the rig it already has when Blender&rsquo;s Automatic Weights fails.
           </p>
           <nav class="pk-jump" aria-label="On this page">
             <a href="#texts">Texts to copy</a>
@@ -121,12 +121,12 @@
         <h3>Click Bind</h3>
         <div class="pk-text">
           <h4>One sentence</h4>
-          <p id="cb-1">Click Bind is a Blender add-on that binds a character to the rig it already has, for when Automatic Weights fails with “Bone Heat Weighting: failed to find solution”.</p>
+          <p id="cb-1">Click Bind is a Blender add-on that tries another way to bind a character to the rig it already has, for when Automatic Weights fails with “Bone Heat Weighting: failed to find solution”.</p>
           <button type="button" data-copy="cb-1" hidden>Copy</button>
         </div>
         <div class="pk-text">
           <h4>50 words</h4>
-          <p id="cb-50">You raise the arm bone, but the arm stays put. Click Bind is a $14.99 Blender add-on for characters where Automatic Weights fails. It binds the character to the rig it already has and shows which vertices still have no weight. Expect some weight painting, especially around knees and shoes.</p>
+          <p id="cb-50">You raise the arm bone, but the arm stays put. Click Bind is a $14.99 Blender add-on for characters where Automatic Weights fails. It tries another way to bind the character to the rig it already has and shows which vertices still have no weight. Results vary by model. Expect some weight painting, especially around knees and shoes.</p>
           <button type="button" data-copy="cb-50" hidden>Copy</button>
         </div>
       </div>
@@ -230,14 +230,14 @@
           </table>
         <h3>Click Bind</h3>
           <table class="pk-facts">
-            <tr><th>What it does</th><td>Binds a character to the rig it already has, for when Blender says &ldquo;Bone Heat Weighting: failed to find solution&rdquo;. Then it shows a report: which vertices have no weight and which bones got nothing.</td></tr>
-            <tr><th>Version</th><td>Click Bind 0.2.3, GPL-3.0, for Blender 4.2 or newer. Tested in 4.2 LTS, 4.3 and 5.3.</td></tr>
+            <tr><th>What it does</th><td>Tries another way to bind a character to the rig it already has, for when Blender says &ldquo;Bone Heat Weighting: failed to find solution&rdquo;. Then it shows a report: which vertices have no weight and which bones got nothing.</td></tr>
+            <tr><th>Version</th><td>Click Bind 0.2.4 on Gumroad, 0.2.3 on BOOTH, GPL-3.0, for Blender 4.2 or newer. Tested in 4.2 LTS, 4.3 and 5.3.</td></tr>
             <tr><th>Price</th><td>$14.99 once (&yen;1,500 on BOOTH). Bought on Gumroad and not usable on your character? Full refund within 30 days. No free version, but there is a <a href="/click-bind/gids/bone-heat-weighting-failed/">free guide with fixes that need only Blender</a>.</td></tr>
             <tr><th>Where to buy</th><td>
               <a href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=press-kit&amp;utm_medium=press&amp;utm_campaign=facts" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="press" data-umami-event-plek="press-feiten">Gumroad</a> and
               <a href="https://booth.pm/ja/items/9410457?utm_source=press-kit&amp;utm_medium=press&amp;utm_campaign=facts" hreflang="ja" data-umami-event="koop-booth-bind" data-umami-event-pagina="press" data-umami-event-plek="press-feiten">BOOTH</a> (Japanese page). More on <a href="/click-bind/">the Click Bind page</a>.
             </td></tr>
-            <tr><th>Test results</th><td>On three VRoid sample avatars where Automatic Weights failed, every vertex got a weight and the raised arm followed the rig. On the avatar in the pictures that was 25,152 vertices. With the knee bent about 80 degrees, the leg pinched just above the knee and the shoe stretched out of shape.</td></tr>
+            <tr><th>Test results</th><td>On 64 characters, Automatic Weights left more than 1% of the vertices without a weight on 49, Click Bind on 5. Compared with the original weights in one pose, Click Bind was better on 27, tied on 30 and worse on 7. A usable start: 32 of 64 with Click Bind, 7 with Automatic Weights. The free add-on Surface Heat Diffuse Skinning is worth trying first, too. The avatar in the pictures is a good example, not the average.</td></tr>
             <tr><th>Bundle</th><td><a href="https://duinhouwer8.gumroad.com/l/pose-and-print-bundle?utm_source=press-kit&amp;utm_medium=press&amp;utm_campaign=facts" data-umami-event="koop-gumroad-bundel" data-umami-event-pagina="press" data-umami-event-plek="press-feiten">Click Joints Pro Personal and Click Bind together</a>: $27 once on Gumroad.</td></tr>
           </table>
       </div>
@@ -257,7 +257,8 @@
         <h3>Click Bind</h3>
         <ul class="pk-list">
           <li><strong>It doesn&rsquo;t build a rig.</strong> You need one that already fits the character.</li>
-          <li><strong>No gain on clean models.</strong> If Automatic Weights works, keep using it. Scanned statues are not a fit.</li>
+          <li><strong>Results vary a lot.</strong> Half of our 64 test characters came out as a usable start. On three, 90% or more of the vertices stayed without a weight.</li>
+          <li><strong>Little to gain on clean models.</strong> On the 15 characters where Automatic Weights reached almost every vertex, Click Bind did no better overall. If Automatic Weights works, keep using it. Scanned statues are not a fit.</li>
           <li><strong>Knees and shoes can need handwork.</strong> In a deep knee bend, the thigh flattened just above the knee and the shoe stretched out of shape. The report does not catch every pinch, so try a knee bend yourself.</li>
         </ul>
       </div>
