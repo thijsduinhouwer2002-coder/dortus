@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>3D printed ball joints too loose or too tight? How to fix it</title>
+  <meta name="description" content="Fix a floppy or stuck ball joint you already printed, find out if scaling changed the gap, and set the right clearance in mm for the next print." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/gids/loose-ball-joint-3d-print/" />
+  <meta property="og:title" content="3D printed ball joints too loose or too tight? How to fix it" />
+  <meta property="og:description" content="Fix a floppy or stuck ball joint you already printed, find out if scaling changed the gap, and set the right clearance in mm for the next print." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-joints/gids/loose-ball-joint-3d-print/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/gids/ball-joint-3d-print-blender/3-exploded.jpg" />
+  <meta property="og:image:alt" content="A limb in Blender cut into a ball and a socket, shown apart." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .prose ol { margin-bottom: 1.2rem; }
+    .prose ol li { margin-bottom: 0.5rem; }
+    .gap-card { border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem; margin: 1.2rem 0 2rem; background: #fff; }
+    .gap-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; align-items: end; }
+    .gap-row label { display: block; font-weight: 600; font-size: 0.95rem; margin: 0 0 0.3rem; }
+    .gap-row input { width: 100%; box-sizing: border-box; font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--line-strong); border-radius: 8px; }
+    .gap-card output { display: block; margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 10px; background: var(--paper-2); }
+    @media (max-width: 600px) { .gap-row { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "3D printed ball joints too loose or too tight? How to fix it",
+    "description": "Fix a floppy or stuck ball joint you already printed, find out if scaling changed the gap, and set the right clearance in mm for the next print.",
+    "datePublished": "2026-12-23",
+    "author": { "@type": "Organization", "name": "Dortus", "url": "https://dortus.com/" },
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "mainEntityOfPage": "https://dortus.com/click-joints/gids/loose-ball-joint-3d-print/",
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+  <script defer src="gap.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-joints/">Click Joints</a>
+        <a href="/click-joints/gids/">Guides</a>
+        <a class="btn btn-primary" href="#calculator">Gap calculator <span class="arrow" aria-hidden="true">&darr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; ball joints for 3D printing</p>
+          <h1 style="margin-bottom: 0.9rem">3D printed ball joints too loose or too tight? How to fix it</h1>
+          <p class="lede">
+            <strong>Too loose:</strong> thicken the ball with thin coats of clear nail polish and let each coat dry with the joint apart.
+            <strong>Too tight:</strong> clean up the ball and the rim, do not force it.
+            <strong>Printing again:</strong> change the gap between ball and socket by 0.05 mm at a time, and test one joint.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <figure class="frame" style="margin: 0 0 2.5rem">
+          <span class="frame-media">
+          <svg viewBox="0 0 640 256" role="img" aria-labelledby="gap-t" style="display:block;width:100%;height:auto;background:#fff">
+            <title id="gap-t">Three cut-away ball joints: no gap, so the ball is stuck; a small even gap, so it moves; a wide gap, so it flops.</title>
+            <g transform="translate(10 0)">
+              <path d="M10 20H190V122H134A46 46 0 1 0 66 122H10Z" fill="#c9cede"/>
+              <circle cx="100" cy="91" r="46" fill="#d9534f"/><rect x="86" y="120" width="28" height="62" fill="#d9534f"/>
+              <text x="100" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#13213a">No gap</text>
+              <text x="100" y="238" text-anchor="middle" font-size="19" fill="#34405a">fused or stuck</text>
+            </g>
+            <g transform="translate(220 0)">
+              <path d="M10 20H190V122H134A46 46 0 1 0 66 122H10Z" fill="#c9cede"/>
+              <circle cx="100" cy="91" r="43" fill="#2e9e6b"/><rect x="86" y="120" width="28" height="62" fill="#2e9e6b"/>
+              <text x="100" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#13213a">Small, even gap</text>
+              <text x="100" y="238" text-anchor="middle" font-size="19" fill="#34405a">moves</text>
+            </g>
+            <g transform="translate(430 0)">
+              <path d="M10 20H190V122H134A46 46 0 1 0 66 122H10Z" fill="#c9cede"/>
+              <circle cx="100" cy="91" r="34" fill="#e0a100"/><rect x="86" y="120" width="28" height="62" fill="#e0a100"/>
+              <text x="100" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#13213a">Wide gap</text>
+              <text x="100" y="238" text-anchor="middle" font-size="19" fill="#34405a">floppy</text>
+            </g>
+          </svg>
+          </span>
+          <figcaption><strong>It is all about the gap.</strong> Drawing of a ball joint cut in half. The gaps are drawn much larger than real ones.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h2 id="find">What is wrong with your joint?</h2>
+          <table>
+            <thead><tr><th scope="col">What you see</th><th scope="col">Likely cause</th><th scope="col">Start with</th></tr></thead>
+            <tbody>
+              <tr><td>Floppy from the first day</td><td>Gap too wide for your printer</td><td><a href="#loose">Thicken the ball</a></td></tr>
+              <tr><td>Was fine, now floppy</td><td>Ball and socket rubbed smooth</td><td><a href="#later">Joints that loosen later</a></td></tr>
+              <tr><td>You printed it at another size</td><td>The gap was scaled along with the model</td><td><a href="#calculator">Gap calculator</a></td></tr>
+              <tr><td>Ball will not go in</td><td>Rough or squashed edge, or an opening that is too small</td><td><a href="#tight">Clean up, then reprint one part</a></td></tr>
+              <tr><td>Printed in one piece and will not move</td><td>Ball and socket fused</td><td><a href="#fused">Fused joints</a></td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="loose">Fix a loose ball joint you already printed</h2>
+          <p>You want a slightly bigger ball. Toy collectors have done this for years on store-bought figures, and the idea is the same on a print:</p>
+          <ol>
+            <li><strong>Take the joint apart.</strong> If it does not come out with gentle force, stop. A snapped neck is harder to fix than a loose arm.</li>
+            <li><strong>Brush one thin coat of clear nail polish on the ball.</strong> Only on the ball, not on its neck and not in the socket.</li>
+            <li><strong>Let it dry fully with the joint apart.</strong> If you close it wet, you glue it shut.</li>
+            <li><strong>Try it, and add another coat if needed.</strong> Several thin coats are easier to control than one thick one.</li>
+          </ol>
+          <p>Where this comes from: collectors on the <a href="https://www.seibertron.com/energonpub/applying-clear-nail-polish-to-fix-ball-joints-on-figures-t36520.php" rel="nofollow">Seibertron toy forum</a> describe a couple of coats and 30 to 60 minutes of drying. The <a href="https://www.ifixit.com/Guide/How+to+Repair+Loose+Joints+in+Gunpla+Figures/167321" rel="nofollow">iFixit guide for model kits</a> does the same with a thin layer of super glue, and warns not to put glue inside the socket and that too much can damage the ball. Super glue is less forgiving, so we would start with nail polish. Both sources are about factory-made plastic figures, not 3D prints.</p>
+          <p>Try it on a spare part or a hidden spot first: how a polish or glue behaves depends on your plastic.</p>
+
+          <h2 id="tight">Fix a joint that is too tight</h2>
+          <ol>
+            <li><strong>Look before you push.</strong> Remove leftover support, strings and blobs from the ball and the rim of the socket.</li>
+            <li><strong>Check the side that was on the print bed.</strong> The first layers can spread outwards, called elephant foot. That makes the opening of a socket narrower or a ball wider. Trim or sand that edge.</li>
+            <li><strong>Sand the ball a little, all the way round.</strong> Try the fit often. You can always take off more.</li>
+            <li><strong>Still no? Reprint only one of the two parts</strong> with more gap. You do not need to print the whole figure again.</li>
+          </ol>
+
+          <h3 id="fused">Printed in one piece and it does not move</h3>
+          <p>Work it loose slowly, a few degrees each way. If it does not give, the two parts have most likely grown together and more force will break the neck. Print it again with a wider gap, or as separate parts. When each of those makes sense: <a href="/click-joints/gids/print-in-place-joints/">print-in-place joints for figures</a>.</p>
+
+          <h2 id="calculator">Did scaling change the gap?</h2>
+          <p>Yes, always. If you scale a model in your slicer, the gap scales too. A 0.20 mm gap becomes 0.10 mm at 50% and 0.40 mm at 200%. Your printer does not get more precise when the model gets smaller, so small copies tend to stick and big ones tend to flop.</p>
+          <div class="gap-card">
+            <form class="gap-row" id="gap-form">
+              <div><label for="g-file">Gap in the file (mm)</label><input id="g-file" type="number" inputmode="decimal" min="0" max="5" step="0.01" value="0.20" /></div>
+              <div><label for="g-scale">You print it at (%)</label><input id="g-scale" type="number" inputmode="decimal" min="1" max="1000" step="1" value="50" /></div>
+              <div><label for="g-want">Gap you want (mm)</label><input id="g-want" type="number" inputmode="decimal" min="0" max="5" step="0.01" value="0.20" /></div>
+            </form>
+            <output id="gap-out" for="g-file g-scale g-want">At 50%, a gap of 0.20 mm becomes <strong>0.10 mm</strong>. To end up with 0.20 mm, the gap in the file must be <strong>0.40 mm</strong>.</output>
+          </div>
+          <p>&ldquo;Gap&rdquo; here means the space on every side, so a 10 mm ball with a 0.20 mm gap sits in a 10.4 mm socket. The calculator only does the scaling sum. It cannot know how your printer prints that gap.</p>
+
+          <h2 id="next">Get it right in the next print</h2>
+          <ul>
+            <li><strong>Start at 0.20 mm on every side.</strong> That is a starting point for a joint that has to come apart and move, usually somewhere between 0.1 and 0.3 mm. Does it move but not hold a pose? Go down.</li>
+            <li><strong>Print one joint, not the figure.</strong> Use the same filament or resin, layer height and direction on the bed as the real part.</li>
+            <li><strong>Change one thing at a time.</strong> Too loose: 0.05 mm less gap. Stuck: 0.05 mm more.</li>
+            <li><strong>Write down what worked</strong> for that material. The next figure starts from there.</li>
+          </ul>
+
+          <h3 id="blender">Changing the gap in Blender by hand</h3>
+          <p>If you still have the ball and socket as separate shapes, make the ball that cuts the hollow bigger or smaller: its diameter is the ball plus two times the gap. For a 10 mm ball that is 10.3 mm for a gap of 0.15 and 10.5 mm for a gap of 0.25. Then cut the socket again. With only a finished STL it is often easier to change the ball: select it and scale it a little around its own centre. A 10 mm ball that needs 0.1 mm less gap becomes 10.2 mm, so scale 1.02.</p>
+
+          <h3 id="click-joints">Doing it with Click Joints</h3>
+          <p>We make <a href="/click-joints/">Click Joints</a>, a Blender add-on that cuts the joint for you. The free version has a <em>Clearance</em> field in mm: set it, place one joint, print that one. Changing it later does not alter joints you already cut, so keep a copy of your file from before the cut. The paid version adds a test strip with five joints, from 0.10 to 0.30 mm, so you can find your gap in one print. It works on models you cut in Blender. It does not repair a joint that is already in an STL.</p>
+
+          <h2 id="later">Why a joint gets loose after a while</h2>
+          <p>Every time you move a joint, ball and socket rub on each other. On the <a href="https://forum.bambulab.com/t/the-dolls-spherical-joints-will-loosen-over-time/83378" rel="nofollow">Bambu Lab forum</a>, people describe layer lines working like a saw on the other part, and one owner saw joints loosen that were never played with. A user on the <a href="https://forum.formlabs.com/t/action-figures-methods-to-stop-rag-doll-effect/28524" rel="nofollow">Formlabs forum</a> had sockets that rubbed smooth very quickly in resin. A worn ball can be <a href="#loose">thickened</a> like any other loose one.</p>
+          <p>The gap decides how much room there is before that happens. In the same Formlabs thread, a quote from the company's own test says a ball in Durable resin stayed in position up to 0.2 mm and became slightly loose above 0.3 mm. Check how a number is counted before you copy it: some makers give the gap on each side, others the total difference between ball and socket, which is twice as much.</p>
+          <p>For a new print you can plan for it: make the ball as big as the limb allows, so there is more surface to grip, and keep ball and socket as separate parts, so you can replace just one.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
+          <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-loose-joint-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-loose-joint">Get the free Click Joints for Blender</a>
+          <a class="btn btn-line" href="/click-joints/gids/ball-joint-3d-print-blender/">How to make a ball joint in Blender</a>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem">Want hinges, a joint at every limb from your rig, or the test strip? That is <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-loose-joint&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-loose-joint">Click Joints Pro, $19</a>. Price excludes tax.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
