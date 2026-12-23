@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Influencia de huesos por calor: cómo solucionar el error en Blender</title>
+  <meta name="description" content="¿Mueves los huesos y la malla no los sigue? Soluciones gratis, en orden, para “Bone Heat Weighting: failed to find solution” en Blender." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/es/click-bind/gids/bone-heat-weighting-failed/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/click-bind/gids/bone-heat-weighting-failed/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/click-bind/gids/bone-heat-weighting-failed/" />
+  <link rel="alternate" hreflang="ko" href="https://dortus.com/ko/click-bind/gids/bone-heat-weighting-failed/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://dortus.com/zh-hans/click-bind/gids/bone-heat-weighting-failed/" />
+  <link rel="alternate" hreflang="es" href="https://dortus.com/es/click-bind/gids/bone-heat-weighting-failed/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://dortus.com/pt/click-bind/gids/bone-heat-weighting-failed/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-bind/gids/bone-heat-weighting-failed/" />
+  <meta property="og:title" content="Influencia de huesos por calor: cómo solucionar el error en Blender" />
+  <meta property="og:description" content="¿Mueves los huesos y la malla no los sigue? Soluciones gratis, en orden, para “Bone Heat Weighting: failed to find solution” en Blender." />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://dortus.com/es/click-bind/gids/bone-heat-weighting-failed/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-bind/media/og-1200.jpg" />
+  <meta property="og:image:alt" content="Render de Blender con dos avatares de ejemplo de VRoid. A la izquierda, con influencias automáticas, el hueso del brazo sube y la malla no se mueve. A la derecha, con Click Bind, el brazo sigue al esqueleto." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1.1rem; }
+    .prose ol li { margin: 0 0 0.45rem; }
+    .prose h2, .prose h3 { scroll-margin-top: 5rem; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Influencia de huesos por calor: cómo solucionar el error en Blender",
+  "description": "¿Mueves los huesos y la malla no los sigue? Soluciones gratis, en orden, para “Bone Heat Weighting: failed to find solution” en Blender.",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "image": "https://dortus.com/click-bind/media/og-1200.jpg",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  },
+  "inLanguage": "es"
+}
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Menú">
+        <a href="#steps">Soluciones gratis</a>
+        <a href="#click-bind">Click Bind</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guía &middot; Rigging en Blender</p>
+          <h1 style="margin-bottom: 0.9rem">Error de Blender: “Influencia de huesos por calor: Falla al buscar solución para uno o más huesos”</h1>
+          <p class="lede">Si aparece este error al elegir “Con influencias automáticas” con Ctrl+P, puede que la malla se haya quedado sin influencias (pesos) y no siga a los huesos. Prueba primero estas soluciones gratis: solo necesitas Blender. Antes de empezar, guarda una copia del archivo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="steps">
+      <div class="wrap">
+        <div class="prose">
+
+          <p>En inglés, el mensaje es “Bone Heat Weighting: failed to find solution for one or more bones”. Es el mismo error. Los nombres de los menús cambian un poco según la versión de Blender, por eso ponemos también el nombre en inglés.</p>
+          <p>Antes de cada intento, vuelve con Ctrl+Z al punto anterior a emparentar la malla con el esqueleto. Después selecciona la malla, haz Shift+clic en el esqueleto en último lugar, pulsa Ctrl+P y elige “Con influencias automáticas” (With Automatic Weights).</p>
+
+          <h3 id="parts">1. Separa las partes sueltas</h3>
+          <p>Las partes que no están unidas al cuerpo, como botones o ropa superpuesta, pueden ser la causa. En Modo Edición, pulsa A para seleccionar todo, luego P, y elige “Por partes sueltas” (By Loose Parts). Cada parte pasa a ser un objeto. Vuelve a Modo Objeto, selecciona todas las partes, haz Shift+clic en el esqueleto en último lugar y usa otra vez “Con influencias automáticas”. ¿Sigue el error? Prueba las partes de una en una, empezando por el cuerpo, para ver cuál falla.</p>
+          <p>Reprodujimos el error con dos modelos de prueba sencillos (Blender 5.3.0 y 4.2.23). En los dos desapareció con solo separar las partes. Si te funciona, puedes volver a tener una sola malla: selecciona todas las partes, haz Shift+clic en el cuerpo en último lugar y pulsa Ctrl+J.</p>
+          <figure class="frame" style="margin: 1.2rem 0">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; padding: 1.1rem; background: #f4f5f7">
+              <div>
+                <svg viewBox="0 0 200 172" role="img" aria-label="Corte transversal de un brazo. El botón está encima del brazo y el cuerpo corta la línea que va del botón al hueso." style="width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto">
+                  <circle cx="100" cy="100" r="64" fill="#ffffff" stroke="#15181c" stroke-width="3" /><circle cx="100" cy="100" r="9" fill="#15181c" />
+                  <rect x="76" y="8" width="48" height="16" rx="5" fill="#ffffff" stroke="#c4320a" stroke-width="3" /><path d="M100 26 V87" stroke="#c4320a" stroke-width="3" stroke-dasharray="6 6" /><path d="M90 26 L110 46 M110 26 L90 46" stroke="#c4320a" stroke-width="3" />
+                </svg>
+                <p style="margin: 0.5rem 0 0; text-align: center"><strong>En una sola malla</strong><br />El cuerpo queda entre el botón y el hueso</p>
+              </div>
+              <div>
+                <svg viewBox="0 0 200 172" role="img" aria-label="A la izquierda, el corte transversal de un brazo; a la derecha, el botón. Son objetos distintos y las líneas de ambos llegan al hueso." style="width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto">
+                  <circle cx="62" cy="100" r="50" fill="#ffffff" stroke="#15181c" stroke-width="3" /><circle cx="62" cy="100" r="8" fill="#15181c" />
+                  <path d="M62 51 V89 M13 100 H51 M111 100 H73 M62 149 V111" stroke="#00875a" stroke-width="3" fill="none" />
+                  <rect x="140" y="28" width="44" height="16" rx="5" fill="#ffffff" stroke="#15181c" stroke-width="3" /><circle cx="162" cy="100" r="8" fill="#15181c" /><path d="M162 46 V89" stroke="#00875a" stroke-width="3" />
+                </svg>
+                <p style="margin: 0.5rem 0 0; text-align: center"><strong>Con las partes separadas</strong><br />El cuerpo y el botón llegan al hueso</p>
+              </div>
+            </div>
+            <figcaption>Esquema de un brazo cortado. El punto negro es el hueso.</figcaption>
+          </figure>
+
+          <h3 id="merge">2. Fusiona los vértices duplicados</h3>
+          <p>Si las partes siguen separadas después del paso 1, únelas antes con Ctrl+J. Los vértices de objetos distintos no se pueden fusionar.</p>
+          <p>En Modo Edición, pulsa A para seleccionar todo y elige “Malla → Fusionar → Por distancia” (Merge &gt; By Distance). Empieza con una “Distancia de fusión” (Merge Distance) pequeña: si es demasiado grande, también se pegan los párpados y los labios. En el modelo de prueba que tenía las costuras abiertas, bastó con este paso. En el otro no había vértices que fusionar y el error siguió ahí.</p>
+
+          <h3 id="voxel">3. Calcula las influencias en una copia de vóxeles</h3>
+          <p>Es el paso más laborioso, pero funcionó en los dos modelos de prueba. Haces una copia sencilla y cerrada, calculas en ella las influencias y pasas solo esas influencias al original. La forma, los UV y los materiales del original no cambian.</p>
+          <ol>
+            <li><strong>Haz la copia.</strong> En Modo Objeto, selecciona el esqueleto y todas las mallas del personaje, pulsa Ctrl+A y aplica la “Escala” (Scale). Si el personaje ya tiene animaciones, hazlo siempre en una copia del archivo. Después selecciona solo las mallas, duplícalas con Shift+D y Enter, y únelas con Ctrl+J.</li>
+            <li><strong>Rehaz la malla.</strong> Con la copia seleccionada, abre “Propiedades de datos del objeto → Rehacer malla” (Remesh), elige “Vóxeles”, ajusta el “Tamaño de vóxeles” (Voxel Size) y pulsa “Rehacer malla usando vóxeles” (Voxel Remesh). Para un personaje de unos 1.7&nbsp;m, empieza con 0.01&nbsp;m. Si se pegan los dedos o las piernas, deshaz y usa un valor más pequeño.</li>
+            <li><strong>Borra los restos del interior.</strong> Dentro del cuerpo de la copia pueden quedar piezas cerradas, como los ojos o el interior de la boca. Bórralas en Modo Edición, porque pueden provocar otra vez el mismo error.</li>
+            <li><strong>Calcula las influencias de la copia.</strong> Selecciona la copia, haz Shift+clic en el esqueleto, pulsa Ctrl+P y elige “Con influencias automáticas”.</li>
+            <li><strong>Prepara el original.</strong> Selecciona las mallas originales, haz Shift+clic en el esqueleto, pulsa Ctrl+P y elige “Con grupos vacíos” (With Empty Groups; en 5.3 puede aparecer como “con influencias vacías”).</li>
+            <li><strong>Transfiere las influencias.</strong> En el “Listado” (Outliner), haz Ctrl+clic en las mallas originales y, en último lugar, Ctrl+clic en la copia. Elige “Objeto → Vincular / Transferir datos → Transferir datos de malla” (Link/Transfer Data &gt; Transfer Mesh Data) y luego “Grupos de vértices”. En el panel de abajo a la izquierda, pon “Mapeo de vértices” (Vertex Mapping) en “Cara más cercana interpolado”, “Capas de origen” (Source Layers Selection) en “Todas las capas” y “Capas de destino” (Destination Layers Matching) en “Por nombre”. Al terminar, oculta la copia.</li>
+          </ol>
+          <p>Los detalles, por ejemplo cómo encontrar esas piezas interiores, están en el <a href="/click-bind/gids/bone-heat-weighting-failed/#voxel" hreflang="en">paso 6 de la guía en inglés</a>.</p>
+
+          <h3 id="scale">¿Y la escala y las normales?</h3>
+          <p>En esos dos modelos, el error no desapareció al aplicar la escala, al agrandar 10 veces la malla y el esqueleto juntos ni al orientar las normales hacia afuera. Si tu malla es muy densa y tiene caras muy pequeñas, agrandar la malla y el esqueleto juntos sí puede ayudar: mira el <a href="/click-bind/gids/bone-heat-weighting-failed/#scale" hreflang="en">paso 5 de la guía en inglés</a>.</p>
+          <p>También conviene revisar las normales. Otro modelo de prueba, con las caras invertidas, no dio error, pero sus influencias quedaron muy mal. Se arregló casi del todo al seleccionar todo en Modo Edición y pulsar Shift+N (“Recalcular hacia afuera”, Recalculate Outside). Eran modelos sencillos: con tu personaje el resultado puede ser distinto.</p>
+          <p>¿Ya no sale el error? Levanta un brazo y dobla una rodilla para comprobarlo. Si las influencias están bien, no necesitas ningún complemento.</p>
+
+          <h2 id="click-bind">¿Prefieres no hacer el paso 3 a mano? Click Bind</h2>
+          <p><a href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=es-gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=click-bind&amp;utm_content=tekst" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="es-gids-bone-heat" data-umami-event-plek="tekst">Click Bind</a> es nuestro complemento de pago para Blender (4.2 o superior, US$14.99). Con el botón <em>Bind to rig</em> hace la copia de vóxeles, calcula las influencias y las pasa al original. Con el avatar de ejemplo de VRoid de la imagen (importado como glTF con Bone Dir en Temperance), las influencias automáticas de Blender 5.3.0 dejaron sin influencias a la mayoría de los vértices. Con Click Bind, los 25&nbsp;152 vértices recibieron influencias y el brazo siguió al hueso.</p>
+          <figure class="frame" style="margin: 1.2rem 0">
+            <span class="frame-media"><img src="/click-bind/media/hero-960.jpg" alt="Render de Blender con dos avatares de ejemplo de VRoid. A la izquierda, con influencias automáticas, el hueso del brazo sube y la malla no se mueve. A la derecha, con Click Bind, el brazo sigue al esqueleto." width="960" height="540" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+            <figcaption>Render de Blender 5.3.0. Avatar de ejemplo de VRoid AvatarSample_D (CC0), con el mismo esqueleto en ambos lados.</figcaption>
+          </figure>
+          <p>Click Bind no crea el esqueleto: tu personaje ya debe tener uno que se ajuste bien a él. En una prueba, al doblar mucho la rodilla, la malla del zapato se desgarró. Con los ajustes predeterminados de importación glTF, Click Bind avisó de estiramientos alrededor de las rodillas en 2 de los 3 avatares de ejemplo de VRoid. Puede que tengas que retocar algunas influencias a mano. En los modelos de prueba que ya funcionaban bien, no fue mejor que las influencias automáticas, así que prueba primero las soluciones gratis.</p>
+        </div>
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=es-gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=click-bind&amp;utm_content=knop" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="es-gids-bone-heat" data-umami-event-plek="onder">Comprar Click Bind, US$14.99 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="/click-bind/#limits" hreflang="en" data-umami-event="naar-click-bind" data-umami-event-pagina="es-gids-bone-heat" data-umami-event-plek="grenzen">Qué hace y qué no hace (en inglés)</a>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem">Pago único, sin suscripción. El complemento está en inglés. Se paga en dólares estadounidenses en Gumroad. El precio no incluye impuestos; donde corresponda, se añaden al pagar. Si no te sirve con tu personaje, responde al recibo de Gumroad en un plazo de 30 días y te devolvemos todo el dinero.</p>
+        <p class="small" style="margin-top: 1.4rem">Otros idiomas: <a href="/click-bind/gids/bone-heat-weighting-failed/" hreflang="en" lang="en">English</a> &middot; <a href="/ja/click-bind/gids/bone-heat-weighting-failed/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/click-bind/gids/bone-heat-weighting-failed/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/zh-hans/click-bind/gids/bone-heat-weighting-failed/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> &middot; <a href="/pt/click-bind/gids/bone-heat-weighting-failed/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Bind es un producto de <a href="/">Dortus</a>. Blender es una marca de la Blender Foundation y VRoid es una marca de pixiv. Dortus no está afiliada a la Blender Foundation ni a pixiv.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
