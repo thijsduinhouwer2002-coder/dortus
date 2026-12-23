@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>3D프린터 관절 피규어 만들기: 블렌더 애드온 Click Joints</title>
+  <meta name="description" content="내 캐릭터로 포즈를 바꿀 수 있는 관절 피규어를 만들어 보세요. 블렌더에서 구체관절과 힌지 관절을 넣고, 3D 프린터로 출력할 파츠를 STL로 내보냅니다. 무료로 시작할 수 있고, Pro는 리그를 읽어 클릭 한 번으로 관절을 넣습니다. 결과는 모델마다 다릅니다." />
+  <meta name="theme-color" content="#1d1426" />
+  <link rel="icon" href="/assets/dortus-door-small.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/dortus-door-512.png" />
+  <link rel="canonical" href="https://dortus.com/ko/click-joints/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/click-joints/" />
+  <link rel="alternate" hreflang="de" href="https://dortus.com/click-joints/de/" />
+  <link rel="alternate" hreflang="es" href="https://dortus.com/click-joints/es/" />
+  <link rel="alternate" hreflang="fr" href="https://dortus.com/click-joints/fr/" />
+  <link rel="alternate" hreflang="id" href="https://dortus.com/click-joints/id/" />
+  <link rel="alternate" hreflang="ko" href="https://dortus.com/ko/click-joints/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://dortus.com/click-joints/pt/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-joints/" />
+  <link rel="stylesheet" href="/dortus.css" />
+  <style>body { word-break: keep-all; } .cj-hero h1 { line-height: 1.2; } [data-sale] { font: inherit; } @media (min-width: 980px) { .cj-hero .demo { grid-column: 2; grid-row: 1 / 6; } }</style>
+  <meta property="og:title" content="3D프린터 관절 피규어 만들기: 블렌더 애드온 Click Joints" />
+  <meta property="og:description" content="내 캐릭터로 포즈를 바꿀 수 있는 관절 피규어를 만들어 보세요. 블렌더에서 구체관절과 힌지 관절을 넣고, 3D 프린터로 출력할 파츠를 STL로 내보냅니다. 무료로 시작할 수 있고, Pro는 리그를 읽어 클릭 한 번으로 관절을 넣습니다. 결과는 모델마다 다릅니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/ko/click-joints/" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg?v=2212" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Click Joints",
+  "inLanguage": "ko",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Blender 4.2 or newer (Windows, Linux)",
+  "url": "https://dortus.com/ko/click-joints/",
+  "offers": [
+    {"@type": "Offer", "name": "Click Joints", "price": "0", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Click Joints Pro", "price": "19", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D"},
+    {"@type": "Offer", "name": "Click Joints Pro, Studio", "price": "49", "priceCurrency": "USD", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D"}
+  ],
+  "publisher": {"@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/"},
+  "description": "내 캐릭터로 포즈를 바꿀 수 있는 관절 피규어를 만들어 보세요. 블렌더에서 구체관절과 힌지 관절을 넣고, 3D 프린터로 출력할 파츠를 STL로 내보냅니다. 무료로 시작할 수 있고, Pro는 리그를 읽어 클릭 한 번으로 관절을 넣습니다. 결과는 모델마다 다릅니다.",
+  "image": "https://dortus.com/click-joints/og-droom-1200.jpg?v=2212"
+}
+</script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body class="cj">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
+      <nav aria-label="메뉴"><a href="#steps">사용 방법</a><a href="#pricing">가격</a><a href="#faq">질문</a><a href="/click-joints/" hreflang="en" lang="en">English</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <section class="cj-hero" aria-labelledby="kop">
+      <h1 id="kop">화면 속 내 캐릭터, <em>포즈를 바꿀 수 있는 관절 피규어로.</em></h1>
+      <p class="lead">Mixamo 캐릭터든 VRoid·VRChat 아바타든 내 책상 위로 옮겨 보세요. 블렌더 애드온 Click Joints는 캐릭터를 관절이 있는 파츠로 나누고, 3D 프린터로 출력할 수 있게 STL로 내보냅니다. Pro는 캐릭터의 리그(뼈대)를 읽어 클릭 한 번으로 관절을 넣습니다. 결과는 모델마다 다릅니다. 블렌더 경험이 없어도 됩니다.</p>
+      <div class="cta">
+        <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-ko&amp;utm_medium=click-joints-taal&amp;utm_campaign=pro&amp;utm_content=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints-ko" data-umami-event-plek="hero">Click Joints Pro 구매, <b data-sale="$13.30">$19</b></a>
+        <a class="btn big" href="#free" data-umami-event="naar-gratis" data-umami-event-pagina="click-joints-ko" data-umami-event-plek="hero">무료로 써 보기</a>
+      </div>
+      <p class="note">한 번만 결제합니다. Gumroad에서 14일 환불 보장. 만든 피규어를 판매하시나요? <a href="#pricing">Studio, <b data-sale="$34.30">$49</b></a>. <a data-sale-only hidden style="color:#ffd25c;font-weight:700" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-ko&amp;utm_medium=click-joints-taal&amp;utm_campaign=xmas30&amp;utm_content=xmas-30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints-ko" data-umami-event-plek="xmas-30">크리스마스 할인: Gumroad에서 Pro Personal과 Studio 30% 할인, 12월 26일까지</a></p>
+      <figure class="demo">
+        <video id="demo-video" src="/click-joints/media/demo-pro.mp4" poster="/click-joints/media/demo-pro.jpg" width="1920" height="1080" autoplay muted loop playsinline controls preload="metadata" aria-label="Click Joints Pro와 VRoid 샘플 아바타를 쓰는 블렌더 화면 녹화: 아바타를 불러오고, Figure from rig를 한 번 클릭하면 관절이 있는 파츠로 나뉩니다. 파츠를 벌린 모습, 왼쪽 무릎이 135도 멈춤 위치까지 굽는 모습, Export STL로 파츠마다 파일이 하나씩 저장되는 모습이 이어집니다."></video>
+        <figcaption>실제 블렌더 화면 녹화: Click Joints Pro 1.2.25, VRoid 샘플 아바타. 계산하는 시간은 편집에서 잘라 냈습니다. 애드온 화면은 영어입니다.</figcaption>
+      </figure>
+    </section>
+
+    <section id="steps" aria-labelledby="steps-title">
+      <div class="section-head">
+        <h2 id="steps-title">3D프린터 관절 피규어 만들기, 3단계</h2>
+        <p>Pro와 리그가 있는 캐릭터 기준입니다. 버튼과 메뉴 이름은 영어 화면 기준입니다.</p>
+      </div>
+      <ol class="qs" style="grid-template-columns:1fr">
+        <li><p><strong>캐릭터를 엽니다.</strong> 블렌더에 Click Joints를 설치하고 VRoid, VRChat 또는 Mixamo 캐릭터를 불러와 높이를 약 30 cm로 맞춥니다. VRoid 파일은 확장자 .vrm을 .glb로 바꾸고 <em>File &gt; Import &gt; glTF 2.0</em>으로 엽니다(Bone Dir: Temperance).</p><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="VRoid 샘플 아바타를 막 불러온 블렌더 화면. Click Joints 패널에 Figure from rig 버튼이 보입니다." width="600" height="402" loading="lazy" /></li>
+        <li><p><strong><em>Figure from rig</em>를 한 번 클릭합니다.</strong> Pro가 리그를 읽어 구체관절(볼 조인트)과 힌지 관절을 넣습니다. 팔꿈치와 무릎의 힌지에는 끝에서 멈추는 스토퍼가 있습니다. <em>Bend</em>를 끌어 굽혀 보세요. 한계를 넘으면 파츠가 빨갛게 변합니다.</p><img src="/click-joints/media/results/vroid-front.jpg" alt="렌더 이미지: Figure from rig를 실행해 색깔별 파츠로 나뉜 VRoid 샘플 아바타." width="800" height="1000" loading="lazy" /></li>
+        <li><p><strong>STL로 내보내 출력합니다.</strong> <em>Export STL</em>을 클릭하면 파츠마다 파일이 하나씩, mm 단위로 저장됩니다. 프린터마다 결과가 다르니, 전체를 출력하기 전에 내 모델의 관절 하나를 먼저 출력해 잘 맞는지 확인하세요. Pro에는 공차 테스트용 파츠도 있습니다(<a href="/click-joints/docs/#fittest" hreflang="en">영어 안내</a>).</p><img src="/click-joints/media/results/vroid-exploded.jpg" alt="렌더 이미지: 같은 아바타의 파츠를 목, 어깨, 고관절에서 벌린 모습." width="800" height="1000" loading="lazy" /></li>
+      </ol>
+      <p class="qs-after">VRoid나 VRChat 아바타라면 메뉴와 키까지 적은 한국어 안내가 있습니다: <a href="/ko/avatar/">VRoid·VRChat 아바타를 관절 피규어로</a>.</p>
+    </section>
+
+    <section id="results" aria-labelledby="res-title">
+      <div class="section-head">
+        <h2 id="res-title">두 캐릭터에 Pro를 써 본 결과</h2>
+        <p>둘 다 높이 30 cm, 손으로 조정하지 않았습니다. 출력물 사진이 아니라 블렌더 렌더 이미지입니다.</p>
+      </div>
+      <div class="proof">
+        <figure>
+          <img src="/click-joints/media/results/vroid-exploded.jpg" alt="렌더 이미지: VRoid 샘플 아바타의 파츠를 목, 어깨, 고관절에서 벌린 모습." width="800" height="1000" loading="lazy" />
+          <figcaption><strong>VRoid 샘플 아바타: 관절 9곳 중 9곳</strong>팔꿈치, 무릎, 고관절은 힌지, 목과 어깨는 구체관절. Blender 5.3.</figcaption>
+        </figure>
+        <figure>
+          <img src="/click-joints/media/results/mixamo-rig-exploded.jpg" alt="렌더 이미지: Mixamo 리그가 있는 테스트 피규어의 파츠를 벌린 모습. 고관절 부분은 한 덩어리로 남아 있습니다." width="800" height="1000" loading="lazy" />
+          <figcaption><strong>Mixamo 리그 테스트 피규어: 9곳 중 7곳</strong>양쪽 고관절은 건너뛰었습니다. Pro가 표시한 이유: 30 cm에서 다른 관절과 너무 가까움.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <div class="section-head">
+        <h2 id="limits-title">구매 전에 확인하세요</h2>
+      </div>
+      <ul>
+        <li><strong>모든 모델에서 9곳이 다 들어가지는 않습니다.</strong> 한 구매자의 Mixamo 모델에는 팔꿈치 두 곳만 들어갔습니다. 경고가 없어도 빠진 관절이 있을 수 있으니, 출력하기 전에 모든 관절을 확인하세요.</li>
+        <li><strong>클릭 한 번으로 관절을 넣으려면 리그가 필요합니다.</strong> 리그가 없으면 Pro의 신체 부위 버튼 6개로 직접 넣을 수 있습니다.</li>
+        <li><strong>Pro에는 Blender 4.5 이상을 권장합니다.</strong> 4.2에서도 쓸 수 있지만 관절을 많이 건너뛸 수 있습니다. 피규어 높이는 25~30 cm 정도로 맞추세요.</li>
+      </ul>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-title">
+      <div class="section-head">
+        <h2 id="pricing-title">무료, Pro, Studio</h2>
+        <p>무료 버전으로 관절을 하나씩 넣어 보며 시작하세요. Pro는 캐릭터의 리그를 읽어 관절을 넣습니다. Studio는 파일은 Pro와 같고, 만든 것을 판매할 수 있는 라이선스입니다.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>무료</h3>
+          <p class="price">$0</p>
+          <p class="who">zip 파일 또는 Blender Extensions.</p>
+          <ul>
+            <li>구체관절과 핀 관절을 하나씩</li>
+            <li>굽혀지는 범위 표시, 잘 맞는지 색으로 확인</li>
+            <li>STL 또는 3MF, mm 단위</li>
+          </ul>
+          <a class="btn" href="#free" data-umami-event="naar-gratis" data-umami-event-pagina="click-joints-ko" data-umami-event-plek="compare">무료로 받기</a>
+        </article>
+        <article class="plan best">
+          <span class="tag">추천</span>
+          <h3>Pro Personal</h3>
+          <p class="price"><b data-sale="$13.30">$19</b> <span>한 번 결제</span></p>
+          <p class="note" data-sale-only hidden>12월 26일까지. 정가 $19.</p>
+          <p class="who">혼자서 내 피규어를 만드는 분께.</p>
+          <ul>
+            <li>무료 버전의 모든 기능</li>
+            <li>Figure from rig: 리그를 읽어 클릭 한 번으로 관절 넣기</li>
+            <li>스토퍼가 있는 힌지 관절</li>
+            <li>공차 테스트용 파츠, 신체 부위 버튼</li>
+          </ul>
+          <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-ko&amp;utm_medium=click-joints-taal&amp;utm_campaign=pro&amp;utm_content=compare" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints-ko" data-umami-event-plek="compare">Pro 구매, <b data-sale="$13.30">$19</b></a>
+        </article>
+        <article class="plan">
+          <h3>Studio</h3>
+          <p class="price"><b data-sale="$34.30">$49</b> <span>한 번 결제</span></p>
+          <p class="note" data-sale-only hidden>12월 26일까지. 정가 $49.</p>
+          <p class="who">최대 5명까지, 팀이나 사업자용.</p>
+          <ul>
+            <li>Pro와 같은 파일</li>
+            <li>직접 만든 피규어, 출력물, STL 판매 가능, 의뢰(커미션) 제작도 가능</li>
+          </ul>
+          <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=dortus-ko&amp;utm_medium=click-joints-taal&amp;utm_campaign=studio&amp;utm_content=compare" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="click-joints-ko" data-umami-event-plek="compare">Studio 구매, <b data-sale="$34.30">$49</b></a>
+        </article>
+      </div>
+      <p class="plans-note">한 번 결제, 구독 없음. Pro 1.x 업데이트가 모두 포함됩니다. 가격은 미국 달러이며 세금 별도입니다. 해당 지역에서는 결제할 때 세금이 추가됩니다.</p>
+    </section>
+
+    <section id="free" aria-labelledby="free-title">
+      <div class="section-head">
+        <h2 id="free-title">무료로 시작하기</h2>
+        <p>Blender 4.2 이상이 필요합니다. 블렌더에서 <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em>(한국어 화면: 편집 &gt; 환경 설정 &gt; 확장 프로그램 받기 &gt; 디스크에서 설치)를 열고, zip 파일은 압축을 풀지 말고 그대로 선택하세요. 3D 뷰포트에서 N 키를 누르면 Click Joints 탭이 보입니다.</p>
+      </div>
+      <div class="cta left">
+        <a class="btn gold" href="/click-joints/click-joints-free.zip?utm_source=dortus-ko" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-ko" data-umami-event-plek="gratis">무료 다운로드 (zip)</a>
+        <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-ko" data-umami-event="gratis-extensions" data-umami-event-pagina="click-joints-ko" data-umami-event-plek="gratis">Blender Extensions</a>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+      </div>
+      <div class="ask">
+        <details>
+          <summary>제 캐릭터에도 쓸 수 있나요?</summary>
+          <p>먼저 무료 버전으로 시험해 보세요. 피규어를 약 30 cm로 맞추고 어깨에 구체관절을 하나 넣어 보세요. 초록색으로 표시되면 잘 맞는다는 뜻입니다. Pro는 Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped, Daz 리그를 읽습니다.</p>
+        </details>
+        <details>
+          <summary>아바타를 출력하거나 출력물을 팔아도 되나요?</summary>
+          <p>구매한 아바타라면 먼저 그 아바타의 이용 약관을 확인하세요. 출력과 판매가 가능한지는 약관에 따라 다릅니다. 만든 피규어를 판매하려면 Studio가 필요하지만, Studio는 애드온의 라이선스일 뿐 아바타의 권리까지 포함하지는 않습니다.</p>
+        </details>
+        <details>
+          <summary>이 페이지의 피규어는 실제로 출력한 것인가요?</summary>
+          <p>아니요. 블렌더 렌더 이미지이며 출력물 사진이 아닙니다.</p>
+        </details>
+        <details>
+          <summary>인터넷으로 데이터를 전송하나요?</summary>
+          <p>아니요. 오프라인에서 작동하며 사용 정보를 수집하지 않습니다.</p>
+        </details>
+        <details>
+          <summary>한국어로 문의할 수 있나요?</summary>
+          <p>네, 한국어로 보내셔도 됩니다. 답변은 영어로 드립니다: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final" aria-label="Click Joints Pro">
+      <h2>포즈를 바꿀 수 있는 내 캐릭터, 이제 내 책상 위에.</h2>
+      <div class="cta">
+        <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-ko&amp;utm_medium=click-joints-taal&amp;utm_campaign=pro&amp;utm_content=onder" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints-ko" data-umami-event-plek="onder">Pro 구매, <b data-sale="$13.30">$19</b></a>
+        <a class="btn" href="#free" data-umami-event="naar-gratis" data-umami-event-pagina="click-joints-ko" data-umami-event-plek="onder">무료로 써 보기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>&copy; 2026 Dortus &middot; <a href="mailto:thijs@dortus.com">thijs@dortus.com</a></div>
+      <nav aria-label="언어"><a href="/click-joints/" hreflang="en" lang="en">English</a> <a href="/click-joints/de/" hreflang="de" lang="de">Deutsch</a> <a href="/click-joints/es/" hreflang="es" lang="es">Español</a> <a href="/click-joints/fr/" hreflang="fr" lang="fr">Français</a> <a href="/click-joints/id/" hreflang="id" lang="id">Bahasa Indonesia</a> <a href="/ko/click-joints/" hreflang="ko" lang="ko" aria-current="page">한국어</a> <a href="/click-joints/pt/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></nav>
+      <p class="other">영어 페이지: <a href="/click-joints/docs/" hreflang="en">설명서</a> &middot; <a href="/click-joints/gids/" hreflang="en">가이드</a> &middot; <a href="/privacy.html" hreflang="en">개인정보</a> &middot; <a href="/terms.html" hreflang="en">이용 약관</a></p>
+      <p class="tm">Blender는 Blender Foundation의 상표입니다. Dortus는 Blender Foundation과 관계가 없습니다.</p>
+    </div>
+  </footer>
+
+  <script src="/click-joints/landing.js" defer></script>
+  <script src="/ko/click-joints/sale-ko.js" defer></script>
+</body>
+</html>
