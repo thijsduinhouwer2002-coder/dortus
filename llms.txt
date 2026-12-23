@@ -32,6 +32,11 @@
 - [How to 3D print an MMD model (PMX to STL)](https://dortus.com/avatar/gids/mmd-model-3d-print/)
 - [Japanese: VRoid avatar as a 3D printed figure](https://dortus.com/ja/avatar/gids/vroid-figure-3d-print/)
 
+## Rigging in Blender
+
+- [Bone Heat Weighting: failed to find solution, free fixes](https://dortus.com/click-bind/gids/bone-heat-weighting-failed/): why Automatic Weights fail in Blender and how to fix it for free, step by step.
+- [Click Bind](https://dortus.com/click-bind/): Blender add-on that binds a character to the rig it already has when Automatic Weights fail.
+
 ## Splitting models: Click Cuts
 
 - [Click Cuts](https://dortus.com/click-cuts/): Blender add-on that cuts a model into parts that fit your printer bed, with connector pins or magnet holes, part numbers and a fit test.
