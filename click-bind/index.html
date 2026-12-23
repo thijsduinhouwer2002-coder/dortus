@@ -76,7 +76,7 @@
 
     <section class="cj-hero" aria-labelledby="kop">
       <h1 id="kop">Your character finally <em>moves with its bones.</em></h1>
-      <p class="lead">Raise an arm, bend a knee and see your character strike its first pose. Click Bind is a Blender add-on for when Automatic Weights fail with &ldquo;Bone Heat Weighting: failed to find solution&rdquo;. Select the body, clothes and hair along with the rig you already have, then click Bind to rig. It works offline.</p>
+      <p class="lead">Raise an arm, bend the fingers and see your character strike its first pose. Click Bind is a Blender add-on for when Automatic Weights fail with &ldquo;Bone Heat Weighting: failed to find solution&rdquo;. Select the body, clothes and hair along with the rig you already have, then click Bind to rig. It works offline.</p>
       <figure class="droom">
         <picture>
           <source media="(max-width: 700px)" srcset="media/hero-960.jpg" />
@@ -94,7 +94,7 @@
     <section id="proof" aria-labelledby="proof-title">
       <div class="section-head">
         <h2 id="proof-title">Stuck in a T-pose. Then the arm goes up.</h2>
-        <p>With Automatic Weights, Blender said &ldquo;Bone Heat Weighting: failed to find solution for one or more bones&rdquo; and the arm stayed put while its bone went up. We bound the same character to the same rig with Click Bind. The arms followed the rig and the fingers followed their own bones. The shoe still tore when we bent the leg deeply.</p>
+        <p>With Automatic Weights, Blender said &ldquo;Bone Heat Weighting: failed to find solution for one or more bones&rdquo; and the arm stayed put while its bone went up. We bound the same character to the same rig with Click Bind. The arms followed the rig and the fingers followed their own bones. In a deep knee bend, the thigh flattened just above the knee and the shoe stretched out of shape.</p>
         <p style="margin-top: 10px">The test: VRoid AvatarSample_D in a T-pose, imported with Blender's glTF importer (bone heuristic set to TEMPERANCE), original weights removed, Blender 5.3.0. Automatic Weights left most of the vertices without weights. Click Bind gave all 25,152 a weight.</p>
       </div>
       <figure class="droom">
@@ -105,7 +105,7 @@
         <div class="feat">
           <div class="feat-text">
             <h3>Most vertices without weight. Then 0.</h3>
-            <p>Blender gave its warning three times and the character stood still. Click Bind put a weight on every vertex. A weight on every vertex does not guarantee a good pose, so check the shoulders, fingers and shoes.</p>
+            <p>Blender gave its warning three times and the character stood still. Click Bind put a weight on every vertex. A weight on every vertex does not guarantee a good pose, so check the shoulders, fingers, knees and shoes.</p>
           </div>
           <figure><img src="media/bind-meting-1600.jpg" alt="3D render with our test result. Vertices without weight: most of them with Automatic Weights, none with Click Bind. Text: The arm follows the bone." width="1600" height="900" loading="lazy" /></figure>
         </div>
@@ -151,10 +151,10 @@
       <div class="feats">
         <div class="feat">
           <div class="feat-text">
-            <h3>Deep knee bends and clean meshes.</h3>
-            <p>The shoe still tore when we bent the leg deeply. An arm can pull the torso along, and clothing can follow the wrong bone, so you may still paint some weights by hand. Already getting good results with Automatic Weights? Keep using it: on our clean test models Click Bind did no better.</p>
+            <h3>Knees, shoes and clean meshes.</h3>
+            <p>On all three VRoid samples we tested, the leg pinched just above the knee and the shoe stretched out of shape when we bent the knee about 80 degrees. The shoe already stretched in a small step, and with the leg raised higher, the thigh went flat. The report does not always warn about this, so try a step and a knee bend yourself. An arm can pull the torso along, and clothing can follow the wrong bone, so you may still paint some weights by hand. Already getting good results with Automatic Weights? Keep using it: on our clean test models Click Bind did no better.</p>
           </div>
-          <figure><img src="media/grenzen-1600.jpg" alt="Left: Click Bind on AvatarSample_D with a deep knee bend, close-up of the deformed shoe. Right: CesiumMan, a clean mesh, where Automatic Weights and Click Bind both leave 0 vertices without weight." width="1600" height="900" loading="lazy" /></figure>
+          <figure><img src="media/grenzen-1600.jpg" alt="Left: Click Bind on AvatarSample_D with a deep knee bend: the thigh is flat above the knee, with a close-up of the deformed shoe. Right: CesiumMan, a clean mesh, where Automatic Weights and Click Bind both leave 0 vertices without weight." width="1600" height="900" loading="lazy" /></figure>
         </div>
       </div>
     </section>
@@ -184,7 +184,7 @@
       <div class="ask">
         <details open>
           <summary>Will it work on my model?</summary>
-          <p>It is made for anime-style characters like VRoid avatars. On three VRoid sample avatars where Blender's Automatic Weights failed and left thousands of vertices without weight, Click Bind weighted every vertex and the raised arm and bent knee followed the rig. Check skirts, shoes and shoulders; you may still need some weight painting. Since version 0.2, Click Bind also supports KayKit characters built from separate rigid pieces. In our tests on nine KayKit characters, the raised arm and bent knee followed the rig. Other low-poly kits remain untested. Scanned statues are not a fit.</p>
+          <p>It is made for anime-style characters like VRoid avatars. On three VRoid sample avatars where Blender's Automatic Weights failed and left thousands of vertices without weight, Click Bind weighted every vertex and the raised arm followed the rig. The leg moved with its bones, but with the knee bent about 80 degrees it pinched just above the knee and the shoe stretched out of shape. Expect some weight painting there, and check skirts and shoulders too. Since version 0.2, Click Bind also supports KayKit characters built from separate rigid pieces. In our tests on nine KayKit characters, the raised arm and bent knee followed the rig. Other low-poly kits remain untested. Scanned statues are not a fit.</p>
           <p>We also tested five characters with a Mixamo skeleton, including one made in Meshy and one in Tripo. Some small parts (belt pouches and a pointed ear) needed touch-up. On one character, a jacket flap under the arm still stretched a little. You need a rig that already fits the character: Click Bind does not build the rig.</p>
         </details>
         <details>
