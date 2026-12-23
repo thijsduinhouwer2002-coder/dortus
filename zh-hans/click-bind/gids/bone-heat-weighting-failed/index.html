@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Blender 骨骼热权重报错怎么解决：为一个或多个骨骼解算时出错</title>
+  <meta name="description" content="Blender 用“附带自动权重”绑定时提示骨骼热权重出错，骨骼动了网格却不动？这里按顺序整理了只用 Blender 自带功能的免费解决方法。" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/zh-hans/click-bind/gids/bone-heat-weighting-failed/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/click-bind/gids/bone-heat-weighting-failed/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/click-bind/gids/bone-heat-weighting-failed/" />
+  <link rel="alternate" hreflang="ko" href="https://dortus.com/ko/click-bind/gids/bone-heat-weighting-failed/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://dortus.com/zh-hans/click-bind/gids/bone-heat-weighting-failed/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-bind/gids/bone-heat-weighting-failed/" />
+  <meta property="og:title" content="Blender 骨骼热权重报错怎么解决：为一个或多个骨骼解算时出错" />
+  <meta property="og:description" content="Blender 用“附带自动权重”绑定时提示骨骼热权重出错，骨骼动了网格却不动？这里按顺序整理了只用 Blender 自带功能的免费解决方法。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://dortus.com/zh-hans/click-bind/gids/bone-heat-weighting-failed/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-bind/media/og-1200.jpg" />
+  <meta property="og:image:alt" content="Blender 渲染图：两个 VRoid 示例角色。左边用自动权重，手臂骨骼抬起，网格没有动。右边用 Click Bind，手臂跟着骨架一起动。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    html[lang="zh-Hans"] body { font-family: "Public Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; line-break: strict; }
+    html[lang="zh-Hans"] h1, html[lang="zh-Hans"] h2, html[lang="zh-Hans"] h3 { font-family: "Archivo", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; letter-spacing: 0; line-height: 1.3; }
+    html .eyebrow { letter-spacing: 0.04em; }
+    .prose p, .prose li { line-height: 1.8; }
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1.1rem; }
+    .prose ol li { margin: 0 0 0.45rem; }
+    .prose h2, .prose h3 { scroll-margin-top: 5rem; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Blender 骨骼热权重报错怎么解决：为一个或多个骨骼解算时出错",
+  "description": "Blender 用“附带自动权重”绑定时提示骨骼热权重出错，骨骼动了网格却不动？这里按顺序整理了只用 Blender 自带功能的免费解决方法。",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "image": "https://dortus.com/click-bind/media/og-1200.jpg",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  },
+  "inLanguage": "zh-Hans"
+}
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="菜单">
+        <a href="#steps">免费方法</a>
+        <a href="#click-bind">Click Bind</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">教程 &middot; Blender 骨骼绑定</p>
+          <h1 style="margin-bottom: 0.9rem">Blender 报错“骨骼热权重: 为一个或多个骨骼解算时出错”怎么解决</h1>
+          <p class="lede">按 Ctrl+P 选择“附带自动权重”后出现这个报错，权重可能没有写进去，所以骨骼动了，网格却不跟着动。先试试下面的免费方法，只用 Blender 自带的功能。开始之前，请先另存一份文件。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="steps">
+      <div class="wrap">
+        <div class="prose">
+
+          <p>英文界面显示的是“Bone Heat Weighting: failed to find solution for one or more bones”，是同一个错误。</p>
+          <p>每次重试之前，先按 Ctrl+Z 撤销到绑定之前的状态。然后选中网格，最后按住 Shift 点选骨架，按 Ctrl+P，选择“附带自动权重”（With Automatic Weights）。</p>
+
+          <h3 id="parts">1. 把松散的部件分开</h3>
+          <p>纽扣、叠穿的衣服这类不相连的部件，可能就是原因。在编辑模式按 A 全选，再按 P，选择“按松散块”（By Loose Parts），每个部件就会变成单独的物体。回到物体模式，选中所有部件，最后按住 Shift 点选骨架，再用“附带自动权重”。如果还报错，就从身体开始一个一个试，找出是哪个部件失败。</p>
+          <p>我们用两个简单的测试模型重现了这个错误（Blender 5.3.0 和 4.2.23），两个都是只把部件分开，报错就消失了。成功之后，选中所有部件，最后按住 Shift 点选身体，按 Ctrl+J，就能合并回一个网格。</p>
+          <figure class="frame" style="margin: 1.2rem 0">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; padding: 1.1rem; background: #f4f5f7">
+              <div>
+                <svg viewBox="0 0 200 172" role="img" aria-label="手臂的横截面。纽扣在手臂上方，从纽扣到骨骼的连线被身体挡住。" style="width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto">
+                  <circle cx="100" cy="100" r="64" fill="#ffffff" stroke="#15181c" stroke-width="3" /><circle cx="100" cy="100" r="9" fill="#15181c" />
+                  <rect x="76" y="8" width="48" height="16" rx="5" fill="#ffffff" stroke="#c4320a" stroke-width="3" /><path d="M100 26 V87" stroke="#c4320a" stroke-width="3" stroke-dasharray="6 6" /><path d="M90 26 L110 46 M110 26 L90 46" stroke="#c4320a" stroke-width="3" />
+                </svg>
+                <p style="margin: 0.5rem 0 0; text-align: center"><strong>还是一个网格时</strong><br />身体挡在纽扣和骨骼之间</p>
+              </div>
+              <div>
+                <svg viewBox="0 0 200 172" role="img" aria-label="左边是手臂的横截面，右边是纽扣。它们是不同的物体，两边的连线都能到达骨骼。" style="width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto">
+                  <circle cx="62" cy="100" r="50" fill="#ffffff" stroke="#15181c" stroke-width="3" /><circle cx="62" cy="100" r="8" fill="#15181c" />
+                  <path d="M62 51 V89 M13 100 H51 M111 100 H73 M62 149 V111" stroke="#00875a" stroke-width="3" fill="none" />
+                  <rect x="140" y="28" width="44" height="16" rx="5" fill="#ffffff" stroke="#15181c" stroke-width="3" /><circle cx="162" cy="100" r="8" fill="#15181c" /><path d="M162 46 V89" stroke="#00875a" stroke-width="3" />
+                </svg>
+                <p style="margin: 0.5rem 0 0; text-align: center"><strong>部件分开之后</strong><br />身体和纽扣都能连到骨骼</p>
+              </div>
+            </div>
+            <figcaption>手臂横截面示意图，黑点是骨骼。</figcaption>
+          </figure>
+
+          <h3 id="merge">2. 合并重叠的顶点</h3>
+          <p>如果第 1 步之后部件还是分开的，先按 Ctrl+J 合并回来。不同物体之间的顶点无法合并。</p>
+          <p>在编辑模式按 A 全选，选择“网格 → 合并 → 按距离”（Merge &gt; By Distance）。“合并间距”（Merge Distance）太大的话，眼皮和嘴唇也会粘在一起，请从很小的值开始。两个测试模型中，接缝处顶点裂开的那个，只做这一步报错就消失了；另一个没有可合并的顶点，报错还在。</p>
+
+          <h3 id="voxel">3. 在体素副本上计算权重</h3>
+          <p>这一步最费功夫，但在两个测试模型上都有效。做法是先做一个简单的封闭副本，在副本上计算权重，再只把权重传回原模型。原模型的形状、UV 和材质都不变。</p>
+          <ol>
+            <li><strong>制作副本。</strong>在物体模式选中骨架和角色的所有网格，按 Ctrl+A 应用“缩放”（Scale）。如果已经做了动画，一定要在另存的文件里操作。然后只选中网格，按 Shift+D 和回车复制，再按 Ctrl+J 合并。</li>
+            <li><strong>重构网格。</strong>选中副本，打开“物体数据属性 → 重构网格”（Remesh），选择“体素”，设好“体素大小”（Voxel Size），点击“体素重构”（Voxel Remesh）。身高约 1.7 m 的角色，可以从 0.01 m 开始。如果手指或双腿粘在一起，就撤销，再把数值调小。</li>
+            <li><strong>删掉残留的碎块。</strong>副本的身体里可能还留着眼球、口腔这样的封闭碎块，请在编辑模式里删掉，否则可能再次出现同样的报错。</li>
+            <li><strong>给副本计算权重。</strong>选中副本，按住 Shift 点选骨架，按 Ctrl+P，选择“附带自动权重”。</li>
+            <li><strong>准备原模型。</strong>选中原来的网格，按住 Shift 点选骨架，按 Ctrl+P，选择“附带空顶点组”（With Empty Groups）。</li>
+            <li><strong>传递权重。</strong>在大纲视图里按住 Ctrl 点选原来的网格，最后按住 Ctrl 点选副本。选择“物体 → 关联/传递数据 → 传递网格数据”（Link/Transfer Data &gt; Transfer Mesh Data），再选“顶点组”。在左下角的面板里，把“顶点映射”（Vertex Mapping，4.2 中叫“点映射”）设为“最近的面插值”，“选择来源层”（Source Layers Selection）设为“全部层”，“匹配的目标层”（Destination Layers Matching）设为“按名称”。完成后把副本隐藏。</li>
+          </ol>
+          <p>怎样挑出碎块等细节，请看<a href="/click-bind/gids/bone-heat-weighting-failed/#voxel" hreflang="en">英文教程的第 6 步</a>。</p>
+
+          <h3 id="scale">报错里说的“缩放”有用吗？</h3>
+          <p>中文报错会建议检查重叠点与缩放。在上面两个模型上，应用缩放、把网格和骨架一起放大 10 倍、把法向统一朝外，都没有消除报错。如果网格的面非常小、非常密，把网格和骨架一起放大可能有用，做法见<a href="/click-bind/gids/bone-heat-weighting-failed/#scale" hreflang="en">英文教程的第 5 步</a>。</p>
+          <p>法向也值得检查：另一个面朝向反了的测试模型没有报错，权重却偏得很厉害；在编辑模式全选后按 Shift+N（“重新计算外侧”，Recalculate Outside），就基本恢复正常了。这些都是简单的测试模型，你的角色结果可能不同。</p>
+          <p>报错消失后，抬一下手臂、弯一下膝盖检查效果。如果权重没问题，就不需要任何插件。</p>
+
+          <h2 id="click-bind">不想手动做第 3 步？试试 Click Bind</h2>
+          <p><a href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=zh-hans-gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=click-bind&amp;utm_content=tekst" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="zh-hans-gids-bone-heat" data-umami-event-plek="tekst">Click Bind</a> 是我们做的付费 Blender 插件（Blender 4.2 或更新，$14.99）。体素副本、计算权重、传回原模型，点一次 <em>Bind to rig</em> 按钮就能完成。下图的 VRoid 示例角色（导入 glTF 时 Bone Dir 选 Temperance），在 Blender 5.3.0 里用自动权重时，大部分顶点都没有权重；用 Click Bind 后，25,152 个顶点全部有了权重，手臂也跟着骨骼动了。</p>
+          <figure class="frame" style="margin: 1.2rem 0">
+            <span class="frame-media"><img src="/click-bind/media/hero-960.jpg" alt="Blender 渲染图：两个 VRoid 示例角色。左边用自动权重，手臂骨骼抬起，网格没有动。右边用 Click Bind，手臂跟着骨架一起动。" width="960" height="540" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+            <figcaption>Blender 5.3.0 渲染图。VRoid 示例角色 AvatarSample_D（CC0），左右用的是同一套骨架。</figcaption>
+          </figure>
+          <p>它不会创建骨架，所以角色要先有一套合适的骨架。膝盖弯得很深时，出现过鞋子撕裂的情况。用 glTF 默认设置导入时，3 个 VRoid 示例角色中有 2 个出现了膝盖周围拉伸的 Click Bind 警告。部分权重可能还需要手动调整。在本来就没有问题的测试模型上，它并不比自动权重更好，所以请先试免费方法。</p>
+        </div>
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=zh-hans-gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=click-bind&amp;utm_content=knop" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="zh-hans-gids-bone-heat" data-umami-event-plek="onder">购买 Click Bind，$14.99 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="/click-bind/#limits" hreflang="en" data-umami-event="naar-click-bind" data-umami-event-pagina="zh-hans-gids-bone-heat" data-umami-event-plek="grenzen">能做什么、不能做什么（英文）</a>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem">一次性付款，无需订阅。插件界面为英文。通过 Gumroad 以美元付款，价格不含税，适用地区会在结账时加收销售税或增值税。如果在你的角色上用不了，请在 30 天内回复 Gumroad 的收据邮件，我们会全额退款。</p>
+        <p class="small" style="margin-top: 1.4rem">其他语言：<a href="/click-bind/gids/bone-heat-weighting-failed/" hreflang="en" lang="en">English</a> &middot; <a href="/ja/click-bind/gids/bone-heat-weighting-failed/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/click-bind/gids/bone-heat-weighting-failed/" hreflang="ko" lang="ko">한국어</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Bind 由 <a href="/">Dortus</a> 制作。Blender 是 Blender Foundation 的商标，VRoid 是 pixiv 的商标。Dortus 与 Blender Foundation、pixiv 无关联。
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

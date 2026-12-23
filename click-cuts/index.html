@@ -129,7 +129,7 @@
           <span class="frame-media">
             <img src="panel.jpg" alt="Three steps in one tab. The Click Cuts tab in Blender: 1 Your printer, Bambu Lab A1, with Horse (closed): 505,742 faces under it. 2 Split to fit, with the result 12 parts, all fit the bed, 48 pins, 0.20 mm clearance. 3 Export parts (STL). Under it More settings." width="1600" height="900" loading="lazy" />
           </span>
-          <figcaption><strong>Three steps in one tab.</strong> Pick your printer, Split to fit, Export as STL or 3MF in millimeters.</figcaption>
+          <figcaption><strong>Three steps in one tab.</strong> Pick your printer, Split to fit, Export as STL in millimeters.</figcaption>
         </figure>
         <div class="prose" style="padding-block: 0; margin-top: 1.8rem">
           <p><strong>Where the files go:</strong> into a click_cuts folder next to your .blend file. Not saved yet? Then they go to a temporary folder, and the panel says so under Export parts. To pick your own folder, open More settings, step 4, Folder.</p>
@@ -238,7 +238,7 @@
           <h3>3 Joints and numbers</h3>
           <p>Joint (Pins or Magnets). For pins: Pin diameter (mm) (default 5), Smaller pins on small faces (down to 3 mm, on by default) and Pin length (mm) (default 12; each hole is half this deep plus 0.3 mm). Clearance (mm) (default 0.20) and the fit test. Min. wall (mm), the least material around every hole (default 1.2). Engrave numbers: the cut faces get their part number and its neighbor, for example 3-5 on part 3 where it meets part 5, with Number depth (mm) (default 0.6). Split cuts again with these settings.</p>
           <h3>4 Check and export</h3>
-          <p>Every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue the parts in number order: each next part fits onto one you already have. STL or 3MF, Lay parts flat, Folder, and Export. With 3MF, One file, laid out on beds (on by default) writes one file with every part laid out on the beds of your printer; switch it off for one file per part.</p>
+          <p>Every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue the parts in number order: each next part fits onto one you already have. Lay parts flat, Folder, and Export. Keep the format on STL (the default): one file per part, plus the pins. There is a 3MF choice too, but its files can contain triangles with no area, so use STL for now.</p>
         </div>
 
         <div class="head" id="big" style="margin-top: 3rem">
@@ -326,7 +326,7 @@
           </details>
           <details>
             <summary>Where are my files?</summary>
-            <p>In a click_cuts folder next to your .blend file, one file per part (piece_01.stl and so on) plus the pins, in millimeters. If the .blend is not saved yet, they go to a temporary folder: save first, or pick a Folder in More settings, step 4. With 3MF chosen, you get one file instead, with every part laid out on the beds of your printer.</p>
+            <p>In a click_cuts folder next to your .blend file, one file per part (piece_01.stl and so on) plus the pins, in millimeters. If the .blend is not saved yet, they go to a temporary folder: save first, or pick a Folder in More settings, step 4. Keep the format on STL (the default). Exported as 3MF before? Export again as STL and load all the parts into your slicer together.</p>
           </details>
           <details>
             <summary>Is my original model changed?</summary>
@@ -370,7 +370,7 @@
           </div>
           <div>
             <dt>Exports</dt>
-            <dd>STL or 3MF, in millimeters: one file per part, or one 3MF with every part laid out on your beds</dd>
+            <dd>STL, in millimeters: one file per part, plus the pins</dd>
           </div>
           <div>
             <dt>Account</dt>
@@ -394,7 +394,7 @@
           <h2>Privacy</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p>Click Cuts works offline. It makes no network connections, has no telemetry and needs no account. It writes files only when you press Export, as STL or 3MF, in the folder you choose or next to your .blend file. Your fit test clearance is kept in Blender's own preferences. Your original model is hidden, not changed. Nothing is sent to Dortus.</p>
+          <p>Click Cuts works offline. It makes no network connections, has no telemetry and needs no account. It writes files only when you press Export, in the folder you choose or next to your .blend file. Your fit test clearance is kept in Blender's own preferences. Your original model is hidden, not changed. Nothing is sent to Dortus.</p>
         </div>
       </div>
     </section>

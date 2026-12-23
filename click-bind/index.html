@@ -76,7 +76,7 @@
 
     <section class="cj-hero" aria-labelledby="kop">
       <h1 id="kop">Your character finally <em>moves with its bones.</em></h1>
-      <p class="lead">&ldquo;Bone Heat Weighting: failed to find solution for one or more bones.&rdquo; You raise the arm bone and the arm stays put. Click Bind binds your character to the rig it already has, so you can pose it.</p>
+      <p class="lead">Raise an arm, bend a knee and see your character strike its first pose. Click Bind is a Blender add-on for when Automatic Weights fail with &ldquo;Bone Heat Weighting: failed to find solution&rdquo;. Select the body, clothes and hair along with the rig you already have, then click Bind to rig. It works offline.</p>
       <figure class="droom">
         <picture>
           <source media="(max-width: 700px)" srcset="media/hero-960.jpg" />
@@ -88,13 +88,14 @@
         <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=click-bind&amp;utm_content=click-bind-gumroad" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="click-bind" data-umami-event-plek="hero">Get Click Bind, $14.99</a>
         <a class="btn big" href="https://booth.pm/ja/items/9410457?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=click-bind&amp;utm_content=click-bind-booth" hreflang="ja" data-umami-event="koop-booth-bind" data-umami-event-pagina="click-bind" data-umami-event-plek="hero">On BOOTH, &yen;1,500 <span class="sub">日本語</span></a>
       </div>
-      <p class="note">$14.99 once, no subscription. Prices exclude tax. Sales tax or VAT is added at checkout where it applies. Not usable on your character? Reply to your Gumroad receipt within 30 days for a full refund. Bought on BOOTH? Questions: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>.</p>
+      <p class="note">$14.99 once, no subscription. Prices exclude tax. Results vary by model. Not usable on your character? Reply to your Gumroad receipt within 30 days for a full refund.</p>
     </section>
 
     <section id="proof" aria-labelledby="proof-title">
       <div class="section-head">
-        <h2 id="proof-title">Same character, same rig, two binds</h2>
-        <p>We imported VRoid AvatarSample_D in a T-pose with Blender's glTF importer (bone heuristic set to TEMPERANCE), removed the original weights and tried the same rig twice in Blender 5.3.0. Automatic Weights left most of the vertices without weights. Click Bind gave all 25,152 a weight. The arms followed the rig and the fingers bent on their own.</p>
+        <h2 id="proof-title">Stuck in a T-pose. Then the arm goes up.</h2>
+        <p>With Automatic Weights, Blender said &ldquo;Bone Heat Weighting: failed to find solution for one or more bones&rdquo; and the arm stayed put while its bone went up. We bound the same character to the same rig with Click Bind. The arms followed the rig and the fingers followed their own bones. The shoe still tore when we bent the leg deeply.</p>
+        <p style="margin-top: 10px">The test: VRoid AvatarSample_D in a T-pose, imported with Blender's glTF importer (bone heuristic set to TEMPERANCE), original weights removed, Blender 5.3.0. Automatic Weights left most of the vertices without weights. Click Bind gave all 25,152 a weight.</p>
       </div>
       <figure class="droom">
         <img src="media/pose-1600.jpg" width="1600" height="800" style="aspect-ratio: 2 / 1" loading="lazy" alt="Three frames from a Blender render of AvatarSample_D after Click Bind: T-pose, the arm bone rotated halfway, and the arm straight up; the sleeve and shoulder follow the bone." />
@@ -115,6 +116,17 @@
           </div>
           <figure><img src="media/handen-1200.jpg" alt="Render of one hand of AvatarSample_D after Click Bind with Fine hands on: index finger straight, the other fingers bent in Pose Mode." width="1200" height="675" loading="lazy" /></figure>
         </div>
+      </div>
+    </section>
+
+    <section id="price" aria-labelledby="price-title">
+      <div class="box" style="margin-top: 44px">
+        <div>
+          <h3 id="price-title">$14.99 once. Not usable on your character? Full refund within 30 days.</h3>
+          <p>Reply to your Gumroad receipt within 30 days and we refund you in full. No subscription. Prices exclude tax. Sales tax or VAT is added at checkout where it applies. Bought on BOOTH? Questions: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>.</p>
+          <p style="margin-top: 10px">Not sure you need it? <a href="/click-bind/gids/bone-heat-weighting-failed/" data-umami-event="naar-gids-bone-heat" data-umami-event-pagina="click-bind" data-umami-event-plek="prijs">Try the free fixes first</a>. They use only Blender. Already getting good results with Automatic Weights? Keep using them.</p>
+        </div>
+        <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=click-bind&amp;utm_content=click-bind-gumroad-prijs" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="click-bind" data-umami-event-plek="prijs">Get Click Bind, $14.99</a>
       </div>
     </section>
 

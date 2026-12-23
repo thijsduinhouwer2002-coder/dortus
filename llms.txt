@@ -36,6 +36,8 @@
 
 - [Bone Heat Weighting: failed to find solution, free fixes](https://dortus.com/click-bind/gids/bone-heat-weighting-failed/): why Automatic Weights fail in Blender and how to fix it for free, step by step.
 - [Alternatives to Automatic Weights in Blender](https://dortus.com/click-bind/gids/automatic-weights-alternatives/): seven free and paid options with prices, maker links and what was not tested. Dortus makes one of them, Click Bind.
+- [Korean: Bone Heat Weighting error, free fixes](https://dortus.com/ko/click-bind/gids/bone-heat-weighting-failed/)
+- [Simplified Chinese: Bone Heat Weighting error, free fixes](https://dortus.com/zh-hans/click-bind/gids/bone-heat-weighting-failed/)
 - [Click Bind](https://dortus.com/click-bind/): Blender add-on that binds a character to the rig it already has when Automatic Weights fail.
 
 ## Splitting models: Click Cuts
