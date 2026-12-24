@@ -143,16 +143,16 @@
     <section id="yours" aria-labelledby="yours-title">
       <div class="section-head">
         <h2 id="yours-title">Will it work on your character?</h2>
-        <p>Pro needs a rig, two arms and two legs, and works best from about 25 cm tall. It tries nine joints: neck, shoulders, elbows, hips and knees. In our tests it placed:</p>
+        <p>Pro needs two arms, two legs and a rig with bone names it knows. It works best from about 25 cm tall. It tries nine joints: neck, shoulders, elbows, hips and knees. How many it places depends a lot on your model. In our tests:</p>
       </div>
       <div class="works">
         <div>
           <h3>VRoid</h3>
-          <p>All 9 on one sample avatar. On another it skipped the neck, so that head doesn&rsquo;t turn.</p>
+          <p>All 9 on one sample avatar. On six others, all with clothes, it placed 8, 6, 3, 3, 2 and 0. Send us yours and we&rsquo;ll show you what you get, free.</p>
         </div>
         <div>
           <h3>Mixamo</h3>
-          <p>7 of 9 on our test figure, without the hips. On one buyer&rsquo;s own model it placed 4 of 9: both elbows and both knees.</p>
+          <p>7 of 9 on our own test figure, without the hips. On one buyer&rsquo;s own model it placed 4 of 9: both elbows and both knees.</p>
         </div>
         <div>
           <h3>VRChat</h3>
@@ -174,7 +174,7 @@
         </div>
         <div>
           <h4 style="font: 700 19px/1.3 var(--head); margin: 0 0 6px">How it looks</h4>
-          <p>Faces, eyes and hair tips come out coarser than on screen. STL files carry no colour, so you paint the print yourself.</p>
+          <p>Faces lose detail. On VRoid models the eyes are part of the colour picture, so they come out blank, and hair can get gaps and ragged edges. Where a hip joint cuts through a skirt, the hem can tear. STL files carry no colour, so you paint the print yourself, eyes included.</p>
         </div>
         <div>
           <h4 style="font: 700 19px/1.3 var(--head); margin: 0 0 6px">What printing takes</h4>
@@ -202,7 +202,7 @@
         <li><p><strong>Export:</strong> click <em>Export STL</em>. One file per part, in millimetres. Made a fit test? First hide every <em>Fit test</em> collection (the eye in the Outliner) and pick an empty <em>Folder</em>.</p><img src="media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" loading="lazy" /></li>
         <li><p><strong>Print and pose:</strong> your character, on your desk, in your hand.</p><img src="media/results/vroid-pose.jpg" alt="Render, not a print: a VRoid sample avatar as a figure, posed on its joints." width="800" height="1000" loading="lazy" /></li>
       </ol>
-      <p class="qs-after">VRoid? Rename the .vrm to .glb and use <em>File &gt; Import &gt; glTF 2.0</em> (Bone Dir: Temperance). On one VRoid sample avatar Pro placed 9 of 9 joints in Blender 5.3. On the posed one above it placed 8 and skipped the neck; results differ per model. Pictures are renders in Blender, not prints. Every click in detail: <a href="docs/#first-figure">Click Joints docs</a>. Want to pose it on screen too, but the mesh won't follow the rig (&ldquo;Bone Heat Weighting: failed to find solution&rdquo;)? Try <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="click-joints" data-umami-event-plek="quick-start">Click Bind</a>, or <a href="/click-bind/gids/bone-heat-weighting-failed/">the free fixes</a> first.</p>
+      <p class="qs-after">VRoid? Rename the .vrm to .glb and use <em>File &gt; Import &gt; glTF 2.0</em> (Bone Dir: Temperance). On one VRoid sample avatar Pro placed 9 of 9 joints in Blender 5.3. On the posed one above an earlier Pro version placed 8 and skipped the neck. Other characters can get far fewer. Pictures are renders in Blender, not prints. Every click in detail: <a href="docs/#first-figure">Click Joints docs</a>. Want to pose it on screen too, but the mesh won't follow the rig (&ldquo;Bone Heat Weighting: failed to find solution&rdquo;)? Try <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="click-joints" data-umami-event-plek="quick-start">Click Bind</a>, or <a href="/click-bind/gids/bone-heat-weighting-failed/">the free fixes</a> first.</p>
       <div class="cta left">
         <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-quickstart&amp;utm_medium=click-joints&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="quick-start">Get Click Joints Pro, $19</a>
       </div>
@@ -229,8 +229,8 @@
         </div>
         <div class="feat">
           <div class="feat-text">
-            <h3>Good fit, measured in mm.</h3>
-            <p>A ring on every cut shows the fit: green is good, yellow is tight, red is too thin. The panel tells you why, in millimetres.</p>
+            <h3>The fit, measured in mm.</h3>
+            <p>A ring on every cut shows the fit: green passed the add-on&rsquo;s own fit check, yellow is tight, red is too thin. The panel tells you why, in millimetres. Print one joint first to see how it fits on your printer.</p>
           </div>
           <figure><img src="panel.jpg" alt="The Click Joints panel in Blender. Step 3, Fit and export, reads Good fit, Bends plus or minus 20 degrees, Wall 1.54 mm, Clearance 0.20 mm measured." width="1600" height="900" loading="lazy" /></figure>
         </div>
@@ -245,7 +245,7 @@
       <div class="proof">
         <figure>
           <img src="media/results/vroid-exploded.jpg" alt="Render of the VRoid sample avatar with the parts pulled apart, head and arms off at the ball joints of neck and shoulders, legs off at the hip hinges." width="800" height="1000" loading="lazy" />
-          <figcaption><strong>VRoid sample avatar: 9 of 9 joints</strong>Hinges at elbows, knees and hips, ball joints at neck and shoulders. Blender 5.3.</figcaption>
+          <figcaption><strong>VRoid sample avatar: 9 of 9 joints</strong>Hinges at elbows, knees and hips, ball joints at neck and shoulders. Blender 5.3. On six other VRoid characters, all with clothes: 8, 6, 3, 3, 2 and 0.</figcaption>
         </figure>
         <figure>
           <img src="media/results/mixamo-rig-exploded.jpg" alt="Render of a test figure with a Mixamo rig with the parts pulled apart; the hips stay in one piece." width="800" height="1000" loading="lazy" />
@@ -330,7 +330,7 @@
       <div class="ask">
         <details>
           <summary>Will Pro work on my character?</summary>
-          <p><a href="#install" data-umami-event="twijfel-gratis" data-umami-event-pagina="click-joints">Try free first</a>: scale your figure to about 30 cm and place one ball joint at a shoulder. Green is a good fit. Pro reads Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped and Daz rigs. Still unsure? <a href="#pro-demo" data-umami-event="twijfel-demo" data-umami-event-pagina="click-joints">Send us your character</a>.</p>
+          <p><a href="#install" data-umami-event="twijfel-gratis" data-umami-event-pagina="click-joints">Try free first</a>: scale your figure to about 30 cm and place one ball joint at a shoulder. Green means the joint passed the add-on&rsquo;s own fit check. Pro reads Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped and Daz rigs. Still unsure? <a href="#pro-demo" data-umami-event="twijfel-demo" data-umami-event-pagina="click-joints">Send us your character</a>.</p>
         </details>
         <details id="avatar-licence">
           <summary>Can I print my avatar, or sell the prints?</summary>

@@ -4,7 +4,7 @@
 
 ## Click Joints
 
-- [Click Joints](https://dortus.com/click-joints/): ball joint Blender add-on for poseable 3D print figures. The free add-on makes 3D print ball joints; Pro builds the figure from a VRoid, VRChat or Mixamo rig.
+- [Click Joints](https://dortus.com/click-joints/): ball joint Blender add-on for poseable 3D print figures. The free add-on makes 3D print ball joints; Pro places joints from a VRoid, VRChat or Mixamo rig. Results vary a lot by model: 9 of 9 joints on one VRoid sample avatar, 0 to 8 on six others with clothes.
 - [Click Joints docs](https://dortus.com/click-joints/docs/): your first poseable 3D print figure in 4 steps, then every setting explained, with tips for VRoid, VRChat and Mixamo rigs.
 - [First steps with the free Click Joints](https://dortus.com/click-joints/free/): from a new Blender file to three STL files with two ball joints at the knees, on the sample character in the free add-on.
 - [Avatar to figure](https://dortus.com/avatar/): your VRoid or VRChat avatar (.vrm) as a poseable 3D print with hinges and ball joints, with Click Joints Pro.
