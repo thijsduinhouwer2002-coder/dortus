@@ -189,6 +189,7 @@
         <div class="prose">
           <h3 id="range">How far the elbows and knees bend</h3>
           <p>An FBX from Mixamo has bones but no rotation limits. So Click Joints Pro uses its preset per body part: the elbow and knee hinges stop at 135&deg;, and the list marks them <em>preset</em>. Want a different stop, say 120&deg; on the knee? Give the left lower leg bone (<code>mixamorig:LeftLeg</code>) a Limit Rotation constraint before you click. That angle becomes the end stop, and the right knee gets the same range, marked <em>mirror</em>. The same goes for the forearm and the elbow.</p>
+          <p>The stop is not always how far the arm really goes. On a human body like our test figure, forearm and upper arm met at about 105&deg;, before the 135&deg; stop. The knees did reach 135&deg;. So look at every joint from the side while you drag <em>Bend</em>: <a href="/click-joints/docs/#hinge-limit">how to check</a>.</p>
 
           <h3 id="tips">Things that go wrong with Mixamo characters</h3>
           <ul>

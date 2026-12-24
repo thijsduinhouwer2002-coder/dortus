@@ -102,7 +102,7 @@
         <a class="btn only-phone" data-umami-event="mail-link" data-umami-event-plek="blender-landing" href="mailto:?subject=Click%20Joints%20Pro&amp;body=https%3A%2F%2Fdortus.com%2Fclick-joints%2F">On your phone? Email yourself the link</a>
       </div>
       <div class="film">
-        <video controls src="pro-rig-loop.mp4" poster="pro-rig.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Screen recording in Blender with Click Joints Pro: a rigged robot figure, one click on Figure from rig, and the placed joints show a type and bend range, for example the left knee bends 0 to 120 degrees."></video>
+        <video controls src="pro-rig-loop.mp4" poster="pro-rig.jpg?v=2412" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Screen recording in Blender with Click Joints Pro: a rigged robot figure, one click on Figure from rig, and the placed joints show a type and bend range, for example the left knee bends 0 to 120 degrees."></video>
       </div>
       <p>$19 once, all Pro 1.x updates included, 14-day money back guarantee on Gumroad. <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=blender&amp;utm_medium=addon-prefs&amp;utm_campaign=pro&amp;utm_content=blender-landing-onder" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="blender-landing-onder">See Pro on Gumroad</a>. Happy with the free version? An honest rating on <a href="https://extensions.blender.org/add-ons/click-joints/reviews/new/" data-umami-event="beoordeel-extensions" data-umami-event-pagina="click-joints" data-umami-event-plek="blender-landing">Blender Extensions</a> helps other makers find it.</p>
     </section>
@@ -203,7 +203,7 @@
         <li><p style="grid-column: 1 / -1"><strong>Test your printer:</strong> print one joint from your model before the whole figure, because every printer is different. Pro has buttons that make small test joints. The guide shows how to choose the right clearance. <a href="docs/#fittest">Fit test guide</a>.</p></li>
         <li><p><strong>Open:</strong> import your VRoid, VRChat or Mixamo character and scale it to about 30 cm.</p><img src="media/quickstart/stap3-avatar.png" alt="The VRoid sample avatar just after import, with Rig found: Armature and the Figure from rig button in the Click Joints panel." width="600" height="402" loading="lazy" /></li>
         <li><p><strong>Figure from rig (Pro):</strong> click once to add ball joints and hinges.</p><img src="media/results/vroid-front.jpg" alt="Render of the VRoid sample avatar after Figure from rig, cut into coloured parts." width="800" height="1000" loading="lazy" /></li>
-        <li><p><strong>Look and bend:</strong> drag <em>Bend</em>. Past the stop, the parts turn red. Some joints may be skipped, so check every joint, even if you see no warning.</p><img src="pro-rig.jpg" alt="Click Joints Pro in Blender: a degree number at every joint and the joint list in the panel." width="1600" height="900" loading="lazy" /></li>
+        <li><p><strong>Look and bend:</strong> drag <em>Bend</em>. Past the stop, the parts turn red. Arms or legs can meet before the stop, so look from the side too (<a href="/click-joints/docs/#hinge-limit">how to check</a>). Some joints may be skipped, so check every joint, even if you see no warning.</p><img src="pro-rig.jpg?v=2412" alt="Click Joints Pro in Blender, zoomed in on the legs of a rigged robot: 120 degrees at both knees, and the list of nine joints with their bend range in the panel." width="1600" height="900" loading="lazy" /></li>
         <li><p><strong>Export:</strong> click <em>Export STL</em>. One file per part, in millimetres. Made a fit test? First hide every <em>Fit test</em> collection (the eye in the Outliner) and pick an empty <em>Folder</em>.</p><img src="media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" loading="lazy" /></li>
         <li><p><strong>Print and pose:</strong> your character, on your desk, in your hand.</p><img src="media/results/vroid-pose.jpg" alt="Render, not a print: a VRoid sample avatar as a figure, posed on its joints." width="800" height="1000" loading="lazy" /></li>
       </ol>
@@ -223,12 +223,12 @@
             <h3>Preview how far the knees bend.</h3>
             <p>Figure from rig reads your armature and places hinges with an end stop at the elbows and knees. No rig? You place each joint by hand with six body-part buttons.</p>
           </div>
-          <figure><img src="pro-rig.jpg" alt="Click Joints Pro in Blender: a rigged figure with a hinge at each elbow and knee and a ball joint at shoulders, hips and neck, a degree number at every joint, and the joint list in the panel." width="1600" height="900" loading="lazy" /><figcaption>A rigged test figure in Blender 5.3, with an earlier Pro version: 9 joints placed. Results vary by model.</figcaption></figure>
+          <figure><img src="pro-rig.jpg?v=2412" alt="Click Joints Pro in Blender, zoomed in on the legs of a rigged robot: 120 degrees at both knees, and the list of nine joints with their bend range in the panel." width="1600" height="900" loading="lazy" /><figcaption>Our sample robot in Blender 5.3, with an earlier Pro version: 9 joints placed. Results vary by model.</figcaption></figure>
         </div>
         <div class="feat">
           <div class="feat-text">
             <h3>Drag the bend. Red means too far.</h3>
-            <p>Every joint shows how far it bends, in degrees. Past the limit, the spot where it hits turns red: on the model, not after the print.</p>
+            <p>Every joint shows how far it bends, in degrees. Past that number, the spot where it hits turns red. Arms and legs can also meet earlier, so look from the side too.</p>
           </div>
           <figure><img src="bend.jpg" alt="Left: bend 15 degrees, inside the measured 20 degrees, the protractor stays white. Right: bend 28 degrees, 8 degrees past the limit, the wedge past 20 degrees is red." width="1600" height="900" loading="lazy" /></figure>
         </div>

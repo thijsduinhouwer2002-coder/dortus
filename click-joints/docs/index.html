@@ -198,7 +198,7 @@
                 <tr><td><a href="#clearance">Clearance</a></td><td>0.20 mm</td><td>The gap between the parts. Stuck or fused print: more. Loose, will not hold a pose: less.</td></tr>
                 <tr><td><a href="#voxel">Voxel</a></td><td>0.5 mm</td><td>Used by Make watertight. Smaller keeps more detail but is slower.</td></tr>
                 <tr><td><a href="#exploded">Exploded view</a></td><td>On</td><td>Shows the parts a little apart in the viewport. The export always uses the real position.</td></tr>
-                <tr><td><a href="#bend-range">Bend</a></td><td>0&deg;</td><td>Tilts a part in the viewport to check the range. Parts that collide turn red.</td></tr>
+                <tr><td><a href="#bend-range">Bend</a></td><td>0&deg;</td><td>Tilts a part in the viewport to check the range. Past the measured range, parts that collide turn red.</td></tr>
                 <tr><td><a href="#hinge-stop">Bends up to <span class="pro-tag">PRO</span></a></td><td>115&deg;</td><td>A hinge with an end stop at 90, 115 or 135 degrees: 135° for a knee or elbow that folds far, 90° for an ankle. A higher stop cuts deeper, so pick the lowest stop the pose needs.</td></tr>
                 <tr><td><a href="#flip">Flip bend <span class="pro-tag">PRO</span></a></td><td>Off</td><td>The hinge bends the other way.</td></tr>
                 <tr><td><a href="#labels">Labels <span class="pro-tag">PRO</span></a></td><td>Selected</td><td>Which joints show their bend range in the viewport: selected, all or none.</td></tr>
@@ -432,7 +432,7 @@
             <dl>
               <dt>Default</dt><dd>115&deg; (in the Redo panel)</dd>
               <dt>What it does</dt><dd>Each button places a hinge at the 3D cursor with an end stop at that angle. The hinge also has a back stop, so it does not bend backwards past straight (only a little, depending on the clearance).</dd>
-              <dt>When to change</dt><dd>135&deg; for a knee or elbow that should fold far, 90&deg; for an ankle or a part that only needs a right angle. After placing, step 3 shows the measured range, <em>Bends 0&deg; to N&deg;</em>. That number is measured on your mesh and can be lower than the button when the parts touch earlier.</dd>
+              <dt>When to change</dt><dd>135&deg; for a knee or elbow that should fold far, 90&deg; for an ankle or a part that only needs a right angle. After placing, step 3 shows the measured range, <em>Bends 0&deg; to N&deg;</em>. That number is measured on your mesh, close to the hinge. It can be lower than the button, and the arm or leg itself can touch <a href="#hinge-limit">even earlier</a>.</dd>
               <dt>Redo panel</dt><dd>Right after placing, the Redo panel (bottom left of the viewport, or F9) has <em>Bends up to</em> and <em>Flip bend</em>; changing them cuts the hinge again.</dd>
             </dl>
           </div>
@@ -463,6 +463,7 @@
             <dl>
               <dt>Show bend range</dt><dd>Default on. Draws the measured range of the hinge as a protractor.</dd>
               <dt>Bend</dt><dd>Default 0&deg;, range 0 to 150&deg;. Bends part B in the viewport only, to check the range. Past the end stop, a red line marks the stop and touching faces turn red. The export uses the straight position.</dd>
+              <dt id="hinge-limit">Where the arm or leg itself gets in the way</dt><dd>Pro 1.2.30 and earlier measure close to the hinge. Further along, the forearm can meet the upper arm, or the calf the thigh, before the number in the list. Nothing turns red then. On a plain human body (MakeHuman, 220 mm) the list said 140&deg; for the elbows, but forearm and upper arm met at about 110&deg;. On a short, stocky game character a knee listed at 135&deg; met the thigh at about 90&deg;. So turn off Exploded view, look at the joint from the side and drag <em>Bend</em>. Where the two parts meet is as far as it goes. A hand can also touch the body; that depends on how the shoulder is turned.</dd>
               <dt>No end stop found</dt><dd>The hinge was placed but no stop was measured. Check the shape near the joint, then undo and try a slightly different spot or stop.</dd>
             </dl>
           </div>
@@ -587,7 +588,7 @@
             <figure style="margin: 0"><img src="/click-joints/media/results/mixamo-rig-joints.jpg" alt="Side view render of the test figure with elbows and knees bent on their hinges." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto; border-radius: 8px" /><figcaption class="small">Side view, elbows and knees bent. Render.</figcaption></figure>
           </div>
           <ul>
-            <li><strong>Placed (7):</strong> both elbows and knees as hinges with a 135&deg; end stop, neck and both shoulders as ball joints (&plusmn;20&deg;).</li>
+            <li><strong>Placed (7):</strong> both elbows and knees as hinges with a 135&deg; end stop, neck and both shoulders as ball joints (&plusmn;20&deg;). The elbows do not get that far: on a body like this, forearm and upper arm met at about 105&deg; when we measured again (<a href="#hinge-limit">why</a>). The knees do reach 135&deg;.</li>
             <li><strong>Skipped (2):</strong> both hips. Pro&rsquo;s reason: <em>too close to another joint, keep 50 mm apart</em>.</li>
           </ul>
           <h3 style="margin: 1.8rem 0 0.2rem">Six other VRoid characters: 8, 6, 3, 3, 2 and 0 joints</h3>
