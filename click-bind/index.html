@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://dortus.com/click-bind/" />
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/dortus.css" />
-  <meta property="og:title" content="Bone Heat Weighting failed? Try one click · Click Bind for Blender" />
+  <meta property="og:title" content="Bone Heat Weighting failed? One click can get your character moving · Click Bind for Blender" />
   <meta property="og:description" content="For when Blender's Automatic Weights fail. Bind to the rig you already have, read the report, then pose. Results vary by model." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dortus.com/click-bind/" />
@@ -68,34 +68,34 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
-      <nav aria-label="Main"><a href="#proof">Proof</a><a href="#how">How it works</a><a href="#bundle">Bundle</a><a href="#faq">Questions</a><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="click-bind" data-umami-event-plek="nav">Click Joints</a></nav>
+      <nav aria-label="Main"><a href="#how">How it works</a><a href="#limits">Will it work?</a><a href="#free">Free routes</a><a href="#faq">Questions</a><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="click-bind" data-umami-event-plek="nav">Click Joints</a></nav>
     </div>
   </header>
 
   <main id="main" class="wrap">
 
     <section class="cj-hero" aria-labelledby="kop">
-      <h1 id="kop">Bone Heat Weighting failed? <em>Try one click before you paint by hand.</em></h1>
-      <p class="lead">You raise the arm bone and the arm stays put. Click Bind is a Blender add-on for when Automatic Weights fail with &ldquo;Bone Heat Weighting: failed to find solution&rdquo;. Select the body, clothes and hair along with the rig you already have, then click Bind to rig. A report shows what still needs your attention. It works offline.</p>
+      <h1 id="kop">Bone Heat Weighting failed? <em>One click can get your character moving.</em></h1>
+      <p class="lead">Raise the arm bone and the arm follows. That was the plan, until Blender said &ldquo;Bone Heat Weighting: failed to find solution&rdquo;. Click Bind is a Blender add-on that tries another way to bind the body, clothes and hair to the rig you already have, so you can try a pose before you paint weights by hand.</p>
       <figure class="droom">
         <picture>
           <source media="(max-width: 700px)" srcset="media/hero-960.jpg" />
           <img src="media/hero-1600.jpg" width="1600" height="900" fetchpriority="high" alt="Render in Blender of the VRoid sample avatar twice. Left, Automatic Weights: the orange arm bone rises, the mesh stays put, with Blender's warning Bone Heat Weighting: failed to find solution. Right, Click Bind: the arm follows the rig." />
         </picture>
-        <figcaption>Real renders in Blender 5.3.0. One avatar that bound well: VRoid AvatarSample_D (CC0), same rig both times. Of 13 VRoid and anime avatars in our test, 4 were a usable start.</figcaption>
+        <figcaption>Real renders in Blender 5.3.0. One avatar that bound well: VRoid AvatarSample_D (CC0), same rig both times. It isn't one of the 98 characters in our test. Of the 13 VRoid and anime avatars in that test, 4 were a usable start.</figcaption>
       </figure>
+      <p class="demo-line"><strong>It won't save every model.</strong> 45 of our 98 test characters came out as a usable start. Try <a href="/click-bind/bone-heat-check/" data-umami-event="naar-bone-heat-check" data-umami-event-pagina="click-bind" data-umami-event-plek="hero">the free check</a> or <a href="/click-bind/gids/bone-heat-weighting-failed/" data-umami-event="naar-gids-bone-heat" data-umami-event-pagina="click-bind" data-umami-event-plek="hero">the free fixes</a> first. The quick ones didn't help, and you don't want to make a voxel copy by hand? Click Bind does that in one click.</p>
       <div class="cta">
         <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=click-bind&amp;utm_content=click-bind-gumroad" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="click-bind" data-umami-event-plek="hero">Get Click Bind, $14.99</a>
-        <a class="btn big" href="https://booth.pm/ja/items/9410457?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=click-bind&amp;utm_content=click-bind-booth" hreflang="ja" data-umami-event="koop-booth-bind" data-umami-event-pagina="click-bind" data-umami-event-plek="hero">On BOOTH, &yen;1,500 <span class="sub">日本語</span></a>
+        <a class="btn big" href="#limits">Will it work on mine?</a>
       </div>
-      <p class="note">$14.99 once, no subscription. Prices exclude tax. Results vary by model. Not usable on your character? Reply to your Gumroad receipt within 30 days for a full refund.</p>
+      <p class="note">$14.99 once, no subscription. Prices exclude tax. Results vary by model. Not usable on your character? Reply to your Gumroad receipt within 30 days for a full refund. Also <a href="https://booth.pm/ja/items/9410457?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=click-bind&amp;utm_content=click-bind-booth" hreflang="ja" data-umami-event="koop-booth-bind" data-umami-event-pagina="click-bind" data-umami-event-plek="hero">on BOOTH, &yen;1,500 (<span lang="ja">日本語</span>)</a>.</p>
     </section>
 
     <section id="proof" aria-labelledby="proof-title">
       <div class="section-head">
         <h2 id="proof-title">Stuck in a T-pose. Then the arm goes up.</h2>
-        <p>With Automatic Weights, Blender said &ldquo;Bone Heat Weighting: failed to find solution for one or more bones&rdquo; and the arm stayed put while its bone went up. We bound the same character to the same rig with Click Bind. The arms followed the rig and the fingers followed their own bones. In a deep knee bend, the thigh flattened just above the knee and the shoe stretched out of shape.</p>
-        <p style="margin-top: 10px">The test: VRoid AvatarSample_D in a T-pose, imported with Blender's glTF importer (bone heuristic set to TEMPERANCE), original weights removed, Blender 5.3.0. Automatic Weights left most of the vertices without weights. Click Bind gave all 25,152 a weight. A free fix, separating the loose parts first, did too. This avatar is a good example, not a promise: see the test on 98 characters below.</p>
+        <p>Same character, same rig, bound twice. With Automatic Weights, Blender gave its warning and the arm stayed put while its bone went up. With Click Bind, the arms followed the rig and the fingers followed their own bones. This avatar is a good example, not a promise: <a href="#limits">see how other characters did</a>.</p>
       </div>
       <figure class="droom">
         <img src="media/pose-1600.jpg" width="1600" height="800" style="aspect-ratio: 2 / 1" loading="lazy" alt="Three frames from a Blender render of AvatarSample_D after Click Bind: T-pose, the arm bone rotated halfway, and the arm straight up; the sleeve and shoulder follow the bone." />
@@ -104,27 +104,61 @@
       <div class="feats">
         <div class="feat">
           <div class="feat-text">
-            <h3>Most vertices without weight. Then 0.</h3>
-            <p>Blender gave its warning three times and the character stood still. On this avatar, Click Bind put a weight on every vertex. A weight on every vertex does not guarantee a good pose, so check the shoulders, fingers, knees and shoes.</p>
-          </div>
-          <figure><img src="media/bind-meting-1600.jpg" alt="3D render with our test result. Vertices without weight: most of them with Automatic Weights, none with Click Bind. Text: The arm follows the bone." width="1600" height="900" loading="lazy" /></figure>
-        </div>
-        <div class="feat">
-          <div class="feat-text">
             <h3>Fingers follow their own bones.</h3>
             <p>Fine hands builds a finer surface around each hand it finds, so the fingers bend apart instead of as one block. Check both hands after binding.</p>
           </div>
           <figure><img src="media/handen-1200.jpg" alt="Render of one hand of AvatarSample_D after Click Bind with Fine hands on: index finger straight, the other fingers bent in Pose Mode." width="1200" height="675" loading="lazy" /></figure>
         </div>
+        <div class="feat">
+          <div class="feat-text">
+            <h3>Most vertices without weight. Then 0.</h3>
+            <p>Blender gave its warning three times and the character stood still. On this avatar, Click Bind put a weight on every vertex. A weight on every vertex does not guarantee a good pose, so check the shoulders, fingers, knees and shoes.</p>
+          </div>
+          <figure><img src="media/bind-meting-1600.jpg" alt="3D render with our test result. Vertices without weight: most of them with Automatic Weights, none with Click Bind. Text: The arm follows the bone." width="1600" height="900" loading="lazy" /></figure>
+        </div>
       </div>
+      <p class="qs-after">The test: VRoid AvatarSample_D in a T-pose, imported with Blender's glTF importer (bone heuristic set to TEMPERANCE), original weights removed, Blender 5.3.0. Automatic Weights left most of the vertices without weights. Click Bind gave all 25,152 a weight. A free fix, separating the loose parts first, did too. In a deep knee bend after Click Bind, the thigh flattened just above the knee and the shoe stretched out of shape.</p>
     </section>
 
-    <section id="test" aria-labelledby="test-title">
+    <section id="how" aria-labelledby="how-title">
       <div class="section-head">
-        <h2 id="test-title">Then we tested 98 characters.</h2>
-        <p>We removed the weights from 98 rigged characters, imported with Bone Dir set to Temperance, bound each one again in Blender 5.3 and compared one pose with the original weights. Automatic Weights left more than 1% of the vertices without a weight on 82 of them. Click Bind did on 8.</p>
-        <p style="margin-top: 10px">A <a href="#faq">usable start</a>: 45 of 98 with Click Bind, 40 with a <a href="/click-bind/gids/bone-heat-weighting-failed/#voxel">voxel copy</a>, 30 with Surface Heat and 8 with Automatic Weights. So with Click Bind, more than half still needed too much work. We used eight of these characters while building Click Bind. On the other 90, it was 37 with Click Bind, 35 with the voxel copy, 26 with Surface Heat and 5 with Automatic Weights. On five characters, two of them VRoid avatars, Click Bind left 90% or more of the vertices without a weight. The report warns you when that happens.</p>
-        <p style="margin-top: 10px">The free add-on <a href="https://github.com/meshonline/Surface-Heat-Diffuse-Skinning?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=bron" rel="noopener">Surface Heat Diffuse Skinning</a> is worth trying first. It came closer to the original weights on 49 characters, Click Bind on 44, and 5 were about even. Closer means fewer vertices in the wrong place, or less stretching when that was about even. It is a trade-off: Surface Heat had fewer vertices in the wrong place on 64 characters, Click Bind on 33. Click Bind usually stretched the mesh less, and gave a usable start on 45, Surface Heat on 30. Surface Heat was faster on 97 of the 98. The voxel copy is free too, and a script made it for this test. Against that copy, Click Bind came closer on 31, about even on 34 and further off on 33. What you pay for: the voxel copy route in one click instead of a list of steps by hand, plus a report. You do not pay for a closer match. We built Surface Heat from its public source code and did not try the ready-made download, which the maker last updated in April 2022.</p>
+        <h2 id="how-title">Select, click, pose.</h2>
+        <p>By hand, this route is a list of steps: make a closed copy of your character, let Blender weight that, then transfer the weights back. Click Bind does it from one button and shows a report.</p>
+      </div>
+      <ol class="steps">
+        <li>Save your file, then choose <em>File &gt; Save Copy</em>. Click Bind removes the bone weights your meshes already have and doesn't keep a backup.</li>
+        <li>Install the ZIP from disk in Blender (<em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em>).</li>
+        <li>In Object Mode, select your character meshes, then Shift-click the armature that already fits them.</li>
+        <li>Press <b>N</b> in the 3D Viewport, open <b>Click Bind</b> and choose <b>Bind to rig</b>. Or <em>Object &gt; Parent &gt; Click Bind: bind to rig</em>.</li>
+        <li>Read the report: vertices still without weight and bones that got nothing. Then try the pose that gave you trouble.</li>
+      </ol>
+      <figure class="droom">
+        <img src="/click-bind/media/help-panel-1460.jpg" width="1460" height="821" loading="lazy" alt="Blender 5.3 with a cartoon character and its bones. On the right, the Click Bind panel: the rig, 6 meshes selected, the Bind to rig button and the report with 0 of 3716 vertices without weight." />
+        <figcaption>The Click Bind panel in Blender 5.3 after one click. We used this character while building Click Bind, so don't expect this on every model.</figcaption>
+      </figure>
+      <p class="qs-after">What happens inside: Click Bind builds a temporary voxel surface from your selection, lets Blender's own heat weighting run on that, smooths the weights and transfers them back to your original meshes, with up to four deform bones per vertex.</p>
+      <p class="qs-after"><a href="/click-bind/help/" data-umami-event="naar-bind-help" data-umami-event-pagina="click-bind" data-umami-event-plek="how">The help page</a> takes you through your first character step by step. Ctrl+Z undoes the whole bind and Ctrl+Shift+Z brings it back; we tested undo, redo and the Adjust Last Operation panel in Blender 5.3.0 and 4.2 LTS. Click Bind changes nothing and tells you why if a selected mesh shares its data with another object, has a Mirror modifier or has a locked vertex group for a deform bone. Ctrl+Z only works until you close the file, so keep that copy.</p>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <div class="section-head">
+        <h2 id="limits-title">Will it work on your character?</h2>
+        <p>It depends on how your character is built. We tried Click Bind on 98 rigged characters. We used eight of them while building it. This is how many came out as a <a href="#faq">usable start</a>: a bind you can pose and touch up, not a finished job.</p>
+      </div>
+      <div class="works">
+        <div><h3>Best odds</h3><p>One smooth skin: 9 of 13.</p></div>
+        <div><h3>About half</h3><p>Robots and characters built from separate hard parts: 22 of 46.</p></div>
+        <div><h3>Expect more work</h3><p>Creatures: 4 of 9. Layered clothing: 6 of 17. VRoid or anime avatars: 4 of 13. For those avatars, <a href="/click-bind/gids/bone-heat-weighting-failed/" data-umami-event="naar-gids-bone-heat" data-umami-event-pagina="click-bind" data-umami-event-plek="grenzen">try the free fixes first</a>: separating the loose parts and the voxel copy each gave a usable start on 6 of 13.</p></div>
+      </div>
+      <p style="margin: 20px 0 40px; color: var(--ink-2); max-width: 70ch">On five characters, two of them VRoid avatars, Click Bind left 90% or more of the vertices without a weight. The report warns you when that happens. Skip Click Bind if you don't have a rig that fits yet, because it does not build one, or if your model is a scanned statue.</p>
+      <div class="feats">
+        <div class="feat">
+          <div class="feat-text">
+            <h3>Where it still needs your hand.</h3>
+            <p>We bent the knee on three VRoid samples. On all three, the leg pinched just above the knee and the shoe stretched out of shape at about 80 degrees. The shoe already stretched in a small step, and with the leg raised higher, the thigh went flat. The report does not always warn about this, so try a step and a knee bend yourself. An arm can pull the torso along, and clothing can follow the wrong bone, so you may still paint some weights by hand. Already getting good results with Automatic Weights? Keep using it: on the 16 test characters where it reached almost every vertex, Click Bind did no better overall.</p>
+          </div>
+          <figure><img src="media/grenzen-1600.jpg" alt="Left: Click Bind on AvatarSample_D with a deep knee bend: the thigh is flat above the knee, with a close-up of the deformed shoe. Right: CesiumMan, a clean mesh, where Automatic Weights and Click Bind both leave 0 vertices without weight." width="1600" height="900" loading="lazy" /></figure>
+        </div>
       </div>
     </section>
 
@@ -133,39 +167,31 @@
         <div>
           <h3 id="price-title">$14.99 once. Not usable on your character? Full refund within 30 days.</h3>
           <p>Reply to your Gumroad receipt within 30 days and we refund you in full. No subscription. Prices exclude tax. Sales tax or VAT is added at checkout where it applies. Bought on BOOTH? Questions: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>.</p>
-          <p style="margin-top: 10px">Not sure you need it? <a href="/click-bind/gids/bone-heat-weighting-failed/" data-umami-event="naar-gids-bone-heat" data-umami-event-pagina="click-bind" data-umami-event-plek="prijs">Try the free fixes first</a>. They use only Blender. Already getting good results with Automatic Weights? Keep using them. With Click Bind you pay for one button and a report. A free option may do just as well on your character, so try those first.</p>
+          <p style="margin-top: 10px">Not sure you need it? Try the free routes below first.</p>
         </div>
         <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=click-bind&amp;utm_content=click-bind-gumroad-prijs" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="click-bind" data-umami-event-plek="prijs">Get Click Bind, $14.99</a>
       </div>
     </section>
 
-    <section id="how" aria-labelledby="how-title">
+    <section id="free" aria-labelledby="free-title">
       <div class="section-head">
-        <h2 id="how-title">How it works</h2>
-        <p>Click Bind does not just run Ctrl+P again. It builds a temporary voxel surface from your selection, lets Blender's own heat weighting run on that, smooths the weights and transfers them back to your original meshes, with up to four deform bones per vertex.</p>
+        <h2 id="free-title">Try these free routes first.</h2>
+        <p>Then pose an arm and a knee. If it looks right, you don't need Click Bind.</p>
       </div>
-      <ol class="steps">
-        <li>Save your file, then choose <em>File &gt; Save Copy</em>. Click Bind removes the bone weights your meshes already have and doesn't keep a backup.</li>
-            <li>Install the ZIP from disk in Blender (<em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em>).</li>
-        <li>In Object Mode, select your character meshes and the armature that already fits them.</li>
-        <li>Press <b>N</b> in the 3D Viewport, open <b>Click Bind</b> and choose <b>Bind to rig</b>. Or <em>Object &gt; Parent &gt; Click Bind: bind to rig</em>.</li>
-        <li>Read the report: vertices still without weight and bones that got nothing. Then try the pose that gave you trouble.</li>
-      </ol>
-      <p class="qs-after"><a href="/click-bind/help/" data-umami-event="naar-bind-help" data-umami-event-pagina="click-bind" data-umami-event-plek="how">The help page</a> takes you through your first character step by step. Ctrl+Z undoes the whole bind and Ctrl+Shift+Z brings it back; we tested undo, redo and the Adjust Last Operation panel in Blender 5.3.0 and 4.2 LTS. Click Bind changes nothing and tells you why if a selected mesh shares its data with another object, has a Mirror modifier or has a locked vertex group for a deform bone. Ctrl+Z only works until you close the file, so keep that copy.</p>
+      <div class="works">
+        <div><h3>Find the cause</h3><p>Drop your .glb, .obj or .stl in <a href="/click-bind/bone-heat-check/" data-umami-event="naar-bone-heat-check" data-umami-event-pagina="click-bind" data-umami-event-plek="gratis">the free check</a>. You get the likely cause and the fixes to try. Your file stays on your computer.</p></div>
+        <div><h3>Fix it in Blender</h3><p>Separate the loose parts, merge doubles or make a voxel copy by hand. <a href="/click-bind/gids/bone-heat-weighting-failed/" data-umami-event="naar-gids-bone-heat" data-umami-event-pagina="click-bind" data-umami-event-plek="gratis">Our guide</a> has every step.</p></div>
+        <div><h3>Use a free add-on</h3><p><a href="https://github.com/meshonline/Surface-Heat-Diffuse-Skinning?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=bron-gratis" rel="noopener">Surface Heat Diffuse Skinning</a> tries another way to weight your mesh. It gave a usable start on 30 of our 98 characters.</p></div>
+      </div>
+      <p style="margin: 20px 0 0; color: var(--ink-2); max-width: 70ch">What you pay for with Click Bind: the voxel copy route in one click instead of a list of steps by hand, plus a report. You do not pay for a closer match. On 10 of our 98 characters, three of which we used while building it, only Click Bind gave a usable start. On 17, a free route did and Click Bind did not.</p>
     </section>
 
-    <section id="limits" aria-labelledby="limits-title">
+    <section id="test" aria-labelledby="test-title">
       <div class="section-head">
-        <h2 id="limits-title">Where it still needs your hand</h2>
-      </div>
-      <div class="feats">
-        <div class="feat">
-          <div class="feat-text">
-            <h3>Knees, shoes and clean meshes.</h3>
-            <p>We bent the knee on three VRoid samples. On all three, the leg pinched just above the knee and the shoe stretched out of shape at about 80 degrees. The shoe already stretched in a small step, and with the leg raised higher, the thigh went flat. The report does not always warn about this, so try a step and a knee bend yourself. An arm can pull the torso along, and clothing can follow the wrong bone, so you may still paint some weights by hand. Already getting good results with Automatic Weights? Keep using it: on the 16 test characters where it reached almost every vertex, Click Bind did no better overall.</p>
-          </div>
-          <figure><img src="media/grenzen-1600.jpg" alt="Left: Click Bind on AvatarSample_D with a deep knee bend: the thigh is flat above the knee, with a close-up of the deformed shoe. Right: CesiumMan, a clean mesh, where Automatic Weights and Click Bind both leave 0 vertices without weight." width="1600" height="900" loading="lazy" /></figure>
-        </div>
+        <h2 id="test-title">The full test on 98 characters</h2>
+        <p>We removed the weights from 98 rigged characters, imported with Bone Dir set to Temperance, bound each one again in Blender 5.3 and compared one pose with the original weights. Automatic Weights left more than 1% of the vertices without a weight on 82 of them. Click Bind did on 8.</p>
+        <p style="margin-top: 10px">A <a href="#faq">usable start</a>: 45 of 98 with Click Bind, 40 with a <a href="/click-bind/gids/bone-heat-weighting-failed/#voxel">voxel copy</a>, 30 with Surface Heat and 8 with Automatic Weights. So with Click Bind, more than half still needed too much work. We used eight of these characters while building Click Bind. On the other 90, it was 37 with Click Bind, 35 with the voxel copy, 26 with Surface Heat and 5 with Automatic Weights.</p>
+        <p style="margin-top: 10px">The free add-on <a href="https://github.com/meshonline/Surface-Heat-Diffuse-Skinning?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=bron" rel="noopener">Surface Heat Diffuse Skinning</a> came closer to the original weights on 49 characters, Click Bind on 44, and 5 were about even. Closer means fewer vertices in the wrong place, or less stretching when that was about even. It is a trade-off: Surface Heat had fewer vertices in the wrong place on 64 characters, Click Bind on 33. Click Bind usually stretched the mesh less. Surface Heat was faster on 97 of the 98. The voxel copy is free too, and a script made it for this test. Against that copy, Click Bind came closer on 31, about even on 34 and further off on 33. We built Surface Heat from its public source code and did not try the ready-made download, which the maker last updated in April 2022.</p>
       </div>
     </section>
 
@@ -194,7 +220,7 @@
       <div class="ask">
         <details open>
           <summary>Will it work on my model?</summary>
-          <p>We can't promise that. In our test on 98 characters, 45 came out as a usable start. The best odds were with one smooth skin: 9 of 13. Robots and characters built from separate hard parts came out at about half: 22 of 46. Creatures (4 of 9), layered clothing (6 of 17) and VRoid or anime avatars (4 of 13) needed more work.</p>
+          <p>We can't promise that. In our test on 98 characters, 45 came out as a usable start. <a href="#limits">See how each type of character did</a>.</p>
           <p>Expect some weight painting around knees, shoes, skirts and shoulders. You need a rig that already fits the character: Click Bind does not build the rig. It is not made for scanned statues.</p>
           <p>We also tried one character made in Meshy and two made in Tripo. Two followed the rig and still needed a touch-up. On the other Tripo character, no vertex got a weight.</p>
           <p>A usable start means: at most 1% of the vertices without a weight, at most 25% of the vertices that should move more than 2% of the character's height away from where they should be, and no edge stretched by more than 10% of the character's height beyond the original.</p>
@@ -232,7 +258,7 @@
 
     <section class="about" aria-label="About">
       <p>Click Bind is made by Dortus, a small company in the Netherlands, also the makers of <a href="/click-joints/">Click Joints</a>. Questions or bugs: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>.</p>
-      <p class="small">Images: AvatarSample_D by VRoid Project, a sample avatar from an early VRoid Studio alpha, listed as CC0 on <a href="https://opengameart.org/content/vroid-studio-cc0-models">OpenGameArt</a>. CesiumMan by Cesium, from the Khronos glTF Sample Models, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. All images are renders.</p>
+      <p class="small">Images: Knight by Kay Lousberg (KayKit), CC0. AvatarSample_D by VRoid Project, a sample avatar from an early VRoid Studio alpha, listed as CC0 on <a href="https://opengameart.org/content/vroid-studio-cc0-models">OpenGameArt</a>. CesiumMan by Cesium, from the Khronos glTF Sample Models, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. All images are renders, except the Blender screenshot with the knight.</p>
     </section>
   </main>
 
