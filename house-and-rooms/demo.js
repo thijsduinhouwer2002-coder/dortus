@@ -105,14 +105,21 @@ const RELEASE_WAIT = 6 * HOUR;    // zo lang mag een platform doen over het wegh
 const IMPORT_LATE = 2 * HOUR;     // langer niet kunnen lezen: waarschuwen
 const FETCH_LATE = 24 * HOUR;     // platform haalt onze agenda niet meer op: waarschuwen
 const FRESH = 60000;              // zo vers moet de stand zijn als een platform onze agenda ophaalt
-const EMPTY_READS = 3;                   // zo vaak moet een ineens lege agenda leeg blijven
+const EMPTY_WAIT = HOUR;          // zo lang moet een ineens lege agenda leeg blijven voor we hem geloven
 
-function createState({ name = 'My house', tz = 'Europe/Amsterdam', spaces = [], listings = [], channels = [] } = {}) {
-  return { name, tz, spaces, listings, channels: channels.map(newChannel), manual: [] };
+// Soorten nachten per koppeling:
+//   own   een boeking op dit platform
+//   ask   was al dicht toen de koppeling begon: boeking of met de hand gesloten? Telt als bezet tot de verhuurder het zegt
+//   hand  met de hand gesloten, geen boeking
+//   echo  dicht omdat wij dat vroegen
+const BUSY = ['own', 'ask'];
+
+function createState({ name = 'My house', tz = 'Europe/Amsterdam', spaces = [], listings = [], channels = [], emptyWait = EMPTY_WAIT } = {}) {
+  return { name, tz, emptyWait, spaces, listings, channels: channels.map(newChannel), manual: [] };
 }
 
 function newChannel(c) {
-  return { nights: {}, served: {}, released: {}, unsure: {}, ignored: {}, lastOk: null, lastTry: null, lastErr: null, lastFetch: null, emptyReads: 0, ...c };
+  return { nights: {}, served: {}, released: {}, unsure: {}, dismissed: {}, lastOk: null, lastTry: null, lastErr: null, lastFetch: null, emptySince: null, ...c };
 }
 
 const channelOf = (state, id) => {
@@ -129,6 +136,9 @@ function overlaps(state, aId, bId) {
   return !!a && !!b && a.spaces.some((s) => b.spaces.includes(s));
 }
 
+// Een nacht speling: rond middernacht of met een verkeerde tijdzone mag vannacht nooit te vroeg opengaan.
+const firstNight = (state, now) => addDays(localDate(now, state.tz), -1);
+
 const isGuest = (platform, summary) => platform === 'airbnb' && /^reserved/i.test(summary);
 
 /** Verwerkt wat een platform nu zegt. Een fout verandert niets aan de bezette nachten. */
@@ -142,36 +152,54 @@ function applyImport(state, channelId, text, now) {
     ch.lastErr = e.message;
     return { ok: false, error: e.message };
   }
-  const today = localDate(now, state.tz);
+  const from = firstNight(state, now);
+  const first = ch.lastOk === null;
   const seen = {};
+  const twice = new Set();
   for (const ev of events) {
     const guest = isGuest(ch.platform, ev.summary);
-    for (const n of nightsBetween(ev.start, ev.end)) if (n >= today) seen[n] = seen[n] || guest;
+    for (const n of nightsBetween(ev.start < from ? from : ev.start, ev.end)) {
+      if (n in seen) twice.add(n);
+      seen[n] = seen[n] || guest;
+    }
   }
-  const before = Object.keys(ch.nights).filter((n) => n >= today && ch.nights[n].kind === 'own');
-  if (!events.length && before.length >= 5 && ch.emptyReads + 1 < EMPTY_READS) {
-    ch.emptyReads++;
-    ch.lastOk = now;
-    ch.lastErr = null;
-    return { ok: true, held: true };
+  // Een lege agenda is vaker een storing dan een annulering. We wachten even en zeggen het meteen.
+  if (!Object.keys(seen).length && Object.keys(ch.nights).some((n) => n >= from && BUSY.includes(ch.nights[n].kind))) {
+    ch.emptySince ??= now;
+    if (now - ch.emptySince < state.emptyWait) {
+      ch.lastOk = now;
+      ch.lastErr = null;
+      return { ok: true, held: true };
+    }
   }
-  ch.emptyReads = 0;
+  ch.emptySince = null;
   const next = {};
   for (const [n, guest] of Object.entries(seen)) {
     const prev = ch.nights[n];
     let kind;
-    if (guest) kind = 'own';
+    if (guest && !(ch.dismissed[n] && now - ch.dismissed[n] < RELEASE_WAIT)) kind = 'own';
+    else if (first) kind = 'ask';
+    // Twee blokken op dezelfde nacht: het ene kan van ons zijn, het andere dus niet.
+    else if (twice.has(n) && ch.served[n] && !ch.dismissed[n]) kind = 'own';
     else if (prev) {
       kind = prev.kind;
       // Airbnb noemde dit een gast en nu alleen nog "dicht": de gast is weg, wat overblijft is onze blokkade.
       if (prev.guest && ch.served[n]) kind = 'echo';
-      if (kind === 'echo' && ch.released[n] && now - ch.released[n] > RELEASE_WAIT) kind = 'own';
+      if (kind === 'echo' && !ch.served[n] && ch.released[n] && now - ch.released[n] > RELEASE_WAIT) kind = 'own';
     } else kind = ch.served[n] && !ch.unsure[n] ? 'echo' : 'own';
     next[n] = { kind, guest, since: prev && prev.kind === kind ? prev.since : now };
   }
+  // Een nieuwe boeking die vastzit aan een nieuwe blokkade: de gast kan ook in de geblokkeerde nachten slapen.
+  if (ch.platform !== 'airbnb') {
+    const fresh = (n) => next[n] && !ch.nights[n];
+    for (const run of ranges(Object.keys(next).filter(fresh))) {
+      const nights = nightsBetween(run.start, run.end);
+      if (nights.some((n) => next[n].kind === 'own')) for (const n of nights) if (next[n].kind === 'echo') next[n].kind = 'own';
+    }
+  }
   ch.nights = next;
   for (const n of Object.keys(ch.released)) if (!next[n]) delete ch.released[n];
-  for (const n of Object.keys(ch.ignored)) if (!next[n]) delete ch.ignored[n];
+  for (const n of Object.keys(ch.dismissed)) if (!next[n]) delete ch.dismissed[n];
   for (const n of Object.keys(ch.unsure)) if (!next[n]) delete ch.unsure[n]; // gelezen en nog vrij: niets gemist
   ch.lastOk = now;
   ch.lastErr = null;
@@ -185,22 +213,37 @@ function importFailed(state, channelId, message, now) {
 }
 
 /**
- * De verhuurder zegt: dit is geen boeking (meer). Nodig na een dubbele boeking die is opgelost. Een platform
- * dat alles "dicht" noemt laat dan niet zien of er nog een gast is, of alleen onze eigen blokkade.
- * Geldt tot het platform de nacht zelf weer vrijgeeft.
+ * Het antwoord van de verhuurder over nachten die een platform dicht noemt:
+ *   guest   er slaapt een gast
+ *   closed  zelf met de hand gesloten (vraag bij het begin)
+ *   gone    de gast is geannuleerd, wat overblijft is onze eigen blokkade
+ * Bij "gone" blijft de nacht een echo. Vragen wij het platform hem te openen en blijft hij dicht, dan is het dus toch
+ * weer een gast. Zo verdwijnt een volgende gast nooit achter een oud antwoord.
  */
-function notABooking(state, channelId, nights) {
+function mark(state, channelId, nights, as, now) {
   const ch = channelOf(state, channelId);
-  for (const n of nights) if (ch.nights[n]) ch.ignored[n] = 1;
+  const kind = { guest: 'own', closed: 'hand', gone: 'echo' }[as];
+  if (!kind) throw new Error('Unknown answer');
+  for (const n of nights) {
+    if (!ch.nights[n]) continue;
+    ch.nights[n].kind = kind;
+    if (as === 'gone') { ch.dismissed[n] = now; if (!ch.served[n]) ch.released[n] = now; } else { delete ch.dismissed[n]; delete ch.released[n]; }
+  }
+}
+
+/** Nachten waarover we de verhuurder nog iets moeten vragen, of die hij heeft weggeklikt: [{channelId, start, end}] */
+function open(state, what) {
+  const pick = (ch, n) => (what === 'ask' ? ch.nights[n].kind === 'ask' : ch.dismissed[n]);
+  return state.channels.flatMap((ch) => ranges(Object.keys(ch.nights).filter((n) => pick(ch, n))).map((r) => ({ channelId: ch.id, ...r })));
 }
 
 /** Alle echte bezettingen, zonder echo's: [{night, listingId, source, channelId}] */
 function claims(state, now) {
-  const today = localDate(now, state.tz);
+  const today = firstNight(state, now);
   const out = [];
   for (const ch of state.channels) {
     for (const [night, v] of Object.entries(ch.nights)) {
-      if (night >= today && v.kind === 'own' && !ch.ignored[night]) out.push({ night, listingId: ch.listingId, channelId: ch.id, source: ch.platform, guest: v.guest, since: v.since });
+      if (night >= today && BUSY.includes(v.kind)) out.push({ night, listingId: ch.listingId, channelId: ch.id, source: ch.platform, guest: v.guest, ask: v.kind === 'ask', since: v.since });
     }
   }
   for (const m of state.manual) {
@@ -262,7 +305,7 @@ function conflicts(state, now) {
   for (const [night, list] of Object.entries(byNight)) {
     for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
       const [a, b] = [list[i], list[j]];
-      if (!overlaps(state, a.listingId, b.listingId)) continue;
+      if (a.ask || b.ask || (a.manualId && b.manualId) || !overlaps(state, a.listingId, b.listingId)) continue;
       const key = [a.channelId || a.manualId, b.channelId || b.manualId].join('|');
       (pairs[key] ||= { a, b, nights: [], certain: false }).nights.push(night);
       if (a.guest && b.guest) pairs[key].certain = true;
@@ -279,7 +322,9 @@ function alerts(state, now) {
   }
   for (const ch of state.channels) {
     const who = `${listingOf(state, ch.listingId)?.name} on ${ch.platform}`;
-    if (ch.emptyReads) out.push({ level: 'orange', type: 'empty', channelId: ch.id, text: `${who} suddenly sent an empty calendar. We keep the old bookings until we are sure.` });
+    const ask = Object.values(ch.nights).filter((v) => v.kind === 'ask').length;
+    if (ask) out.push({ level: 'orange', type: 'ask', channelId: ch.id, text: `${who} already had ${ask} closed night${ask > 1 ? 's' : ''} when you connected it. Tell us which are guests. Until then we keep everything that clashes closed, and we cannot check them for double bookings.` });
+    if (ch.emptySince) out.push({ level: 'orange', type: 'empty', channelId: ch.id, text: `${who} suddenly sent an empty calendar. We keep the old bookings until we are sure.` });
     if (ch.lastErr && (!ch.lastOk || now - ch.lastOk > IMPORT_LATE)) out.push({ level: 'red', type: 'import', channelId: ch.id, text: `We cannot read ${who}: ${ch.lastErr} The last known bookings stay blocked.` });
     else if (ch.lastOk && now - ch.lastOk > IMPORT_LATE) out.push({ level: 'red', type: 'import', channelId: ch.id, text: `${who} has not been checked since ${new Date(ch.lastOk).toISOString().slice(0, 16).replace('T', ' ')} UTC.` });
     if (ch.lastFetch && now - ch.lastFetch > FETCH_LATE) out.push({ level: 'red', type: 'fetch', channelId: ch.id, text: `${who} stopped collecting our calendar. New bookings elsewhere will not block it.` });
@@ -310,7 +355,7 @@ function grid(state, now, days = 42) {
   };
 }
 
-return { RELEASE_WAIT, IMPORT_LATE, FETCH_LATE, FRESH, createState, newChannel, overlaps, applyImport, importFailed, notABooking, claims, blockedFor, serveFeed, ranges, conflicts, alerts, grid };
+return { RELEASE_WAIT, IMPORT_LATE, FETCH_LATE, FRESH, EMPTY_WAIT, createState, newChannel, overlaps, applyImport, importFailed, mark, open, claims, blockedFor, serveFeed, ranges, conflicts, alerts, grid };
 })();
 const S = (() => {
 const { nightsBetween, parseIcs } = I;
@@ -393,9 +438,10 @@ function mount(root) {
     now = Date.now();
     first = addDays(new Date(now).toISOString().slice(0, 10), 7);
     const channels = LISTINGS.flatMap((l) => Object.keys(PLATFORMS).map((platform) => ({ id: `${l.id}-${platform}`, listingId: l.id, platform })));
-    state = E.createState({ tz: 'UTC', spaces: ['1', '2', '3'].map((id) => ({ id, name: 'Room ' + id })), listings: LISTINGS, channels });
+    state = E.createState({ tz: 'UTC', emptyWait: 0, spaces: ['1', '2', '3'].map((id) => ({ id, name: 'Room ' + id })), listings: LISTINGS, channels });
     sims = Object.fromEntries(channels.map((c) => [c.id, S.createPlatform(c.platform)]));
     waiting = false;
+    sync();
     S.book(sims['r1-booking'], nights()[1], nights()[2]);
     sync();
     status.textContent = 'Room 1 is booked on Booking.com. So the whole house is closed that night, and rooms 2 and 3 stay open. Now you: click any open night to book it.';
@@ -453,7 +499,7 @@ function mount(root) {
     // Een opgeloste dubbele boeking: in de demo weten we zelf welke gast weg is, in het echt klikt de verhuurder dat aan.
     for (let i = 0; i < 3; i++) {
       for (const c of E.conflicts(state, now)) for (let n = c.start; n < c.end; n = addDays(n, 1)) for (const x of [c.a, c.b]) {
-        if (!sims[x.channelId].bookings.some((b) => b.start === n)) E.notABooking(state, x.channelId, [n]);
+        if (!sims[x.channelId].bookings.some((b) => b.start === n)) E.mark(state, x.channelId, [n], 'gone', now);
       }
       sync();
     }
