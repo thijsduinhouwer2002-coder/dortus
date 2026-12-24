@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Which joints will my VRoid character get? Free check</title>
+  <meta name="description" content="Drop your .vrm or .glb and see which joints Click Joints Pro will likely place for a poseable 3D print, and why one may be skipped. Your file is not uploaded." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/joint-check/" />
+  <meta property="og:title" content="Which joints will my VRoid character get? Free check" />
+  <meta property="og:description" content="Drop your .vrm or .glb and see which joints Click Joints Pro will likely place for a poseable 3D print, and why one may be skipped. Your file is not uploaded." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/click-joints/joint-check/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="pagina.css" />
+  <script defer src="/utm-door.js"></script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-joints/docs/">Docs</a>
+        <a class="nav-hide-sm" href="#sure">How sure is this</a>
+        <a href="/click-joints/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=nav" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="nav">Click Joints</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head" style="margin-bottom: 0">
+          <p class="eyebrow">Free check &middot; Poseable 3D prints</p>
+          <h1>Which joints will your character get?</h1>
+          <p class="lede">Drop your VRoid character here and see where it will likely bend after one click in Click Joints Pro, before you buy anything.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band gwc">
+      <div class="wrap">
+        <div class="prose">
+
+          <label id="vak" class="vak" for="kies">
+            <input id="kies" type="file" />
+            <strong>Drop a .vrm or .glb here</strong>
+            <span>or click to choose a file. It stays on your computer: your file is not uploaded.</span>
+          </label>
+          <p>From VRoid Studio: export your character as VRM, in the T-pose, wearing the clothes you want to print.</p>
+          <p id="stand" role="status" aria-live="polite"></p>
+          <p id="wacht" aria-hidden="true" hidden></p>
+
+          <div id="uit" hidden>
+            <h2 id="kop" tabindex="-1"></h2>
+            <p>An estimate, not a promise. Pro may place fewer: in our comparison, most misses were joints that looked likely here.</p>
+            <p id="anderrig"><strong>This does not look like a VRoid skeleton.</strong> We only compared this check with VRoid characters, so take this result as a rough guess.</p>
+            <div class="twee">
+              <figure>
+                <canvas id="beeld" width="760" height="860" role="img" aria-label="Outline of your character with nine joint spots. The list next to it says which ones are likely."></canvas>
+                <figcaption>Green: likely. White with a cross: probably skipped. Left and right are your character&rsquo;s own.</figcaption>
+              </figure>
+              <div>
+                <label class="schuif" for="hoogte">Height of the figure: <span id="cm">30 cm</span>
+                  <input id="hoogte" type="range" min="17" max="40" step="1" value="30" aria-describedby="maat" />
+                </label>
+                <p id="maat" class="klein">Set this to the height you want to print. Small figures lose joints first. Above 30 cm nothing changed on our ten characters.</p>
+                <ul id="lijst"></ul>
+              </div>
+            </div>
+            <p id="tip"><strong>Want the knees and hips?</strong> A short skirt or a dress above the knee, with a clear gap between the legs, works best. Long coats, and trousers whose legs touch, join both legs into one piece. Change the outfit in VRoid Studio, export again and drop the new file here.</p>
+            <p id="verder"><strong>What next?</strong> <a href="/click-joints/free/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=result" data-umami-event="naar-gratis" data-umami-event-pagina="joint-check" data-umami-event-plek="uitslag">Try the free version</a> and place a joint yourself<span id="metpro">, or let <a href="/click-joints/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=result" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="uitslag">Click Joints Pro</a> ($19) do the whole figure in one click</span>.</p>
+          </div>
+
+          <h2 id="sure">How sure is this?</h2>
+          <p>Likely, not certain. We compared the check with what Pro did on ten VRoid characters at 30 cm, one of them with an older version of Pro. Ten times we set the limits of the check on nine characters and let it predict the one we left out. It was right for 79 of 90 joints.</p>
+          <p>Trust the knees and hips most: right on all ten. Trust the shoulders least: right for 13 of 20. Eight of the eleven misses looked likely here, and Pro skipped them. Other heights are less sure, most of all below 25 cm. So take the result as a prediction, not a promise.</p>
+          <p>The check does not make the cut itself. It looks whether an arm, a leg or the head would come free at the spots where Pro tries, and whether it is thick enough there. Check every joint in Blender before you print.</p>
+          <p>Clothes matter most. One VRoid sample avatar in a skirt got all 9 joints. Two other VRoid characters, in a dress and a short skirt, got 8 and 6, with both knees and both hips. Four in trousers or a long coat got 3, 3, 2 and 0. The neck and shoulders were often skipped too.</p>
+
+          <h2>Free or Pro?</h2>
+          <p>Free adds ball joints and pins, one at a time, where you put them. Pro reads your character&rsquo;s rig (the bones inside it), adds hinges too, and does the whole figure in one click. Both run in Blender, a free 3D program for your computer.</p>
+          <p><a href="/click-joints/free/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=bottom" data-umami-event="naar-gratis" data-umami-event-pagina="joint-check" data-umami-event-plek="onder">Try it free</a> &middot; <a href="/click-joints/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=bottom" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="onder">Click Joints Pro, $19</a></p>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. VRoid is a trademark of pixiv Inc. Dortus is not affiliated with either.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="lezer.js" defer></script>
+  <script src="gewrichten.js" defer></script>
+  <script src="pagina.js" defer></script>
+</body>
+</html>
