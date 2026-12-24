@@ -31,7 +31,7 @@
     "@type": "SoftwareApplication",
     "name": "Click Cuts",
     "applicationCategory": "DesignApplication",
-    "operatingSystem": "Blender 4.2以降（Windows、macOS、Linux）",
+    "operatingSystem": "Blender 4.5以降（Windows、macOS、Linux）",
     "url": "https://dortus.com/ja/click-cuts/",
     "inLanguage": "ja",
     "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
@@ -85,7 +85,7 @@
           <a class="btn btn-light" href="https://dortus.booth.pm/items/9304014?utm_source=dortus-ja&amp;utm_medium=click-cuts&amp;utm_campaign=hero-ja" data-umami-event="koop-booth-click-cuts" data-umami-event-pagina="click-cuts-ja" data-umami-event-plek="hero">BOOTHで購入（¥3,000） <span class="arrow" aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-line" href="#start">ガイドを読む <span class="arrow" aria-hidden="true">&darr;</span></a>
         </div>
-        <p class="small enter enter-2" style="margin: 0.9rem 0 0">¥3,000（買い切り） &middot; Blender 4.2以降</p>
+        <p class="small enter enter-2" style="margin: 0.9rem 0 0">¥3,000（買い切り） &middot; Blender 4.5以降</p>
         <figure class="frame enter" style="margin: 2.4rem 0 0">
           <span class="frame-media">
             <img src="/click-cuts/hero.jpg" alt="左：高さ520 mmの馬の像が、256 mmのプリンターベッドを示す金色の箱から大きくはみ出している。右：ワンクリックのあと、同じ像が12個の色分けされたパーツと48本のピンになり、すべてのパーツがベッドに収まる。画像内の文字は英語。" width="1600" height="900" style="display:block; width:100%; height:auto" />
@@ -98,7 +98,7 @@
       <div class="wrap">
         <div class="in-short-card">
           <h2 id="in-short-title" class="in-short-label">かんたんに言うと</h2>
-          <p>Blender の表示言語を日本語にすると（Edit &gt; Preferences &gt; Interface &gt; Language）、Click Cuts のパネルのボタン、説明、メッセージも日本語になります。ほかの言語では英語のままです。このガイドでは、日本語表示のボタン名を使い、英語表示の名前を（）で添えています。Blender 4.2以降。変更のたびに Blender 4.2 と 5.3 でテストしています。</p>
+          <p>Blender の表示言語を日本語にすると（Edit &gt; Preferences &gt; Interface &gt; Language）、Click Cuts のパネルのボタン、説明、メッセージも日本語になります。ほかの言語では英語のままです。このガイドでは、日本語表示のボタン名を使い、英語表示の名前を（）で添えています。Blender 4.5以降で使ってください（<a href="#faq-blender">理由</a>）。</p>
           <ul class="cc-toc" aria-label="このページの内容">
             <li><a href="#start">はじめに</a></li>
             <li><a href="#fit-test">フィットテスト</a></li>
@@ -119,7 +119,7 @@
           <h2>はじめに</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p id="install"><strong>インストール：</strong>zipをダウンロードしたら、解凍せずに使います。Blenderで Edit &gt; Preferences &gt; Get Extensions &gt; 右上の矢印 &gt; Install from Disk を選び、zipを指定してください。zipを Blender のウィンドウにドラッグして確認する方法でもインストールできます。zipではなくフォルダーになった場合は<a href="#faq-folder">よくある質問</a>を見てください。新しいバージョンも同じ方法でインストールします。</p>
+          <p id="install"><strong>インストール：</strong>Blender 4.5以降を使ってください。Linux では blender.org の Blender を使ってください。Ubuntu のパッケージ版では正しく切断できません。zipをダウンロードしたら、解凍せずに使います。Blenderで Edit &gt; Preferences &gt; Get Extensions &gt; 右上の矢印 &gt; Install from Disk を選び、zipを指定してください。zipを Blender のウィンドウにドラッグして確認する方法でもインストールできます。zipではなくフォルダーになった場合は<a href="#faq-folder">よくある質問</a>を見てください。新しいバージョンも同じ方法でインストールします。</p>
           <p><strong>パネルを開く：</strong>3DビューポートでNキーを押し、「Click Cuts」タブを開きます。または、モデルをクリックしてから右クリックし、「ベッドに合わせて分割（Click Cuts）」を選ぶと、分割してタブも開きます。</p>
           <h3 id="first-split">最初の分割</h3>
           <ol class="cc-steps">
@@ -252,7 +252,7 @@
           <h2>大きなモデル</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p>100万面以上のモデルでは、「ベッドに合わせて分割」の下に目安の時間が表示され、8 GB 以上必要なときはメモリの行も表示されます。Blender 5.3 で100万面のスキャンをテストしたところ、約40秒でした（2コアのテスト機）。Blender 4.2 から 4.4 では同じスキャンに約3分かかり、メモリも約2倍必要なので、とても大きなスキャンには新しい Blender を使ってください。</p>
+          <p>100万面以上のモデルでは、「ベッドに合わせて分割」の下に目安の時間が表示され、8 GB 以上必要なときはメモリの行も表示されます。Blender 5.3 で100万面のスキャンをテストしたところ、約40秒でした（2コアのテスト機）。</p>
         </div>
       </div>
     </section>
@@ -263,9 +263,9 @@
           <h2>よくある質問</h2>
         </div>
         <div class="faq">
-          <details>
+          <details id="faq-blender">
             <summary>どの Blender で使えますか？</summary>
-            <p>4.2以降で、エクステンションとして使えます。変更のたびに Blender 4.2 と 5.3 でテストしています。</p>
+            <p>4.5以降で使ってください。Blender 4.2～4.4 にもインストールできますが、使わないでください。パーツどうしが重なり合ったモデルでは一部が失われることがあり、それでもパネルに「すべてベッドに収まります」と表示される場合があります。そこで一部が失われたモデルも、Blender 4.5 と 5.3 ではすべて残りました。4.2 と 4.4 でのテストでは、あるフィギュアの体積の約85%が失われました。新しい Blender は無料で、古いバージョンと並べてインストールできます。ただし、どのバージョンでも、マントやヘルメットのような厚みのない開いた面は消えることがあります。プリントの前に、各パーツを確認してください。古い Blender で分割したモデルは、プリントする前に 4.5以降でもう一度分割してください。Linux では blender.org の Blender を使ってください。Ubuntu のパッケージ版では正しく切断できません。</p>
           </details>
           <details>
             <summary>パネルを日本語にするには？</summary>
@@ -273,7 +273,7 @@
           </details>
           <details id="faq-folder">
             <summary>インストールできない、zipではなくフォルダーになった</summary>
-            <p>Mac の Safari はダウンロードしたファイルを自動で解凍することがあり、Blender はフォルダーをインストールできません。Chrome や Firefox など別のブラウザーでもう一度ダウンロードし、開かずにzipを Blender にドラッグしてください。Blender のバージョンも確認してください：左上の Blender のロゴ、About Blender。Click Cuts には Blender 4.2以降が必要で、古いバージョンにはインストールできません。それでもだめなときは、Blender のバージョンとエラーのスクリーンショットを付けて、ストアからメッセージを送ってください（英語で対応します）。</p>
+            <p>Mac の Safari はダウンロードしたファイルを自動で解凍することがあり、Blender はフォルダーをインストールできません。Chrome や Firefox など別のブラウザーでもう一度ダウンロードし、開かずにzipを Blender にドラッグしてください。Blender のバージョンも確認してください：左上の Blender のロゴ、About Blender。Blender 4.5以降を使ってください。4.2 より古いバージョンにはインストールできません。それでもだめなときは、Blender のバージョンとエラーのスクリーンショットを付けて、ストアからメッセージを送ってください（英語で対応します）。</p>
           </details>
           <details id="faq-cookie">
             <summary>インストール時に「acquire(): cookie doesn't exist! (when it should)」と出る</summary>
@@ -317,7 +317,7 @@
           </details>
           <details>
             <summary>壊れたメッシュも直りますか？</summary>
-            <p>メッシュを閉じますが、形そのものの問題は直しません。「ベッドに合わせて分割」は、まず離れた継ぎ目をつないで穴をふさぎ、細部を保ちます。それで足りないときはボクセルのコピーを作ります（テストした23モデル中10モデルで必要でした）。ボクセルサイズ（初期値 1 mm）より細かい部分は失われることがあり、時間も長くかかります。小さなゲームキャラクター2体では、分割に約30秒かかりました（4コアのテスト機）。とても大きいモデルや細かいモデルは、先にきれいにする必要があるかもしれません。</p>
+            <p>メッシュを閉じますが、形そのものの問題は直しません。「ベッドに合わせて分割」は、まず離れた継ぎ目をつないで穴をふさぎ、細部を保ちます。それで足りないときはボクセルのコピーを作ります（テストした23モデル中10モデルで必要でした）。ボクセルサイズ（初期値 1 mm）より細かい部分は失われることがあり、時間も長くかかります。厚みのない開いた面は、丸ごと消えることもあります。テストした騎士のフィギュアでは、ヘルメットとマントが消えましたが、パネルには「すべてベッドに収まります」と表示されました。小さなゲームキャラクター2体では、分割に約30秒かかりました（4コアのテスト機）。とても大きいモデルや細かいモデルは、先にきれいにする必要があるかもしれません。</p>
           </details>
           <details>
             <summary>元のモデルは変わりますか？</summary>
@@ -345,7 +345,7 @@
         <dl class="facts facts-4" style="margin-top: 1.6rem">
           <div>
             <dt>対応</dt>
-            <dd>Blender 4.2以降。変更のたびに 4.2 と 5.3 でテスト</dd>
+            <dd>Blender 4.5以降（<a href="#faq-blender">理由</a>）</dd>
           </div>
           <div>
             <dt>書き出し</dt>
