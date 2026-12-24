@@ -93,7 +93,8 @@
 
     <section class="from-blender" id="from-blender" hidden aria-labelledby="from-blender-title">
       <h2 id="from-blender-title">Pro adds the joints to your rigged figure in one click.</h2>
-      <p>Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning.</p>
+      <p>The free version places one joint at a time. If your character has a rig, Pro tries up to nine in one click: neck, shoulders, elbows, hips and knees, with an end stop on the hinges. Check the outfit first: a clear gap between the legs works best. With a long coat, or trousers whose legs touch, Pro usually skips the knees and hips.</p>
+      <p>Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning. <a href="#yours" data-umami-event="naar-werkt-het" data-umami-event-pagina="click-joints" data-umami-event-plek="blender-landing">See what we tested</a>.</p>
       <p>Coming from the free version: just enable Pro. It turns the free Click Joints off for you and removes nothing. Your joints and settings stay in the .blend file.</p>
       <div class="cta">
         <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=blender&amp;utm_medium=addon-prefs&amp;utm_campaign=pro&amp;utm_content=blender-landing" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="blender-landing">Get Click Joints Pro, $19</a>
@@ -149,7 +150,7 @@
       <div class="works">
         <div>
           <h3>VRoid</h3>
-          <p>All 9 on one sample avatar. On six others, all with clothes, it placed 8, 6, 3, 3, 2 and 0. Send us yours and we&rsquo;ll show you what you get, free.</p>
+          <p>All 9 on one sample avatar in a skirt. Six others got 8, 6, 3, 3, 2 and 0. The 8 and 6 wore a dress and a short skirt, the other four trousers or a long coat. Send us yours and we&rsquo;ll show you what you get, free.</p>
         </div>
         <div>
           <h3>Mixamo</h3>
@@ -160,6 +161,7 @@
           <p>All 9 on our own bare test body with VRChat bone names. We haven&rsquo;t tried a BOOTH avatar yet. A long skirt or coat can get in the way of the hip joints.</p>
         </div>
       </div>
+      <p class="qs-after" id="legs"><strong>Made it in VRoid? Check the outfit first.</strong> A short skirt or a dress above the knee, with a clear gap between the legs, works best: those got both knees and both hips. A long coat, or trousers whose legs touch, turns both legs into one piece, and then Pro usually skips the knees and hips. You can change the outfit in VRoid Studio before you export. <a href="/click-joints/joint-check/" data-umami-event="naar-gewrichtencheck" data-umami-event-pagina="click-joints">Check your .vrm in the browser</a>, free.</p>
       <h3 id="no-rig" style="font: 700 21px/1.25 var(--head); margin: 28px 0 12px">No rig, like a sculpt or a plain STL? Joint by joint.</h3>
       <p class="qs-after">Point at a joint with the 3D cursor (Shift + right click) and click Shoulder, Elbow, Hip, Knee, Ankle or Neck. Pro makes the cut there. It takes trial and error. On six test characters without their rig, knees usually worked, elbows and necks about half the time. Hips mostly failed: we never got both hips on one figure. Some cuts landed in the wrong place while the add-on still showed green. So look at every cut, and press Ctrl + Z if it&rsquo;s wrong. You can also export your model as OBJ or FBX, <a href="/click-joints/gids/mixamo-character-3d-print/" data-umami-event="naar-mixamo-gids" data-umami-event-pagina="click-joints" data-umami-event-plek="no-rig">add a rig in Mixamo first</a>, then use the one-click button.</p>
       <div class="box" id="pro-demo">
@@ -248,7 +250,7 @@
       <div class="proof">
         <figure>
           <img src="media/results/vroid-exploded.jpg" alt="Render of the VRoid sample avatar with the parts pulled apart, head and arms off at the ball joints of neck and shoulders, legs off at the hip hinges." width="800" height="1000" loading="lazy" />
-          <figcaption><strong>VRoid sample avatar: 9 of 9 joints</strong>Hinges at elbows, knees and hips, ball joints at neck and shoulders. Blender 5.3. On six other VRoid characters, all with clothes: 8, 6, 3, 3, 2 and 0.</figcaption>
+          <figcaption><strong>VRoid sample avatar: 9 of 9 joints</strong>Hinges at elbows, knees and hips, ball joints at neck and shoulders. Blender 5.3. On six other VRoid characters: 8, 6, 3, 3, 2 and 0.</figcaption>
         </figure>
         <figure>
           <img src="media/results/mixamo-rig-exploded.jpg" alt="Render of a test figure with a Mixamo rig with the parts pulled apart; the hips stay in one piece." width="800" height="1000" loading="lazy" />
