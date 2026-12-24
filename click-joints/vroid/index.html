@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>No 3D model yet? Make your VRoid figure, from VRoid Studio to 3D print · Dortus</title>
-  <meta name="description" content="Your character as a poseable figure, even without a 3D model: make it in the free VRoid Studio, export VRM, open it in Blender, add joints with Click Joints and print it on your own 3D printer." />
+  <title>VRoid figure with moving joints: from VRoid Studio to 3D print · Dortus</title>
+  <meta name="description" content="Turn a VRoid character into a poseable 3D print: export VRM, open it in Blender, add joints. With fixes for missing hips, knees and shoulders." />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/assets/app-icon.png" />
@@ -15,7 +15,7 @@
   <link rel="alternate" hreflang="en" href="https://dortus.com/click-joints/vroid/" />
   <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/click-joints/vroid/" />
   <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-joints/vroid/" />
-  <meta property="og:title" content="No 3D model yet? Start in VRoid Studio" />
+  <meta property="og:title" content="VRoid figure with moving joints: from VRoid Studio to 3D print" />
   <meta property="og:description" content="From your character to a figure you can pose in your hand: VRoid Studio, Blender and Click Joints, then your own 3D printer." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://dortus.com/click-joints/vroid/" />
@@ -34,6 +34,10 @@
     .vroid-fig { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.8rem; margin: 1.6rem 0 0.4rem; max-width: 980px; align-items: end; }
     @media (max-width: 640px) { .vroid-fig { grid-template-columns: 1fr 1fr; } .vroid-fig figure:first-child { grid-column: 1 / -1; } }
     .sources li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .fix-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin: 0.8rem 0 1rem; }
+    .fix-table th, .fix-table td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid rgba(19, 33, 58, 0.18); }
+    .fix-steps { padding-left: 1.5rem; }
+    .fix-steps li { margin-bottom: 0.45rem; }
     .faq details { margin: 0 0 0.7rem; }
     .faq summary { font-weight: 700; cursor: pointer; }
   </style>
@@ -80,6 +84,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The free version places one ball or pin joint per click, at the 3D cursor. Pro ($19, one payment) reads the skeleton: Figure from rig places the main joints in one click, with hinges that have an end stop (135° by default, or the limit set in your rig; 90° and 115° are presets too). Results vary by model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are both legs of my VRoid model one piece?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The legs or trouser legs touch, so they fuse when the model is made solid. Open each leg about 10 degrees in Pose Mode before you make the model watertight. We tried it on six dressed sample characters: three got more joints, two stayed the same and one lost two joints."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my character wear shorts in VRoid Studio, but long trousers in the print file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "VRoid can hide part of a garment with a transparent texture. The hidden part can still be in the file. Blender's Solid view, the grey one you start in, shows the real shape. Material Preview hides it again."
       }
     },
     {
@@ -159,19 +179,19 @@
             </li>
             <li id="blender">
               <h3>Open it in Blender</h3>
-              <p>Download Blender from <a href="https://www.blender.org/download/">blender.org</a>. It is free; you need version 4.2 or newer. For Pro we recommend 4.5 or newer: in 4.2 it can skip many joints. Already have an older Blender? A newer one installs next to it. There are two free ways to open a <code>.vrm</code>:</p>
+              <p>Download Blender from <a href="https://www.blender.org/download/">blender.org</a>. It is free; you need version 4.2 or newer. On Linux, get it from blender.org, not from Ubuntu&rsquo;s own packages: joints are not cut properly there. For Pro we recommend 4.5 or newer: in 4.2 it can skip many joints. Already have an older Blender? A newer one installs next to it. There are two free ways to open a <code>.vrm</code>:</p>
               <p><strong>The way we tested with Click Joints:</strong> rename <em>avatar.vrm</em> to <em>avatar.glb</em> (the import window only shows .glb and .gltf), then <em>File &gt; Import &gt; glTF 2.0</em>. Set <em>Bone Dir</em> to <em>Temperance</em>, so the bones point the right way.<br />
               <strong>Or the VRM Add-on for Blender</strong> (free, on Blender Extensions). It adds <em>File &gt; Import &gt; VRM (.vrm)</em>, so you can open the file as it is. Not tested with Click Joints yet: if joints are skipped, use the first way.</p>
             </li>
             <li id="size">
               <h3>Make it about 30 cm tall</h3>
-              <p>Select the armature, press <strong>S</strong> and scale it until the character is about 0.3 m tall. To check, select the mesh, press <strong>N</strong> and read <em>Dimensions</em> Z. Thin anime arms need this size for a hinge; much smaller, and the elbows are skipped. Is the height right? Then skip <a href="/click-joints/docs/#convert">Convert to mm</a>, even if the Click Joints panel shows it. Only click it when the unit is wrong, and check the height again.</p>
+              <p>Is Blender&rsquo;s start cube still there? Click <em>Cube</em> in the list at the top right and press <strong>Delete</strong>. Then click <em>Armature</em> in that list, move the mouse over the character, press <strong>S</strong>, type <strong>0.18</strong> and press <strong>Enter</strong>. The seven VRoid sample characters we use come out 27 to 35 cm tall that way. The character is now small on your screen: choose <em>View &gt; Frame Selected</em>. To check the height, select the mesh, press <strong>N</strong> and read <em>Dimensions</em> Z. Thin anime arms need this size for a hinge; much smaller, and joints are skipped. Is the height right? Then skip <a href="/click-joints/docs/#convert">Convert to mm</a>, even if the Click Joints panel shows it. Only click it when the unit is wrong, and check the height again.</p>
             </li>
             <li id="joints">
               <h3>Place the joints with Click Joints</h3>
               <p>Install Click Joints: in Blender, open <em>Edit &gt; Preferences &gt; Get Extensions</em>, search for <strong>joints</strong> and press <em>Install</em>. Press <strong>N</strong> and open the tab <strong>Click Joints</strong>. Click the body (a VRoid character has a body, a face and hair) and click <a href="/click-joints/docs/#check">Check mesh</a>; if it says the mesh is not watertight, click <em>Make watertight</em>, which joins the rest to it.</p>
               <p><strong>Free:</strong> one joint per click. <strong>Shift + right click</strong> on a joint to put the 3D cursor there, then click <a href="/click-joints/docs/#place">Place joint</a>. Do this for each joint. Before the next joint, turn off <em>Exploded view</em> and click the part you want to cut.<br />
-              <strong>Pro:</strong> your VRoid character already has a skeleton. Pro reads it: click <a href="/click-joints/docs/#from-rig">Figure from rig</a> and it places ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward, and hinges with an end stop at the elbows and knees. The list shows how far each joint bends, in degrees. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning. If a joint is skipped, you can try it by hand, at a spot you pick.</p>
+              <strong>Pro:</strong> your VRoid character already has a skeleton. Pro reads it: click <a href="/click-joints/docs/#from-rig">Figure from rig</a> and it places ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward, and hinges with an end stop at the elbows and knees. The list shows how far each joint bends, in degrees. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning. If a joint is skipped, see <a href="#missing-joints">why it happens and what you can do</a>, or try it by hand, at a spot you pick.</p>
               <figure class="frame" style="max-width: 600px; margin: 0.6rem 0 0.8rem"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender screenshot: the VRoid sample character on the left, the Click Joints panel on the right with Rig found: Armature, Figure from rig, Make figurine and Load sample character." width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small" style="margin-top: 0.3rem">A real screenshot in Blender (Pro): when a skeleton is found, the panel says Rig found, with Figure from rig right under it.</figcaption></figure>
             </li>
             <li id="print">
@@ -183,6 +203,68 @@
 
           <h3 id="yours">May you print it?</h3>
           <p>A character you made yourself is yours. Preset items in VRoid Studio and items you bought, for example on BOOTH, come with their own terms: check them before you sell prints.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="missing-joints" aria-labelledby="missing-title">
+      <div class="wrap">
+        <div class="prose">
+          <h2 id="missing-title">Joints missing, or both legs in one piece? Why it happens and what you can do</h2>
+          <p>We ran Click Joints Pro 1.2.30 on seven dressed VRoid sample characters, 30 cm tall. Without any changes they got 9, 8, 6, 3, 3, 2 and 0 of the 9 joints. Often it is the clothes or the pose, and you can change the pose yourself.</p>
+          <figure class="frame" style="max-width: 760px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/vroid-fix/legs-before-after.jpg" alt="Two renders of the same VRoid sample character. Left, legs together: joints at the neck and elbows only. Right, legs opened 10 degrees: hips and knees are cut too." width="1080" height="700" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small" style="margin-top: 0.3rem">Same character, same button. Left: legs together, 3 joints. Right: each leg opened 10&deg; first, 7 joints. Green marks the faces around a cut; the shoulders were not cut in either one. Renders in Blender, not prints.</figcaption></figure>
+
+          <h3 id="why">Why joints go missing</h3>
+          <p>Six of the seven characters missed 32 joints between them. We grouped the messages Click Joints Pro gave. As far as we can tell, these are the causes:</p>
+          <ul>
+            <li><strong>The legs or trouser legs touch: 14 of 32.</strong> A 3D printer needs solid parts, so the model is fused into one closed shape first. Legs that touch become one block, and there is no room for a hip or knee. This can happen with any tool that fuses the model, also when you want a statue.</li>
+            <li><strong>The shoulder does not fit: 9 of 32.</strong> The elbow takes the room, or the shoulder sits in a wide sleeve or an open vest.</li>
+            <li><strong>The cut would leave a loose piece or lose a part: 6 of 32.</strong> Mostly wide sleeves and trouser legs.</li>
+            <li><strong>The neck is short, thin or covered by a collar or hair: 3 of 32.</strong></li>
+          </ul>
+          <p><strong>Clothes you cannot see.</strong> VRoid can hide part of a garment with a transparent texture. In VRoid Studio you see shorts, but the full trouser leg can still be in the file, and it gets fused too. In one sample file, two thirds of the trouser faces were invisible. Most of our sample files were saved with old VRoid Studio versions (0.8 to 0.13), so your own export may not have this. Check it in Blender: <em>Solid</em> view, the grey one you start in, shows the real shape.</p>
+
+          <h3 id="open-legs">Hips or knees missing: open the legs a little</h3>
+          <p>Do this after step 4 and before <em>Make watertight</em> or <em>Figure from rig</em>. Already clicked? Press <strong>Ctrl + Z</strong> until your whole character is back.</p>
+          <ol class="fix-steps">
+            <li>Click <em>Armature</em> in the list at the top right. Choose <em>View &gt; Viewpoint &gt; Front</em>, then <em>View &gt; Frame Selected</em>. You may see the back of the character. That is fine.</li>
+            <li>With the mouse over the character, press <strong>Ctrl + Tab</strong> for Pose Mode, then <strong>Alt + Z</strong> to see the bones.</li>
+            <li>Click the upper leg bone on the <strong>left of your screen</strong>. Press <strong>R</strong>, then <strong>Y</strong>, type <strong>10</strong> and press <strong>Enter</strong>.</li>
+            <li>Click the upper leg bone on the <strong>right</strong>. Same keys, but type <strong>-10</strong>.</li>
+            <li>Press <strong>Alt + Z</strong>, then <strong>Ctrl + Tab</strong> to go back. Click the body and go on with step 5.</li>
+          </ol>
+          <figure class="frame" style="max-width: 420px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/vroid-fix/open-legs.jpg" alt="Blender screenshot: the leg bones of a VRoid character in Pose Mode, both upper legs turned outwards." width="420" height="400" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small" style="margin-top: 0.3rem">Both upper leg bones turned 10&deg;.</figcaption></figure>
+          <p>The figure keeps this pose as its starting position. Fewer joints than before? Undo until the legs are straight again and try 8 instead of 10.</p>
+          <p><em>Figure from rig</em> can take many minutes on a dressed character: 4 to 23 minutes on our test computer without changes, and once more than 40 with the legs opened. Blender looks frozen while it works.</p>
+          <p><strong>With the free version</strong> (0.1.14) we tried it once, on the character in the picture. Legs together: a knee joint at the left leg took both lower legs off as one part. Legs opened: only the leg we picked. A hip joint still took both legs off, even with the legs open. So look at which part comes off, also when the panel says <em>Good fit</em>.</p>
+
+          <h3 id="limit-elbow">Shoulders missing: let the elbow bend less (Pro)</h3>
+          <p>Pro gives an elbow a bend of up to 135&deg;, and that takes room in the upper arm. With 90&deg; there may be room for the shoulder. Already clicked <em>Figure from rig</em>? Press <strong>Ctrl + Z</strong> until your whole character is back.</p>
+          <ol class="fix-steps">
+            <li>Go to Pose Mode and show the bones, as above. Click a lower arm bone.</li>
+            <li>On the right, open the <em>Bone Constraints</em> tab, the lowest icon in the column. Choose <em>Add Bone Constraint &gt; Limit Rotation</em>.</li>
+            <li>Tick <em>Limit X</em>, double-click the number below it (Max) and type <strong>90</strong>. Set <em>Owner</em> to <em>Local Space</em>.</li>
+            <li>Do the same for the other arm. Go back to Object Mode, click the body and click <em>Figure from rig</em>.</li>
+          </ol>
+          <figure class="frame" style="max-width: 238px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/vroid-fix/limit-elbow.jpg" alt="Blender screenshot: Limit Rotation with Limit X ticked, 0 and 90 degrees, and Owner set to Local Space." width="238" height="345" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small" style="margin-top: 0.3rem">The elbow limit in Blender.</figcaption></figure>
+
+          <h3 id="numbers">What it did in our tests</h3>
+          <table class="fix-table">
+            <thead><tr><th scope="col">VRoid sample character</th><th scope="col">No changes</th><th scope="col">Legs 10&deg;</th><th scope="col">Elbow 90&deg;</th></tr></thead>
+            <tbody>
+              <tr><td>AvatarSample_D</td><td>9</td><td>7</td><td>not tried</td></tr>
+              <tr><td>Sendagaya Shino</td><td>6</td><td>6</td><td>8</td></tr>
+              <tr><td>Sakurada Fumiriya</td><td>3</td><td>7</td><td>not tried</td></tr>
+              <tr><td>AvatarSample_C (long coat)</td><td>3</td><td>3</td><td>4</td></tr>
+              <tr><td>AvatarSample_A</td><td>2</td><td>3</td><td>3</td></tr>
+              <tr><td>AvatarSample_B (long dress)</td><td>0</td><td>6</td><td>not tried</td></tr>
+            </tbody>
+          </table>
+          <p class="small">Joints out of 9, Click Joints Pro 1.2.30, Blender 5.3.0, 30 cm tall, December 2026. HairSample_Female got 8 without changes and 9 with both changes together.</p>
+          <p>With the elbow at 90&deg;, Shino gained both shoulders and AvatarSample_C one shoulder. AvatarSample_A gained the neck, but no shoulder. On Shino the new shoulder cuts also ran down the sides of the hair, jumper and skirt, so check how it looks.</p>
+          <p><strong>Look at every hip.</strong> Click Joints Pro also placed one hip on AvatarSample_A, with either change, and one on AvatarSample_C with the elbow at 90&deg;. Both legs still hung together there: the cut on C went straight through the coat. The panel called them <em>Good fit</em>, but we left them out of the table. A good hip lets one leg come off, not both.</p>
+          <p><strong>It does not always help.</strong> AvatarSample_D lost both hips with the legs at 10&deg;, and kept all 9 joints at 8&deg;. So count the joints before and after, and keep the better one. On AvatarSample_B six joints were placed, but the long dress came out torn. A long coat or dress is still hard: closer-fitting clothes leave more room.</p>
+          <p>These are counts from Blender, not prints. A joint that was placed can still be too tight or too loose on your printer, so print one joint first.</p>
         </div>
       </div>
     </section>
@@ -205,6 +287,8 @@
           <h2 id="faq">Questions</h2>
           <details><summary>Do I need Blender experience?</summary><p>No. This page names every menu and key you need. The add-on panel is in English.</p></details>
           <details><summary>What is the difference between the free Click Joints and Pro?</summary><p>The free version places one ball or pin joint per click, at the 3D cursor. Pro ($19, one payment) reads the skeleton: Figure from rig places the main joints in one click, with hinges that have an end stop (135&deg; by default, or the limit set in your rig; 90&deg; and 115&deg; are presets too). Results vary by model.</p></details>
+          <details><summary>Why are both legs of my VRoid model one piece?</summary><p>The legs or trouser legs touch, so they fuse when the model is made solid. Open each leg about 10 degrees in Pose Mode before you make the model watertight. We tried it on six dressed sample characters: three got more joints, two stayed the same and one lost two joints.</p></details>
+          <details><summary>Why does my character wear shorts in VRoid Studio, but long trousers in the print file?</summary><p>VRoid can hide part of a garment with a transparent texture. The hidden part can still be in the file. Blender's Solid view, the grey one you start in, shows the real shape. Material Preview hides it again.</p></details>
           <details><summary>Are the pictures on this page real prints?</summary><p>No. They are renders in Blender. Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits.</p></details>
           <details><summary>Can I sell the figures I print?</summary><p>Pro is for personal use. To sell figures, prints or poseable STL files, pick Studio ($49, commercial licence, on Gumroad). The rights to the character itself are separate: check the terms of presets and bought avatars.</p></details>
         </div>
