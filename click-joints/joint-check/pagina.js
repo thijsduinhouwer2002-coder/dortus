@@ -129,6 +129,7 @@
     }
     $("tip").hidden = !uit.some((g) => g.reden === "benen");
     $("metpro").hidden = !n; // geen gewrichten verwacht, dan ook Pro niet aanraden
+    if ($("demo")) $("demo").hidden = !n;
     teken(uit);
     return n;
   }
