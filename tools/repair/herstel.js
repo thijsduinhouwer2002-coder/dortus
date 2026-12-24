@@ -98,6 +98,9 @@ export function repair(tris) {
   for (let f = 0; f < F.length; f++) vol[triComp[f] >= 0 ? triComp[f] : holeComp] += signedVol(V, F[f]);
   for (let f = 0; f < F.length; f++) if (vol[triComp[f] >= 0 ? triComp[f] : holeComp] < 0) { F[f].reverse(); if (f < comp.length) report.flipped++; }
 
+  // whole shells that were turned: next to other shells this can be the inside of a hollow model
+  report.turnedShells = vol.reduce((n, v) => n + (v < 0 ? 1 : 0), 0);
+
   const out = new Float32Array(F.length * 9);
   F.forEach((t, i) => { for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) out[i * 9 + k * 3 + j] = V[t[k] * 3 + j]; });
   const left = edgeMap(F);

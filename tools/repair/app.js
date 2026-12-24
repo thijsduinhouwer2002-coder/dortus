@@ -82,6 +82,7 @@ function showReport(rep, m) {
     v.innerHTML = `<strong>Not fully closed yet</strong><span>${fixes.length ? cap(fixes.join(", ")) + ". " : ""}${why} The download has the repairs that worked; most slicers can print it, but the free splitter needs a closed model.</span>`;
   }
   if (closed && rep.badEdges) v.insertAdjacentHTML("beforeend", `<span class="sc-warn">${plural(rep.badEdges, "edge is", "edges are")} shared by more than two faces: two parts touch at an edge or a point. Check that spot before you print; a little overlap or a small gap there in a 3D program makes it clean.</span>`);
+  if (rep.turnedShells && rep.parts > 1) v.insertAdjacentHTML("beforeend", `<span class="sc-warn">A loose shell was turned the right way round. Is your model hollow on purpose? Then check that the inside is still hollow before you print.</span>`);
   if (rep.bigHoles) v.insertAdjacentHTML("beforeend", `<span class="sc-warn">A big hole got a patch. Look at the orange part in the view: a patch is flat or a fan of triangles, not the shape that was missing.</span>`);
 }
 const cap = (s) => s[0].toUpperCase() + s.slice(1);

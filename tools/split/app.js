@@ -7,6 +7,7 @@ import { proCard, proCardOff } from "./procard.js";
 import { PRO, proVisible, storedKey, storeKey, checkKey } from "./pro.js";
 import { readModel, make3MF } from "./formats.js";
 import { takeHandoff } from "./handoff.js";
+import { repair } from "../repair/herstel.js";
 
 const $ = (id) => document.getElementById(id);
 const status = (t, err) => { $("status").textContent = t; $("status").classList.toggle("is-error", !!err); };
@@ -30,7 +31,7 @@ const track = (name, data) => { try { if (window.umami) window.umami.track(name,
 const printerKey = () => $("printer").value;
 
 // model
-let tris = null, fileName = "model";
+let tris = null, fileName = "model", fixNote = ""; // fixNote: what the automatic repair did to this model
 async function setModel(buffer, name) {
   let kind;
   try {
@@ -42,23 +43,40 @@ async function setModel(buffer, name) {
   // a new model: the parts, downloads and Split Pro card of the old one no longer apply
   proCardOff(); files = [];
   $("result").hidden = true;
-  group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); }); group.clear(); $("empty").hidden = false;
+  group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); }); group.clear();
+  fixNote = "";
+  showModel();
   $("go").disabled = false;
-  status("");
+  tellFit();
   const soort = (name.match(/\.(stl|3mf|obj)$/i) || [, "stl"])[1].toLowerCase();
   track("split-bestand-geladen", { soort, bron: name === "example-sword.stl" ? "voorbeeld" : "eigen" });
 }
 function showSize() {
   if (!tris) return;
   const s = (+$("scale").value || 100) / 100;
-  const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
-  for (let i = 0; i < tris.length; i++) { const k = i % 3; if (tris[i] < mn[k]) mn[k] = tris[i]; if (tris[i] > mx[k]) mx[k] = tris[i]; }
-  const e = mn.map((v, k) => (mx[k] - v) * s);
+  const e = modelSize().map((v) => v * s);
   let t = `Model: ${e.map((v) => v.toFixed(0)).join(" x ")} mm.`;
   if (Math.max(...e) < 5) t += " That is very small: was it made in meters? Try Size 100000 %.";
   $("size").textContent = t;
 }
-$("scale").addEventListener("input", showSize);
+// after loading: say what happens next, so nobody waits for parts that only come after the button
+function tellFit() {
+  if (!tris) return;
+  const s = (+$("scale").value || 100) / 100, room = bed().map((v) => v - 2 * DEFAULTS.margin).sort((a, b) => a - b);
+  const e = modelSize().map((v) => v * s).sort((a, b) => a - b);
+  status(e.every((v, i) => v <= room[i])
+    ? "Your model is in. It looks like it already fits this printer. To print it bigger, raise Size and press Split to fit."
+    : "Your model is in. It is too big for this printer in one piece. Press Split to fit.");
+}
+function modelSize() {
+  const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < tris.length; i++) { const k = i % 3; if (tris[i] < mn[k]) mn[k] = tris[i]; if (tris[i] > mx[k]) mx[k] = tris[i]; }
+  return mn.map((v, k) => mx[k] - v);
+}
+// new numbers before splitting: update the line; after splitting the parts on screen are still the old ones
+const changed = () => { if (tris && $("result").hidden) tellFit(); };
+$("scale").addEventListener("input", () => { showSize(); changed(); });
+for (const id of ["printer", "cx", "cy", "cz"]) $(id).addEventListener("change", changed);
 $("file").addEventListener("change", async () => {
   const f = $("file").files[0];
   if (f) setModel(await f.arrayBuffer(), f.name);
@@ -130,6 +148,21 @@ function geo(m) {
   g.computeVertexNormals();
   return g;
 }
+// the whole model in one color, before it is split
+function showModel() {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(tris), 3));
+  g.computeVertexNormals(); g.computeBoundingBox();
+  group.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: "#8b95a8", roughness: 0.6, metalness: 0.05, side: THREE.DoubleSide })));
+  frame(g.boundingBox);
+}
+function frame(b2) {
+  const c2 = b2.getCenter(new THREE.Vector3()), r = b2.getSize(new THREE.Vector3()).length() / 2 || 1;
+  controls.target.copy(c2);
+  camera.position.copy(c2.clone().add(new THREE.Vector3(1.1, -1.6, 0.8).normalize().multiplyScalar(r / Math.sin((camera.fov * Math.PI) / 360) * 1.05)));
+  camera.near = r / 100; camera.far = r * 20; camera.updateProjectionMatrix();
+  $("empty").hidden = true;
+}
 function label(text, color) {
   const c = document.createElement("canvas"); c.width = 128; c.height = 128;
   const x = c.getContext("2d");
@@ -164,11 +197,7 @@ function show(parts) {
     s.scale.set(tag, tag, 1);
     group.add(s);
   });
-  const c2 = b2.getCenter(new THREE.Vector3()), r = b2.getSize(new THREE.Vector3()).length() / 2;
-  controls.target.copy(c2);
-  camera.position.copy(c2.clone().add(new THREE.Vector3(1.1, -1.6, 0.8).normalize().multiplyScalar(r / Math.sin((camera.fov * Math.PI) / 360) * 1.05)));
-  camera.near = r / 100; camera.far = r * 20; camera.updateProjectionMatrix();
-  $("empty").hidden = true;
+  frame(b2);
 }
 
 
@@ -239,11 +268,35 @@ $("form").addEventListener("submit", async (e) => {
   try {
     status("Splitting...");
     await new Promise((r) => setTimeout(r, 30));
-    const model = toManifold(wasm, tris, (+$("scale").value || 100) / 100);
+    const size0 = (+$("scale").value || 100) / 100;
+    let model;
+    try { model = toManifold(wasm, tris, size0); } catch (open) {
+      if (!/not watertight/.test(open.message || "")) throw open;
+      // an open model: try the same repair as /tools/repair/ right here, so the visitor does not have to start over
+      status("The model has holes or loose edges. Repairing it first. This can take a minute on a very detailed model...");
+      await new Promise((r) => setTimeout(r, 30));
+      let fix;
+      try {
+        fix = repair(tris);
+        // a turned shell next to others can be the inside of a hollow model: do not fill that silently
+        if (fix.report.turnedShells && fix.report.parts > 1) throw new Error("hollow");
+        model = toManifold(wasm, fix.tris, size0);
+      }
+      catch (e2) {
+        track("split-herstel", { gelukt: "nee" });
+        throw new Error("The model is not watertight, and the automatic repair could not close it safely. Usually parts cut through each other or share an edge, or the model is hollow.");
+      }
+      tris = fix.tris;
+      const h = fix.report.holes;
+      fixNote = `This model was not closed, so it was repaired before cutting${h ? ` (${h} hole${h === 1 ? "" : "s"} filled)` : ""}. ` +
+        (fix.report.bigHoles ? "At least one big hole got a flat patch: check that spot before you print." : "Look the parts over before you print.");
+      track("split-herstel", { gelukt: "ja", gaten: h });
+    }
     const b = bed();
     const clearance = Math.min(1, Math.max(0, +$("clear").value || 0));
     const po = proOpts();
     const r = await splitModel(wasm, model, b, { clearance, ...po }, (t) => status(t));
+    if (fixNote) r.notes.unshift(fixNote);
     files = r.parts.map((p, i) => ({ name: `${pn(i)}.stl`, data: meshToSTL(p.onBed), color: COLORS[i % COLORS.length] }));
     for (const p of r.pinFiles) files.push({ name: p.name, data: meshToSTL(p.solid) });
     const all = r.parts.map((p, i) => ({ name: pn(i), mesh: p.onBed.getMesh() }));
@@ -267,7 +320,9 @@ $("form").addEventListener("submit", async (e) => {
       $("files").append(li);
     }
     $("result").hidden = false;
-    status("Done.");
+    status(n === 1 ? "Done." : `Done: ${n} parts, ready to download.`);
+    // on a phone the parts and the download are below the form: bring them into view
+    if ($("zip").getBoundingClientRect().bottom > window.innerHeight) view.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     track("split-klaar", { printer: printerKey(), delen: n, pro: proOn ? (po.magnets ? "magneet" : "") + (po.labels ? "label" : "") + (po.flat ? "plat" : "") || "aan" : "uit" });
     if (!proOn && n > 1 && proBox && !proBox.hidden) {
       await new Promise((res) => setTimeout(res, 30));
@@ -280,9 +335,10 @@ $("form").addEventListener("submit", async (e) => {
     }
   } catch (err) {
     status(err.message || String(err), true);
+    track("split-fout", { soort: /not watertight/.test(err.message || "") ? "open" : /no volume/.test(err.message || "") ? "leeg" : "anders" });
     // an open model: one click to the free repair tool
     if (/not watertight/.test(err.message || "")) {
-      const a = Object.assign(document.createElement("a"), { href: "/tools/repair/", textContent: " Open the free repair tool" });
+      const a = Object.assign(document.createElement("a"), { href: "/tools/repair/", textContent: " See what is wrong in the free repair tool" });
       a.dataset.umamiEvent = "split-naar-repair";
       $("status").append(a);
     }
@@ -373,6 +429,7 @@ function settings(r, b, clearance, po = {}) {
 function readme(r, b, clearance, po = {}) {
   return [
     `${fileName}, split to fit a ${b.join(" x ")} mm printer bed`,
+    ...(fixNote ? ["", fixNote] : []),
     "",
     po.magnets ? `${r.parts.length} parts (piece_01.stl and up) with ${r.pinCount} pairs of magnet holes: you need ${2 * r.pinCount} disc magnets of ${po.magD} x ${po.magH} mm. Units: millimeters.` : `${r.parts.length} parts (piece_01.stl and up) and ${r.pinCount} pins. Units: millimeters.`,
     ...(po.flat ? ["Every part lies on its biggest flat face (after a cut that is nearly always the cut face)."] : []),

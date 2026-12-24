@@ -93,7 +93,13 @@ export function proCard(r, clearance, c) {
   const k = Object.assign(document.createElement("button"), { type: "button", className: "st-link", textContent: "paste your license key" });
   k.addEventListener("click", c.onKey);
   hint.append("Bought it already? ", k, " and split again.");
-  box.append(buyLink("procardbuy", "na-knippen", "na-knippen"), hint);
+  // Click Cuts is the product people coming from this site have bought: name it for whoever works in Blender
+  const cc = document.createElement("p");
+  cc.className = "st-trynote";
+  const ca = Object.assign(document.createElement("a"), { href: "/click-cuts/", textContent: "See Click Cuts" });
+  ca.dataset.umamiEvent = "naar-click-cuts"; ca.dataset.umamiEventPagina = c.pagina; ca.dataset.umamiEventPlek = "na-knippen";
+  cc.append("Want to choose where it cuts, and work in Blender? ", ca, ", our add-on.");
+  box.append(buyLink("procardbuy", "na-knippen", "na-knippen"), hint, cc);
   $("zip").closest(".st-dl").after(box); // right under the download buttons, above the file list
   c.track("pro-kaart-getoond", { pagina: c.pagina, verbindingen: r.joins.length });
 }
