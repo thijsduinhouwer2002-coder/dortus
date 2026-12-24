@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Two characters that actually touch, in Blender (prototype)</title>
+  <meta name="description" content="A prototype that poses two rigged Blender characters until they really make contact. See what works, what still goes wrong, and tell us if you want it." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/touch/" />
+  <meta property="og:title" content="How do you get two characters to actually touch?" />
+  <meta property="og:description" content="A Blender prototype for handshakes, high fives, holding hands and more. Would you use it?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/touch/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/touch/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Two anime characters shaking hands, giving a high five and hugging." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="touch.css" />
+  <script defer src="/utm-door.js"></script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head" style="margin-bottom: 0">
+          <p class="eyebrow">Prototype &middot; Posing in Blender</p>
+          <h1>How do you get two characters to actually touch?</h1>
+          <p class="lede">Posing two characters together in Blender is slow work. The hands float, or they go straight through each other. We are testing a tool that moves both characters until they really make contact.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <div class="wil">
+            <h2>Would you use this?</h2>
+            <p>There is nothing to download yet. We only build it if enough people want it.</p>
+            <button type="button" class="btn btn-primary" id="wil" data-umami-event="wil-dit" data-umami-event-pagina="touch">I want this</button>
+            <div id="dank" hidden>
+              <p role="status" id="vraag" tabindex="-1"><strong>Thanks!</strong> Which pose would you want first?</p>
+              <p class="keuzes">
+                <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch" data-umami-event-pose="handshake">Handshake</button>
+                <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch" data-umami-event-pose="high-five">High five</button>
+                <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch" data-umami-event-pose="holding-hands">Holding hands</button>
+                <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch" data-umami-event-pose="hug">Hug</button>
+                <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch" data-umami-event-pose="arm-on-shoulder">Arm around the shoulder</button>
+                <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch" data-umami-event-pose="fight">Fight pose</button>
+                <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch" data-umami-event-pose="other">Something else</button>
+              </p>
+              <p id="dank2" role="status"></p>
+            </div>
+            <p class="small">We count clicks, not names. No account and no email needed.</p>
+          </div>
+
+          <figure>
+            <a href="two-characters-touching.jpg"><img src="two-characters-touching.jpg" width="1800" height="1586" alt="Two pairs of anime characters shaking hands, giving a high five, holding hands, catching a punch and hugging, with close-ups of the hands. In the last two pictures an arm around the shoulder still cuts through the other character." /></a>
+            <figcaption>Straight from the prototype, no pose fixed by hand. The last two pictures show a pose that still fails.</figcaption>
+          </figure>
+
+          <h2>How it works</h2>
+          <p>You pick two rigged characters and a pose. The tool then moves both of them, down to the fingers, until they touch. In our tests one pose took about 10 to 45 seconds on our test machine.</p>
+
+          <h2>What works, and what doesn&rsquo;t yet</h2>
+          <ul>
+            <li><strong>Works well:</strong> handshake, high five, holding hands and catching a punch, on both human and anime characters.</li>
+            <li><strong>Hit and miss:</strong> hugs and an arm around the shoulder. In our last test about half of them came out right.</li>
+            <li><strong>Often goes wrong:</strong> long loose hair, thick clothes and very big heads.</li>
+          </ul>
+          <p>It is an early test on a small set of characters, and we built it with help from AI.</p>
+
+          <p>How do you do this now? Tell us through <a href="/support.html">our support page</a>. We read everything.</p>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Made by <a href="/">Dortus</a>. <a href="/privacy.html">Privacy</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="touch.js" defer></script>
+</body>
+</html>
