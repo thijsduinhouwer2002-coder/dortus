@@ -130,7 +130,7 @@
             <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
             <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="Side view render of the avatar with a knee bent on its hinge." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
           </div>
-          <p class="small" style="margin: 0 0 1.2rem">The free VRoid sample avatar (CC0) at 30 cm after Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0): 9 of 9 joints. Renders in Blender, not prints. <a href="#results">All results</a>.</p>
+          <p class="small" style="margin: 0 0 1.2rem">The free VRoid sample avatar (CC0) at 30 cm after Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0): 9 of 9 joints. On six other VRoid characters, all with clothes, Pro 1.2.30 placed 8, 6, 3, 3, 2 and 0 of the 9 joints. Renders in Blender, not prints. <a href="#results">All results</a>.</p>
           <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem">
             <a class="btn btn-primary" href="#first-figure" data-umami-event="docs-naar-gids" data-umami-event-pagina="click-joints-docs">Your first figure in 4 steps <span class="arrow" aria-hidden="true">&darr;</span></a>
             <a class="btn btn-line" href="/click-joints/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="click-joints-docs">Not sure? Get a free Pro demo</a>
@@ -526,7 +526,7 @@
 
           <h2 id="figurine" style="margin-top: 2.5rem">Make figurine <span class="pro-tag">PRO</span></h2>
           <p>Top of the panel: <em>Or keep this pose as one statue</em>. Turns the posed figure, with hair and clothes on the same rig,
-          into one watertight statue with a round base and a hole for a disc magnet, and saves it as an STL. The original is kept, hidden.
+          into one solid statue and saves it as an STL. A round base with a hole for a disc magnet is added, but on some models it goes missing without a warning, so check the file before you print. On VRoid models the eyes come out blank and hair can get gaps. The original is kept, hidden.
           The options are in the Redo panel right after you click it.</p>
           <div class="opt" id="figurine-options">
             <h3>Figurine options</h3>
@@ -564,8 +564,8 @@
             <p>The Fit test buttons in Pro make the current joint shape. The separate free download is being updated. Before printing the whole figure, also test one joint from your own model.</p>
           </div>
 
-          <h2 id="results" style="margin-top: 2.5rem">Test results: what Pro did on two characters <span class="pro-tag">PRO</span></h2>
-          <p>Two figures, each scaled to 30 cm, then Make watertight and Figure from rig in Click Joints Pro: the VRoid avatar in 1.2.25 (Blender 5.3.0), the Mixamo test figure in 1.2.21 (Blender 5.2.5). Nothing tuned by hand. On these figures Figure from rig tries 9 joints: neck, both shoulders, elbows, hips and knees. These are renders in Blender, not prints: every part has its own colour so you can see the cuts.</p>
+          <h2 id="results" style="margin-top: 2.5rem">Test results: what Pro did on our test characters <span class="pro-tag">PRO</span></h2>
+          <p>First two figures with pictures, each scaled to 30 cm, then Make watertight and Figure from rig in Click Joints Pro: the VRoid avatar in 1.2.25 (Blender 5.3.0), the Mixamo test figure in 1.2.21 (Blender 5.2.5). Nothing tuned by hand. On these figures Figure from rig tries 9 joints: neck, both shoulders, elbows, hips and knees. These are renders in Blender, not prints: every part has its own colour so you can see the cuts.</p>
           <h3 style="margin: 1.6rem 0 0.2rem">VRoid sample avatar: 9 of 9 joints</h3>
           <p class="small" style="margin: 0">AvatarSample_D by VRoid Project, a sample avatar from an early VRoid Studio alpha, listed as CC0 on <a href="https://opengameart.org/content/vroid-studio-cc0-models">OpenGameArt</a>.</p>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1rem 0">
@@ -589,6 +589,17 @@
             <li><strong>Placed (7):</strong> both elbows and knees as hinges with a 135&deg; end stop, neck and both shoulders as ball joints (&plusmn;20&deg;).</li>
             <li><strong>Skipped (2):</strong> both hips. Pro&rsquo;s reason: <em>too close to another joint, keep 50 mm apart</em>.</li>
           </ul>
+          <h3 style="margin: 1.8rem 0 0.2rem">Six other VRoid characters: 8, 6, 3, 3, 2 and 0 joints</h3>
+          <p>Measured in December 2026 with Pro 1.2.30 in Blender 5.3.0: six characters with clothes, each at 30 cm, one click on Figure from rig, nothing tuned by hand. No pictures yet.</p>
+          <ul>
+            <li><strong>Wide dress:</strong> 8 of 9: all but the neck.</li>
+            <li><strong>Long hair, short skirt:</strong> 6 of 9: elbows, knees and hips.</li>
+            <li><strong>Trousers and a waistcoat:</strong> 3 of 9: both elbows and the neck.</li>
+            <li><strong>Long coat:</strong> 3 of 9: both elbows and one shoulder.</li>
+            <li><strong>Sweater and wide trousers:</strong> 2 of 9: both elbows.</li>
+            <li><strong>AvatarSample_B:</strong> 0 of 9.</li>
+          </ul>
+          <p>Two stocky game figures got 3 and 2 joints. A test model with bone names Pro does not know got 0.</p>
           <p>Results differ per model: on one buyer&rsquo;s own Mixamo model, Pro 1.2.24 placed 4 of 9: both elbows and both knees. Want to see yours first? Send it for a <a href="/click-joints/#pro-demo" data-umami-event="results-demo" data-umami-event-pagina="click-joints-docs">free Pro demo</a>. We only show a customer&rsquo;s result if they say yes.</p>
 
           <h2 id="compare-table" style="margin-top: 2.5rem">Free, Pro or Studio: full comparison</h2>
@@ -601,7 +612,7 @@
               <tr><th scope="row">Figure from rig: joints from your rig in one click</th><td>No</td><td>Yes</td><td>Yes</td></tr>
               <tr><th scope="row">Hinges with an end stop at elbows and knees</th><td>No</td><td>Yes</td><td>Yes</td></tr>
               <tr><th scope="row">Body part buttons for models without a rig</th><td>No</td><td>Yes</td><td>Yes</td></tr>
-              <tr><th scope="row">Fit test strip button and Make figurine (one statue with a magnet base)</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Fit test strip button and Make figurine (your pose as one statue)</th><td>No</td><td>Yes</td><td>Yes</td></tr>
               <tr><th scope="row">Sell the figures, prints and STLs you make</th><td>GPL code; if you sell, we&rsquo;d be glad if you chose Studio</td><td>No, for your own figures and prints</td><td>Yes, also on commission</td></tr>
               <tr><th scope="row">People</th><td>Anyone</td><td>1</td><td>Up to 5</td></tr>
               <tr><th scope="row">Updates</th><td>Free, also through Blender Extensions</td><td colspan="2">All Pro 1.x updates on Gumroad; 12 months on Superhive</td></tr>
@@ -614,9 +625,9 @@
 
           <h2 id="before-you-buy" style="margin-top: 2.5rem">Before you buy</h2>
           <dl class="opt" style="display: block">
-            <dt>Which characters work?</dt><dd>Two arms, two legs and a rig, about 25 cm or taller; about 30 cm is a good start. Pro adds no joints to fingers, tails or wings. VRChat: tested on our own figure, not yet on an avatar bought on BOOTH. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning.</dd>
+            <dt>Which characters work?</dt><dd>Two arms, two legs and a rig with bone names Pro knows, about 25 cm or taller; about 30 cm is a good start. Pro adds no joints to fingers, tails or wings. VRChat: tested on our own figure, not yet on an avatar bought on BOOTH. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning.</dd>
             <dt>Can it take any pose?</dt><dd>No. Our VRoid sample starts with its arms out to the side, and the shoulders tilt about 20°, so its arms don't hang straight down. Each leg swings forward, not back or sideways. The angles we measured are in <a href="#results">Test results</a>.</dd>
-            <dt>Will the face look as sharp as on screen?</dt><dd>No. VRoid models are open meshes, so Click Joints rebuilds them in steps of about 0.5 mm. Faces, eyes and hair tips come out coarser, and small details can disappear.</dd>
+            <dt>Will the face look as sharp as on screen?</dt><dd>No. VRoid models are open meshes, so Click Joints rebuilds them in steps of about 0.5 mm. Faces lose detail, the eyes come out blank, and hair can get gaps and ragged edges. Plan to paint the eyes after printing.</dd>
             <dt>Can a joint break?</dt><dd>Yes, if it's small or the fit is too tight. Make your figure about 30 cm tall and print one joint from your own model first. If the ball doesn't go in, change Opening or Clearance and print that joint again. How well it fits depends on your printer and material.</dd>
             <dt>May I print an avatar I bought?</dt><dd>Its own licence decides whether you may print it and sell the prints. For a Japanese VN3 licence, look at item Q, <span lang="ja">グッズ</span> (merchandise). Selling the files is a different question; most avatar licences forbid it. Studio covers our add-on, not your avatar.</dd>
             <dt>No 3D printer?</dt><dd>A print service can print the STL files.</dd>
