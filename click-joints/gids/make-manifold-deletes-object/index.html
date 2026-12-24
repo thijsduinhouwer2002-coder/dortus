@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Blender Make Manifold deletes my object? Do this first</title>
+  <meta name="description" content="Press Ctrl+Z, merge the split corners with M, By Distance, then run Make Manifold again. Tested in Blender 5.3.1, with fixes for skirts, capes and hair." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/gids/make-manifold-deletes-object/" />
+  <meta property="og:title" content="Blender Make Manifold deletes my object? Do this first" />
+  <meta property="og:description" content="Press Ctrl+Z, merge the split corners with M, By Distance, then run Make Manifold again. Tested in Blender 5.3.1, with fixes for skirts, capes and hair." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-joints/gids/make-manifold-deletes-object/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/gids/make-manifold-deletes-object/1-before-after.jpg" />
+  <meta property="og:image:alt" content="Two renders of the same knight in Blender. Left: Make Manifold right away leaves scraps. Right: Merge by Distance first keeps the whole figure." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1.1rem; }
+    .prose ol li { margin: 0 0 0.45rem; }
+    .prose h2, .prose h3 { scroll-margin-top: 5rem; }
+    .prose .frame { margin: 1.2rem 0 1.6rem; }
+    .tel { overflow-x: auto; margin: 0 0 1.1rem; }
+    .tel table { border-collapse: collapse; width: 100%; }
+    .tel th, .tel td { text-align: left; vertical-align: top; padding: 0.45rem 0.7rem 0.45rem 0; border-bottom: 1px solid #d5d9df; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Blender Make Manifold deletes my object? Do this first",
+  "description": "Press Ctrl+Z, merge the split corners with M, By Distance, then run Make Manifold again. Tested in Blender 5.3.1, with fixes for skirts, capes and hair.",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "inLanguage": "en",
+  "url": "https://dortus.com/click-joints/gids/make-manifold-deletes-object/",
+  "mainEntityOfPage": "https://dortus.com/click-joints/gids/make-manifold-deletes-object/",
+  "image": "https://dortus.com/click-joints/gids/make-manifold-deletes-object/1-before-after.jpg",
+  "about": [
+    "Blender",
+    "3D Print Toolbox",
+    "Make Manifold",
+    "3D printing"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  }
+}
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#fixes">Free fixes</a>
+        <a href="#sheets">Skirts and capes</a>
+        <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="nav">Click Joints</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; 3D printing from Blender</p>
+          <h1 style="margin-bottom: 0.9rem">Blender Make Manifold deletes your object? Do this first</h1>
+          <p class="lede">
+            Press Ctrl+Z to get your model back. In Edit Mode press A, then M, and choose <strong>By Distance</strong>. Now run Make Manifold again.
+            On our test figure that was the difference between losing three quarters of the faces and losing none.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+          <figure class="frame">
+            <span class="frame-media"><img src="1-before-after.jpg" alt="Two renders of the same knight in Blender. Left: Make Manifold right away leaves scraps. Right: Merge by Distance first keeps the whole figure." width="1200" height="910" style="display:block; width:100%; height:auto" /></span>
+            <figcaption>The same file, the same button. Left: 1,047 of 4,148 faces remain. Right: all 4,148 are still there, plus 10 that close holes. Renders from Blender 5.3.1.</figcaption>
+          </figure>
+
+          <h2 id="why">Why Make Manifold deletes faces</h2>
+          <p>The button is part of the free <a href="https://extensions.blender.org/add-ons/print3d-toolbox/?utm_source=gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">3D Print Toolbox</a>. In version 1.5.0 it does five things, in this order:</p>
+          <ol>
+            <li>Delete loose vertices, loose edges and <strong>loose faces</strong>.</li>
+            <li>Delete interior faces, such as a wall inside the model.</li>
+            <li>Merge vertices that lie within 0.0001 units of each other.</li>
+            <li>Fill every hole, and delete vertices that are still a problem.</li>
+            <li>Turn the normals outwards.</li>
+          </ol>
+          <p>Step 1 comes before step 3, and that is the trap. A face is loose when it shares no edge with another face. Many game and web files store separate corners for every flat-shaded face. The faces touch, so the model looks whole, but to Blender they are loose. They are gone before the merge starts.</p>
+          <div class="tel"><table>
+            <thead><tr><th>What we tried</th><th>Faces before</th><th>Make Manifold right away</th><th>Merge first</th></tr></thead>
+            <tbody>
+              <tr><td>Cube with six separate faces</td><td>6</td><td>0</td><td>6</td></tr>
+              <tr><td>Knight, every face separate</td><td>4,148</td><td>0</td><td>4,158</td></tr>
+              <tr><td>Knight, exported flat-shaded as .glb and imported again</td><td>4,148</td><td>1,047</td><td>4,158</td></tr>
+              <tr><td>Knight, original .glb with its parts joined</td><td>4,148</td><td>4,116, and 23 open edges left</td><td>4,158</td></tr>
+            </tbody>
+          </table></div>
+          <p>After merging first, all four ended with 0 open edges. The last row is the sneaky one: 53 small faces were deleted and 21 new ones were added while filling holes, so the total drops by only 32. That is easy to miss.</p>
+          <figure class="frame">
+            <span class="frame-media"><img src="2-message.jpg" alt="Blender 5.3.1 with the 3D Print tab open after Make Manifold: scraps of a knight, and the message Modified: -10278 vertices, -9889 edges, -3101 faces." width="872" height="800" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+            <figcaption>Read the message at the bottom. <strong>-3101 faces</strong> means parts were deleted. Blender 5.3.1 screen.</figcaption>
+          </figure>
+
+          <h2 id="fixes">The free fix, step by step</h2>
+          <h3 id="merge">1. Merge the split corners</h3>
+          <ol>
+            <li>Press Ctrl+Z until the model is back. Save a copy of your file.</li>
+            <li>Is it made of several objects? Select them all and press Ctrl+J. Merging only works inside one object.</li>
+            <li>Press Tab for Edit Mode, A to select everything, then M and <em>By Distance</em>. Blender reports how many vertices it removed.</li>
+            <li>Keep <em>Merge Distance</em> at 0.0001 m, and merge before you scale the figure down. Too large melts details: at 0.05 m our 2.3 m tall knight fell from 4,148 to 2,364 faces.</li>
+            <li>Press N, open the <em>3D Print</em> tab, then <em>Clean Up</em>, and click <em>Make Manifold</em>.</li>
+          </ol>
+          <p>Does your model have a skirt, cape or flat hair? Do not click Make Manifold on the whole model. Do step 2, take the sheets off in <a href="#sheets">step 4</a>, and use Make Manifold or step 3 on the body only.</p>
+
+          <h3 id="look">2. See what is still open</h3>
+          <p>In Edit Mode press 2 for edge select and Alt+A to deselect. Then choose <em>Select &gt; Select All by Trait &gt; Non Manifold</em>. On the merged knight 102 edges lit up, around 10 holes. Look at each one: is it a hole in something solid, or the border of a thin sheet? Holes you fill. Sheets need thickness.</p>
+
+          <h3 id="holes">3. Fill the real holes</h3>
+          <ul>
+            <li><strong>One hole:</strong> Alt-click its border and press Alt+F.</li>
+            <li><strong>All holes:</strong> press A, then <em>Mesh &gt; Clean Up &gt; Fill Holes</em>, and set <em>Sides</em> in the panel at the bottom left. That is the largest hole it fills, counted in edges.</li>
+          </ul>
+          <p>Nothing happened? <em>Sides</em> starts at 4. Our knight had holes of 6 to 14 edges, so 4 filled none of them, 8 filled three, and 0 (no limit) filled all ten. Then press A and Shift+N to turn the normals outwards.</p>
+
+          <h3 id="sheets">4. Skirt, cape or flat hair: add thickness first</h3>
+          <p>A skirt or cape is often one layer of faces with nothing behind it. The buttons cannot guess that you want a thin wall there. We put a skirt and a cape on the knight and tried three ways:</p>
+          <figure class="frame">
+            <span class="frame-media"><img src="3-skirt.jpg" alt="Three renders from below of a knight with an orange skirt and cape. Make Manifold: the skirt is closed with a lid. Remesh only: the cloth is in shreds. Solidify, then Remesh: a clean open skirt with a thin wall." width="1204" height="609" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+            <figcaption>Seen from below. All three have 0 open edges, but only the right one is what you want. Renders from Blender.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Make Manifold</strong> put a lid on the waist and the hem. The skirt became a solid block of 453 cm&sup3; at 300 mm tall, instead of a wall of 27 cm&sup3;.</li>
+            <li><strong>Voxel Remesh without thickness</strong> tore the cloth apart: 3,388 loose pieces.</li>
+            <li><strong>Solidify first, then Voxel Remesh</strong> gave a closed skirt and cape, 1.5 mm thick.</li>
+          </ul>
+          <p>The steps for the right one:</p>
+          <ol>
+            <li>Scale the figure to print size, in millimetres: <a href="/avatar/gids/vrm-to-stl/#scale">how to do that</a>. Then press Ctrl+A and choose <em>Scale</em>. Skip this and the thickness is scaled along: our 1.5 mm became 194 mm.</li>
+            <li>In Edit Mode, hover over the skirt and press L. Press P and choose <em>Selection</em>. It is now its own object.</li>
+            <li>Select that object and add a <em>Solidify</em> modifier. Set <em>Mode</em> to <em>Complex</em> and <em>Thickness</em> to 1.5 mm. That is what we used at 300 mm tall. Apply the modifier.</li>
+            <li>Make sure the sheet sinks a little into the body where it should be attached. A cape that only comes close stays a loose part.</li>
+          </ol>
+          <p>Why <em>Complex</em>? Where three sheets met at one edge, <em>Simple</em> left 4 edges with more than two faces. <em>Complex</em> left none.</p>
+
+          <h3 id="tight">Solidify still gives a mess in tight bends?</h3>
+          <p>If the thickness is larger than the room inside a bend, the new faces run through each other. Non Manifold does not show this: our test bend had 0 open edges and 160 pairs of crossing faces. Two things fixed it:</p>
+          <ul>
+            <li><strong>Grow the other way.</strong> Change <em>Offset</em> from -1 to 1, or back, so the thickness goes to the roomy side. Crossing faces: 0.</li>
+            <li><strong>Need that side?</strong> Apply Solidify, then use Voxel Remesh. The overlap became one solid block. Crossing faces: 0.</li>
+          </ul>
+          <figure class="frame">
+            <span class="frame-media"><img src="4-tight-bend.jpg" alt="Top view renders of a U-shaped sheet with 15 mm thickness. To the tight side the faces cross. To the other side the wall is clean. Tight side plus Remesh becomes one solid block." width="1204" height="631" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+            <figcaption>A U-shaped sheet, 20 mm wide, with 15 mm thickness. Seen from above, renders from Blender.</figcaption>
+          </figure>
+
+          <h3 id="fuse">5. Fuse everything on a copy</h3>
+          <ol>
+            <li>Apply your modifiers. Select all parts, press Shift+D and Enter, then Ctrl+J to join the copies. Hide the originals.</li>
+            <li>In the Properties editor open the <em>Data</em> tab and its <em>Remesh</em> panel. Choose <em>Voxel</em>, set <em>Voxel Size</em> to 0.5 mm and click <em>Voxel Remesh</em>. Stay well below your thinnest wall.</li>
+            <li>Remove crumbs: in Edit Mode hover over the figure and press L, then Ctrl+I to invert. Does it select only tiny bits? Press X and choose <em>Vertices</em>. Is the cape selected? Then it does not touch the body.</li>
+          </ol>
+          <p>On the 300 mm knight this took seconds and gave one closed mesh with 0 open edges. The price: about 1.2 million faces, a 118 MB STL, and no UV map on the copy. A much smaller voxel can use up your memory, so save first.</p>
+
+          <h3 id="check">6. Check and export</h3>
+          <p>Repeat step 2: nothing should light up. Then <em>File &gt; Export &gt; STL (.stl)</em> with <em>Selection Only</em> on. Our file came back into Blender at 299.9 mm tall and still closed. Always look through the layers in your slicer too: a closed mesh can still have the wrong shape, as the skirt with the lid shows.</p>
+
+          <h2 id="click-joints">Rather have a button for steps 5 and 6?</h2>
+          <p>Our free add-on Click Joints has <em>Check mesh</em>, which counts the bad edges. If it finds any, <em>Make watertight</em> appears, which fills the holes and remeshes a copy for you. It keeps your original, hidden. We selected the knight, the thickened skirt and the thickened cape and clicked it: one mesh object with 0 open edges. It still held a few loose pieces, so remove the crumbs as in step 5. It does not think for you about thin cloth: without step 4, the skirt and cape came out in shreds here as well.</p>
+          <p>Click Joints is made for figures that move. The free version adds one ball or pin joint at a time. <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="onder">Click Joints Pro</a> ($19) reads the rig of your character and tries to place up to nine joints in one click. Results vary by model. Only need a closed statue? Then you do not need Pro.</p>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+          <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=zoek2412" data-umami-event="naar-extensions" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="onder">Get the free Click Joints <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=zoek2412" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="onder">Click Joints Pro, $19</a>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem">Pro: $19 once, no subscription. Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+
+        <div class="prose" style="margin-top: 1.6rem">
+          <h2 id="tested">What we tested</h2>
+          <p>Blender 5.3.1 with 3D Print Toolbox 1.5.0 and the free Click Joints 0.1.14. The figure is a free CC0 knight by KayKit; we made the skirt and cape ourselves. Flat hair is the same kind of sheet, but we did not test a hair model here. Your model will give other numbers.</p>
+          <p>More free help: <a href="/avatar/gids/vrm-to-stl/">VRM to STL</a>, <a href="/click-joints/gids/articulated-figure-3d-print-blender/">an articulated figure from a rig</a>, or <a href="/tools/repair/">repair an STL in your browser</a> without Blender.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender Foundation.
+        Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Model parts missing in slicer? Fix it in Blender · Dortus</title>
+  <meta name="description" content="Parts missing in the slicer usually mean an open hole, inside-out faces or a sheet with no thickness. How to find each one in Blender and fix it." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-cuts/gids/model-parts-missing-in-slicer/" />
+  <meta property="og:title" content="My model looks fine in Blender, but parts are missing in the slicer" />
+  <meta property="og:description" content="Parts missing in the slicer usually mean an open hole, inside-out faces or a sheet with no thickness. How to find each one in Blender and fix it." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-cuts/gids/model-parts-missing-in-slicer/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-cuts/gids/model-parts-missing-in-slicer/model-parts-missing.jpg" />
+  <meta property="og:image:alt" content="Left: a figure with a red cape looks complete in Blender. Middle: in the PrusaSlicer preview the top of the head floats loose and the cape is gone. Right: after three fixes the head and cape are back." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }
+    .mp { width: 100%; border-collapse: collapse; margin: 1rem 0 2.5rem; font-size: 0.97rem; }
+    .mp th, .mp td { text-align: left; vertical-align: top; padding: 0.7rem 0.8rem 0.7rem 0; border-bottom: 1px solid var(--line); }
+    @media (max-width: 720px) {
+      .mp thead { position: absolute; left: -9999px; } .mp, .mp tbody, .mp tr, .mp td { display: block; width: 100%; }
+      .mp tr { border-bottom: 1px solid var(--line-strong); padding: 0.8rem 0; } .mp td { border: 0; padding: 0.15rem 0; }
+      .mp td:not(:first-child)::before { content: attr(data-l) ": "; font-weight: 600; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "My model looks fine in Blender, but parts are missing in the slicer",
+  "description": "Parts missing in the slicer usually mean an open hole, inside-out faces or a sheet with no thickness. How to find each one in Blender and fix it.",
+  "image": "https://dortus.com/click-cuts/gids/model-parts-missing-in-slicer/model-parts-missing.jpg",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "mainEntityOfPage": "https://dortus.com/click-cuts/gids/model-parts-missing-in-slicer/",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  },
+  "inLanguage": "en"
+}
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-cuts/">Click Cuts</a>
+        <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-missing-parts">Free tool</a>
+        <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus-gids-missing-parts&amp;utm_medium=gids&amp;utm_campaign=zoek2412" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-missing-parts">Get it <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Blender for 3D printing</p>
+          <h1 style="margin-bottom: 0.9rem">Model parts missing in the slicer? Find the cause in Blender</h1>
+          <p class="lede">
+            It is usually one of three things: a hole in the mesh, a part that is inside out, or a sheet with no thickness.
+            Blender draws all three as if nothing is wrong. Two checks of 10 seconds find them. And no, you usually do
+            <strong>not</strong> need to merge your objects first.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <figure class="frame" style="margin: 0 0 2.5rem">
+          <span class="frame-media">
+            <img src="/click-cuts/gids/model-parts-missing-in-slicer/model-parts-missing.jpg" alt="Left: a figure with a red cape looks complete in Blender. Middle: in the PrusaSlicer preview the top of the head floats loose and the cape is gone. Right: after three fixes the head and cape are back." width="1600" height="840" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>Same figure, three faults.</strong> We gave it a hole in the back of the head, an inside-out arm and a cape of one face thick. Left: the Blender screen. Middle and right: the PrusaSlicer preview.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="checks">The two checks</h3>
+          <ol>
+            <li><strong>Inside out?</strong> Open the Viewport Overlays menu (the arrow next to the two circles, top right of the 3D view) and tick <em>Face Orientation</em>. Anything red on the outside is inside out. A thin sheet is always red on one side: that one needs thickness.</li>
+            <li><strong>Open?</strong> Select the model, press Tab for Edit Mode and press 2 for edges. Press Alt A to deselect, then choose Select, Select All by Trait, <em>Non Manifold</em>. Yellow edges are holes, borders of thin sheets, or places where faces meet badly.</li>
+          </ol>
+          <p>Do both. The inside-out arm below has no open edges, so the second check does not see it.</p>
+        </div>
+
+        <figure class="frame" style="margin: 1.5rem 0 2.5rem">
+          <span class="frame-media">
+            <img src="/click-cuts/gids/model-parts-missing-in-slicer/find-the-fault.jpg" alt="Two Blender screens of the back of the figure. Left, with Face Orientation on, the left arm is bright red and red shows through the hole in the head. Right, in Edit Mode, the edges of the hole and the border of the cape are yellow." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>Left:</strong> Face Orientation. <strong>Right:</strong> Non Manifold, in Edit Mode. Both are Blender 5.3.1 screens.</figcaption>
+        </figure>
+
+        <h3 id="table">What you see, and what to do</h3>
+        <table class="mp">
+          <thead><tr><th scope="col">In the slicer</th><th scope="col">Cause</th><th scope="col">Check in Blender</th><th scope="col">Fix</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A slab is missing, or the top floats loose</strong></td><td data-l="Cause">An open hole. PrusaSlicer dropped the layers where the gap was too wide to close.</td><td data-l="Check">Select Non Manifold: yellow edges around the hole</td><td data-l="Fix">Fill Holes</td></tr>
+            <tr><td><strong>An arm is cut loose from the body, or gone</strong></td><td data-l="Cause">That part is inside out</td><td data-l="Check">Face Orientation: the part is red</td><td data-l="Fix">Recalculate Outside</td></tr>
+            <tr><td><strong>A cape, leaf or sail is gone</strong></td><td data-l="Cause">A sheet with no thickness</td><td data-l="Check">Select Non Manifold: its whole border is yellow</td><td data-l="Fix">Solidify modifier</td></tr>
+            <tr><td><strong>A cup or helmet comes out solid</strong></td><td data-l="Cause">Walls with no thickness, so the slicer fills the shape</td><td data-l="Check">Select Non Manifold: the rim is yellow</td><td data-l="Fix">Solidify modifier</td></tr>
+            <tr><td><strong>Thin walls or details are gone</strong></td><td data-l="Cause">Thinner than the nozzle can draw</td><td data-l="Check">Measure it, or look at Dimensions in the N panel</td><td data-l="Fix">Make it thicker, or scale up</td></tr>
+            <tr><td><strong>Everything is gone, or a speck</strong></td><td data-l="Cause">Wrong size, or a copy inside out on top of the model</td><td data-l="Check">Dimensions in the N panel, then Face Orientation</td><td data-l="Fix">Scale on export, Merge by Distance</td></tr>
+            <tr><td><strong>An extra block, or a drilled hole with a rod in it</strong></td><td data-l="Cause">A hidden object went into the STL</td><td data-l="Check">The camera icon in the Outliner</td><td data-l="Fix">Selection Only on export</td></tr>
+          </tbody>
+        </table>
+
+        <div class="prose">
+          <h3 id="split">Yellow edges all over the model? Merge first</h3>
+          <p>Then its corners are split, which is common in .glb and game files. In Edit Mode press A, then M, <em>By Distance</em>, and select Non Manifold again. What is still yellow is a real hole, a sheet or a bad edge. <a href="/click-joints/gids/make-manifold-deletes-object/">Why split corners matter</a>.</p>
+
+          <h3 id="holes">Fix a hole</h3>
+          <p>In Edit Mode, with only the yellow edges of the hole selected: Mesh, Clean Up, <em>Fill Holes</em>. If a big hole stays open, set Sides to 0 in the box at the bottom left; 0 means any size. Leave the border of a cape out of the selection, or that gets a lid too.</p>
+          <p>Small holes do real damage. In PrusaSlicer, a 40 mm ball with a hole of about 2 mm sliced complete. With a hole of about 4 mm it lost a slab 4 mm high, right through the ball. On our 100 mm figure, a hole of about 10 by 8 mm cut the head in two.</p>
+
+          <h3 id="normals">Fix a part that is inside out</h3>
+          <p>In Edit Mode, press A to select all, then Mesh, Normals, <em>Recalculate Outside</em> (Shift N). The red should be gone.</p>
+          <p>A common way to get this: you copy an arm, scale it by -1 to mirror it, and join it to the body with Ctrl J. In Blender 5.3.1 that turned the arm inside out. Scaling by -1 inside Edit Mode did the same. Applying the scale first (Ctrl A, Scale) or using the Mirror modifier kept it right.</p>
+
+          <h3 id="thin">Fix a sheet with no thickness</h3>
+          <p>Press Ctrl A and apply the object's Scale first. Then add a <em>Solidify</em> modifier and make the wall 1.2 mm or more in the print. If you export with Scale 1, type 1.2 without a unit, even if Blender then shows 1.2 m. If you export with Scale 1000, type 1.2 mm. That is three lines of a 0.4 mm nozzle. The cape came back in the slice with that value.</p>
+          <p>Already solid but too thin? With a 0.4 mm nozzle, PrusaSlicer dropped a wall of 0.12 mm without a warning. It kept one of 0.15 mm, but drew it as a single thin line.</p>
+
+          <h3 id="export">Check what went into the STL</h3>
+          <ul>
+            <li><strong>The eye icon does not count.</strong> With the default export setting (Properties: Render), objects hidden with the eye still go into the STL. Objects with the camera icon off stay out, even if you see them. A hidden Boolean cutter filled the hole it had just cut.</li>
+            <li><strong>Safest:</strong> select what you want to print and tick <em>Selection Only</em> in the export window. Or set Properties to Viewport, so you export what you see.</li>
+            <li><strong>Modifiers:</strong> leave <em>Apply Modifiers</em> on. Off, the mirrored arm or the thickness is not in the file.</li>
+            <li><strong>Size:</strong> one Blender unit becomes 1 mm. The default 2 m cube arrives as 2 mm. If you work in metres, set <em>Scale</em> to 1000 in the export window.</li>
+          </ul>
+
+          <h3 id="merge">Do I need to merge objects before 3D printing?</h3>
+          <p><strong>Usually not.</strong> Closed parts that overlap slice as one solid. We sliced a block with an arm stuck 5 mm into it three ways: as two objects, joined with Ctrl J, and merged with a Boolean Union. PrusaSlicer used exactly the same amount of filament each time, with no wall left inside.</p>
+        </div>
+
+        <figure class="frame" style="margin: 1.5rem 0 2.5rem">
+          <span class="frame-media">
+            <img src="/click-cuts/gids/model-parts-missing-in-slicer/merge-or-not.jpg" alt="Three slices of a block with an arm, seen from above in PrusaSlicer. Not merged and merged look the same, with infill running through. In the third the arm is inside out: there is a pocket in the block and the arm is loose." width="1600" height="450" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>One layer in PrusaSlicer.</strong> Not merged and merged are the same. An inside-out arm leaves a pocket, and the arm is cut loose.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <p><strong>Do merge when:</strong></p>
+          <ul>
+            <li>your slicer shows walls or gaps where parts overlap. Some have a setting for this. With PrusaSlicer on Even-odd slicing, the overlap became empty;</li>
+            <li>you want to cut the model, hollow it or sculpt over the seams;</li>
+            <li>you need one clean outside skin for another program.</li>
+          </ul>
+          <p><strong>Do not merge when</strong> parts should stay loose, move, or print in their own color.</p>
+          <p>Let parts overlap a little instead of only touching. And know that <strong>Ctrl J is not a merge</strong>: it puts parts in one object, but the faces inside stay.</p>
+
+          <h3 id="union">Merging without a mess</h3>
+          <ol>
+            <li>Fix the holes and the red parts first.</li>
+            <li>Keep the parts as separate objects. Select the main one and add a Boolean modifier, <em>Union</em>, with the other part as Object.</li>
+            <li>Many parts? Put them in a collection and set Operand Type to <em>Collection</em>. One modifier merged a bar with 30 discs into one closed mesh in under 2 seconds.</li>
+            <li><strong>Already joined with Ctrl J?</strong> Open Solver Options and tick <em>Self Intersection</em>. Without it, the body of our figure vanished in the union, and the result still had no open edges. With it, everything stayed.</li>
+          </ol>
+          <p><strong>Voxel Remesh</strong> (Object Data tab, Remesh) also melts parts together, but use it last. On our figure with the faults still in it, it threw away most of the head. On the repaired figure it worked, at 0.3 mm voxels: one closed skin with 287,000 faces.</p>
+
+          <h3 id="browser">No Blender, or in a hurry?</h3>
+          <p>Our <a href="/tools/repair/" data-umami-event="naar-tools-repair" data-umami-event-pagina="gids-missing-parts">free STL repair</a> closes holes and turns flipped parts the right way round in your browser. Your file is not uploaded. It fixed the head and the arm of this figure in one go. It does not give a sheet an even wall: the cape got a filled-in back. So use Solidify for those. Look at the preview after any automatic repair.</p>
+
+          <h3 id="too-big">Is the model also too big for your printer?</h3>
+          <p>You do not need to buy anything for the fixes above. If the model must also be cut into parts, we make <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-missing-parts">Click Cuts</a>, a Blender add-on ($19 once, excluding tax, Blender 4.5 or newer). It cuts the model to fit your bed and adds pins where they fit. Its Check marks every part: green if it fits the bed, is watertight and has enough wall around its holes, or orange or red with the reason. It closes holes before it cuts, but sheets with no thickness can still disappear. Give those a wall first.</p>
+          <p>Straight cuts are enough? The <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-missing-parts">free splitter</a> cuts an STL to fit your bed in the browser, with pin holes where they fit.</p>
+          <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.5rem 0 2.5rem">
+            <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus-gids-missing-parts&amp;utm_medium=gids&amp;utm_campaign=zoek2412" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-missing-parts">Get Click Cuts on Gumroad <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <h3 id="how">How we checked this</h3>
+          <p>We made every fault on this page in Blender 5.3.1, exported it as STL and sliced it in PrusaSlicer 2.7.2, then compared the filament per layer. We also ran most of them through the older Slic3r 1.3.0. The two did not always agree: Slic3r closed the hole in the ball, but left out an inside-out arm completely. So a model that slices well in one program can fail in another. We did not run Bambu Studio, OrcaSlicer or Cura. The figure is based on a free (CC0) character by KayKit.</p>
+          <p>Blender manual: <a href="https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html">Boolean modifier</a>, <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html">normals</a>, <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html">clean up</a>.</p>
+
+          <h3 id="more">Related guides</h3>
+          <ul>
+            <li><a href="/click-cuts/gids/split-model-3d-print-blender/">How to split a model for 3D printing in Blender</a></li>
+            <li><a href="/click-cuts/gids/model-too-big-for-3d-printer/">Model too big for your 3D printer?</a></li>
+            <li><a href="/click-joints/gids/make-model-poseable-3d-print/">How to make a 3D model poseable for 3D printing</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">No Blender? <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-missing-parts">Split an STL for your printer bed in your browser, free</a>.</p>
+      <p class="footer-legal">
+        Click Cuts is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

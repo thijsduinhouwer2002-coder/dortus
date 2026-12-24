@@ -85,7 +85,7 @@
           <ul>
             <li><strong>Work in millimetres.</strong> A model exported in metres or inches comes out 1000 or 25 times too small in the slicer. In Blender, check the size in the N panel under Item, Dimensions.</li>
             <li><strong>Know your usable bed size</strong>, not the size on the box. Leave a few millimetres around the edge for a brim or skirt.</li>
-            <li><strong>Make the mesh watertight first.</strong> A cut through a mesh with holes gives parts the slicer cannot fill. Blender's 3D Print Toolbox (free, on Blender Extensions) shows open edges.</li>
+            <li><strong>Make the mesh watertight first.</strong> A cut through a mesh with holes gives parts the slicer cannot fill. <a href="/click-cuts/gids/model-parts-missing-in-slicer/">Parts missing in the slicer?</a> Blender's 3D Print Toolbox (free, on Blender Extensions) shows open edges.</li>
           </ul>
 
           <h3 id="where">Where to cut</h3>
@@ -98,22 +98,24 @@
 
           <h3 id="bisect">Way 1: Bisect (free, built into Blender)</h3>
           <ol>
-            <li>Select the model, press Tab for Edit Mode, press A to select all.</li>
+            <li>In Object Mode, duplicate the model first (Shift D, then Esc), so you can keep one side on each copy.</li>
+            <li>Select one of the two, press Tab for Edit Mode, press A to select all.</li>
             <li>Mesh menu, Bisect. Drag a line across the model where you want the cut.</li>
-            <li>In the Adjust Last Operation box at the bottom left, tick <em>Fill</em> so the cut face is closed, and <em>Clear Inner</em> or <em>Clear Outer</em> to keep one side.</li>
-            <li>Duplicate the model first (Shift D) and keep the other side on the copy, so you get both halves.</li>
+            <li>Open the <em>Bisect</em> box at the bottom left (click its arrow if it is folded). Tick <em>Fill</em> so the cut face is closed, and <em>Clear Outer</em> to keep one side. Note the Plane Point and Plane Normal.</li>
+            <li>Do the same on the other copy with the same Plane Point and Plane Normal, but tick <em>Clear Inner</em>. Now you have both halves.</li>
             <li>Repeat for every cut, then add pins by hand: a cylinder as pin, and a Boolean Difference with a slightly bigger cylinder for the hole.</li>
           </ol>
+          <p>Fill only closes the cut if the mesh is closed. Does the cut stay open, or do you want every step with pictures? See <a href="/click-cuts/gids/cut-mesh-in-half-blender/">how to cut a mesh in half and keep both halves closed</a>.</p>
           <p>Good for one or two cuts. For a statue that needs ten parts, it is slow, and every pin hole is measured by hand.</p>
 
           <h3 id="boolean">Way 2: a Boolean with a cube</h3>
           <ol>
-            <li>Add a cube and scale it so it covers the part you want to cut off.</li>
+            <li>Add a cube and scale it so it covers the whole part you want to cut off, with one side where you want the cut.</li>
             <li>On a copy of the model, add a Boolean modifier, Intersect, with the cube. That is the part.</li>
             <li>On the model itself, a Boolean Difference with the same cube. That is the rest.</li>
             <li>Apply both, then add pins and holes the same way as above.</li>
           </ol>
-          <p>The cube makes it easy to cut at an angle. On a high poly scan a Boolean can be slow or leave a broken face; Make watertight first helps.</p>
+          <p>The cube makes it easy to cut at an angle. On a high poly scan a Boolean can be slow or leave a broken face; closing holes in the mesh first helps. If the cube sits exactly on a line of points in the model, move it by 0.01 mm. Is the model made of overlapping parts? Tick <em>Self Intersection</em> under Solver Options.</p>
 
           <h3 id="slicer">Way 3: the cut tool in your slicer</h3>
           <p>PrusaSlicer, Bambu Studio and OrcaSlicer have a cut tool, and some can add connectors. It cuts one plane at a time, and you set every cut and every connector yourself. Fine for a quick split; harder when you need many parts that all fit the bed.</p>
