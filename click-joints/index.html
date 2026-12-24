@@ -112,6 +112,7 @@
         <h1 id="kop">Your avatar.<br /><em>In moving parts.</em></h1>
         <p class="lead">Turn your VRoid, VRChat or Mixamo character into a figure you can 3D print and pose. Pro reads the rig and adds the joints in one click.</p>
         <p class="pro-check">Results vary by model. Check every joint before printing, even if you see no warning.</p>
+        <p class="pro-check"><strong>No rig (skeleton)?</strong> Then it is not one click: you place each joint by hand. <a href="#no-rig" data-umami-event="naar-geen-rig" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">See what to expect</a>.</p>
       </div>
       <figure class="demo" id="demo-pro">
         <div id="droom">
@@ -143,7 +144,7 @@
     <section id="yours" aria-labelledby="yours-title">
       <div class="section-head">
         <h2 id="yours-title">Will it work on your character?</h2>
-        <p>Pro needs two arms, two legs and a rig with bone names it knows. It works best from about 25 cm tall. It tries nine joints: neck, shoulders, elbows, hips and knees. How many it places depends a lot on your model. In our tests:</p>
+        <p><strong>With a rig: one click.</strong> For this, your character needs two arms, two legs and a rig with bone names Pro knows. It works best from about 25 cm tall. Pro tries nine joints: neck, shoulders, elbows, hips and knees. How many it places depends a lot on your model. In our tests:</p>
       </div>
       <div class="works">
         <div>
@@ -159,6 +160,8 @@
           <p>All 9 on our own bare test body with VRChat bone names. We haven&rsquo;t tried a BOOTH avatar yet. A long skirt or coat can get in the way of the hip joints.</p>
         </div>
       </div>
+      <h3 id="no-rig" style="font: 700 21px/1.25 var(--head); margin: 28px 0 12px">No rig, like a sculpt or a plain STL? Joint by joint.</h3>
+      <p class="qs-after">Point at a joint with the 3D cursor (Shift + right click) and click Shoulder, Elbow, Hip, Knee, Ankle or Neck. Pro makes the cut there. It takes trial and error. On six test characters without their rig, knees usually worked, elbows and necks about half the time. Hips mostly failed: we never got both hips on one figure. Some cuts landed in the wrong place while the add-on still showed green. So look at every cut, and press Ctrl + Z if it&rsquo;s wrong. You can also export your model as OBJ or FBX, <a href="/click-joints/gids/mixamo-character-3d-print/" data-umami-event="naar-mixamo-gids" data-umami-event-pagina="click-joints" data-umami-event-plek="no-rig">add a rig in Mixamo first</a>, then use the one-click button.</p>
       <div class="box" id="pro-demo">
         <div>
           <h3>Not sure? Send us your character first.</h3>
@@ -216,7 +219,7 @@
         <div class="feat">
           <div class="feat-text">
             <h3>Preview how far the knees bend.</h3>
-            <p>Figure from rig reads your armature and places hinges with an end stop at the elbows and knees. No rig? Six body-part buttons do it by hand.</p>
+            <p>Figure from rig reads your armature and places hinges with an end stop at the elbows and knees. No rig? You place each joint by hand with six body-part buttons.</p>
           </div>
           <figure><img src="pro-rig.jpg" alt="Click Joints Pro in Blender: a rigged figure with a hinge at each elbow and knee and a ball joint at shoulders, hips and neck, a degree number at every joint, and the joint list in the panel." width="1600" height="900" loading="lazy" /><figcaption>A rigged test figure in Blender 5.3, with an earlier Pro version: 9 joints placed. Results vary by model.</figcaption></figure>
         </div>
@@ -282,7 +285,8 @@
             <li>Everything in Free</li>
             <li>Figure from rig: joints from your rig in one click</li>
             <li>Hinges with end stops</li>
-            <li>Fit test strip, body-part buttons</li>
+            <li>Fit test strip</li>
+            <li>Body-part buttons: one joint at a time, also without a rig</li>
           </ul>
           <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=compare" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="compare">Get Pro, $19</a>
           <a class="btn" style="margin-top: 8px" href="https://superhivemarket.com/products/click-joints-pro?utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=compare&amp;utm_content=superhive" data-umami-event="koop-superhive-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="compare">Get Pro on Superhive</a>
@@ -330,7 +334,7 @@
       <div class="ask">
         <details>
           <summary>Will Pro work on my character?</summary>
-          <p><a href="#install" data-umami-event="twijfel-gratis" data-umami-event-pagina="click-joints">Try free first</a>: scale your figure to about 30 cm and place one ball joint at a shoulder. Green means the joint passed the add-on&rsquo;s own fit check. Pro reads Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped and Daz rigs. Still unsure? <a href="#pro-demo" data-umami-event="twijfel-demo" data-umami-event-pagina="click-joints">Send us your character</a>.</p>
+          <p><a href="#install" data-umami-event="twijfel-gratis" data-umami-event-pagina="click-joints">Try free first</a>: scale your figure to about 30 cm and place one ball joint at a shoulder. Green means the joint passed the add-on&rsquo;s own fit check. Pro reads Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped and Daz rigs. No rig? Then you <a href="#no-rig">place each joint by hand</a>. Still unsure? <a href="#pro-demo" data-umami-event="twijfel-demo" data-umami-event-pagina="click-joints">Send us your character</a>.</p>
         </details>
         <details id="avatar-licence">
           <summary>Can I print my avatar, or sell the prints?</summary>
