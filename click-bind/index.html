@@ -82,7 +82,7 @@
           <source media="(max-width: 700px)" srcset="media/hero-960.jpg" />
           <img src="media/hero-1600.jpg" width="1600" height="900" fetchpriority="high" alt="Render in Blender of the VRoid sample avatar twice. Left, Automatic Weights: the orange arm bone rises, the mesh stays put, with Blender's warning Bone Heat Weighting: failed to find solution. Right, Click Bind: the arm follows the rig." />
         </picture>
-        <figcaption>Real renders in Blender 5.3.0. One avatar that bound well: VRoid AvatarSample_D (CC0), same rig both times.</figcaption>
+        <figcaption>Real renders in Blender 5.3.0. One avatar that bound well: VRoid AvatarSample_D (CC0), same rig both times. Of 13 VRoid and anime avatars in our test, 4 were a usable start.</figcaption>
       </figure>
       <div class="cta">
         <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=click-bind&amp;utm_content=click-bind-gumroad" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="click-bind" data-umami-event-plek="hero">Get Click Bind, $14.99</a>
@@ -95,7 +95,7 @@
       <div class="section-head">
         <h2 id="proof-title">Stuck in a T-pose. Then the arm goes up.</h2>
         <p>With Automatic Weights, Blender said &ldquo;Bone Heat Weighting: failed to find solution for one or more bones&rdquo; and the arm stayed put while its bone went up. We bound the same character to the same rig with Click Bind. The arms followed the rig and the fingers followed their own bones. In a deep knee bend, the thigh flattened just above the knee and the shoe stretched out of shape.</p>
-        <p style="margin-top: 10px">The test: VRoid AvatarSample_D in a T-pose, imported with Blender's glTF importer (bone heuristic set to TEMPERANCE), original weights removed, Blender 5.3.0. Automatic Weights left most of the vertices without weights. Click Bind gave all 25,152 a weight. It is a good example, not a promise: see the test on 98 characters below.</p>
+        <p style="margin-top: 10px">The test: VRoid AvatarSample_D in a T-pose, imported with Blender's glTF importer (bone heuristic set to TEMPERANCE), original weights removed, Blender 5.3.0. Automatic Weights left most of the vertices without weights. Click Bind gave all 25,152 a weight. A free fix, separating the loose parts first, did too. This avatar is a good example, not a promise: see the test on 98 characters below.</p>
       </div>
       <figure class="droom">
         <img src="media/pose-1600.jpg" width="1600" height="800" style="aspect-ratio: 2 / 1" loading="lazy" alt="Three frames from a Blender render of AvatarSample_D after Click Bind: T-pose, the arm bone rotated halfway, and the arm straight up; the sleeve and shoulder follow the bone." />
@@ -105,7 +105,7 @@
         <div class="feat">
           <div class="feat-text">
             <h3>Most vertices without weight. Then 0.</h3>
-            <p>Blender gave its warning three times and the character stood still. Click Bind put a weight on every vertex. A weight on every vertex does not guarantee a good pose, so check the shoulders, fingers, knees and shoes.</p>
+            <p>Blender gave its warning three times and the character stood still. On this avatar, Click Bind put a weight on every vertex. A weight on every vertex does not guarantee a good pose, so check the shoulders, fingers, knees and shoes.</p>
           </div>
           <figure><img src="media/bind-meting-1600.jpg" alt="3D render with our test result. Vertices without weight: most of them with Automatic Weights, none with Click Bind. Text: The arm follows the bone." width="1600" height="900" loading="lazy" /></figure>
         </div>
@@ -123,8 +123,8 @@
       <div class="section-head">
         <h2 id="test-title">Then we tested 98 characters.</h2>
         <p>We removed the weights from 98 rigged characters, imported with Bone Dir set to Temperance, bound each one again in Blender 5.3 and compared one pose with the original weights. Automatic Weights left more than 1% of the vertices without a weight on 82 of them. Click Bind did on 8.</p>
-        <p style="margin-top: 10px">A <a href="#faq">usable start</a>: 45 of 98 with Click Bind, 8 with Automatic Weights. So more than half still needed too much work. On five characters, two of them VRoid avatars, Click Bind left 90% or more of the vertices without a weight. The report warns you when that happens.</p>
-        <p style="margin-top: 10px">The free add-on <a href="https://github.com/meshonline/Surface-Heat-Diffuse-Skinning?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=bron" rel="noopener">Surface Heat Diffuse Skinning</a> is worth trying first. It came closer to the original weights on 49 characters, Click Bind on 44, and 5 were about even. Closer means fewer vertices in the wrong place, or less stretching when that was about even. It is a trade-off: Surface Heat had fewer vertices in the wrong place on 64 characters, Click Bind on 33. Click Bind usually stretched the mesh less, and gave a usable start on 45, Surface Heat on 30. Surface Heat was faster on 97 of the 98. We built it from its public source code and did not try the ready-made download, which the maker last updated in April 2022.</p>
+        <p style="margin-top: 10px">A <a href="#faq">usable start</a>: 45 of 98 with Click Bind, 40 with a <a href="/click-bind/gids/bone-heat-weighting-failed/#voxel">voxel copy</a>, 30 with Surface Heat and 8 with Automatic Weights. So with Click Bind, more than half still needed too much work. We used eight of these characters while building Click Bind. On the other 90, it was 37 with Click Bind, 35 with the voxel copy, 26 with Surface Heat and 5 with Automatic Weights. On five characters, two of them VRoid avatars, Click Bind left 90% or more of the vertices without a weight. The report warns you when that happens.</p>
+        <p style="margin-top: 10px">The free add-on <a href="https://github.com/meshonline/Surface-Heat-Diffuse-Skinning?utm_source=dortus-com&amp;utm_medium=click-bind&amp;utm_campaign=bron" rel="noopener">Surface Heat Diffuse Skinning</a> is worth trying first. It came closer to the original weights on 49 characters, Click Bind on 44, and 5 were about even. Closer means fewer vertices in the wrong place, or less stretching when that was about even. It is a trade-off: Surface Heat had fewer vertices in the wrong place on 64 characters, Click Bind on 33. Click Bind usually stretched the mesh less, and gave a usable start on 45, Surface Heat on 30. Surface Heat was faster on 97 of the 98. The voxel copy is free too, and a script made it for this test. Against that copy, Click Bind came closer on 31, about even on 34 and further off on 33. What you pay for: the voxel copy route in one click instead of a list of steps by hand, plus a report. You do not pay for a closer match. We built Surface Heat from its public source code and did not try the ready-made download, which the maker last updated in April 2022.</p>
       </div>
     </section>
 
@@ -212,7 +212,7 @@
         </details>
         <details>
           <summary>How long does it take?</summary>
-          <p>Under 10 seconds for 91 of our 98 characters, and 54 seconds for the slowest. A slower computer takes longer: on our laptop about 17 seconds was typical.</p>
+          <p>Under 10 seconds for 91 of our 98 characters, and 54 seconds for the slowest. A slower computer takes longer: on our laptop about 17 seconds was typical. In an earlier test on that laptop, one game soldier with about 39,000 vertices had not finished when our 15-minute test run ended, so we stopped it.</p>
         </details>
         <details>
           <summary>What do I get?</summary>
