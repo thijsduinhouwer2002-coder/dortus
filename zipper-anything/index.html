@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <!-- CONCEPT: niet live zetten voor Thijs ja zegt. Bij livegang: noindex weg, koopknop en prijs invullen (zoek op KOOPKNOP), sitemap bijwerken, beelden nalopen met de verkochte versie. Eendenfilm, etui en losse ritsen zijn gemaakt met 0.9.0, de zes testmodellen met 0.9.3. Tekst nagelopen op 0.9.3. -->
+  <meta name="robots" content="noindex" />
+  <title>Zipper Anything: Blender add-on for zippers that open</title>
+  <meta name="description" content="Put a zipper on your model in Blender, with teeth and a slider, and open it. Choose what is inside. In the works at Dortus." />
+  <meta name="theme-color" content="#1d1426" />
+  <link rel="icon" href="/assets/dortus-door-small.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/dortus-door-512.png" />
+  <link rel="canonical" href="https://dortus.com/zipper-anything/" />
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/dortus.css" />
+  <meta property="og:title" content="What's inside your model? Zipper Anything for Blender" />
+  <meta property="og:description" content="Put a zipper on your model in Blender, with teeth and a slider, and open it. Choose what is inside." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/zipper-anything/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/zipper-anything/media/duck-open-1200.jpg" />
+  <meta property="og:image:alt" content="3D render of a yellow rubber duck with an open zipper on its chest and a small pink duck looking out." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+  <style>
+    .za-lijst { margin: 0; padding-left: 20px; color: var(--ink-2); }
+    .za-lijst li { margin: 0 0 10px; }
+    .za-lijst strong { color: var(--ink); }
+    .za-open { border: 2px dashed var(--gold); border-radius: 16px; padding: 18px 22px; }
+    .za-open p { margin: 0; color: var(--ink-2); }
+    .za-open strong { color: var(--ink); }
+    .za-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .za-two figure, .za-three figure { margin: 0; }
+    .za-two img, .za-three img { width: 100%; height: auto; border-radius: 16px; display: block; }
+    .za-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .za-two figcaption, .za-three figcaption { margin-top: 10px; color: var(--ink-2); font-size: 15px; }
+    .za-two figcaption b, .za-three figcaption b { color: var(--ink); display: block; font: 700 19px/1.3 var(--head); }
+    @media (max-width: 760px) { .za-two, .za-three { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="cj">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
+      <nav aria-label="Main"><a href="#how">How it works</a><a href="#zipper">Zippers</a><a href="#tests">Tests</a><a href="#limits">Limits</a><a href="#faq">Questions</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <section class="cj-hero" aria-labelledby="kop">
+      <h1 id="kop">What's inside your model? <em>Unzip it.</em></h1>
+      <p class="lead">Zipper Anything is a Blender add-on that puts a zipper on your model, with teeth and a slider, and opens it. You choose what's inside: a smaller copy, another object or just a lining. Then animate it, open and closed again.</p>
+      <figure class="droom">
+        <video src="media/duck.mp4" poster="media/duck-open-960.jpg" width="960" height="720" style="height: auto; aspect-ratio: 4 / 3" muted loop playsinline controls preload="metadata" aria-label="3D render: a slider runs down the chest of a yellow rubber duck, the skin folds aside and a small pink duck looks out. Then the zipper closes again."></video>
+        <figcaption>3D render in Blender. The add-on made the zipper and the opening. We modeled both ducks, and placed and moved the small one by hand.</figcaption>
+      </figure>
+      <div class="cta">
+        <!-- KOOPKNOP hier, zelfde vorm als op /click-bind/:
+        <a class="btn gold big" href="SUPERHIVE-LINK?utm_source=dortus-com&amp;utm_medium=zipper-anything&amp;utm_campaign=zipper&amp;utm_content=hero" data-umami-event="koop-superhive-zipper" data-umami-event-pagina="zipper-anything" data-umami-event-plek="hero">Get Zipper Anything, PRIJS</a>
+        Prijs en winkel: Thijs beslist. -->
+        <div class="za-open"><p><strong>Not for sale yet.</strong> The buy button and the price go here.</p></div>
+      </div>
+      <p class="note">We are still testing it. Results vary by model.</p>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <h2 id="how-title">Closed. Halfway. Hello.</h2>
+        <p>One slider sets how far the zipper is open.</p>
+      </div>
+      <div class="za-three">
+        <figure><img src="media/duck-closed-960.jpg" width="960" height="720" loading="lazy" alt="3D render of a yellow rubber duck with a closed zipper on its chest." /><figcaption><b>1. Pick the spot</b>Click your model and press Add Zipper. Or press Draw Zipper and drag a line over the model.</figcaption></figure>
+        <figure><img src="media/duck-half-960.jpg" width="960" height="720" loading="lazy" alt="The same duck with the zipper partly open. The skin folds aside on both sides of the slider and the small pink duck is just coming into view." /><figcaption><b>2. Slide it open</b>Drag Open to move the slider. Spread sets how far the sides move apart.</figcaption></figure>
+        <figure><img src="media/duck-open-960.jpg" width="960" height="720" loading="lazy" alt="The same duck fully open. A small pink duck looks out." /><figcaption><b>3. Animate it</b>Choose the length in seconds and press Animate. Tick Close Again and it shuts, too.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="zipper" aria-labelledby="zipper-title">
+      <div class="section-head">
+        <h2 id="zipper-title">Just need a zipper? That works, too.</h2>
+        <p>For a pouch, a bag or a jacket. Leave the inside empty and you see only the lining.</p>
+      </div>
+      <div class="za-two">
+        <figure><img src="media/pouch-1200.jpg" width="1200" height="900" loading="lazy" alt="3D render of a teal pouch with a silver coil zipper along the top, partly open, with a red lining." /><figcaption><b>On a model</b>Along a line you draw, or exactly on a row of edges you select.</figcaption></figure>
+        <figure><img src="media/teeth-1200.jpg" width="1200" height="900" loading="lazy" alt="3D render of three loose zippers side by side: gold metal teeth, black chunky teeth and silver coil teeth, each open at the top." /><figcaption><b>On its own</b>Along a curve. Metal, chunky or coil teeth, three pull tabs, four metal colors and any color for the tape.</figcaption></figure>
+      </div>
+      <p class="qs-after">We modeled the pouch ourselves. The add-on made all four zippers. 3D renders in Blender 5.3.1.</p>
+    </section>
+
+    <section id="keep" aria-labelledby="keep-title">
+      <div class="section-head">
+        <h2 id="keep-title">Try it. Your model stays as it was.</h2>
+      </div>
+      <div class="works">
+        <div>
+          <h3>Take it off again</h3>
+          <p>Remove Zipper brings your original model back.</p>
+        </div>
+        <div>
+          <h3>Change your mind</h3>
+          <p>Teeth and colors change right away. For a wider opening or something else inside, change the setting and press Update Zipper.</p>
+        </div>
+        <div>
+          <h3>Use it elsewhere</h3>
+          <p>Copy as Plain Mesh makes a normal mesh of the zipped model, with the teeth and slider, ready to export. Whatever is inside is not included.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tests" aria-labelledby="tests-title">
+      <div class="section-head">
+        <h2 id="tests-title">Six models from our tests. Three good, three not.</h2>
+        <p>One click on Add Zipper, no settings changed. We only opened the zipper all the way for the picture.</p>
+      </div>
+      <div class="za-three">
+        <figure><img src="media/test-bottle-960.jpg" width="960" height="720" loading="lazy" alt="3D render of an orange bottle with a zipper open from neck to base and a smaller orange-yellow copy of the bottle inside." /><figcaption><b>Good: bottle</b>A smaller copy fits neatly inside.</figcaption></figure>
+        <figure><img src="media/test-chair-960.jpg" width="960" height="720" loading="lazy" alt="3D render of a small chair with an open zipper in the blue back cushion." /><figcaption><b>Good: chair</b>A neat opening in the back cushion.</figcaption></figure>
+        <figure><img src="media/test-bed-960.jpg" width="960" height="720" loading="lazy" alt="3D render of a bed with a long open zipper across the blanket, showing a red lining." /><figcaption><b>Good: bed</b>Too flat for a smaller copy, so you see the lining. Up close, some teeth sink into the blanket.</figcaption></figure>
+        <figure><img src="media/test-fish-960.jpg" width="960" height="720" loading="lazy" alt="3D render of a fish with a long open zipper along its side. Orange pieces of the copy inside stick out through a fin on its back." /><figcaption><b>Not good: fish</b>The zipper runs along the whole side, but the copy inside pokes through the thin fins.</figcaption></figure>
+        <figure><img src="media/test-monkey-960.jpg" width="960" height="720" loading="lazy" alt="3D render of a white low-poly monkey head with an open zipper over the face. Jagged pieces stick out in the middle." /><figcaption><b>Not good: monkey head</b>The deep eye sockets and the nose come out as jagged pieces.</figcaption></figure>
+        <figure><img src="media/test-boombox-960.jpg" width="960" height="720" loading="lazy" alt="3D render of a round boombox with a wide open zipper. Two dark pieces of the case float in front of the copy inside." /><figcaption><b>Not good: boombox</b>Two loose pieces of the case stick out in front of the copy.</figcaption></figure>
+      </div>
+      <p class="qs-after">Made with test version 0.9.3. Of the 61 models we tried, 27 came out clean and 34 had flaws you could see. That is our own judgement, by eye. 3D renders in Blender 5.3.1. Bottle, chair and bed by KayKit (CC0), fish and boombox by Microsoft (CC0), monkey from Blender.</p>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <div class="section-head">
+        <h2 id="limits-title">Where it still goes wrong</h2>
+        <p>This is an early version. Here is what we have seen so far.</p>
+      </div>
+      <ul class="za-lijst">
+        <li><strong>Sharp bends.</strong> Where the line turns sharply, the teeth crowd into each other. Draw a smoother curve.</li>
+        <li><strong>Thin and hollow models.</strong> There is no room for a smaller copy, so the add-on can leave the inside empty. Very thin parts get a very small zipper.</li>
+        <li><strong>The smaller copy.</strong> On detailed shapes, like faces, it can come out ragged or with gaps. Try your own object inside, or leave it empty.</li>
+        <li><strong>The automatic spot.</strong> Add Zipper sometimes picks an odd place. Choose another Side or draw the line yourself.</li>
+        <li><strong>Heavy models.</strong> Adding a zipper to a very detailed model can take close to a minute.</li>
+        <li><strong>Many loose pieces.</strong> Models built from lots of small parts or flat sheets look less clean. Draw the line on one piece.</li>
+        <li><strong>Export.</strong> Going straight to GLB or FBX leaves out the teeth. Use Copy as Plain Mesh first. That copy is one still pose, not an animation.</li>
+        <li><strong>Some simple GLB shapes.</strong> A flat-shaded ball, cylinder or ring from a GLB file can be refused, with a message. We are fixing that.</li>
+        <li><strong>One object at a time.</strong> Eyes, buttons or a beak that are separate objects stay where they are, unless you join them first.</li>
+      </ul>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">Questions</h2>
+      </div>
+      <div class="ask">
+        <details open>
+          <summary>Will it work on my model?</summary>
+          <p>We tried it on 61 models, from a cube to animals and characters. None of them crashed Blender. 27 came out clean, 34 had flaws you could see. <a href="#tests">See six of them</a>. We are working on those flaws. Results vary by model.</p>
+        </details>
+        <details>
+          <summary>Does it work on a rigged character?</summary>
+          <p>Yes, the zipper and the smaller copy bend along with the armature. Your own object inside does not follow the bones, so you move that yourself. Shape keys and cloth simulation are frozen as they are when you add the zipper.</p>
+        </details>
+        <details>
+          <summary>Which Blender versions?</summary>
+          <p>The test version is made for Blender 4.2 and newer. We tested it in 4.2 and 5.3. The add-on interface is in English.</p>
+        </details>
+        <details>
+          <summary>Can I put my own object inside?</summary>
+          <p>Yes. Set Inside to My Object and pick another object from your scene. The add-on sizes it to fit. For a scene like our duck, you move it to the opening yourself and add a light. Update Zipper puts it back in its first spot.</p>
+        </details>
+        <details>
+          <summary>When can I buy it?</summary>
+          <p>We don't have a date yet. We first want it to work well on models we have never seen before.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final" aria-label="Zipper Anything">
+      <h2>So, what's inside yours?</h2>
+      <div class="cta">
+        <!-- KOOPKNOP onderaan, utm_content=onder -->
+        <div class="za-open"><p><strong>Not for sale yet.</strong> The second buy button goes here.</p></div>
+      </div>
+    </section>
+
+    <section class="about" aria-label="About">
+      <p>Zipper Anything is made by Dortus, a small company in the Netherlands, also the makers of <a href="/click-joints/">Click Joints</a>. Questions: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>&copy; 2026 Dortus</div>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/">Click Joints</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a></nav>
+      <p class="tm">Blender is a trademark of the Blender Foundation. Dortus is not affiliated with the Blender Foundation.</p>
+    </div>
+  </footer>
+</body>
+</html>
