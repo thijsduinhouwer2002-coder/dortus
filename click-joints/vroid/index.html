@@ -56,7 +56,7 @@
       { "@type": "HowToStep", "name": "Make your character in VRoid Studio", "text": "Pick preset items and move the sliders for face, body and outfit; draw hair with the pen tool." },
       { "@type": "HowToStep", "name": "Export VRM", "text": "In VRoid Studio, click the export icon at the top right, then Export VRM." },
       { "@type": "HowToStep", "name": "Open it in Blender", "text": "Rename the .vrm to .glb and use File, Import, glTF 2.0 with Bone Dir set to Temperance, or use the free VRM Add-on for Blender." },
-      { "@type": "HowToStep", "name": "Make it about 30 cm tall", "text": "Scale the character to about 30 cm, so thin arms have room for a joint." },
+      { "@type": "HowToStep", "name": "Make it 25 to 30 cm tall", "text": "Scale the character to about 25 to 30 cm, so thin arms have room for a joint." },
       { "@type": "HowToStep", "name": "Place the joints", "text": "Click Make watertight. Free: one joint per click at the 3D cursor. Pro: Figure from rig places the main joints from the skeleton. Results vary by model." },
       { "@type": "HowToStep", "name": "Export and print", "text": "Export every part as STL or 3MF in millimetres and print it at home or at a print service." }
     ],
@@ -158,7 +158,7 @@
             <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="Render of the free VRoid sample avatar cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
             <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of AvatarSample_D with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
           </div>
-          <p class="small" style="margin: 0 0 1.2rem; max-width: 980px"><strong>Render.</strong> The free VRoid sample avatar AvatarSample_D (CC0) at 30 cm after Make watertight and Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0): 9 of 9 joints. Large: another free VRoid sample avatar (CC0), 8 of 9 joints with an earlier version, the neck skipped, posed on its joints. On six other VRoid characters, all with clothes, Pro 1.2.30 placed 8, 6, 3, 3, 2 and 0 of the 9 joints. Renders in Blender, not prints. <a href="/click-joints/#results">All results</a>.</p>
+          <p class="small" style="margin: 0 0 1.2rem; max-width: 980px"><strong>Render.</strong> The free VRoid sample avatar AvatarSample_D (CC0) at 30 cm after Make watertight and Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0): 9 of 9 joints. Large: another free VRoid sample avatar (CC0), 8 of 9 joints with an earlier version, the neck skipped, posed on its joints. On six other VRoid characters, all with clothes, Pro 1.2.30 placed 8, 6, 3, 3, 2 and 0 of the 9 joints at 30 cm. Renders in Blender, not prints. <a href="/click-joints/#results">All results</a>.</p>
       </div>
     </section>
 
@@ -180,12 +180,12 @@
             <li id="blender">
               <h3>Open it in Blender</h3>
               <p>Download Blender from <a href="https://www.blender.org/download/">blender.org</a>. It is free; you need version 4.2 or newer. On Linux, get it from blender.org, not from Ubuntu&rsquo;s own packages: joints are not cut properly there. For Pro we recommend 4.5 or newer: in 4.2 it can skip many joints. Already have an older Blender? A newer one installs next to it. There are two free ways to open a <code>.vrm</code>:</p>
-              <p><strong>The way we tested with Click Joints:</strong> rename <em>avatar.vrm</em> to <em>avatar.glb</em> (the import window only shows .glb and .gltf), then <em>File &gt; Import &gt; glTF 2.0</em>. Set <em>Bone Dir</em> to <em>Temperance</em>, so the bones point the right way.<br />
+              <p><strong>The way we tested with Click Joints:</strong> rename <em>avatar.vrm</em> to <em>avatar.glb</em> (the import window only shows .glb and .gltf), then <em>File &gt; Import &gt; glTF 2.0</em>. In the import window, open <em>Bones &amp; Skin</em> and set <strong>Bone Dir</strong> to <strong>Temperance</strong>, so the bones point the right way. You cannot change this later without importing again.<br />
               <strong>Or the VRM Add-on for Blender</strong> (free, on Blender Extensions). It adds <em>File &gt; Import &gt; VRM (.vrm)</em>, so you can open the file as it is. Not tested with Click Joints yet: if joints are skipped, use the first way.</p>
             </li>
             <li id="size">
-              <h3>Make it about 30 cm tall</h3>
-              <p>Is Blender&rsquo;s start cube still there? Click <em>Cube</em> in the list at the top right and press <strong>Delete</strong>. Then click <em>Armature</em> in that list, move the mouse over the character, press <strong>S</strong>, type <strong>0.18</strong> and press <strong>Enter</strong>. The seven VRoid sample characters we use come out 27 to 35 cm tall that way. The character is now small on your screen: choose <em>View &gt; Frame Selected</em>. To check the height, select the mesh, press <strong>N</strong> and read <em>Dimensions</em> Z. Thin anime arms need this size for a hinge; much smaller, and joints are skipped. Is the height right? Then skip <a href="/click-joints/docs/#convert">Convert to mm</a>, even if the Click Joints panel shows it. Only click it when the unit is wrong, and check the height again.</p>
+              <h3>Make it 25 to 30 cm tall</h3>
+              <p>Is Blender&rsquo;s start cube still there? Click <em>Cube</em> in the list at the top right and press <strong>Delete</strong>. Then click <em>Armature</em> in that list, move the mouse over the character, press <strong>S</strong>, type <strong>0.16</strong> and press <strong>Enter</strong>. The seven VRoid sample characters we use come out 24 to 31 cm tall that way. The character is now small on your screen: choose <em>View &gt; Frame Selected</em>. To check the height, select the mesh, press <strong>N</strong> and read <em>Dimensions</em> Z. Thin anime arms need this size for a hinge; much smaller, and joints are skipped. Is the height right? Then skip <a href="/click-joints/docs/#convert">Convert to mm</a>, even if the Click Joints panel shows it: on a VRoid character that button alone gives only 15 to 19 cm, and <a href="#first">many joints go missing</a>.</p>
             </li>
             <li id="joints">
               <h3>Place the joints with Click Joints</h3>
@@ -211,11 +211,22 @@
       <div class="wrap">
         <div class="prose">
           <h2 id="missing-title">Joints missing, or both legs in one piece? Why it happens and what you can do</h2>
-          <p>We ran Click Joints Pro 1.2.30 on seven dressed VRoid sample characters, 30 cm tall. Without any changes they got 9, 8, 6, 3, 3, 2 and 0 of the 9 joints. Often it is the clothes or the pose, and you can change the pose yourself.</p>
+          <p>Check two settings first: the import and the height. Still missing joints? Then it is often the clothes or the pose, and you can change the pose yourself.</p>
+          <h3 id="first">First: the import setting and the height</h3>
+          <p>We ran Click Joints Pro 1.2.30 on seven dressed VRoid sample characters. Each can get 9 joints, so 63 in total. We counted only joints where Blender shows two separate parts:</p>
+          <table class="fix-table">
+            <thead><tr><th scope="col">What you do</th><th scope="col">Joints of 63</th></tr></thead>
+            <tbody>
+              <tr><td>Normal import, then only <em>Convert to mm</em> (15 to 19 cm tall)</td><td>16</td></tr>
+              <tr><td><em>Bone Dir</em> on <em>Temperance</em>, scaled by 0.16 (24 to 31 cm tall)</td><td>34</td></tr>
+              <tr><td>The same start, plus the fix below that suits the character</td><td>39</td></tr>
+            </tbody>
+          </table>
+          <p>So start with <a href="#blender">the import</a> and <a href="#size">the height</a> above. Used another setting? Import the file again. The last row is the best result we got per character, so you may need to try. AvatarSample_B, in a long dress, got no joints in any of the three rows. At exactly 30 cm tall and with its legs opened it got 6, but the dress came out torn.</p>
           <figure class="frame" style="max-width: 760px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/vroid-fix/legs-before-after.jpg" alt="Two renders of the same VRoid sample character. Left, legs together: joints at the neck and elbows only. Right, legs opened 10 degrees: hips and knees are cut too." width="1080" height="700" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small" style="margin-top: 0.3rem">Same character, same button. Left: legs together, 3 joints. Right: each leg opened 10&deg; first, 7 joints. Green marks the faces around a cut; the shoulders were not cut in either one. Renders in Blender, not prints.</figcaption></figure>
 
           <h3 id="why">Why joints go missing</h3>
-          <p>Six of the seven characters missed 32 joints between them. We grouped the messages Click Joints Pro gave. As far as we can tell, these are the causes:</p>
+          <p>At exactly 30 cm tall, six of the seven characters missed 32 joints between them. We grouped the messages Click Joints Pro gave. As far as we can tell, these are the causes:</p>
           <ul>
             <li><strong>The legs or trouser legs touch: 14 of 32.</strong> A 3D printer needs solid parts, so the model is fused into one closed shape first. Legs that touch become one block, and there is no room for a hip or knee. This can happen with any tool that fuses the model, also when you want a statue.</li>
             <li><strong>The shoulder does not fit: 9 of 32.</strong> The elbow takes the room, or the shoulder sits in a wide sleeve or an open vest.</li>
@@ -260,7 +271,7 @@
               <tr><td>AvatarSample_B (long dress)</td><td>0</td><td>6</td><td>not tried</td></tr>
             </tbody>
           </table>
-          <p class="small">Joints out of 9, Click Joints Pro 1.2.30, Blender 5.3.0, 30 cm tall, December 2026. HairSample_Female got 8 without changes and 9 with both changes together.</p>
+          <p class="small">Joints out of 9, Click Joints Pro 1.2.30, Blender 5.3.0, 30 cm tall, December 2026. HairSample_Female got 8 without changes and 9 with both changes together. A little smaller, scaled by 0.16, Shino got 8 joints and AvatarSample_A 3 without any fix.</p>
           <p>With the elbow at 90&deg;, Shino gained both shoulders and AvatarSample_C one shoulder. AvatarSample_A gained the neck, but no shoulder. On Shino the new shoulder cuts also ran down the sides of the hair, jumper and skirt, so check how it looks.</p>
           <p><strong>Look at every hip.</strong> Click Joints Pro also placed one hip on AvatarSample_A, with either change, and one on AvatarSample_C with the elbow at 90&deg;. Both legs still hung together there: the cut on C went straight through the coat. The panel called them <em>Good fit</em>, but we left them out of the table. A good hip lets one leg come off, not both.</p>
           <p><strong>It does not always help.</strong> AvatarSample_D lost both hips with the legs at 10&deg;, and kept all 9 joints at 8&deg;. So count the joints before and after, and keep the better one. On AvatarSample_B six joints were placed, but the long dress came out torn. A long coat or dress is still hard: closer-fitting clothes leave more room.</p>
