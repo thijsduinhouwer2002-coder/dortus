@@ -96,7 +96,7 @@
             <li><strong>在 Blender（免費，4.2 或更新版本，Pro 建議 4.5 或更新版本）裡開啟角色。</strong>VRoid 的 .vrm：把副檔名改成 .glb，用 File &gt; Import &gt; glTF 2.0 開啟，Bone Dir 選 Temperance。Mixamo 或 VRChat 的 FBX：File &gt; Import &gt; FBX。</li>
             <li><strong>把高度縮放到約 30 cm。</strong>選取骨架按 S 鍵縮放，再選取網格按 N 鍵，看 Dimensions 的 Z 值。動漫角色的手臂很細，太小的話手肘關節會被略過。</li>
             <li><strong>按 N 鍵，開啟 Click Joints 面板，點 Check mesh</strong>（第一次使用：在 Edit &gt; Preferences &gt; Get Extensions 搜尋 joints，點 Install），如果顯示不是封閉網格，就點 Make watertight。</li>
-            <li><strong>放關節。</strong>免費版：Shift + 右鍵把 3D 游標放到關節位置，點 Place joint，一次一個。Pro：點 Figure from rig，依照骨架一次放置肩、頸、髖、肘、膝的關節。清單會顯示每個關節能彎幾度。有些關節可能被略過而沒有提示，列印前請檢查每個關節。</li>
+            <li><strong>放關節。</strong>免費版：Shift + 右鍵把 3D 游標放到關節位置，點 Place joint，一次一個。放置下一個關節之前，先選取要切割的零件，再把 3D 游標放到現在看到的關節位置。0.1.14 及更早版本：請先關閉 Exploded view，並把 Bend（彎曲）調回 0。Pro：點 Figure from rig，依照骨架一次放置肩、頸、髖、肘、膝的關節。清單會顯示每個關節能彎幾度。有些關節可能被略過而沒有提示，列印前請檢查每個關節。</li>
             <li><strong>在面板第 3 步選擇 STL 或 3MF，點 Export</strong>，每個零件一個檔案，用你自己的印表機列印。</li>
           </ol>
           <figure class="frame" style="max-width: 600px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender 截圖：左邊是 VRoid 範例角色，右邊是 Click Joints 面板，有 Rig found: Armature、Figure from rig 等按鈕。" width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small">Blender 中的實際截圖（Pro）：找到骨架後顯示 Rig found，下面就是 Figure from rig。附加元件的介面為英文。</figcaption></figure>
