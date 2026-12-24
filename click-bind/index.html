@@ -145,12 +145,13 @@
         <p>Click Bind does not just run Ctrl+P again. It builds a temporary voxel surface from your selection, lets Blender's own heat weighting run on that, smooths the weights and transfers them back to your original meshes, with up to four deform bones per vertex.</p>
       </div>
       <ol class="steps">
-        <li>Install the ZIP from disk in Blender (<em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em>).</li>
+        <li>Save your file, then choose <em>File &gt; Save Copy</em>. Click Bind removes the bone weights your meshes already have and doesn't keep a backup.</li>
+            <li>Install the ZIP from disk in Blender (<em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em>).</li>
         <li>In Object Mode, select your character meshes and the armature that already fits them.</li>
         <li>Press <b>N</b> in the 3D Viewport, open <b>Click Bind</b> and choose <b>Bind to rig</b>. Or <em>Object &gt; Parent &gt; Click Bind: bind to rig</em>.</li>
         <li>Read the report: vertices still without weight and bones that got nothing. Then try the pose that gave you trouble.</li>
       </ol>
-      <p class="qs-after">Ctrl+Z undoes the whole bind and Ctrl+Shift+Z brings it back; we tested undo, redo and the Adjust Last Operation panel in Blender 5.3.0 and 4.2 LTS. Click Bind changes nothing and tells you why if a selected mesh shares its data with another object, has a Mirror modifier or has a locked vertex group for a deform bone. Existing weights for deform bones are replaced, so keep a copy of the file.</p>
+      <p class="qs-after"><a href="/click-bind/help/" data-umami-event="naar-bind-help" data-umami-event-pagina="click-bind" data-umami-event-plek="how">The help page</a> takes you through your first character step by step. Ctrl+Z undoes the whole bind and Ctrl+Shift+Z brings it back; we tested undo, redo and the Adjust Last Operation panel in Blender 5.3.0 and 4.2 LTS. Click Bind changes nothing and tells you why if a selected mesh shares its data with another object, has a Mirror modifier or has a locked vertex group for a deform bone. Ctrl+Z only works until you close the file, so keep that copy.</p>
     </section>
 
     <section id="limits" aria-labelledby="limits-title">
@@ -204,7 +205,7 @@
         </details>
         <details>
           <summary>What if it doesn't work?</summary>
-          <p>Click Bind always shows a report: how many vertices still have no weight and which bones got nothing. It warns you if any vertex was left empty. No warning does not mean every weight is right, so pose the character yourself. If sleeves or arms stay behind, set Separate parts to Off and bind again. If the result is not usable for your character, reply to your Gumroad receipt within 30 days for a full refund.</p>
+          <p>Click Bind always shows a report: how many vertices still have no weight and which bones got nothing. It warns you if any vertex was left empty. No warning does not mean every weight is right, so pose the character yourself. If sleeves or arms stay behind, set Separate parts to Off and bind again. More fixes are on <a href="/click-bind/help/" data-umami-event="naar-bind-help" data-umami-event-pagina="click-bind" data-umami-event-plek="faq">the help page</a>. If the result is not usable for your character, reply to your Gumroad receipt within 30 days for a full refund.</p>
         </details>
         <details>
           <summary>Can I fix the error for free?</summary>

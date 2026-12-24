@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Click Bind help: install, first character, fixes</title>
+  <meta name="description" content="Install Click Bind in Blender 4.2 or newer, bind your first character, read the report and fix an arm or hand that pulls the wrong way." />
+  <meta name="theme-color" content="#1d1426" />
+  <link rel="icon" href="/assets/dortus-door-small.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/dortus-door-512.png" />
+  <link rel="canonical" href="https://dortus.com/click-bind/help/" />
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/dortus.css" />
+  <meta property="og:title" content="Click Bind help: from download to your first pose" />
+  <meta property="og:description" content="Install it, bind your first character, read the report and fix an arm or hand that pulls the wrong way." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-bind/help/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-bind/media/og-1200.jpg" />
+  <meta property="og:image:alt" content="Render in Blender of the VRoid sample avatar twice: with Automatic Weights the arm bone rises but the mesh stays put; with Click Bind the arm follows the rig." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    .help-top { padding: 24px 0 0; max-width: 820px; }
+    .help-top h1 { font: 800 clamp(34px, 5vw, 54px)/1.06 var(--head); letter-spacing: -0.03em; margin: 0 0 16px; }
+    .help-top p { margin: 0 0 14px; color: var(--ink-2); font-size: 18px; }
+    .help-top ul { margin: 0; padding-left: 20px; color: var(--ink-2); }
+    .cj section[id], .cj details[id] { scroll-margin-top: 20px; }
+    .help-steps { max-width: 820px; }
+    .help-text { max-width: 820px; color: var(--ink-2); }
+    .help-text p, .help-text ul { margin: 0 0 14px; }
+    .help-text strong { color: var(--ink); }
+    .help-shot { margin: 28px 0 0; max-width: 820px; }
+    .help-shot img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+    .help-shot figcaption { margin: 8px 2px 0; font-size: 14px; color: var(--ink-3); }
+    .help-table { width: 100%; border-collapse: collapse; font-size: 15px; color: var(--ink-2); }
+    .help-table th, .help-table td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
+    .help-table thead th { color: var(--ink-3); font-weight: 600; font-size: 14px; }
+    .help-table tbody th { width: 36%; color: var(--ink); font-weight: 600; }
+    @media (max-width: 680px) {
+      .help-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .help-table, .help-table tbody, .help-table tr, .help-table th, .help-table td { display: block; }
+      .help-table tbody th { width: auto; border-bottom: 0; padding: 14px 0 4px; }
+      .help-table td { padding: 0 0 14px; }
+    }
+  </style>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body class="cj">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
+      <nav aria-label="Main"><a href="#install">Install</a><a href="#first">First character</a><a href="#fix">Fix an arm or hand</a><a href="#ask">Ask us</a><a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="click-bind-help" data-umami-event-plek="nav">Click Bind</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <section class="help-top" aria-labelledby="kop">
+      <h1 id="kop">From download to your first pose.</h1>
+        <p><strong>Save a copy first.</strong> Click Bind 0.2.4 removes the bone weights your meshes already have and doesn't keep a backup. Save your file, then choose <em>File &gt; Save Copy</em> and give the copy its own name.</p>
+      <p>This is the help page for Click Bind 0.2.4, for Blender 4.2 and newer. Stuck? Go straight to your problem:</p>
+      <ul>
+        <li><a href="#install">I can't find Click Bind in Blender</a></li>
+        <li><a href="#refuse">The button is grey, or it says &ldquo;nothing changed&rdquo;</a></li>
+        <li><a href="#report">What does the report mean?</a></li>
+        <li><a href="#fix">An arm or hand pulls the wrong way</a></li>
+        <li><a href="#free">Do I need this, or is free enough?</a></li>
+      </ul>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <div class="section-head">
+        <h2 id="install-title">Install it</h2>
+      </div>
+      <ol class="steps help-steps">
+        <li><strong>Download the ZIP</strong>Get it from the store where you bought it. Don't unzip it.</li>
+        <li><strong>Open the extension settings</strong>In Blender, choose <em>Edit &gt; Preferences &gt; Get Extensions</em>.</li>
+        <li><strong>Pick the ZIP</strong>Click the small arrow at the top right, choose <em>Install from Disk</em> and select the ZIP. Leave <em>Enable on Install</em> ticked.</li>
+        <li><strong>Find the panel</strong>Close Preferences. Move your mouse over the 3D Viewport, press <b>N</b> and click the <em>Click Bind</em> tab.</li>
+      </ol>
+      <div class="help-text">
+        <p>No tab? Open <em>Edit &gt; Preferences &gt; Add-ons</em>, search for Click Bind and tick its box. Installing a newer version works the same way: pick the new ZIP. If the panel still looks old, restart Blender.</p>
+      </div>
+    </section>
+
+    <section id="first" aria-labelledby="first-title">
+      <div class="section-head">
+        <h2 id="first-title">Bind your first character</h2>
+        <p>You need a character and an armature that already fits it. Click Bind doesn't build the rig.</p>
+      </div>
+      <ol class="steps help-steps">
+        <li><strong>Save a copy of your file</strong>Save your file, then choose <em>File &gt; Save Copy</em>. Click Bind replaces the weights your meshes have now. Helper bones it leaves out, such as a weapon slot, lose their weights and get no new ones.</li>
+        <li><strong>Check that the rig fits</strong>Select the armature, open its <em>Object Data</em> tab in the Properties editor and click <em>Rest Position</em>. The arm bones should lie inside the arms and the leg bones inside the legs. Then click <em>Pose Position</em> again.</li>
+        <li><strong>Select everything that should move</strong>In Object Mode, select the body, clothes and hair, then Shift-click the armature. The panel should show the name of your rig and the number of meshes.</li>
+        <li><strong>Click Bind to rig</strong>Leave <em>Separate parts</em> on <em>Auto</em> the first time. Blender doesn't respond while Click Bind works. A detailed character takes longer.</li>
+        <li><strong>Read the report</strong>It appears under the button. Lines cut off? Drag the left edge of the sidebar to make it wider. <a href="#report">This is what each line means</a>.</li>
+        <li><strong>Pose it</strong>Select the armature, switch to Pose Mode, click an upper arm bone and press <b>R</b>. Then try an elbow, a knee and a small step.</li>
+      </ol>
+      <div class="help-text">
+        <p>Not happy? Press Ctrl+Z until the bind is gone, and your old weights come back. That only works until you close the file. After that, you need the copy you saved.</p>
+      </div>
+      <figure class="help-shot">
+        <img src="/click-bind/media/help-panel-1460.jpg" width="1460" height="821" loading="lazy" alt="Blender 5.3 with a cartoon character and its bones. On the right, the Click Bind panel: the rig, 6 meshes selected, Separate parts on Auto, Helper bones: 21 left out, the Bind to rig button and the report with 0 of 3716 vertices without weight." />
+        <figcaption>The Click Bind panel in Blender 5.3 after one click. We used this character while building Click Bind, so don't expect this on every model. It has no separate fingers, so &ldquo;Hands: not found&rdquo; is normal here.</figcaption>
+      </figure>
+    </section>
+
+    <section id="refuse" aria-labelledby="refuse-title">
+      <div class="section-head">
+        <h2 id="refuse-title">The button is grey, or nothing changed</h2>
+        <p>A grey button means the selection isn't right yet. Switch to Object Mode and select at least one mesh and one armature. If Click Bind says &ldquo;nothing changed&rdquo;, it stopped before touching your file and tells you why.</p>
+      </div>
+      <table class="help-table">
+        <thead><tr><th scope="col">Message</th><th scope="col">What to do</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">shares its mesh data with &hellip; other object(s)</th><td>Select that mesh and choose <em>Object &gt; Relations &gt; Make Single User &gt; Object &amp; Data</em>.</td></tr>
+          <tr><th scope="row">has locked vertex groups</th><td>Open <em>Object Data &gt; Vertex Groups</em> and click the lock next to the groups it names. The lock protects weights you wanted to keep, so work on a copy.</td></tr>
+          <tr><th scope="row">has a Mirror modifier</th><td>Apply the Mirror modifier, or remove it, and bind again.</td></tr>
+          <tr><th scope="row">no bone has Deform turned on</th><td>In Pose Mode, select each bone that should move the skin and tick <em>Deform</em> in the <em>Bone</em> tab of the Properties editor.</td></tr>
+          <tr><th scope="row">Click Bind failed: &hellip;</th><td>Copy the whole message and <a href="#ask">send it to us</a>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="report" aria-labelledby="report-title">
+      <div class="section-head">
+        <h2 id="report-title">What the report tells you</h2>
+        <p>A clean report doesn't mean that every weight is right. Always pose the character yourself too.</p>
+      </div>
+      <table class="help-table">
+        <thead><tr><th scope="col">Line</th><th scope="col">What it means</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">&hellip; of &hellip; vertices without weight</th><td>You want 0. A few left? Give them a weight by hand. Most of them left? This bind isn't usable. Go through <a href="#fix">the steps below</a>, then try <a href="#free">a free route</a>.</td></tr>
+          <tr><th scope="row">No weight: (bone names)</th><td>These bones don't move anything. That is fine for a bone that shouldn't move the skin, not for an arm or a leg.</td></tr>
+          <tr><th scope="row">Helper bones skipped</th><td>Bones that look like controls, weapon slots or a root on the floor. Click Bind left them out on purpose.</td></tr>
+          <tr><th scope="row">Separate parts: kept on their own bones</th><td>Loose pieces such as a helmet or an arm plate only follow the bones inside them, with a narrow blend at the joints.</td></tr>
+          <tr><th scope="row">Pose check: check the area around &hellip;</th><td>Click Bind tried a few poses in the background and a spot stretched far. It names the nearest bone and the pose, so you know where to look.</td></tr>
+          <tr><th scope="row">Pose check: nothing moves when &hellip;</th><td>That arm or leg got no weight. Start with <a href="#fix">Separate parts and the helper bones</a>.</td></tr>
+          <tr><th scope="row">Hands: &hellip; refined</th><td>That hand got its own finer surface, so the fingers can bend apart.</td></tr>
+          <tr><th scope="row">Hands: &hellip; coarse, or not found</th><td>The fingers use the rougher surface of the body and may stick together. Normal for mittens and characters without finger bones.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="fix" aria-labelledby="fix-title">
+      <div class="section-head">
+        <h2 id="fix-title">An arm or hand pulls the wrong way</h2>
+        <p>Go down this list and pose the arm again after each step. Stop as soon as it looks right. To bind again, switch back to Object Mode, select the meshes and Shift-click the armature. Each bind replaces the last one, including anything you painted, so leave painting for last.</p>
+      </div>
+      <ol class="steps help-steps">
+        <li><strong>Change Separate parts</strong>A sleeve or arm stays behind? Set it to <em>Off</em> and bind again. Hard armor bends like rubber? Set it to <em>On</em>.</li>
+        <li><strong>Check the helper bones</strong>Click <em>Helper bones: &hellip; left out</em> in the panel. If the list stays closed, click that line again. A ticked bone is left out. Is a bone you need on the list? Untick it and bind again.</li>
+        <li><strong>Switch off control bones it missed</strong>Does an IK target or another control bone pull on the skin? Select that bone in Pose Mode, untick <em>Deform</em> in the <em>Bone</em> tab of the Properties editor and bind again.</li>
+        <li><strong>Look at the direction of the bones</strong>Did you import a .glb, and do all bones point the same way instead of along the arms and legs? Import it again with <em>Bone Dir</em> set to <em>Temperance</em> in the import options, then bind that one.</li>
+        <li><strong>Paint what is left</strong>Pose the arm so you can see the problem. In Object Mode select only the mesh and switch to Weight Paint mode. In <em>Object Data &gt; Vertex Groups</em>, click the bone that pulls where it shouldn't. In the sidebar (<b>N</b>), open the <em>Tool</em> tab and tick <em>Auto Normalize</em> under <em>Options</em>. Set the brush <em>Weight</em> to 0 and paint over the spot.</li>
+      </ol>
+      <div class="help-text">
+        <p><strong>Fingers stuck together?</strong> Look at the Hands line in the report. &ldquo;Coarse&rdquo; or &ldquo;not found&rdquo; on a hand that does have fingers? Then paint those fingers as in step 5.</p>
+        <p><strong>Knees and shoes:</strong> on the VRoid samples we tried, a deep knee bend pinched the leg just above the knee and stretched the shoe. Expect to paint there.</p>
+      </div>
+    </section>
+
+    <section id="free" aria-labelledby="free-title">
+      <div class="section-head">
+        <h2 id="free-title">When free is enough</h2>
+        <p>Press Ctrl+P, choose <em>With Automatic Weights</em>, then pose an arm and a knee. If that looks right, keep it. You don't need Click Bind.</p>
+      </div>
+      <div class="help-text">
+        <p>If it fails, there are free routes to try first: <a href="/click-bind/gids/bone-heat-weighting-failed/#loose" data-umami-event="naar-gids-bone-heat" data-umami-event-pagina="click-bind-help">separate the loose parts</a>, <a href="/click-bind/gids/bone-heat-weighting-failed/#voxel" data-umami-event="naar-gids-bone-heat" data-umami-event-pagina="click-bind-help">weight a voxel copy</a>, or use the free add-on <a href="/click-bind/gids/automatic-weights-alternatives/#surfaceheat">Surface Heat Diffuse Skinning</a>. Not sure what is wrong with your mesh? <a href="/click-bind/bone-heat-check/" data-umami-event="naar-bone-heat-check" data-umami-event-pagina="click-bind-help">The free check</a> looks for the likely cause.</p>
+        <p>This is what we measured on 98 characters. A <a href="/click-bind/#faq">usable start</a> means almost every vertex got a weight, most of the mesh moved close to where it should, and nothing stretched far in our test pose.</p>
+      </div>
+      <table class="help-table">
+        <thead><tr><th scope="col">Route</th><th scope="col">Usable start</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Click Bind 0.2.4</th><td>45 of 98. Without the eight characters we used while building it: 37 of 90.</td></tr>
+          <tr><th scope="row">Voxel copy, free</th><td>40 of 98, and 35 of the same 90. A script did the steps for us.</td></tr>
+          <tr><th scope="row">Surface Heat, free</th><td>30 of 98, and 26 of the same 90.</td></tr>
+          <tr><th scope="row">Automatic Weights, free</th><td>8 of 98, and 5 of the same 90.</td></tr>
+        </tbody>
+      </table>
+      <div class="help-text" style="margin-top: 16px">
+        <p>On 10 characters only Click Bind gave a usable start. On 17, a free route did and Click Bind didn't. Surface Heat also came closer to the original weights a little more often: on 49 characters, against 44 for Click Bind. With a <strong>VRoid or anime avatar</strong>, start with the free routes: separating the loose parts and the voxel copy each worked on 6 of 13, Click Bind on 4.</p>
+        <p>With Click Bind you pay for the voxel route in one click and a report, not for a closer match.</p>
+      </div>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <div class="section-head">
+        <h2 id="limits-title">What it can't do</h2>
+      </div>
+      <div class="help-text">
+        <ul>
+          <li>It doesn't build a rig, and it doesn't move bones that are in the wrong place.</li>
+          <li>It doesn't save every model. In our test more than half still needed too much work, and five of the 98 characters came out with almost no weights.</li>
+          <li>It isn't made for scanned statues.</li>
+          <li>It doesn't replace weight painting. Knees, shoes, skirts and shoulders often need some.</li>
+          <li>Very detailed characters can take long. One game soldier had not finished when our 15-minute test run ended. <a href="/click-bind/#faq">More about the time it takes</a>.</li>
+          <li>We tested the binding in Blender, not the import into a game engine. Try one character first.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ask" aria-labelledby="ask-title">
+      <div class="box" style="margin-top: 64px">
+        <div>
+          <h2 id="ask-title" style="font: 700 26px/1.2 var(--head); margin: 0 0 8px">Still stuck? Ask us.</h2>
+          <p>Mail <a href="mailto:thijs@dortus.com?subject=Click%20Bind%20help">thijs@dortus.com</a> with your Blender version, your Click Bind version, the lines from the report and a screenshot of the pose that goes wrong. Tell us where the character comes from too, for example VRoid, Mixamo or your own model. You don't have to send the model.</p>
+          <p style="margin-top: 10px">Bought on Gumroad and not usable on your character? Reply to your receipt within 30 days for a full refund. Bought somewhere else? Mail us and name the store.</p>
+        </div>
+        <a class="btn gold" href="mailto:thijs@dortus.com?subject=Click%20Bind%20help" data-umami-event="bind-help-mail" data-umami-event-pagina="click-bind-help">Mail your question</a>
+      </div>
+    </section>
+
+    <section class="about" aria-label="About">
+      <p>Don't have it yet? <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="click-bind-help" data-umami-event-plek="onder">See what Click Bind does</a>. $14.99 once, for Blender 4.2 and newer. Prices exclude tax.</p>
+      <p class="small">Screenshot: Knight by Kay Lousberg (KayKit), CC0.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>&copy; 2026 Dortus</div>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-bind/">Click Bind</a><a href="/click-joints/">Click Joints</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a></nav>
+      <p class="tm">Blender is a trademark of the Blender Foundation. Dortus is not affiliated with the Blender Foundation.</p>
+    </div>
+  </footer>
+</body>
+</html>
