@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Rent out a whole house and its rooms: calendar sync for Airbnb and Booking.com</title>
+  <meta name="description" content="Rent the whole house and individual rooms on Airbnb, Booking.com and Vrbo? A calendar sync that knows which rooms belong to which listing. Prototype, try the demo." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/house-and-rooms/" />
+  <meta property="og:title" content="Someone booked the whole house. Now close every room." />
+  <meta property="og:description" content="A calendar sync for hosts who rent out a whole house and its rooms on Airbnb, Booking.com and Vrbo. Prototype. Would you use it?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/house-and-rooms/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/house-and-rooms/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A small table. Room 1 is booked on Booking.com. The whole house is closed on every platform and room 2 stays open." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="house.css" />
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="/utm-door.js"></script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Prototype &middot; House &amp; Rooms</p>
+          <h1>Someone booked my whole house. Now I have to close every room by hand.</h1>
+          <p class="lede">House &amp; Rooms is a calendar sync for hosts who rent out a house as a whole and by the room, on Airbnb, Booking.com and Vrbo. You tell it once which rooms belong to which listing.</p>
+          <p class="btns"><a class="btn btn-primary hr-btn" href="#want" data-umami-event="naar-wil" data-umami-event-pagina="house-and-rooms">I want this</a></p>
+          <p class="small hr-status">Not for sale yet. Tested with simulated platforms only, not with real Airbnb or Booking.com accounts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band hr-demo-band" aria-labelledby="demo-title">
+      <div class="wrap">
+        <h2 id="demo-title">Try it with a pretend house</h2>
+        <div id="hr-demo" class="hr-demo"></div>
+        <noscript><p class="note">The demo needs JavaScript. In short: book the whole house and every room closes. Book room 1 and the house closes, but room 2 stays open.</p></noscript>
+      </div>
+    </section>
+
+    <section class="band band-grey" aria-labelledby="rule-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="rule-title">One house, two kinds of bookings</h2>
+          <p class="lede">A normal calendar link copies busy dates from one listing to another. It does not know that room 1 is a part of the house and room 2 is not a part of room 1.</p>
+        </div>
+        <div class="hr-cases">
+          <table class="hr-grid">
+            <caption>A guest books the whole house on Airbnb</caption>
+            <thead><tr><td></td><th scope="col">Airbnb</th><th scope="col">Booking<wbr />.com</th><th scope="col">Vrbo</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">House</th><td class="is-booked">Booked</td><td class="is-closed">Closed</td><td class="is-closed">Closed</td></tr>
+              <tr><th scope="row">Room 1</th><td class="is-closed">Closed</td><td class="is-closed">Closed</td><td class="is-closed">Closed</td></tr>
+              <tr><th scope="row">Room 2</th><td class="is-closed">Closed</td><td class="is-closed">Closed</td><td class="is-closed">Closed</td></tr>
+            </tbody>
+          </table>
+          <table class="hr-grid">
+            <caption>A guest books room 1 on Booking.com</caption>
+            <thead><tr><td></td><th scope="col">Airbnb</th><th scope="col">Booking<wbr />.com</th><th scope="col">Vrbo</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">House</th><td class="is-closed">Closed</td><td class="is-closed">Closed</td><td class="is-closed">Closed</td></tr>
+              <tr><th scope="row">Room 1</th><td class="is-closed">Closed</td><td class="is-booked">Booked</td><td class="is-closed">Closed</td></tr>
+              <tr><th scope="row">Room 2</th><td class="is-open">Open</td><td class="is-open">Open</td><td class="is-open">Open</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="head"><h2 id="how-title">How it works</h2></div>
+        <ol class="hr-steps">
+          <li>
+            <div class="hr-mock" aria-hidden="true">
+              <b>Whole house</b>
+              <span class="hr-tick on">Room 1</span>
+              <span class="hr-tick on">Room 2</span>
+              <b>Garden room</b>
+              <span class="hr-tick">Room 1</span>
+              <span class="hr-tick on">Room 2</span>
+            </div>
+            <h3>Tick the rooms</h3>
+            <p>For each listing, tick the rooms a guest gets. The whole house has all of them.</p>
+          </li>
+          <li>
+            <div class="hr-mock" aria-hidden="true">
+              <b>Whole house on Airbnb</b>
+              <span class="hr-link">https://&hellip;/calendar.ics</span>
+              <b>Whole house on Vrbo</b>
+              <span class="hr-link">https://&hellip;/calendar.ics</span>
+            </div>
+            <h3>Paste your calendar links</h3>
+            <p>Each platform gives you a calendar link (iCal) for each listing. Copy those and paste them in.</p>
+          </li>
+          <li>
+            <div class="hr-mock" aria-hidden="true">
+              <b>Give this one to Airbnb</b>
+              <span class="hr-link is-ours">house-for-airbnb.ics</span>
+              <b>Give this one to Vrbo</b>
+              <span class="hr-link is-ours">house-for-vrbo.ics</span>
+            </div>
+            <h3>Put our links back</h3>
+            <p>You get one link back for each listing on each platform. Add it there as an imported calendar. From then on the platform reads it by itself.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band band-grey" aria-labelledby="does-title">
+      <div class="wrap">
+        <div class="head"><h2 id="does-title">What it does, and what it doesn&rsquo;t</h2></div>
+        <div class="hr-does">
+          <div>
+            <h3>It does</h3>
+            <ul class="hr-yes">
+              <li>Close every room when the whole house is booked.</li>
+              <li>Close the house when one room is booked, and leave the other rooms open.</li>
+              <li>Pass that on to your listings on Airbnb, Booking.com and Vrbo.</li>
+              <li>Warn you when we see a double booking.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>It doesn&rsquo;t</h3>
+            <ul class="hr-no">
+              <li><strong>Work instantly.</strong> Platforms only pick up calendar links every few hours. Two guests can still book the same night in between.</li>
+              <li><strong>Rule out double bookings.</strong> Nothing that works with calendar links can. We can only warn you when we see one, and we can miss one.</li>
+              <li><strong>Clean up by itself after a double booking.</strong> Once you have cancelled one of the two, you tell us which guest is gone.</li>
+              <li><strong>Send you emails yet.</strong> The prototype shows its warnings on screen.</li>
+              <li><strong>Handle guest names or prices.</strong> It only looks at which nights are taken.</li>
+              <li><strong>Have real users yet.</strong> It is a prototype, built with help from AI and tested with simulated platforms.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="compare-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="compare-title">What else you can use</h2>
+          <p class="lede">Only on Airbnb? Then use Airbnb&rsquo;s own linking. You don&rsquo;t need us.</p>
+        </div>
+        <table class="hr-compare">
+          <thead><tr><th scope="col">Option</th><th scope="col">Knows house and rooms</th><th scope="col">Across platforms</th><th scope="col">Cost</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Normal calendar links (iCal)</th><td data-label="Knows house and rooms">No. It copies busy dates one to one.</td><td data-label="Across platforms">Yes, with a delay of hours.</td><td data-label="Cost">No extra cost</td></tr>
+            <tr><th scope="row">Airbnb&rsquo;s linked listings</th><td data-label="Knows house and rooms">Yes</td><td data-label="Across platforms">No, only inside Airbnb. <a href="https://www.airbnb.com/help/article/1864">Airbnb help</a></td><td data-label="Cost">Part of Airbnb</td></tr>
+            <tr><th scope="row">A channel manager, such as Host Tools</th><td data-label="Knows house and rooms">Yes. Host Tools calls it Linked Rooms, in the Pro plan.</td><td data-label="Across platforms">Yes. It also does much more than calendars.</td><td data-label="Cost">$59 a month for 4 listings, or $56 a month if you pay per year. <a href="https://hosttools.com/pricing/">Host Tools pricing</a></td></tr>
+            <tr class="hr-us"><th scope="row">House &amp; Rooms</th><td data-label="Knows house and rooms">Yes. This is the only thing it does.</td><td data-label="Across platforms">Yes, with a delay of hours. Not yet tested with real accounts.</td><td data-label="Cost">Not for sale yet. Tell us below what it is worth.</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Prices and help page checked on 24 December 2026. They may have changed since.</p>
+      </div>
+    </section>
+
+    <section class="band hr-want-band" id="want" aria-labelledby="want-title">
+      <div class="wrap">
+        <div class="hr-want">
+          <h2 id="want-title">Would you use this?</h2>
+          <p>We only finish it if enough hosts want it. You are not buying anything now.</p>
+          <button type="button" class="btn btn-primary hr-btn" id="wil" data-umami-event="wil-dit" data-umami-event-pagina="house-and-rooms">I want this</button>
+          <div id="dank" hidden>
+            <p id="vraag" tabindex="-1"><strong>Thanks!</strong> What would you pay per month for up to 6 listings?</p>
+            <div class="hr-prices" role="group" aria-labelledby="vraag">
+              <button type="button" data-umami-event="wil-prijs" data-umami-event-pagina="house-and-rooms" data-umami-event-prijs="5">$5</button>
+              <button type="button" data-umami-event="wil-prijs" data-umami-event-pagina="house-and-rooms" data-umami-event-prijs="9">$9</button>
+              <button type="button" data-umami-event="wil-prijs" data-umami-event-pagina="house-and-rooms" data-umami-event-prijs="15">$15</button>
+              <button type="button" data-umami-event="wil-prijs" data-umami-event-pagina="house-and-rooms" data-umami-event-prijs="25">$25</button>
+              <button type="button" data-umami-event="wil-prijs" data-umami-event-pagina="house-and-rooms" data-umami-event-prijs="nothing">Nothing</button>
+            </div>
+            <p id="dank2" role="status" tabindex="-1"></p>
+          </div>
+          <p class="small">We count clicks, not names. Want to hear from us, or did the button not work? Email <a href="mailto:support@dortus.com?subject=I%20want%20this%3A%20House%20%26%20Rooms" data-umami-event="wil-mail" data-umami-event-pagina="house-and-rooms">support@dortus.com</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="faq-title">
+      <div class="wrap wrap-narrow">
+        <div class="head"><h2 id="faq-title">Questions</h2></div>
+        <div class="faq">
+          <details id="faq-airbnb">
+            <summary>Does Airbnb close my rooms when the whole house is booked?</summary>
+            <p>Yes, if you link the listings in Airbnb. See <a href="https://www.airbnb.com/help/article/1864">Airbnb&rsquo;s help page</a>. That only works between Airbnb listings. Your rooms on Booking.com or Vrbo are not part of it.</p>
+          </details>
+          <details id="faq-ical">
+            <summary>Can&rsquo;t I just link all my calendars with iCal?</summary>
+            <p>You can link the house to each room. But a calendar link only says that a night is taken, not why. Room 1 gets booked, so the house closes. If room 2 then copies the house, room 2 can close too, while it is still free. House &amp; Rooms works out which nights are really booked and which are only closed because of another listing.</p>
+          </details>
+          <details id="faq-double">
+            <summary>Can I still get a double booking?</summary>
+            <p>Yes. Platforms read calendar links every few hours, and we cannot speed that up. If two guests book in that gap, we try to spot it and warn you. We can miss one, for example when a platform is slow to update its own calendar. So keep an eye on your bookings yourself too.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Made by <a href="/">Dortus</a>. <a href="/privacy.html">Privacy</a>. Airbnb, Booking.com and Vrbo are
+        trademarks of their respective owners. Dortus is not affiliated with them.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="house.js" defer></script>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

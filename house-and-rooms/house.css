@@ -1,0 +1,88 @@
+/* House & Rooms. Everything here is prefixed hr-; .hr-demo itself is styled in demo.css. */
+.hr-btn { min-height: 48px; padding-inline: 1.5rem; }
+.guide-head h1 { max-width: 21ch; }
+.guide-head .btns { margin-top: 1.5rem; }
+.hr-status { margin: 1rem 0 0; color: var(--ink-2); max-width: 58ch; }
+.hr-demo-band h2 { margin-bottom: 1.4rem; }
+.band h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); }
+.head > :last-child { margin-bottom: 0; }
+
+/* Two bookings, drawn as the calendar of one night */
+.hr-cases { display: grid; gap: 2.2rem clamp(1.8rem, 4vw, 3.4rem); }
+.hr-grid { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 4px; }
+.hr-grid caption { text-align: left; font-family: var(--display); font-weight: 700; font-size: 1.12rem; padding: 0 4px .7rem; }
+.hr-grid th { font-size: .84rem; font-weight: 600; text-align: left; color: var(--ink-2); padding: .2rem 0; line-height: 1.25; }
+.hr-grid thead th { text-align: center; vertical-align: bottom; }
+.hr-grid tbody th { font-size: .95rem; color: var(--ink); }
+.hr-grid tbody td { height: 54px; text-align: center; font-size: .88rem; font-weight: 600; border-radius: 6px; border: 1px solid transparent; padding: 0; }
+.hr-grid .is-booked { background: var(--violet-deep); color: #fff; }
+.hr-grid .is-closed { color: var(--ink-2); border-color: #cfcbe8; background: repeating-linear-gradient(135deg, #e9e7f7 0 5px, #f4f3fc 5px 10px); }
+.hr-grid .is-open { background: #fff; color: var(--atl-success); border-color: var(--atl-success); }
+
+/* Steps, each with a sketch of the screen */
+.hr-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.4rem clamp(1.4rem, 3vw, 2.4rem); counter-reset: s; }
+.hr-steps li { counter-increment: s; }
+.hr-steps h3 { font-size: 1.2rem; margin: 1.2rem 0 .5rem; line-height: 1.2; }
+.hr-steps h3::before { content: counter(s) ". "; color: var(--violet-deep); }
+.hr-steps p { margin: 0; color: var(--ink-2); }
+.hr-mock { height: 178px; padding: 1rem 1.1rem; border: 1px solid var(--lavender-line); border-radius: var(--r-sm); background: #f5f4ff; font-size: .86rem; display: flex; flex-wrap: wrap; align-content: center; gap: .45rem .5rem; }
+.hr-mock b { flex-basis: 100%; font-weight: 600; }
+.hr-mock b:not(:first-child) { margin-top: .45rem; }
+.hr-tick { display: inline-flex; align-items: center; gap: .45rem; margin-right: .7rem; color: var(--ink-2); }
+.hr-tick::before { content: ""; width: 17px; height: 17px; border-radius: 4px; border: 1.5px solid #8f8ab8; background: #fff; }
+.hr-tick.on { color: var(--ink); }
+.hr-tick.on::before { border-color: var(--violet-deep); background: var(--violet-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E") center / 100%; }
+.hr-link { flex-basis: 100%; font-family: var(--mono); font-size: .8rem; background: #fff; border: 1px solid var(--line-strong); border-radius: 5px; padding: .3rem .6rem; color: var(--ink-2); }
+.hr-link.is-ours { border-color: var(--violet-deep); color: var(--violet-deep); }
+
+/* Does and doesn't */
+.hr-does { display: grid; gap: 2.4rem clamp(1.8rem, 4vw, 3.4rem); }
+.hr-does h3 { font-size: 1.2rem; margin-bottom: .9rem; }
+.hr-does ul { list-style: none; margin: 0; padding: 0; }
+.hr-does li { position: relative; padding: .75rem 0 .75rem 1.9rem; border-top: 1px solid var(--line-strong); color: var(--ink-2); }
+.hr-does li strong { color: var(--ink); }
+.hr-does li::before { position: absolute; left: .1rem; font-weight: 700; }
+.hr-yes li::before { content: "\2713" / ""; color: var(--atl-success); }
+.hr-no li::before { content: "\00d7" / ""; color: var(--ink-3); font-size: 1.2em; line-height: 1.3; }
+
+/* Comparison: a table, and stacked blocks on a phone */
+.hr-compare { width: 100%; border-collapse: collapse; font-size: .97rem; margin-bottom: 1rem; }
+.hr-compare th, .hr-compare td { text-align: left; vertical-align: top; padding: 1rem 1.2rem 1rem 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.hr-compare th { color: var(--ink); font-weight: 600; }
+.hr-compare thead th { font-size: .86rem; color: var(--ink-3); border-bottom-color: var(--line-strong); padding-block: .5rem; }
+.hr-compare tbody th { width: 23%; }
+.hr-compare td { width: 25%; }
+.hr-us th, .hr-us td { background: #f5f4ff; border-bottom-color: var(--lavender-line); }
+.hr-us th { padding-left: 1rem; }
+
+@media (max-width: 759px) {
+  .hr-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hr-compare, .hr-compare tbody, .hr-compare tr, .hr-compare th, .hr-compare td { display: block; }
+  .hr-compare tbody th, .hr-compare td { width: auto; border: 0; padding: .3rem 0; }
+  .hr-compare tbody th { font-family: var(--display); font-weight: 700; font-size: 1.08rem; }
+  .hr-compare td::before { content: attr(data-label); display: block; font-size: .82rem; color: var(--ink-3); }
+  .hr-compare tr { border-top: 1px solid var(--line-strong); padding: 1rem 0; }
+  .hr-compare tr.hr-us { background: #f5f4ff; border: 1px solid var(--lavender-line); border-radius: var(--r-sm); padding: 1rem 1.1rem; }
+}
+
+/* Interest */
+.hr-want-band { background: #f5f4ff; border-block: 1px solid var(--lavender-line); scroll-margin-top: 0; }
+.hr-want { max-width: 620px; }
+.hr-want h2 { margin-bottom: .8rem; }
+.hr-want > p { margin: 0 0 1.4rem; color: var(--ink-2); }
+.hr-want > .small { margin: 1.6rem 0 0; }
+.hr-want button { cursor: pointer; }
+.hr-want button:disabled { opacity: .6; cursor: default; }
+.hr-want [tabindex="-1"]:focus { outline: none; }
+#dank { margin-top: 1.5rem; }
+#dank p { margin: 0 0 .9rem; }
+#dank #dank2 { margin: .9rem 0 0; min-height: 1.6em; font-weight: 600; }
+.hr-prices { display: flex; flex-wrap: wrap; gap: .6rem; }
+.hr-prices button { font: inherit; font-weight: 600; min-width: 68px; min-height: 48px; padding: .5rem 1.1rem; border: 1px solid var(--violet-deep); border-radius: var(--r-sm); background: #fff; color: var(--violet-deep); }
+.hr-prices button:hover:enabled { background: #ecebfd; }
+.hr-prices button[aria-pressed="true"] { background: var(--violet-deep); color: #fff; opacity: 1; }
+
+@media (min-width: 760px) {
+  .hr-cases, .hr-does { grid-template-columns: 1fr 1fr; }
+  .hr-steps { grid-template-columns: repeat(3, 1fr); }
+}

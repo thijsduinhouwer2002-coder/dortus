@@ -1,0 +1,32 @@
+.hr-demo { --b: #3f30b0; --edge: #cfcbe8; max-width: 860px; }
+.hd-status { min-height: 3.2em; margin: 0 0 1rem; font-weight: 600; line-height: 1.5; }
+.hd-grid { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px; }
+.hd-grid thead td { width: 118px; }
+.hd-grid thead th { font-size: .82rem; font-weight: 500; text-align: center; padding: 0 0 .3rem; }
+.hd-grid thead th span, .hd-grid thead th b { display: block; }
+.hd-grid thead th b { font-size: 1.05rem; }
+.hd-grid tbody th { text-align: left; font-weight: 400; line-height: 1.2; padding-right: .5rem; }
+.hd-grid tbody th b, .hd-grid tbody th span { display: block; font-size: .88rem; }
+.hd-grid tbody th span { color: #5a6680; }
+.hd-grid .hd-first > * { padding-top: 9px; }
+.hd-grid td { padding: 0; vertical-align: top; }
+.hd-cell { font: inherit; font-size: .8rem; font-weight: 600; width: 100%; height: 44px; padding: 0; border-radius: 6px; border: 1px solid var(--edge); background: #fff; color: inherit; cursor: pointer; overflow: hidden; display: block; }
+.hd-cell.is-open:hover { background: #ecebfd; border-color: var(--b); }
+.hd-cell.is-booked { background: var(--b); border-color: var(--b); color: #fff; }
+.hd-cell.is-clash { background: #b3261e; border-color: #b3261e; color: #fff; }
+.hd-cell.is-closed { cursor: not-allowed; color: #4a5370; background: repeating-linear-gradient(135deg, #e3e0f5 0 5px, #f1effb 5px 10px); }
+.hd-cell:focus-visible, .hd-btn:focus-visible { outline: 3px solid #f2a900; outline-offset: 1px; }
+.hd-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.1rem; }
+.hd-btn { font: inherit; font-weight: 600; min-height: 48px; padding: .5rem 1.2rem; border-radius: 8px; border: 1px solid var(--b); background: #fff; color: var(--b); cursor: pointer; }
+.hd-main { background: var(--b); color: #fff; }
+.hd-btn:disabled { opacity: .45; cursor: default; }
+.hd-note { margin: .9rem 0 0; font-size: .9rem; color: #5a6680; }
+@media (max-width: 640px) {
+  .hd-grid { border-spacing: 2px; }
+  .hd-grid thead td { width: 84px; }
+  .hd-grid tbody th b, .hd-grid tbody th span { font-size: .78rem; }
+  .hd-cell span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hd-cell { position: relative; }
+  .hd-cell.is-booked::after { content: "\2713"; }
+  .hd-cell.is-clash::after { content: "!"; }
+}
