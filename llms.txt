@@ -63,3 +63,4 @@
 - [STL Weight Calculator](https://dortus.com/tools/weight/)
 - [Mirror STL](https://dortus.com/tools/mirror/)
 - [Hinge box generator](https://dortus.com/tools/hinge-box/)
+- [Maze puzzle box generator](https://dortus.com/tools/maze-puzzle-box/): type a name and download a round gift box with a maze lock as one STL, sized for cash or a gift card.
