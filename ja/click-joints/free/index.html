@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>可動フィギュアの関節をBlenderで自作：無料版 Click Joints のはじめかた · Dortus</title>
+  <meta name="description" content="無料のBlenderアドオン Click Joints で、サンプルキャラクターの両ひざにボールジョイント（球体関節）を入れ、3Dプリント用のSTLファイルを3つ書き出すまでの9つの手順です。うまくいかないときの対処法もあります。" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/ja/click-joints/free/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/click-joints/free/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/click-joints/free/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-joints/free/" />
+  <meta property="og:title" content="可動フィギュアの関節をBlenderで自作：無料版 Click Joints のはじめかた" />
+  <meta property="og:description" content="サンプルキャラクターの両ひざにボールジョイントを入れて、STLファイルを3つ書き出すまでの9つの手順。無料のBlenderアドオンです。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://dortus.com/ja/click-joints/free/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/poster-1200.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
+    html[lang="ja"] h1, html[lang="ja"] h2 { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.35; }
+    html[lang="ja"] .eyebrow { letter-spacing: 0.04em; }
+    .prose { line-height: 1.8; }
+    .prose ol { padding-left: 1.6rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.6rem; }
+    .vs { display: grid; gap: 1.1rem; margin-bottom: 1.4rem; }
+    .vs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; max-width: 15rem; }
+    .vs figure { margin: 0; }
+    .vs img { width: 100%; border-radius: 10px; }
+    .vs figcaption { margin-top: 0.45rem; font-size: 0.88rem; font-weight: 600; line-height: 1.45; }
+    .vs-text p { font-size: 0.95rem; color: var(--ink-2); }
+    @media (min-width: 700px) { .vs { grid-template-columns: 15rem 1fr; gap: 1.8rem; align-items: center; } }
+  </style>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="メニュー">
+        <a href="/ja/click-joints/vroid/" data-umami-event="naar-vroid-gids" data-umami-event-pagina="ja-gratis-hulp" data-umami-event-plek="nav">VRoidから作る</a>
+        <a href="/click-joints/free/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Click Joints &middot; 無料版</p>
+          <h1 style="margin-bottom: 0.9rem">ひざが動く、はじめての可動フィギュア</h1>
+          <p class="lede">無料のBlenderアドオン Click Joints で、可動フィギュアの関節を自分で作ってみましょう。新しいファイルから、3Dプリント用のSTLファイルを3つ書き出すところまで、9つの手順で進みます。サンプルキャラクターが付いているので、自分の3Dモデルはまだ必要ありません。</p>
+          <p>今、どこまで進みましたか？</p>
+          <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.2rem 0">
+            <a class="btn btn-line" href="#start" data-umami-event="hulp-begin" data-umami-event-pagina="ja-gratis-hulp">インストールしたところ</a>
+            <a class="btn btn-line" href="#stuck" data-umami-event="hulp-vast" data-umami-event-pagina="ja-gratis-hulp">うまくいかない</a>
+            <a class="btn btn-line" href="#own" data-umami-event="hulp-verder" data-umami-event-pagina="ja-gratis-hulp">最初の関節ができた</a>
+          </div>
+          <p>まだインストールしていない方は、<a href="#install">インストール方法</a>からどうぞ。キャラクターにもうリグ（ボーン）が入っている方は、<a href="#pro" data-umami-event="hulp-naar-pro" data-umami-event-pagina="ja-gratis-hulp">Proとのちがい</a>もご覧ください。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+          <h2 id="install">はじめる前に：インストール</h2>
+          <p>Blender 4.2以降が必要です。無料版は、次のどちらかの方法で入れます。</p>
+          <ul>
+            <li><strong>Blenderの中から：</strong><strong>編集 &gt; プリファレンス &gt; エクステンションを入手</strong>（Edit &gt; Preferences &gt; Get Extensions）を開きます。<strong>オンラインアクセスを許可</strong>（Allow Online Access）と出たら、クリックします。<strong>joints</strong> と検索し、Click Joints の <strong>インストール</strong>（Install）をクリックします。</li>
+            <li><strong>BOOTHから：</strong><a href="https://dortus.booth.pm/items/9296940?utm_source=ja-gratis-hulp&amp;utm_medium=site&amp;utm_campaign=gratis" data-umami-event="naar-booth-gratis" data-umami-event-pagina="ja-gratis-hulp" data-umami-event-plek="install">無料版のzip（¥0）</a>をダウンロードします。同じ <strong>エクステンションを入手</strong> の画面で、右上の矢印から <strong>ディスクからインストール</strong>（Install from Disk）を選び、zipを指定します。zipは解凍しないでください。</li>
+          </ul>
+          <p>このページでは、Blenderのメニューを「日本語（英語）」で書いています。Click Joints のパネルは英語なので、ボタン名は英語のままです。ただし、Blenderを日本語で使っていると、一部は日本語で表示されます（<strong>Bend</strong>＝ベンド、<strong>Export STL</strong>＝STLをエクスポート）。</p>
+        </div>
+
+        <figure class="frame" id="start" style="margin: 2rem 0; padding: 1.2rem">
+          <svg viewBox="-75 0 150 126" role="img" aria-label="サンプルキャラクターを正面から見たイラスト。1：最初のひざ。2：胸。3：もう片方のひざ。" style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto"><g fill="#9fb0cc"><ellipse cx="0" cy="18" rx="13" ry="13"/><ellipse cx="0" cy="52" rx="17" ry="20"/><ellipse cx="0" cy="72" rx="14" ry="10"/><ellipse cx="16" cy="42" rx="7" ry="7"/><ellipse cx="-16" cy="42" rx="7" ry="7"/><ellipse cx="36" cy="42" rx="5.5" ry="5.5"/><ellipse cx="-36" cy="42" rx="5.5" ry="5.5"/><ellipse cx="62" cy="42" rx="6" ry="6"/><ellipse cx="-62" cy="42" rx="6" ry="6"/><ellipse cx="11" cy="96" rx="7.5" ry="7.5"/><ellipse cx="-11" cy="96" rx="7.5" ry="7.5"/><ellipse cx="11" cy="118" rx="6" ry="4"/><ellipse cx="-11" cy="118" rx="6" ry="4"/><path d="M0 36L0 27" stroke="#9fb0cc" stroke-width="11" stroke-linecap="round"/><path d="M16 42L60 42" stroke="#9fb0cc" stroke-width="10.6" stroke-linecap="round"/><path d="M-16 42L-60 42" stroke="#9fb0cc" stroke-width="10.6" stroke-linecap="round"/><path d="M10 72L11 96" stroke="#9fb0cc" stroke-width="15" stroke-linecap="round"/><path d="M-10 72L-11 96" stroke="#9fb0cc" stroke-width="15" stroke-linecap="round"/><path d="M11 96L11 117" stroke="#9fb0cc" stroke-width="13" stroke-linecap="round"/><path d="M-11 96L-11 117" stroke="#9fb0cc" stroke-width="13" stroke-linecap="round"/></g><path d="M-11 96L-40 96" stroke="#13213a" stroke-width="0.8"/><circle cx="-11" cy="96" r="1.8" fill="#13213a"/><circle cx="-40" cy="96" r="6" fill="#13213a"/><text x="-40" y="98.8" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">1</text><path d="M0 52L40 70" stroke="#13213a" stroke-width="0.8"/><circle cx="0" cy="52" r="1.8" fill="#13213a"/><circle cx="40" cy="70" r="6" fill="#13213a"/><text x="40" y="72.8" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">2</text><path d="M11 96L40 96" stroke="#13213a" stroke-width="0.8"/><circle cx="11" cy="96" r="1.8" fill="#13213a"/><circle cx="40" cy="96" r="6" fill="#13213a"/><text x="40" y="98.8" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">3</text></svg>
+          <figcaption>サンプルキャラクターを正面から見たときに、クリックする場所：最初のひざ（1）、胸（2）、もう片方のひざ（3）。イラストです。実際の画面ではありません。</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h2 id="steps">両ひざに関節を入れる、9つの手順</h2>
+          <ol>
+            <li><strong>ファイル &gt; 新規 &gt; 全般</strong>（File &gt; New &gt; General）を選びます。最初からあるグレーの立方体をクリックし、<strong>H</strong> キーで非表示にします。</li>
+            <li><strong>ファイル &gt; 名前を付けて保存</strong>（File &gt; Save As）で、新しいフォルダーに保存します。STLファイルは、その隣にできる <code>click_joints</code> フォルダーに入ります。</li>
+            <li>右側にサイドバーが出ていなければ、マウスを3Dビューの上に置いて <strong>N</strong> キーを押します。<strong>Click Joints</strong> タブを開き、<strong>Load sample character</strong> をクリックします。</li>
+            <li>3Dビューの上のメニューから <strong>ビュー &gt; 選択をフレームイン</strong>（View &gt; Frame Selected）を選びます。続けて <strong>ビュー &gt; 視点 &gt; フロント（前）</strong>（View &gt; Viewpoint &gt; Front）を選びます。</li>
+            <li>片方のひざ（イラストの1）を <strong>Shift + 右クリック</strong> します。足元から4分の1くらいの高さです。パネルを下にスクロールして、<strong>Place joint</strong> をクリックします。</li>
+            <li><strong>Place joint</strong> の下にある、青い <strong>Exploded view</strong> ボタンをクリックしてオフにします。離れて表示されていた2つのパーツが、元の位置に戻ります。</li>
+            <li>この時点では、すねのパーツが選ばれたままです。胸（2）を左クリックして、体のほうを選びます。</li>
+            <li>もう片方のひざ（3）を、今見えている位置で <strong>Shift + 右クリック</strong> します。下にスクロールして、もう一度 <strong>Place joint</strong> をクリックします。</li>
+            <li><strong>Click Joints</strong> タブを下にスクロールして、<strong>Export STL</strong>（STLをエクスポート）をクリックします。<code>click_joints</code> フォルダーに、左右のすねと、残りの体の、合わせて3つのファイルができます。</li>
+          </ol>
+
+          <h2 id="stuck">うまくいかないとき</h2>
+          <p>画面の様子に近いものを探してください。</p>
+          <ul>
+            <li><strong>どこで試しても「Too thin here for a ball joint」（ここは細すぎます）と出る：</strong>関節は3Dカーソルの位置に入りますが、ふつうのクリックではカーソルは動きません。切りたいパーツをクリックし、関節を入れたい位置を <strong>Shift + 右クリック</strong> してから、<strong>Place joint</strong> をクリックします。自分のモデルでまだ出るときは、たいていモデルが小さすぎます。<a href="/ja/click-joints/vroid/#size" data-umami-event="naar-vroid-gids" data-umami-event-pagina="ja-gratis-hulp" data-umami-event-plek="te-dun">高さを約30 cmにして</a>、まず肩のような太い場所で試してください。赤い線の球は目印なので、クリックしないでください。</li>
+            <li><strong>2つ目のひざで「Too close ...」や「Too thin ...」と出る：</strong>2つ目のひざは、まだ切られていません。バージョン0.1.14以前では、<strong>Exploded view</strong> をオフ、<strong>Bend</strong>（ベンド）を0にします。そのあと、どのバージョンでも、胸（2）をクリックし、今見えているもう片方のひざ（3）に3Dカーソルを置き直してから、<strong>Place joint</strong> をクリックします。</li>
+            <li><strong>「not watertight」（メッシュが閉じていません）と出るのに、<em>Make watertight</em> ボタンがない：</strong><strong>Click Joints</strong> タブの <strong>1 Place</strong> にある <strong>Check mesh</strong> をクリックすると、ボタンが出ます。<strong>Make watertight</strong> は、閉じたコピーを作り、元のモデルを非表示にします。細かいモデルでは、Blenderが数分間固まったように見えることがあります。そのままお待ちください。</li>
+            <li><strong>「This limb is joined to another part ...」や「... too close to this limb」と出る：</strong>その場所で、反対側の脚、コート、長い髪などが、腕や脚にくっついているか、近すぎます。まわりに何も触れていない場所を選んでください。Proに替えるだけでは解決しません。ロングコートや、左右の脚がくっついているズボンでは、Proもひざと股関節をスキップすることがほとんどです。ズボンのキャラクターにProを使う場合は、<a href="/ja/click-joints/vroid/#legs" data-umami-event="naar-benen-uitleg" data-umami-event-pagina="ja-gratis-hulp">先に脚を少し開いてください</a>。</li>
+            <li><strong>サンプルキャラクターが見えない：</strong>高さが12 cmなので、最初からあるグレーの立方体の中に隠れていることがよくあります。立方体をクリックして <strong>H</strong> キーを押します。次に、画面右上の一覧で <strong>Sample character</strong> をクリックし、3Dビューの上のメニューから <strong>ビュー &gt; 選択をフレームイン</strong>（View &gt; Frame Selected）を選びます。</li>
+            <li><strong><em>Place joint</em> がグレーで押せない：</strong>スケルトン（アーマチュア、Armature）ではなく、キャラクターの体をクリックしてください。</li>
+            <li><strong>キーを押しても反応しない：</strong>マウスが3Dビューの上にあるか、日本語入力がオフ（半角英数）になっているかを確認してください。</li>
+            <li><strong>STLファイルが見つからない：</strong>Blenderのファイルを一度も保存していないと、一時フォルダーに書き出されます。ファイルを保存して、もう一度 <strong>Export STL</strong> をクリックしてください。保存したファイルの隣に <code>click_joints</code> フォルダーができます。</li>
+            <li><strong>ちがう場所で切れてしまった：</strong>すぐに <strong>Ctrl + Z</strong> で元に戻し、3Dカーソルを置き直します。メッセージが出て何も切られなかったときは、元に戻さないでください。</li>
+            <li><strong>それ以外：</strong>どこで止まったかを教えてください。<a href="/click-joints/feedback/?utm_source=ja-gratis-hulp" hreflang="en" data-umami-event="naar-feedback" data-umami-event-pagina="ja-gratis-hulp">質問は1つ、クリック1回</a>です（英語のページ）。</li>
+          </ul>
+          <p>うまくいったら、<a href="https://extensions.blender.org/add-ons/click-joints/reviews/new/" data-umami-event="beoordeel-extensions" data-umami-event-pagina="ja-gratis-hulp" data-umami-event-plek="na-stappen">Blender Extensions で率直な評価</a>をお聞かせください。これから試す方の参考になります。</p>
+
+          <h2 id="own">次は、自分のキャラクターで</h2>
+          <p>ファイルのコピーを保存してから、<a href="/ja/click-joints/vroid/#size" data-umami-event="naar-vroid-gids" data-umami-event-pagina="ja-gratis-hulp" data-umami-event-plek="eigen-figuur">キャラクターの高さを約30 cmにし</a>、<strong>Check mesh</strong> をクリックします。メッシュが閉じていない（not watertight）と出たら、<strong>Make watertight</strong> をクリックします。あとは関節ごとに同じ流れです。3Dカーソルを置く、<strong>Place joint</strong>、<strong>Exploded view</strong> をオフ、次に切るパーツをクリック。フィギュア全体をプリントする前に、関節を1か所だけプリントして、はめ合いを確認してください。すべての設定の説明は、<a href="/click-joints/docs/#first-figure" hreflang="en" data-umami-event="naar-docs" data-umami-event-pagina="ja-gratis-hulp" data-umami-event-plek="eigen-figuur">英語のドキュメント</a>にあります。</p>
+          <p><strong>全身だと、何回くり返す？</strong> 9回です。首、両肩、両ひじ、両股関節、両ひざ。途中でやめて、できたところまで書き出すこともできます。</p>
+          <p><strong>9回もくり返したくない方へ：</strong>キャラクターはVRoid Studioで作りましたか？ それなら、<a href="/ja/click-joints/joint-check/?utm_source=ja-gratis-hulp&amp;utm_medium=free-check" data-umami-event="naar-gewrichtencheck" data-umami-event-pagina="ja-gratis-hulp" data-umami-event-plek="eigen-figuur">.vrm をブラウザで無料チェック</a>できます。有料版の Click Joints Pro が、ワンクリックでどこに関節を入れそうかがわかります。結果は目安です。ファイルはアップロードされません。ズボンの場合は、Proを使う前に<a href="/ja/click-joints/vroid/#legs" data-umami-event="naar-benen-uitleg" data-umami-event-pagina="ja-gratis-hulp" data-umami-event-plek="eigen-figuur">Blenderで脚を少し開く</a>と、ひざと股関節にも関節が入ることがあります。ロングコートでは、スキップされることがほとんどです。</p>
+          <p><strong>3Dモデルがまだない方へ：</strong><a href="/ja/click-joints/vroid/" data-umami-event="naar-vroid-gids" data-umami-event-pagina="ja-gratis-hulp" data-umami-event-plek="geen-model">無料のVRoid Studioでキャラクターを作るところから</a>始められます。</p>
+          <p><strong>テーブルトップ用のミニチュアには向きません。</strong>高さ約32 mmのフィギュアは、無料版でもProでも、この関節には小さすぎます。高さ約25 cm以上がおすすめです。</p>
+
+          <h2 id="pro">リグのあるキャラクターなら、くり返しを減らせます</h2>
+
+          <div class="vs">
+            <div class="vs-pair">
+              <figure><img src="/click-joints/free/free-one-joint.jpg" alt="3Dレンダー：肩のボールジョイントを1か所だけ離して表示したロボット。" width="400" height="753" /><figcaption>無料版：関節を1つずつ</figcaption></figure>
+              <figure><img src="/click-joints/free/pro-nine-joints.jpg" alt="3Dレンダー：同じロボットを、首、肩、ひじ、股関節、ひざの9か所の関節で離して表示したところ。" width="400" height="753" /><figcaption>Pro：リグから関節をまとめて</figcaption></figure>
+            </div>
+            <div class="vs-text">
+              <p>高さ30 cmにしたVRoidのサンプルアバター1体では、Proの <strong>Figure from rig</strong> を1回クリックして、9か所すべてに関節が入りました。服を着た別の6体では、9か所中8、6、3、3、2、0か所でした。あなたのキャラクターでどうなるかは、<a href="/ja/avatar/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="ja-gratis-hulp" data-umami-event-plek="cijfers">無料のProデモ</a>で先に確認できます。</p>
+              <p class="small">画像はサンプルのロボットの3Dレンダーです。STLファイルに色は付きません。</p>
+            </div>
+          </div>
+          <p>VRoid、VRChat、Mixamoのキャラクターには、最初からボーンが入っています。高さを約30 cmにして <strong>Make watertight</strong> をクリックします。続けて Click Joints Pro の <strong>Figure from rig</strong> を1回クリックすると、Proがボーンを読み取って関節を入れます。ひざとひじは、ストッパー付きのヒンジになります。10分以上かかることもあります。ProにはBlender 4.5以降がおすすめです。結果はモデルによって違います。一部の関節がスキップされることがあるので、警告が出ていなくても、プリントする前にすべての関節を確認してください。</p>
+          <p>無料版から切り替えるときは、Proを有効にするだけです。無料版は自動でオフになり、何も削除されません。</p>
+          <p><strong>Proで作ったものを販売したい方へ：</strong>Studio版があります。ダウンロードするファイルはProと同じで、作ったフィギュア、プリント、STLを販売できるライセンスが付きます（依頼制作も可）。自分のものではないキャラクターの場合は、そのキャラクターの利用規約も確認してください。</p>
+        </div>
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+          <a class="btn btn-primary" href="/ja/avatar/" data-umami-event="hulp-pro-rig" data-umami-event-pagina="ja-gratis-hulp" data-umami-event-plek="onder">リグからフィギュアを作るProを見る</a>
+          <a class="btn btn-line" href="/ja/avatar/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="ja-gratis-hulp">不安な方は、先にキャラクターを送ってください</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints は <a href="/">Dortus</a> が作っています。Blender は Blender Foundation の商標です。VRoid、VRChat、Mixamo はそれぞれの所有者の商標です。Dortus は、これらの会社や団体とは関係ありません。
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

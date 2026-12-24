@@ -12,6 +12,7 @@
 - [Avatar to figure](https://dortus.com/avatar/): your VRoid or VRChat avatar (.vrm) as a poseable 3D print with hinges and ball joints, with Click Joints Pro.
 - [No 3D model yet? Start in VRoid Studio](https://dortus.com/click-joints/vroid/): make your character in the free VRoid Studio, export VRM, add joints in Blender with Click Joints and 3D print a poseable figure.
 - [Free VRoid sample figure](https://dortus.com/avatar/free-kit/): a poseable figure of a VRoid sample avatar as STL files, 30 cm tall, 10 parts, 9 joints, CC0.
+- [Japanese: first steps with the free Click Joints](https://dortus.com/ja/click-joints/free/): two ball joints at the knees of the sample character, from a new Blender file to three STL files.
 - [Japanese: VRoid avatar to figure](https://dortus.com/ja/avatar/)
 - [Press kit](https://dortus.com/click-joints/press/): facts, prices, images, a short film and contact.
 

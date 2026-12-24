@@ -126,7 +126,7 @@
             <li id="make">
               <h3>VRoid Studioでキャラクターを作る</h3>
               <p>pixivのVRoid Studioは無料で、WindowsとMacで使えます。髪型・衣装・メイクのプリセットを選び、顔と体はスライダーで調整。髪の毛の束はペンツールで自分で描けます。自分で描いた絵を、テクスチャとして服に乗せることもできます。</p>
-              <p><strong>フィギュアにするためのコツ：</strong>腰をおおう長いスカートやコートがあると、股関節を入れる場所がないことがあります。腕がとても細いと、ひじの関節も入りにくくなります。結果はモデルによって大きく違うので、無料のProデモで先に確認するのがおすすめです。もう .vrm がある方は、<a href="/ja/click-joints/joint-check/" data-umami-event="naar-gewrichtencheck" data-umami-event-pagina="ja-vroid-gids">どこに関節が入りそうかをブラウザで無料チェック</a>できます（目安です）。</p>
+              <p><strong>フィギュアにするためのコツ：</strong>腰をおおう長いスカートやコートがあると、股関節を入れる場所がないことがあります。腕がとても細いと、ひじの関節も入りにくくなります。結果はモデルによって大きく違うので、無料のProデモで先に確認するのがおすすめです。ズボンの場合は、Pro を使う前に<a href="#legs">Blenderで脚を少し開く</a>と、ひざと股関節にも関節が入ることがあります。もう .vrm がある方は、<a href="/ja/click-joints/joint-check/" data-umami-event="naar-gewrichtencheck" data-umami-event-pagina="ja-vroid-gids">どこに関節が入りそうかをブラウザで無料チェック</a>できます（目安です）。</p>
             </li>
             <li id="export-vrm">
               <h3>VRMで書き出す</h3>
@@ -144,9 +144,25 @@
             </li>
             <li id="joints">
               <h3>Click Joints で関節を入れる</h3>
-              <p>Click Joints をインストールします。Blenderで <em>Edit &gt; Preferences &gt; Get Extensions</em> を開き、<strong>joints</strong> で検索して <em>Install</em>。BOOTHの無料版のzipなら、右上の矢印から <em>Install from Disk</em> を選びます。<strong>N</strong> キーを押して <strong>Click Joints</strong> タブを開きます。体をクリックして（VRoidのキャラクターは体・顔・髪に分かれています）、<a href="/click-joints/docs/#check">Check mesh</a> をクリック。watertight ではないと表示されたら <em>Make watertight</em> をクリックすると、残りのパーツが体にまとめられます。</p>
+              <p>Click Joints をインストールします。Blenderで <em>Edit &gt; Preferences &gt; Get Extensions</em> を開き、<strong>joints</strong> で検索して <em>Install</em>。BOOTHの無料版のzipなら、右上の矢印から <em>Install from Disk</em> を選びます。<strong>N</strong> キーを押して <strong>Click Joints</strong> タブを開きます。</p>
+              <div id="legs" style="border: 1px solid var(--line, #d5dbe6); border-radius: 10px; padding: 0.9rem 1.1rem; margin: 0.4rem 0 1rem">
+                <p><strong>ズボンのキャラクターは、先に脚を少し開きます（Pro）。</strong>ズボンの左右の脚がくっついているか、ほとんどすき間がないと、Pro はひざと股関節をスキップすることがほとんどです。この作業は <em>Make watertight</em> の前に行います。そのあとでは、ボーンを動かしても体がついてきません。Pro にもう「the cut would take both legs (they touch here)」（ここで両脚がくっついていて、両方とも切れてしまいます）と出た場合は、キャラクターを読み込み直して、ここから始めてください。</p>
+                <p>メニュー名は「日本語（英語）」で書いています。</p>
+                <ol style="padding-left: 1.4rem; margin: 0 0 0.8rem">
+                  <li><strong>ボーンを見えるようにする。</strong>画面右上の一覧で <em>Armature</em>（日本語表示でも英語のままです）をクリックします。その下のパネルで、緑色の人の形のタブ（<em>データ</em>、Data）を開き、<em>ビューポート表示</em>（Viewport Display）の中の <em>最前面</em>（In Front）にチェックを入れます。体を透かして、ボーンが見えるようになります。</li>
+                  <li><strong>正面から見る。</strong>3Dビューの左上で、<em>オブジェクトモード</em>（Object Mode）を <em>ポーズモード</em>（Pose Mode）に切り替えます。次に <em>ビュー &gt; 視点 &gt; フロント（前）</em>（View &gt; Viewpoint &gt; Front）を選びます。キャラクターの背中が見えることもありますが、そのままで大丈夫です。</li>
+                  <li><strong>画面の左側の脚：</strong>太もものボーンをクリックし、<strong>R</strong> キーを押して <strong>10</strong> と入力し、<strong>Enter</strong> を押します。脚が外側に開きます。次に、足首の小さなボーンをクリックし、<strong>R</strong> キーを押して <strong>-10</strong> と入力し、<strong>Enter</strong> を押します。足の裏が、また水平になります。</li>
+                  <li><strong>画面の右側の脚：</strong>同じ操作で、太ももは <strong>-10</strong>、足首は <strong>10</strong> と入力します。</li>
+                  <li><strong>元のモードに戻る。</strong><em>ポーズモード</em>（Pose Mode）を <em>オブジェクトモード</em>（Object Mode）に戻し、<em>最前面</em>（In Front）のチェックを外します。脚は開いたままにします。Pro は、画面に見えているポーズをそのまま使います。</li>
+                </ol>
+                <p><strong>ボーンは合っていますか？</strong> 選んだボーンの名前は、3Dビューの左上に出ます。太ももは最後が <em>UpperLeg</em>、足首は <em>Foot</em> です。足首で <em>LowerLeg</em> と出たら、同じ場所をもう一度クリックします。<strong>脚が内側に動いたり、足がもっと傾いたりしたら、</strong><strong>Ctrl + Z</strong> で元に戻し、プラスとマイナスを逆にして入力してください。</p>
+                <p><strong>うまくいった目安：</strong>両脚の間がはっきり空き、両足の裏が水平になっています。<em>Figure from rig</em> のあと、関節の一覧に Left knee、Right knee（左右のひざ）と Left hip、Right hip（左右の股関節）があるか確認してください。</p>
+                <p>ズボン姿のVRoidキャラクター1体では、この方法で、関節が9か所中3か所から7か所に増えました。増えたのは両ひざと両股関節で、両肩はスキップされたままでした（Pro 1.2.30、Blender 5.3、高さ30 cm）。結果はモデルによって違います。ロングコートでは、布で両脚がつながったままになることがあるので、あまり効果は期待できません。</p>
+                <p style="margin-bottom: 0"><strong>プリントしたら自立する？</strong> モデル、プリンター、関節の固さによります。上のキャラクターでは、Blenderの画面上で足の裏は水平で、両足の間は約5 cm広がりました。足の裏を水平に保つには、脚をこの角度のまま使ってください。<em>Figure from rig</em> は足首に関節を入れないので、脚を閉じると足の裏が傾きます。</p>
+              </div>
+              <p>体をクリックして（VRoidのキャラクターは体・顔・髪に分かれています）、<a href="/click-joints/docs/#check">Check mesh</a> をクリック。watertight ではないと表示されたら <em>Make watertight</em> をクリックすると、残りのパーツが体にまとめられます。</p>
               <figure class="shot frame"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blenderの画面：左にVRoidのサンプルキャラクター、右にClick Jointsパネル。パネルには Rig found: Armature、Figure from rig、Make figurine、Load sample character のボタン。" width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption>Blenderでの実際の画面（Pro）。スケルトンが見つかると「Rig found」と表示され、その下に Figure from rig があります。</figcaption></figure>
-              <p><strong>無料版：</strong>1回のクリックで関節を1つ。関節を入れたい場所で <strong>Shift + 右クリック</strong> して3Dカーソルを置き、<a href="/click-joints/docs/#place">Place joint</a> をクリック。これを関節ごとに繰り返します。<br />
+              <p><strong>無料版：</strong>1回のクリックで関節を1つ。関節を入れたい場所で <strong>Shift + 右クリック</strong> して3Dカーソルを置き、<a href="/click-joints/docs/#place">Place joint</a> をクリック。これを関節ごとに繰り返します。はじめての方は、先に<a href="/ja/click-joints/free/" data-umami-event="naar-gratis-hulp" data-umami-event-pagina="ja-vroid-gids" data-umami-event-plek="stap-5">サンプルキャラクターの両ひざで練習</a>できます（9つの手順）。<br />
               <strong>Pro：</strong>VRoidのキャラクターには最初からスケルトンがあります。Pro はそれを読み取ります。<a href="/click-joints/docs/#from-rig">Figure from rig</a> をクリックすると、肩と首にボールジョイント、股関節にはボールジョイントか脚を前に振るヒンジ、ひじとひざにはストッパー付きのヒンジを入れます。一覧に、各関節が何度まで曲がるかが表示されます。結果はモデルによって違います。一部の関節がスキップされることがあるので、警告が出ていなくても、プリントする前にすべての関節を確認してください。スキップされた関節は、自分で選んだ位置に手で入れてみることもできます。</p>
             </li>
             <li id="print">
