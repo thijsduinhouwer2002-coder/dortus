@@ -62,8 +62,8 @@
 
     <section class="help-top" aria-labelledby="kop">
       <h1 id="kop">From download to your first pose.</h1>
-        <p><strong>Save a copy first.</strong> Click Bind 0.2.4 removes the bone weights your meshes already have and doesn't keep a backup. Save your file, then choose <em>File &gt; Save Copy</em> and give the copy its own name.</p>
-      <p>This is the help page for Click Bind 0.2.4, for Blender 4.2 and newer. Stuck? Go straight to your problem:</p>
+        <p><strong>Save your file first.</strong> Click Bind 0.2.5 replaces the bone weights your meshes already have. It first saves the old ones in a copy of the mesh, in the same file. Using 0.2.4 or older? That version keeps no backup, so choose <em>File &gt; Save Copy</em> before you bind.</p>
+      <p>This is the help page for Click Bind 0.2.5, for Blender 4.2 and newer. Stuck? Go straight to your problem:</p>
       <ul>
         <li><a href="#install">I can't find Click Bind in Blender</a></li>
         <li><a href="#refuse">The button is grey, or it says &ldquo;nothing changed&rdquo;</a></li>
@@ -94,7 +94,7 @@
         <p>You need a character and an armature that already fits it. Click Bind doesn't build the rig.</p>
       </div>
       <ol class="steps help-steps">
-        <li><strong>Save a copy of your file</strong>Save your file, then choose <em>File &gt; Save Copy</em>. Click Bind replaces the weights your meshes have now. Helper bones it leaves out, such as a weapon slot, lose their weights and get no new ones.</li>
+        <li><strong>Save your file</strong>Click Bind replaces the weights your meshes have now, and saves the old ones in a copy of the mesh first. Helper bones it leaves out lose their weights and get no new ones. A loose prop weighted fully to a socket bone, such as a sword, stays on that bone.</li>
         <li><strong>Check that the rig fits</strong>Select the armature, open its <em>Object Data</em> tab in the Properties editor and click <em>Rest Position</em>. The arm bones should lie inside the arms and the leg bones inside the legs. Then click <em>Pose Position</em> again.</li>
         <li><strong>Select everything that should move</strong>In Object Mode, select the body, clothes and hair, then Shift-click the armature. The panel should show the name of your rig and the number of meshes.</li>
         <li><strong>Click Bind to rig</strong>Leave <em>Separate parts</em> on <em>Auto</em> the first time. Blender doesn't respond while Click Bind works. A detailed character takes longer.</li>
@@ -102,7 +102,7 @@
         <li><strong>Pose it</strong>Select the armature, switch to Pose Mode, click an upper arm bone and press <b>R</b>. Then try an elbow, a knee and a small step.</li>
       </ol>
       <div class="help-text">
-        <p>Not happy? Press Ctrl+Z until the bind is gone, and your old weights come back. That only works until you close the file. After that, you need the copy you saved.</p>
+        <p>Not happy? Press Ctrl+Z until the bind is gone, and your old weights come back. That only works until you close the file. After that, select the object, open the <em>Object Data</em> tab in the Properties editor and pick the mesh with &ldquo;before Click Bind&rdquo; in its name from the list at the top. You get the whole mesh as it was before the bind, so other changes you made to it since then go back too. The newer mesh stays in the file.</p>
       </div>
       <figure class="help-shot">
         <img src="/click-bind/media/help-panel-1460.jpg" width="1460" height="821" loading="lazy" alt="Blender 5.3 with a cartoon character and its bones. On the right, the Click Bind panel: the rig, 6 meshes selected, Separate parts on Auto, Helper bones: 21 left out, the Bind to rig button and the report with 0 of 3716 vertices without weight." />
@@ -121,6 +121,9 @@
           <tr><th scope="row">shares its mesh data with &hellip; other object(s)</th><td>Select that mesh and choose <em>Object &gt; Relations &gt; Make Single User &gt; Object &amp; Data</em>.</td></tr>
           <tr><th scope="row">has locked vertex groups</th><td>Open <em>Object Data &gt; Vertex Groups</em> and click the lock next to the groups it names. The lock protects weights you wanted to keep, so work on a copy.</td></tr>
           <tr><th scope="row">has a Mirror modifier</th><td>Apply the Mirror modifier, or remove it, and bind again.</td></tr>
+          <tr><th scope="row">is linked from another file</th><td>Select the mesh and choose <em>Object &gt; Relations &gt; Make Local &gt; Selected Objects and Data</em>, or bind it in the original file.</td></tr>
+          <tr><th scope="row">also follows rig &hellip;, and both rigs have &hellip;</th><td>Is that your old rig? Remove its Armature modifier in the <em>Modifiers</em> tab and bind again. Is it a face rig you want to keep? Turn off <em>Deform</em> on the bones it names, in that other rig.</td></tr>
+          <tr><th scope="row">Rig &hellip; is active but not selected</th><td>Shift-click the rig you want.</td></tr>
           <tr><th scope="row">no bone has Deform turned on</th><td>In Pose Mode, select each bone that should move the skin and tick <em>Deform</em> in the <em>Bone</em> tab of the Properties editor.</td></tr>
           <tr><th scope="row">Click Bind failed: &hellip;</th><td>Copy the whole message and <a href="#ask">send it to us</a>.</td></tr>
         </tbody>
@@ -138,6 +141,9 @@
           <tr><th scope="row">&hellip; of &hellip; vertices without weight</th><td>You want 0. A few left? Give them a weight by hand. Most of them left? This bind isn't usable. Go through <a href="#fix">the steps below</a>, then try <a href="#free">a free route</a>.</td></tr>
           <tr><th scope="row">No weight: (bone names)</th><td>These bones don't move anything. That is fine for a bone that shouldn't move the skin, not for an arm or a leg.</td></tr>
           <tr><th scope="row">Helper bones skipped</th><td>Bones that look like controls, weapon slots or a root on the floor. Click Bind left them out on purpose.</td></tr>
+          <tr><th scope="row">Old weights saved as mesh: &hellip;</th><td>Your old weights are in that copy. <a href="#first">Go back</a> by picking it in the <em>Object Data</em> tab. Each time you paint and bind again, you get another copy.</td></tr>
+          <tr><th scope="row">Still follows rig &hellip; too</th><td>If that is your old rig, remove its Armature modifier. If not, leave it.</td></tr>
+          <tr><th scope="row">Taken off its bone: &hellip;</th><td>That object was attached to a bone and now bends with the skin. To keep it stiff, press Ctrl+Z and bind without it.</td></tr>
           <tr><th scope="row">Separate parts: kept on their own bones</th><td>Loose pieces such as a helmet or an arm plate only follow the bones inside them, with a narrow blend at the joints.</td></tr>
           <tr><th scope="row">Pose check: check the area around &hellip;</th><td>Click Bind tried a few poses in the background and a spot stretched far. It names the nearest bone and the pose, so you know where to look.</td></tr>
           <tr><th scope="row">Pose check: nothing moves when &hellip;</th><td>That arm or leg got no weight. Start with <a href="#fix">Separate parts and the helper bones</a>.</td></tr>
