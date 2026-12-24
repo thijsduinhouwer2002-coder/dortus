@@ -82,10 +82,10 @@
           Click Cuts は、大きなモデルをお使いのプリンターのベッドに収まるパーツに分割する Blender アドオンです。プリンターを選んで「ベッドに合わせて分割」（英語表示では「Split to fit」）を押すと、すべての切断を計画し、切断面には、入る所にピン、ピン穴、パーツ番号が付きます。各パーツのチェックも自動です。
         </p>
         <div class="btns enter enter-2">
-          <a class="btn btn-light" href="https://dortus.booth.pm/items/9304014?utm_source=dortus-ja&amp;utm_medium=click-cuts&amp;utm_campaign=hero-ja" data-umami-event="koop-booth-click-cuts" data-umami-event-pagina="click-cuts-ja" data-umami-event-plek="hero">BOOTHで購入（円） <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-light" href="https://dortus.booth.pm/items/9304014?utm_source=dortus-ja&amp;utm_medium=click-cuts&amp;utm_campaign=hero-ja" data-umami-event="koop-booth-click-cuts" data-umami-event-pagina="click-cuts-ja" data-umami-event-plek="hero">BOOTHで購入（¥3,000） <span class="arrow" aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-line" href="#start">ガイドを読む <span class="arrow" aria-hidden="true">&darr;</span></a>
         </div>
-        <p class="small enter enter-2" style="margin: 0.9rem 0 0">買い切り &middot; Blender 4.2以降</p>
+        <p class="small enter enter-2" style="margin: 0.9rem 0 0">¥3,000（買い切り） &middot; Blender 4.2以降</p>
         <figure class="frame enter" style="margin: 2.4rem 0 0">
           <span class="frame-media">
             <img src="/click-cuts/hero.jpg" alt="左：高さ520 mmの馬の像が、256 mmのプリンターベッドを示す金色の箱から大きくはみ出している。右：ワンクリックのあと、同じ像が12個の色分けされたパーツと48本のピンになり、すべてのパーツがベッドに収まる。画像内の文字は英語。" width="1600" height="900" style="display:block; width:100%; height:auto" />
@@ -125,8 +125,8 @@
           <ol class="cc-steps">
             <li>「プリンター」でお使いのプリンターを選びます。一覧にないときは「サイズを入力」を選び、ベッドのサイズをmmで入力します（X、Y、Z）。</li>
             <li>ビューポートでモデルをクリックします。パネルにモデルの名前と面の数が表示されます（例：「Statue：500 面」）。</li>
-            <li>「ベッドに合わせて分割」を押します。Click Cuts が切断を計画し、モデルをベッドに収まるパーツに切り、ピンとピン穴を付け、切断面にパーツ番号を刻印します。結果の欄には、たとえば「8 パーツ、すべてベッドに収まります」「ピン 12 本、クリアランス 0.20 mm」と表示されます。</li>
-            <li>.blend を保存してから（Ctrl+S）、「パーツを書き出す（STL）」を押します。すべてのパーツとピンが mm 単位で、パーツごとに1ファイル書き出されます：piece_01.stl、piece_02.stl など、それに pins_5mm_x12.stl。</li>
+            <li>「ベッドに合わせて分割」を押します。Click Cuts が切断を計画し、モデルをベッドに収まるパーツに切り、入る所にピンとピン穴を付け、場所があればパーツ番号を刻印します。結果の欄には、たとえば「8 パーツ、すべてベッドに収まります」「ピン 12 本、クリアランス 0.20 mm」と表示されます。</li>
+            <li>.blend を保存してから（Ctrl+S）、「パーツを書き出す（STL）」を押します。すべてのパーツとピンが mm 単位で、パーツごとに1ファイル書き出されます：piece_01.stl、piece_02.stl など、それにピン（例：pins_5mm_x12.stl）と、パーツの一覧を書いた README.txt。</li>
           </ol>
         </div>
         <figure class="frame cc-shot">
@@ -135,10 +135,14 @@
           </span>
           <figcaption><strong>1つのタブで3ステップ。</strong>プリンターを選び、ベッドに合わせて分割し、mm単位のSTLで書き出します。画面は英語表示です。</figcaption>
         </figure>
+        <div class="btns" style="margin-top: 1.6rem">
+          <a class="btn btn-primary" href="https://dortus.booth.pm/items/9304014?utm_source=dortus-ja-cuts-gids&amp;utm_medium=click-cuts&amp;utm_campaign=gids-ja" data-umami-event="koop-booth-click-cuts" data-umami-event-pagina="click-cuts-ja" data-umami-event-plek="gids">BOOTHで購入（¥3,000） <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
         <div class="prose" style="padding-block: 0; margin-top: 1.8rem">
           <p><strong>ファイルの保存先：</strong>.blend ファイルの隣の click_cuts フォルダーです。まだ保存していないときは一時フォルダーに保存され、パネルの「パーツを書き出す」の下にそう表示されます。自分でフォルダーを選ぶには、「詳細設定」の 4 の「フォルダー」を使います。</p>
           <p><strong>元のモデルはそのまま：</strong>非表示になるだけで、変更されません。パーツは新しいコレクション「Click Cuts pieces」に入ります。もう一度「ベッドに合わせて分割」を押すと、前のパーツは置き換わります。Ctrl+Z で分割を元に戻せます。</p>
-          <p><strong>穴のあるモデル：</strong>モデルに穴があるときは、「ベッドに合わせて分割」が先に閉じたコピーを作ります（パネルには名前のあとに「（閉じたコピー）」と表示されます）。元のモデルは非表示で、変更されません。</p>
+          <p><strong>穴のあるモデル：</strong>モデルに穴があるときは、「ベッドに合わせて分割」が先に閉じたコピーを作ります（パネルには名前のあとに「（閉じたコピー）」と表示されます）。まず離れた継ぎ目をつなぎ、穴をふさぎます。それで足りないときはボクセルのコピーを作ります。その場合、細かい部分が失われることがあり、時間も長くかかります。元のモデルは非表示で、変更されません。</p>
+          <p><strong>壁のないヘルメットやアーマー：</strong>先にソリッド化モディファイアーで壁の厚みを付けて、適用してください。そうしないと Click Cuts が開口部をふさぎ、中が空洞ではなく詰まったヘルメットになることがあります。</p>
           <p><strong>単位違い？：</strong>モデルが1000倍大きすぎたり小さすぎたりするとき（mのシーンにmmで作ったモデルなど）、「ベッドに合わせて分割」は止まってそれを知らせます。「詳細設定」の 2 で「mmに変換」を押してください。モデル自体は変わりません。</p>
           <p><strong>ベッドに対して大きすぎる：</strong>200パーツより多く必要なときは「ベッドに合わせて分割」が止まり、パネルにサイズが表示されます（例：「大きすぎます：2,000 x 2,000 x 2,000 mm」）。縮小する（S）か、大きいプリンターを選んでください。標準のキューブで試すときは、キューブが2 mなので、先に S、0.2、Enter と押してください。</p>
         </div>
@@ -237,9 +241,9 @@
           <h3>1  プリンター</h3>
           <p>「余白（mm）」：ベッドの四方に残す余白（初期値 2 mm）。パネルに使える範囲が表示されます。</p>
           <h3>2  切断</h3>
-          <p>「ウォータータイトにする」（閉じたコピー、細かさは「ボクセル（mm）」）。「切断を計画」は、すべてのパーツがベッドに収まり、パーツ数ができるだけ少なくなるように切断面を置きます。切断ごとに行があり（例：「切断 X（mm）」）、ドラッグか入力で動かすか、X で削除します。「追加：」X、Y、Z で切断を1つ追加します。切断を動かしたら、もう一度「ベッドに合わせて分割」を押します。動かした切断はそのまま使われます。</p>
+          <p>「ウォータータイトにする」（閉じたコピー、細かさは「ボクセル（mm）」）。「切断を計画」は、すべてのパーツがベッドに収まり、パーツ数ができるだけ少なくなるように切断面を置きます。切断ごとに行があり（例：「切断 X（mm）」）、ドラッグか入力で動かすか、X で削除します。「追加：」X、Y、Z で切断を1つ追加します。切断を動かしたら、もう一度「ベッドに合わせて分割」を押します。動かした切断はそのまま使われます。そのためにパーツがベッドより大きくなると、チェックで赤になります。</p>
           <h3>3  接合と番号</h3>
-          <p>「接合」（ピンかマグネット）。ピンの場合：「ピンの直径（mm）」（初期値 5）、「小さい面には細いピン」（3 mm まで、初期値オン）、「ピンの長さ（mm）」（初期値 12。各穴の深さはその半分 + 0.3 mm）。「クリアランス（mm）」（初期値 0.20）とフィットテスト。「最小の壁（mm）」：すべての穴のまわりに残す最低の厚み（初期値 1.2）。「番号を刻印」：切断面にパーツ番号と隣の番号が入ります。たとえばパーツ 3 がパーツ 5 と接する面に 3-5。「番号の深さ（mm）」は初期値 0.6。</p>
+          <p>「接合」（ピン、マグネット、ロッド）。ピンの場合：「ピンの直径（mm）」（初期値 5）、「小さい面には細いピン」（3 mm まで、初期値オン）、「ピンの長さ（mm）」（初期値 12。各穴の深さはその半分 + 0.3 mm）。「クリアランス（mm）」（初期値 0.20）とフィットテスト。「最小の壁（mm）」：すべての穴のまわりに残す最低の厚み（初期値 1.2）。「番号を刻印」：切断面にパーツ番号と隣の番号が入ります。たとえばパーツ 3 がパーツ 5 と接する面に 3-5。「番号の深さ（mm）」は初期値 0.6。</p>
           <h3>4  チェックと書き出し</h3>
           <p>すべてのパーツとそのサイズ、色。緑：ベッドに収まり、ウォータータイトで、穴のまわりの壁が十分。オレンジ：穴のまわりの壁が「最小の壁」より薄い。赤：ベッドより大きい、ウォータータイトでない、または壁が 0.8 mm 未満。どれかは行に表示されます。「色」：「パーツごと」（パーツごとに別の色、ピンは金色）か「チェック」。「分解表示」はビューポートだけでパーツを少し離して表示します。「自由切断を追加」。最後の分割の注意（たとえば接着する接合）。番号の順に接着してください：次のパーツは手元のパーツに合います。「パーツを平らに置く」、「フォルダー」、書き出し。形式は STL（初期値）のままにしてください。パーツごとに1ファイルで、ピンも STL です。3MF も選べますが、面積がゼロの三角形が含まれることがあるため、今は STL を使ってください。</p>
         </div>
@@ -281,7 +285,7 @@
           </details>
           <details>
             <summary>どんなコネクターですか？</summary>
-            <p>プリントしたピン（丸ピン、またはピン1本分の広さしかない面には片側が平らなDピンで、パーツが回りません）か、円形マグネット用の穴（5x2、6x2、6x3、8x3、10x3 mm。マグネットはご自分で用意してください）。マグネット穴は直径にクリアランスが加わり、接着剤のために深さが 0.3 mm 深くなります。ダブテールやスナップキーはありません。</p>
+            <p>プリントしたピン（丸ピン、またはピン1本分の広さしかない面には片側が平らなDピンで、パーツが回りません）か、円形マグネット用の穴（5x2、6x2、6x3、8x3、10x3 mm。マグネットはご自分で用意してください）、または市販の金属棒や木製ダボを入れるロッド用の穴です。マグネット穴は直径にクリアランスが加わり、接着剤のために深さが 0.3 mm 深くなります。ダブテールやスナップキーはありません。</p>
           </details>
           <details>
             <summary>ピンがゆるすぎる、きつすぎる</summary>
@@ -293,7 +297,7 @@
           </details>
           <details>
             <summary>切断を動かせますか？</summary>
-            <p>はい。「詳細設定」の 2 を開くと、切断ごとに行があります（例：「切断 X（mm）」）。ドラッグか入力で動かすか、削除します。そのあと、もう一度「ベッドに合わせて分割」を押します。動かした切断はそのまま使われます。</p>
+            <p>はい。「詳細設定」の 2 を開くと、切断ごとに行があります（例：「切断 X（mm）」）。ドラッグか入力で動かすか、削除します。そのあと、もう一度「ベッドに合わせて分割」を押します。動かした切断はそのまま使われます。そのためにパーツがベッドより大きくなると、チェックで赤になります。</p>
           </details>
           <details>
             <summary>パーツが赤い。どうすれば？</summary>
@@ -305,11 +309,15 @@
           </details>
           <details>
             <summary>薄いモデル、中が空洞のモデルは？</summary>
-            <p>ピンやマグネットの入る場所がない接合もあります。どれを接着すればいいかは Click Cuts が表示します。</p>
+            <p>バージョン 1.1.21 で、自作の中空ヘルメット（最長 330 mm、8 パーツ）をテストしました。壁が 3 mm のとき、12 か所の接合のうち 10 か所に、内側に追加された小さなボスにピンが入りました。壁が 2 mm のときは 12 か所中 6 か所で、切断面が狭いため、パーツ番号は刻印されませんでした。ピンのない接合は、ピンなしで接着します。どの接合かは「詳細設定」の注意に表示されます。3 mm の壁には、マグネットもロッドも入りませんでした。結果の欄が「すべてベッドに収まります」でも、ピンのない接合があることがあるので、注意も確認してください。壁のないヘルメットには、先にソリッド化モディファイアーで厚みを付けてください。</p>
+          </details>
+          <details>
+            <summary>1つのパーツが、ばらばらのかたまりになることはありますか？</summary>
+            <p>はい。テストした23モデルのうち15モデルで、少なくとも1つのパーツが2つ以上のばらばらのかたまりになりました（たとえば、両脚が切断面の同じ側に残る場合）。1つのSTLにまとめて書き出されます。Click Cuts はこれを警告しません。小さなかたまりにはピンや番号が付かないことがあります。プリントの前に、Blender かスライサーで各パーツを確認してください。「線で切断」や切断の移動で直せる場合があります。</p>
           </details>
           <details>
             <summary>壊れたメッシュも直りますか？</summary>
-            <p>「ウォータータイトにする」は閉じたコピーを作ります（ボクセルリメッシュ）。とても大きいモデルや細かいモデルは、先にきれいにする必要があるかもしれません。</p>
+            <p>メッシュを閉じますが、形そのものの問題は直しません。「ベッドに合わせて分割」は、まず離れた継ぎ目をつないで穴をふさぎ、細部を保ちます。それで足りないときはボクセルのコピーを作ります（テストした23モデル中10モデルで必要でした）。ボクセルサイズ（初期値 1 mm）より細かい部分は失われることがあり、時間も長くかかります。小さなゲームキャラクター2体では、分割に約30秒かかりました（4コアのテスト機）。とても大きいモデルや細かいモデルは、先にきれいにする必要があるかもしれません。</p>
           </details>
           <details>
             <summary>元のモデルは変わりますか？</summary>
@@ -317,7 +325,7 @@
           </details>
           <details>
             <summary>Click Joints Pro と一緒に使えますか？</summary>
-            <p>はい、並べて使えます。分割でベッドに収まるようにし、<a href="/click-joints/#pro">Click Joints Pro</a> で動くようにします。</p>
+            <p>はい、並べて使えます。分割でベッドに収まるようにし、<a href="/ja/avatar/">Click Joints Pro</a> で動くようにします。</p>
           </details>
           <details>
             <summary>プリントしたものを販売できますか？</summary>
@@ -353,8 +361,8 @@
           </div>
         </dl>
         <div class="btns" style="margin-top: 1.6rem">
-          <a class="btn btn-primary" href="https://dortus.booth.pm/items/9304014?utm_source=dortus-ja&amp;utm_medium=click-cuts&amp;utm_campaign=page-ja" data-umami-event="koop-booth-click-cuts" data-umami-event-pagina="click-cuts-ja">BOOTHで購入（円） <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus-ja&amp;utm_medium=click-cuts&amp;utm_campaign=page-ja" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="click-cuts-ja">Gumroadで購入（ドル） <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-primary" href="https://dortus.booth.pm/items/9304014?utm_source=dortus-ja&amp;utm_medium=click-cuts&amp;utm_campaign=page-ja" data-umami-event="koop-booth-click-cuts" data-umami-event-pagina="click-cuts-ja">BOOTHで購入（¥3,000） <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus-ja&amp;utm_medium=click-cuts&amp;utm_campaign=page-ja" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="click-cuts-ja">Gumroadで購入（$19） <span class="arrow" aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>
@@ -365,7 +373,7 @@
           <h2>プライバシー</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p>Click Cuts はオフラインで動きます。ネットワークに接続せず、テレメトリーもなく、アカウントも不要です。ファイルを書くのは書き出しを押したときだけで、選んだフォルダーか .blend の隣に保存します。フィットテストのクリアランスは Blender 自体のプリファレンスに保存されます。元のモデルは非表示になるだけで、変更されません。Dortus には何も送られません。</p>
+          <p>Click Cuts はオフラインで動きます。アドオン自体はネットワークに接続せず（ヘルプ、動画、評価のボタンを押したときだけ、ブラウザーでWebページが開きます）、テレメトリーもなく、アカウントも不要です。パーツを書き出すのは書き出しを押したときだけで、選んだフォルダー、.blend の隣、または未保存なら一時フォルダーに保存します。評価をお願いしたかどうかは、パソコン内の小さなファイルに記録します。フィットテストのクリアランスは Blender 自体のプリファレンスに保存されます。元のモデルは非表示になるだけで、変更されません。Dortus には何も送られません。</p>
         </div>
       </div>
     </section>
