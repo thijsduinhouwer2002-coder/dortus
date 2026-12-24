@@ -57,7 +57,7 @@ body.cj { background: radial-gradient(800px 490px at 67% 315px, #6c46b240, trans
 }
 @media (max-width: 540px) {
   .pro-buy .btn.gold { flex: 1 1 0; }
-  .pro-buy .btn:not(.gold) { flex: 0 0 auto; padding-inline: 18px; }
+  .pro-buy .btn:not(.gold) { flex: 0 0 auto; padding-inline: 12px; }
 }
 @media (max-width: 385px) {
   .site-header { padding-block: 12px; }
