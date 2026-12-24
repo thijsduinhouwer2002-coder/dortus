@@ -3,6 +3,37 @@
   const $ = (id) => document.getElementById(id), MB = 1024 * 1024, VAN = 170, TOT = 400;
   const GEDULD = 180; // seconden; daarna stoppen we met uitleg
   let meting = null, beurt = 0, werker = null, klok = 0;
+  const NAAM = { SHOULDER: "shoulder", ELBOW: "elbow", HIP: "hip", KNEE: "knee", NECK: "neck" };
+  // Alle zinnen op een plek. Een andere taal zet vooraf window.JOINT_CHECK_TEXT klaar met dezelfde namen (zie /ja/click-joints/joint-check/teksten.js).
+  const T = Object.assign({
+    werker: "werker.js",
+    wacht: "Usually under half a minute, longer on a busy computer.",
+    bezig: "Checking your character. ",
+    teller: (s) => `Checking your character ... ${s} s. `,
+    kapot: "This file could not be read. Try exporting it again as .vrm or .glb.",
+    halverwege: "The check stopped halfway, probably because the model is too heavy for this browser.",
+    soort: "Please use a .vrm or .glb file with the bones inside.",
+    groot: "This file is over 150 MB. Export it again with smaller textures.",
+    lang: "This takes too long on this device, so we stopped. Try it on a faster computer, or export the character with fewer polygons.",
+    open: "Your browser could not open this file.",
+    veel: "This character has more than 500,000 triangles, too many for this page. Export it again with fewer polygons.",
+    geenbot: "We found no shoulders, elbows, hips, knees or neck in the bone names of this file, so Pro would not place any joints either. Does the file have a skeleton?",
+    melding: (fout) => fout, // de meldingen uit lezer.js en gewrichten.js zijn Engels
+    titel: (kant, soort, beide) => soort === "NECK" ? "Neck" : beide ? (soort === "KNEE" ? "Both knees" : "Both " + NAAM[soort] + "s") : (kant === "L" ? "Left " : "Right ") + NAAM[soort],
+    wel: ": likely",
+    niet: ": probably skipped",
+    centimeter: " centimeters",
+    kop: (n) => n ? `Pro will likely place ${n} of 9 joints` : "Pro will likely place no joints on this one",
+    vanaf: (cm) => ` From about ${cm} cm it may fit.`,
+    kort: "The thigh is too short at this height.",
+    dun: "Too thin for a joint at this height.",
+    bot: "No bone here with a name Pro knows.",
+    leeg: "The bone lies outside the body here.",
+    benen: "The legs are joined here: they touch, or trousers, a coat or a long skirt tie them together. Pro can't cut one leg free.",
+    haar: "Hair or a collar still ties the head to the body here.",
+    vast: "Hair or clothing still ties this part to the body here.",
+    romp: "The upper arm only comes free of the body, hair or a wide sleeve too far down, so there is no clean spot for a ball.",
+  }, window.JOINT_CHECK_TEXT);
   const maak = (tag, tekst) => { const e = document.createElement(tag); if (tekst) e.textContent = tekst; return e; };
   const zeg = (tekst, mis) => { $("stand").textContent = tekst; $("stand").className = mis ? "mis" : ""; };
   function stop() { // de vorige berekening en de teller
@@ -11,30 +42,18 @@
     clearInterval(klok);
     $("wacht").hidden = true;
   }
-  const WACHT = "Usually under half a minute, longer on a busy computer.";
   function begin(teLang) { // de teller loopt zichtbaar mee; een schermlezer hoort de zin een keer
     const t0 = Date.now(), tik = () => {
       const s = Math.round((Date.now() - t0) / 1000);
-      $("wacht").textContent = `Checking your character ... ${s} s. ${WACHT}`;
+      $("wacht").textContent = T.teller(s) + T.wacht;
       if (s >= GEDULD && werker) teLang();
     };
-    zeg("Checking your character. " + WACHT);
+    zeg(T.bezig + T.wacht);
     $("stand").className = "visually-hidden";
     $("wacht").hidden = false;
     tik();
     klok = setInterval(tik, 1000);
   }
-  const KAPOT = "This file could not be read. Try exporting it again as .vrm or .glb.";
-  const NAAM = { SHOULDER: "shoulder", ELBOW: "elbow", HIP: "hip", KNEE: "knee", NECK: "neck" };
-  const REDEN = {
-    bot: "No bone here with a name Pro knows.",
-    leeg: "The bone lies outside the body here.",
-    benen: "The legs are joined here: they touch, or trousers, a coat or a long skirt tie them together. Pro can't cut one leg free.",
-    haar: "Hair or a collar still ties the head to the body here.",
-    vast: "Hair or clothing still ties this part to the body here.",
-    romp: "The upper arm only comes free of the body, hair or a wide sleeve too far down, so there is no clean spot for a ball.",
-  };
-
   function reken(naam, buf, geldig, klaar) {
     let w, gestart = false; // op de achtergrond, zodat de pagina blijft werken
     const hier = () => setTimeout(() => {
@@ -43,10 +62,10 @@
       try { a = { uit: GewrichtenCheck.meet(BoneHeat.lees(naam, buf).stukken) }; } catch (f) { a = { fout: f.netjes ? f.message : "" }; }
       klaar(a);
     }, 30);
-    try { w = new Worker("werker.js"); } catch (e) { return hier(); }
+    try { w = new Worker(T.werker); } catch (e) { return hier(); }
     werker = w;
     w.onmessage = (e) => { if (e.data.start) { gestart = true; return; } w.terminate(); klaar(e.data); };
-    w.onerror = (e) => { e.preventDefault(); w.terminate(); if (werker === w) werker = null; gestart ? klaar({ fout: "The check stopped halfway, probably because the model is too heavy for this browser." }) : hier(); };
+    w.onerror = (e) => { e.preventDefault(); w.terminate(); if (werker === w) werker = null; gestart ? klaar({ fout: T.halverwege }) : hier(); };
     w.postMessage({ naam, buf });
   }
   async function pak(f) {
@@ -54,20 +73,20 @@
     const nr = ++beurt;
     stop(); // een nieuw bestand stopt het vorige
     $("uit").hidden = true;
-    if (!/\.(vrm|glb)$/i.test(f.name)) return zeg("Please use a .vrm or .glb file with the bones inside.", true);
-    if (f.size > 150 * MB) return zeg("This file is over 150 MB. Export it again with smaller textures.", true);
-    begin(() => { beurt++; stop(); zeg("This takes too long on this device, so we stopped. Try it on a faster computer, or export the character with fewer polygons.", true); });
+    if (!/\.(vrm|glb)$/i.test(f.name)) return zeg(T.soort, true);
+    if (f.size > 150 * MB) return zeg(T.groot, true);
+    begin(() => { beurt++; stop(); zeg(T.lang, true); });
     let buf;
-    try { buf = await f.arrayBuffer(); } catch (e) { if (nr !== beurt) return; stop(); return zeg("Your browser could not open this file.", true); }
+    try { buf = await f.arrayBuffer(); } catch (e) { if (nr !== beurt) return; stop(); return zeg(T.open, true); }
     if (nr !== beurt) return;
     const geldig = () => nr === beurt;
     reken(f.name, buf, geldig, (a) => {
       if (!geldig()) return;
       stop();
       // lezer.js is een kopie van de Bone Heat-check en geeft daar advies dat hier niet klopt
-      if (/triangles, too many/.test(a.fout)) return zeg("This character has more than 500,000 triangles, too many for this page. Export it again with fewer polygons.", true);
-      if (!a.uit) return zeg(a.fout || KAPOT, true);
-      if (!a.uit.herkend) return zeg("We found no shoulders, elbows, hips, knees or neck in the bone names of this file, so Pro would not place any joints either. Does the file have a skeleton?", true);
+      if (/triangles, too many/.test(a.fout)) return zeg(T.veel, true);
+      if (!a.uit) return zeg(a.fout ? T.melding(a.fout) : T.kapot, true);
+      if (!a.uit.herkend) return zeg(T.geenbot, true);
       meting = a.uit;
       $("anderrig").hidden = meting.vroid;
       const n = toon();
@@ -84,8 +103,8 @@
     const rij = [];
     for (const g of uit) {
       const [kant, soort] = g.naam.includes(" ") ? g.naam.split(" ") : ["", g.naam], v = rij.find((r) => r.soort === soort && r.ja === g.ja && r.reden === g.reden);
-      if (v) v.titel = soort === "KNEE" ? "Both knees" : "Both " + NAAM[soort] + "s";
-      else rij.push({ soort, ja: g.ja, reden: g.reden, naam: g.naam, titel: kant ? (kant === "L" ? "Left " : "Right ") + NAAM[soort] : "Neck" });
+      if (v) v.titel = T.titel("", soort, true);
+      else rij.push({ soort, ja: g.ja, reden: g.reden, naam: g.naam, titel: T.titel(kant, soort, false) });
     }
     return rij.sort((a, b) => b.ja - a.ja);
   }
@@ -96,15 +115,15 @@
   function toon() {
     const mm = +$("hoogte").value * 10, uit = GewrichtenCheck.oordeel(meting, mm), n = uit.filter((g) => g.ja).length;
     $("cm").textContent = mm / 10 + " cm";
-    $("hoogte").setAttribute("aria-valuetext", mm / 10 + " centimeters");
-    $("kop").textContent = n ? `Pro will likely place ${n} of 9 joints` : "Pro will likely place no joints on this one";
+    $("hoogte").setAttribute("aria-valuetext", mm / 10 + T.centimeter);
+    $("kop").textContent = T.kop(n);
     const ul = $("lijst"); ul.textContent = "";
     for (const r of rijen(uit)) {
       const li = maak("li"); li.className = r.ja ? "ja" : "";
-      li.append(maak("strong", r.titel + (r.ja ? ": likely" : ": probably skipped")));
+      li.append(maak("strong", r.titel + (r.ja ? T.wel : T.niet)));
       if (!r.ja) {
         const h = r.reden === "dun" || r.reden === "kort" ? vanaf(r.naam, mm) : 0;
-        li.append(maak("span", REDEN[r.reden] || (r.reden === "kort" ? "The thigh is too short at this height." : "Too thin for a joint at this height.") + (h ? ` From about ${h / 10} cm it may fit.` : "")));
+        li.append(maak("span", T[r.reden] + (h ? T.vanaf(h / 10) : "")));
       }
       ul.append(li);
     }

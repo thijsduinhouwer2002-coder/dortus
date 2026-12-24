@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>VRoidキャラのどこに関節が入る？無料チェック（.vrm / .glb）</title>
+  <meta name="description" content="VRoid Studioの .vrm（または .glb）をドロップすると、3Dプリント用の可動フィギュアにするとき、Click Joints Pro がどこに関節を入れそうかがわかります。入りにくいところは、理由も表示します。ファイルはアップロードされません。" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/ja/click-joints/joint-check/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/click-joints/joint-check/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/click-joints/joint-check/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-joints/joint-check/" />
+  <meta property="og:title" content="あなたのVRoidキャラ、どこに関節が入る？" />
+  <meta property="og:description" content=".vrm をドロップするだけ。可動フィギュアにしたときに関節が入りそうな場所を、ブラウザで無料チェック。ファイルはアップロードされません。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://dortus.com/ja/click-joints/joint-check/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/ja/click-joints/joint-check/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="VRoidキャラクターの3Dレンダー。肩・ひじ・股関節・ひざの8か所に緑の丸、首に白い×が付いている。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/click-joints/joint-check/pagina.css" />
+  <style>
+    html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] .vak strong { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.35; }
+    html[lang="ja"] .eyebrow { letter-spacing: 0.04em; }
+    .lang-link { font-size: 0.9rem; }
+  </style>
+  <script defer src="/utm-door.js"></script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="メニュー">
+        <a class="nav-hide-sm" href="#sure">どのくらい当たる？</a>
+        <a href="/click-joints/joint-check/" hreflang="en" lang="en" class="lang-link">English</a>
+        <a href="/ja/avatar/?utm_source=joint-check-ja&amp;utm_medium=free-check&amp;utm_campaign=nav" data-umami-event="naar-click-joints" data-umami-event-pagina="ja-joint-check" data-umami-event-plek="nav">Click Joints</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head" style="margin-bottom: 0">
+          <p class="eyebrow">無料チェック &middot; 3Dプリント用の可動フィギュア</p>
+          <h1>あなたのキャラクター、どこに関節が入る？</h1>
+          <p class="lede">VRoidのキャラクターをここにドロップしてください。有料のBlenderアドオン「Click Joints Pro」のワンクリックで、どこに関節が入りそうかを、購入前にチェックできます。このチェックだけなら、Blenderは要りません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band gwc">
+      <div class="wrap">
+        <div class="prose">
+
+          <label id="vak" class="vak" for="kies">
+            <input id="kies" type="file" />
+            <strong>ここに .vrm か .glb をドロップ</strong>
+            <span>クリックしてファイルを選ぶこともできます。ファイルはお使いの端末の中だけで処理され、アップロードされません。</span>
+          </label>
+          <p>VRoid Studioでは、プリントしたい衣装を着せて、TポーズのままVRMで書き出してください。</p>
+          <p id="stand" role="status" aria-live="polite"></p>
+          <p id="wacht" aria-hidden="true" hidden></p>
+
+          <div id="uit" hidden>
+            <h2 id="kop" tabindex="-1"></h2>
+            <p>これは目安で、結果を保証するものではありません。実際に Pro が入れる関節は、これより少ないことがあります。比較テストで外れたところの多くは、ここで「入りそう」と出た関節でした。</p>
+            <p id="anderrig"><strong>VRoidのボーン構造ではないようです。</strong>どのくらい当たるかを確かめたのは、VRoidのキャラクターだけです。結果は大まかな目安としてご覧ください。</p>
+            <div class="twee">
+              <figure>
+                <canvas id="beeld" width="760" height="860" role="img" aria-label="キャラクターの輪郭と、9か所の関節の位置。どこに入りそうかは、リストに書いてあります。"></canvas>
+                <figcaption>緑の丸：入りそう。白い丸に×：スキップされそう。左右は、キャラクターから見た左右です。</figcaption>
+              </figure>
+              <div>
+                <label class="schuif" for="hoogte">フィギュアの高さ：<span id="cm">30 cm</span>
+                  <input id="hoogte" type="range" min="17" max="40" step="1" value="30" aria-describedby="maat" />
+                </label>
+                <p id="maat" class="klein">プリントしたい高さに合わせてください。小さいフィギュアほど、関節が入りにくくなります。テストした10体では、30 cmより高くしても結果は変わりませんでした。</p>
+                <ul id="lijst"></ul>
+              </div>
+            </div>
+            <p id="tip"><strong>ひざと股関節も動かしたい方へ：</strong>短いスカートか、ひざ上丈のワンピースで、両脚の間がはっきり空いている衣装がいちばん向いています。ロングコートや、左右の脚がくっついているズボンでは、両脚がひとつながりになります。VRoid Studioで衣装を替えて書き出し直し、新しいファイルをここにドロップしてください。ズボンのままがよければ、Pro を使う前に<a href="/click-joints/vroid/#legs" hreflang="en" data-umami-event="naar-benen-uitleg" data-umami-event-pagina="ja-joint-check">Blenderで脚を少し開く方法</a>（英語）もあります。</p>
+            <p id="verder"><strong>次は？</strong> <a href="https://booth.pm/ja/items/9296940?utm_source=ja-joint-check&amp;utm_medium=free-check&amp;utm_campaign=result" data-umami-event="naar-booth-gratis" data-umami-event-pagina="ja-joint-check" data-umami-event-plek="uitslag">無料版（BOOTH）</a>を使って、まず自分で関節を1か所入れてみてください（無料の3Dソフト Blender が必要です）。<span id="metpro"><a href="/ja/avatar/?utm_source=joint-check-ja&amp;utm_medium=free-check&amp;utm_campaign=result" data-umami-event="naar-click-joints" data-umami-event-pagina="ja-joint-check" data-umami-event-plek="uitslag">Click Joints Pro</a>（BOOTH ¥3,000）なら、ワンクリックで全身の関節をまとめて入れます。入れにくい場所はスキップされます。</span></p>
+          </div>
+
+          <h2 id="sure">どのくらい当たる？</h2>
+          <p>「入りそう」は、「必ず入る」という意味ではありません。高さ30 cmのVRoidキャラクター10体で、このチェックと、Pro を実際に使った結果を比べました（うち1体は以前のバージョンの Pro）。9体でチェックの基準を決めて残りの1体を予測する、という作業を10回繰り返したところ、90か所の関節のうち79か所で予測が当たりました。</p>
+          <p>いちばん信頼できるのは、ひざと股関節です（10体すべてで的中）。いちばん外れやすいのは肩で、的中は20か所中13か所でした。外れた11か所のうち8か所は、ここで「入りそう」と出たのに、Pro がスキップした関節です。ほかの高さでは、予測の確かさが下がります。特に25 cm未満の結果は、大まかな参考としてご覧ください。</p>
+          <p>このチェックでは、実際のカットは行いません。Pro が関節を入れようとする位置で、腕・脚・頭を体から切り離せそうか、十分な太さがあるかを見ています。プリントする前に、Blenderですべての関節を確認してください。</p>
+          <p>結果をいちばん左右するのは衣装です。スカート姿のVRoidサンプルアバター1体では、9か所すべてに関節が入りました。ワンピースと短いスカートの別のVRoidキャラクター2体では8か所と6か所で、両ひざと両股関節にはどちらも入りました。ズボンやロングコートの4体では、3、3、2、0か所でした。首と肩も、よくスキップされました。</p>
+
+          <h2>無料版とPro、どちらを使う？</h2>
+          <p>無料版は、自分で選んだ位置に、ボールジョイントやピンを1か所ずつ入れます。Pro は、キャラクターの中のボーンを読み取り、ワンクリックで全身の関節をまとめて入れます（入れにくい場所はスキップされます）。ヒンジ（ちょうつがい型の関節）も使います。どちらも、無料の3Dソフト「Blender」に追加して使うアドオンです。アドオンの画面は英語です。</p>
+          <p><a href="https://booth.pm/ja/items/9296940?utm_source=ja-joint-check&amp;utm_medium=free-check&amp;utm_campaign=bottom" data-umami-event="naar-booth-gratis" data-umami-event-pagina="ja-joint-check" data-umami-event-plek="onder">無料版（BOOTH）</a> &middot; <a href="https://booth.pm/ja/items/9296907?utm_source=ja-joint-check&amp;utm_medium=free-check&amp;utm_campaign=bottom" data-umami-event="naar-booth-pro" data-umami-event-pagina="ja-joint-check" data-umami-event-plek="onder">Click Joints Pro（BOOTH ¥3,000）</a></p>
+          <p>はじめての方は<a href="/ja/click-joints/vroid/">VRoid Studioから可動フィギュアまでの6つの手順</a>を、ボーンの入っていないモデルをお使いの方は<a href="/ja/click-joints/docs/">最初の関節を入れる8つの手順</a>をご覧ください。</p>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints は <a href="/">Dortus</a> が作っています。Blender は Blender Foundation の商標、VRoid は
+        ピクシブ株式会社の商標です。Dortus はどちらとも関係ありません。
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="/click-joints/joint-check/lezer.js" defer></script>
+  <script src="/click-joints/joint-check/gewrichten.js" defer></script>
+  <script src="teksten.js" defer></script>
+  <script src="/click-joints/joint-check/pagina.js" defer></script>
+</body>
+</html>
