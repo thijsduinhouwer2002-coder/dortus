@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Two characters that actually touch, in Blender (prototype)</title>
-  <meta name="description" content="A prototype that poses two rigged Blender characters until they really make contact. See what works, what still goes wrong, and tell us if you want it." />
+  <title>Click Together: two characters that actually touch, in Blender (free add-on)</title>
+  <meta name="description" content="Free Blender add-on that poses two rigged characters until they really make contact. Handshake, high five, holding hands, caught punch and more." />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/assets/app-icon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://dortus.com/touch/" />
   <meta property="og:title" content="How do you get two characters to actually touch?" />
-  <meta property="og:description" content="A Blender prototype for handshakes, high fives, holding hands and more. Would you use it?" />
+  <meta property="og:description" content="A free Blender add-on for handshakes, high fives, holding hands and more." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dortus.com/touch/" />
   <meta property="og:site_name" content="Dortus" />
@@ -41,9 +41,9 @@
     <section class="page-head guide-head">
       <div class="wrap">
         <div class="head" style="margin-bottom: 0">
-          <p class="eyebrow">Prototype &middot; Posing in Blender</p>
+          <p class="eyebrow">Free early version &middot; Blender add-on</p>
           <h1>How do you get two characters to actually touch?</h1>
-          <p class="lede">Posing two characters together in Blender is slow work. The hands float, or they go straight through each other. We are testing a tool that moves both characters until they really make contact.</p>
+          <p class="lede">Posing two characters together in Blender is slow work. The hands float, or they go straight through each other. Click Together moves both characters until they really make contact. Pick two characters, pick a pose, press one button.</p>
         </div>
       </div>
     </section>
@@ -53,11 +53,31 @@
         <div class="prose">
 
           <div class="wil">
-            <h2>Would you use this?</h2>
-            <p>There is nothing to download yet. We only build it if enough people want it.</p>
-            <button type="button" class="btn btn-primary" id="wil" data-umami-event="wil-dit" data-umami-event-pagina="touch">I want this</button>
+            <h2>Try it for free</h2>
+            <p><a class="btn btn-primary" id="download" href="click-together-0.1.4.zip" download data-umami-event="proef-download" data-umami-event-pagina="touch" data-umami-event-versie="0.1.4">Download Click Together (zip)</a></p>
+            <p class="small">Version 0.1.4, for Blender 4.2 and newer. Free and open source (GPL). No account, no email.</p>
+          </div>
+
+          <figure>
+            <a href="panel-before-after.jpg"><img src="panel-before-after.jpg" width="1748" height="600" alt="Two screenshots of Blender. Left: two anime characters with their arms out, next to the Click Together panel. Right: after one press of the button they shake hands, and the panel says They touch." /></a>
+            <figcaption>One press of the button, in Blender 5.3. Left before, right after.</figcaption>
+          </figure>
+
+          <h2>How to use it</h2>
+          <ol>
+            <li>In Blender, open <strong>Edit &gt; Preferences &gt; Get Extensions</strong>. Click the small arrow at the top right, choose <strong>Install from Disk</strong> and pick the zip.</li>
+            <li>Import your two characters and make them roughly the same size. In the 3D view, press <strong>N</strong> and open the <strong>Click Together</strong> tab.</li>
+            <li>Select both characters and press <strong>Use Selected</strong>.</li>
+            <li>Choose a pose and press <strong>Make Them Touch</strong>. Not happy with the result? Change the <strong>Variation</strong> number and press it again. Ctrl+Z takes you back.</li>
+          </ol>
+          <p>It starts from the rest pose and replaces the pose your characters have now. In Caught Punch, the first character throws the punch.</p>
+
+          <div class="wil">
+            <h2>Should we build the full version?</h2>
+            <p>More poses, better hugs, and support for control rigs such as Rigify. That would be a paid add-on, and we only build it if enough people want it.</p>
+            <button type="button" class="btn btn-primary" id="wil" data-umami-event="wil-dit" data-umami-event-pagina="touch" data-umami-event-vraag="volledige-versie">I want the full version</button>
             <div id="dank" hidden>
-              <p role="status" id="vraag" tabindex="-1"><strong>Thanks!</strong> Which pose would you want first?</p>
+              <p role="status" id="vraag" tabindex="-1"><strong>Thanks!</strong> Which pose matters most to you?</p>
               <p class="keuzes">
                 <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch" data-umami-event-pose="handshake">Handshake</button>
                 <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch" data-umami-event-pose="high-five">High five</button>
@@ -69,24 +89,23 @@
               </p>
               <p id="dank2" role="status"></p>
             </div>
-            <p class="small">We count clicks, not names. No account and no email needed. Do you want to hear from us, or did the button not work? <a href="mailto:support@dortus.com?subject=I%20want%20this%3A%20two%20characters%20that%20touch" data-umami-event="wil-mail" data-umami-event-pagina="touch">Email us</a>.</p>
+            <p class="small">We count clicks, not names. No account and no email needed. Want to hear from us, or did something go wrong? <a href="mailto:support@dortus.com?subject=I%20want%20this%3A%20two%20characters%20that%20touch" data-umami-event="wil-mail" data-umami-event-pagina="touch">Email us</a>.</p>
           </div>
 
           <figure>
             <a href="two-characters-touching.jpg"><img src="two-characters-touching.jpg" width="1800" height="1586" alt="Two pairs of anime characters shaking hands, giving a high five, holding hands, catching a punch and hugging, with close-ups of the hands. In the last two pictures an arm around the shoulder still cuts through the other character." /></a>
-            <figcaption>Straight from the prototype, no pose fixed by hand. The last two pictures show a pose that still fails.</figcaption>
+            <figcaption>From our prototype, no pose fixed by hand. The last two pictures show an arm around the shoulder that went wrong.</figcaption>
           </figure>
-
-          <h2>How it works</h2>
-          <p>You pick two rigged characters and a pose. The tool then moves both of them, down to the fingers, until they touch. In our tests one pose took about 10 to 45 seconds on our test machine.</p>
 
           <h2>What works, and what doesn&rsquo;t yet</h2>
           <ul>
-            <li><strong>Works well:</strong> handshake, high five, holding hands and catching a punch, on both human and anime characters.</li>
-            <li><strong>Hit and miss:</strong> hugs and an arm around the shoulder. In our last test about half of them came out right.</li>
-            <li><strong>Often goes wrong:</strong> long loose hair, thick clothes and very big heads.</li>
+            <li><strong>Works well:</strong> handshake, high five, holding hands and caught punch, on human and anime characters. In our tests about 10 to 20 seconds per pose. Slower computers take longer.</li>
+            <li><strong>Hit and miss:</strong> hug and arm on shoulder. These can take a minute or more. The panel tells you when the bodies still overlap.</li>
+            <li><strong>Often goes wrong:</strong> long loose hair, wide sleeves, thick clothes and very big heads.</li>
+            <li><strong>Does not work yet:</strong> control rigs, such as a generated Rigify rig or a rig with IK. You need a plain skeleton.</li>
           </ul>
-          <p>It is an early test on a small set of characters, and we built it with help from AI.</p>
+          <p>We tested it on VRoid, Mixamo and Unreal-style characters, among others. Blender does not open a .vrm file by itself. You can copy the file, change .vrm to .glb and import it as glTF. That is how we tested it. If you then see grey balls on the bones, turn off <strong>Bones</strong> in the viewport overlays menu. We have not tried it with the VRM add-on yet.</p>
+          <p>This is an early version, and we built it with help from AI. Save your file before you try it.</p>
 
           <p>How do you do this now? Tell us through <a href="/support.html">our support page</a>. We read everything.</p>
 
