@@ -30,7 +30,7 @@
     "@type": "SoftwareApplication",
     "name": "Click Cuts",
     "applicationCategory": "DesignApplication",
-    "operatingSystem": "Blender 4.2 or newer (Windows, macOS, Linux)",
+    "operatingSystem": "Blender 4.5 or newer (Windows, macOS, Linux)",
     "softwareVersion": "1.1.21",
     "url": "https://dortus.com/click-cuts/",
     "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
@@ -81,7 +81,7 @@
           <a class="btn btn-light" href="https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-cuts&amp;utm_campaign=hero" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="click-cuts" data-umami-event-plek="hero">Get Click Cuts, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-line" href="#start">Read the guide <span class="arrow" aria-hidden="true">&darr;</span></a>
         </div>
-        <p class="small enter enter-2" style="margin: 0.9rem 0 0">$19 once on Gumroad, excluding tax &middot; 14-day money back guarantee &middot; Blender 4.2 or newer</p>
+        <p class="small enter enter-2" style="margin: 0.9rem 0 0">$19 once on Gumroad, excluding tax &middot; 14-day money back guarantee &middot; Blender 4.5 or newer</p>
         <p class="note tool-note enter enter-2" style="margin-top: 1.4rem">No Blender? <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-click-cuts">Split your STL in the browser, free</a>: pick your printer, click Split and get parts that fit your bed, with pin holes on both sides of every cut. Your file is not uploaded.</p>
         <figure class="frame enter" style="margin: 2.4rem 0 0">
           <span class="frame-media">
@@ -95,7 +95,7 @@
       <div class="wrap">
         <div class="in-short-card">
           <h2 id="in-short-title" class="in-short-label">In short</h2>
-          <p>Click Cuts is a Blender add-on that splits a model that is too big for your 3D printer into parts that fit your bed. You pick your printer and click Split to fit: it plans the cuts, adds round pins or holes for disc magnets and engraves part numbers where they fit, and checks every part. A small fit test print tells you which clearance fits your printer. It works in Blender 4.2 or newer. This page is the full guide.</p>
+          <p>Click Cuts is a Blender add-on that splits a model that is too big for your 3D printer into parts that fit your bed. You pick your printer and click Split to fit: it plans the cuts, adds round pins or holes for disc magnets and engraves part numbers where they fit, and checks every part. A small fit test print tells you which clearance fits your printer. Use it in Blender 4.5 or newer (<a href="#faq-blender">why</a>). This page is the full guide.</p>
           <ul class="cc-toc" aria-label="On this page">
             <li><a href="#start">Getting started</a></li>
             <li><a href="#fit-test">Fit test</a></li>
@@ -116,7 +116,7 @@
           <h2>Getting started</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p id="install"><strong>Install:</strong> open Blender 4.2 or newer. Drag click_cuts-1.1.21.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
+          <p id="install"><strong>Install:</strong> open Blender 4.5 or newer. On Linux, get Blender from blender.org. The version from Ubuntu&rsquo;s own packages does not cut properly. Drag click_cuts-1.1.21.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
           <p><strong>Open the panel:</strong> in the 3D viewport press N and open the Click Cuts tab. Or click your model, then right-click it and choose Split to fit (Click Cuts): it splits and opens the tab for you.</p>
           <h3 id="first-split">Your first split</h3>
           <ol class="cc-steps">
@@ -250,7 +250,7 @@
           <h2>Big models</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p>Models with a million faces or more show a time estimate under Split to fit, and a memory line when they need 8 GB or more. Tested on a 1 million face scan in Blender 5.3: about 40 seconds (2-core test machine). In Blender 4.2 to 4.4 the same scan takes about 3 minutes and needs about twice the memory, so for very big scans use a newer Blender.</p>
+          <p>Models with a million faces or more show a time estimate under Split to fit, and a memory line when they need 8 GB or more. Tested on a 1 million face scan in Blender 5.3: about 40 seconds (2-core test machine).</p>
         </div>
       </div>
     </section>
@@ -261,9 +261,9 @@
           <h2>FAQ</h2>
         </div>
         <div class="faq">
-          <details>
+          <details id="faq-blender">
             <summary>Which Blender versions does it work with?</summary>
-            <p>4.2 and newer, as an extension. Tested in Blender 4.2 and 5.3 on every change.</p>
+            <p>Use 4.5 or newer. Click Cuts also installs in 4.2 to 4.4, but do not use it there: it can lose pieces of a model that is made of overlapping parts, and the panel can still say &ldquo;all fit the bed&rdquo;. In our test in 4.2 and 4.4, a figure split that way lost about 85% of its volume. The models that lost pieces there came out complete in Blender 4.5 and 5.3. A newer Blender is free and installs next to your old one. Still look at every part before you print. In any version, open surfaces without thickness, such as a cape or a helmet shell, can disappear. Did you split a model in an older Blender? Split it again in 4.5 or newer before you print. On Linux, get Blender from blender.org. The version from Ubuntu&rsquo;s own packages does not cut properly.</p>
           </details>
           <details>
             <summary>How do I install it?</summary>
@@ -271,7 +271,7 @@
           </details>
           <details id="faq-folder">
             <summary>The install failed or I got a folder instead of a zip. What now?</summary>
-            <p>Safari on a Mac can unzip downloads by itself, and Blender cannot install a folder. Download it again with another browser, such as Chrome or Firefox, and drag the zip into Blender without opening it. Also check your Blender version: click the Blender logo at the top left, then About Blender. Click Cuts needs Blender 4.2 or newer and does not install in older versions. Still stuck? Send a message through the store with your Blender version and a screenshot of the error.</p>
+            <p>Safari on a Mac can unzip downloads by itself, and Blender cannot install a folder. Download it again with another browser, such as Chrome or Firefox, and drag the zip into Blender without opening it. Also check your Blender version: click the Blender logo at the top left, then About Blender. Use Blender 4.5 or newer. In versions before 4.2, Click Cuts does not install at all. Still stuck? Send a message through the store with your Blender version and a screenshot of the error.</p>
           </details>
           <details id="faq-cookie">
             <summary>Blender says "acquire(): cookie doesn't exist! (when it should)" when I install the zip?</summary>
@@ -327,7 +327,7 @@
           </details>
           <details>
             <summary>Does it fix broken meshes?</summary>
-            <p>It closes the mesh, but it does not repair the design. Split to fit joins loose seams and fills holes first, and keeps the detail. If that is not enough, it makes a voxel copy: 10 of our 23 test models needed one. Details smaller than the voxel size, 1 mm by default, can get lost, and it takes longer. On two small game characters the split took about half a minute on a 4-core test machine. Very large or detailed models may need to be cleaned first.</p>
+            <p>It closes the mesh, but it does not repair the design. Split to fit joins loose seams and fills holes first, and keeps the detail. If that is not enough, it makes a voxel copy: 10 of our 23 test models needed one. Details smaller than the voxel size, 1 mm by default, can get lost, and it takes longer. Whole open surfaces without thickness can disappear too: on one of our test figures, a knight, the helmet and the cape were gone, and the panel still said &ldquo;all fit the bed&rdquo;. On two small game characters the split took about half a minute on a 4-core test machine. Very large or detailed models may need to be cleaned first.</p>
           </details>
           <details>
             <summary>Split to fit says &ldquo;Wrong unit?&rdquo;</summary>
@@ -343,11 +343,11 @@
           </details>
           <details>
             <summary>How fast is it?</summary>
-            <p>Tested on a 1 million face scan in Blender 5.3: about 40 seconds (2-core test machine). In Blender 4.2 to 4.4 the same scan takes about 3 minutes. Big models show a time estimate under Split to fit.</p>
+            <p>Tested on a 1 million face scan in Blender 5.3: about 40 seconds (2-core test machine). Big models show a time estimate under Split to fit.</p>
           </details>
           <details>
             <summary>How much memory?</summary>
-            <p>Very large models (3 million faces) need a lot of memory in Blender 4.2 to 4.4: about 9 GB. Blender 5.3 needs about 5 GB. With 8 GB of memory, use Blender 5.3 for models that big.</p>
+            <p>Very large models (3 million faces) need a lot of memory: about 5 GB in Blender 5.3.</p>
           </details>
           <details>
             <summary>Does it work with Click Joints Pro?</summary>
@@ -375,7 +375,7 @@
         <dl class="facts facts-4" style="margin-top: 1.6rem">
           <div>
             <dt>Works on</dt>
-            <dd>Blender 4.2 or newer. Tested in 4.2 and 5.3 on every change</dd>
+            <dd>Blender 4.5 or newer (<a href="#faq-blender">why</a>)</dd>
           </div>
           <div>
             <dt>Exports</dt>
