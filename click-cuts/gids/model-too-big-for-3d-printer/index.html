@@ -123,12 +123,12 @@
           <h3 id="click-cuts">The quick way: Click Cuts</h3>
           <p>We make <a href="/click-cuts/">Click Cuts</a>, a Blender add-on that does steps 3 and 4 in one panel, and helps with step 2:</p>
           <ul>
-            <li><strong>Split to fit:</strong> pick your printer (9 printers with their usable bed size, or your own size) and press one button. It plans every cut so each part fits your bed, with pins, pin holes and an engraved part number on the cut faces.</li>
+            <li><strong>Split to fit:</strong> pick your printer (9 printers with their usable bed size, or your own size) and press one button. It plans every cut so each part fits your bed, with pins, pin holes and an engraved part number where they fit.</li>
             <li><strong>Check:</strong> every part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason.</li>
-            <li><strong>Make watertight</strong> makes a closed copy when the model has holes. Very large or detailed models may need to be cleaned first.</li>
+            <li><strong>Make watertight</strong> makes a closed copy when the model has holes. Badly broken meshes get a voxel copy, which can lose small details. Very large or detailed models may need to be cleaned first.</li>
             <li><strong>Draw cut:</strong> Split to fit cuts along the X, Y and Z axes. After that, click a part and drag a line where you want it cut, for example under the chin. Click Cuts does not find those places by itself.</li>
             <li><strong>Fit test:</strong> print one small block with your own pin at four clearances, pick the one that fits, and Click Cuts keeps it for that printer and material.</li>
-            <li><strong>Pins or magnets:</strong> round pins, or holes for disc magnets of 5x2, 6x2, 6x3, 8x3 or 10x3 mm (magnets not included).</li>
+            <li><strong>Pins or magnets:</strong> round pins, or holes for disc magnets of 5x2, 6x2, 6x3, 8x3 or 10x3 mm (magnets not included), or holes for a rod you buy.</li>
             <li><strong>Export:</strong> one STL per part, plus the pins. Always in millimetres; a wrong unit is caught at once, with Convert to mm.</li>
           </ul>
         </div>
@@ -157,7 +157,7 @@
         <div class="prose">
           <h3 id="faq">Questions</h3>
           <p><strong>How big a model can it take?</strong> Click Cuts split a 1 million face scan in about 40 seconds in Blender 5.3 on a 2-core test machine, and in about 3 minutes in Blender 4.2 to 4.4. A model of 3 million faces needs about 5 GB of memory in Blender 5.3 and about 9 GB in Blender 4.2 to 4.4.</p>
-          <p><strong>Thin or hollow parts?</strong> Some cuts have no room for a pin or magnet. Click Cuts tells you which ones to glue.</p>
+          <p><strong>Thin or hollow parts?</strong> On our own hollow test helmet (330 mm, 3 mm wall), 10 of 12 joints got pins, in small bosses on the inside. A 2 mm wall gave 6 of 12 and no numbers. The notes say which joints have no pin.</p>
           <p><strong>Which Blender?</strong> Everything on this page works in Blender 4.2 and newer. Click Cuts is tested in Blender 4.2 and 5.3.</p>
           <p><strong>Want it to move, not only fit?</strong> Splitting makes it fit on the bed. <a href="/click-joints/">Click Joints</a> adds ball joints and hinges so a figure can pose. They work side by side.</p>
           <p>Step-by-step for every button: <a href="/click-cuts/">the Click Cuts guide</a>.</p>
