@@ -50,13 +50,19 @@
         <div class="head">
           <p class="eyebrow">Click Joints &middot; free version</p>
           <h1 style="margin-bottom: 0.9rem">Your first figure with knees that move</h1>
-          <p class="lede">These 9 steps are for the free Click Joints add-on in Blender 4.2 or newer. Not installed yet? <a href="/click-joints/#install" data-umami-event="naar-gratis" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="lede">Get it here</a>. <a href="#steps">The steps</a> take you from an empty file to three STL files. The sample character comes with the add-on, so you do not need a model of your own yet.</p>
+          <p class="lede">For the free Click Joints add-on in Blender 4.2 or newer. Where are you now?</p>
+          <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.2rem 0">
+            <a class="btn btn-line" href="#start" data-umami-event="hulp-begin" data-umami-event-pagina="gratis-hulp">I just installed it</a>
+            <a class="btn btn-line" href="#stuck" data-umami-event="hulp-vast" data-umami-event-pagina="gratis-hulp">I'm stuck</a>
+            <a class="btn btn-line" href="#own" data-umami-event="hulp-verder" data-umami-event-pagina="gratis-hulp">My first joint worked</a>
+          </div>
+          <p>Not installed yet? <a href="/click-joints/#install" data-umami-event="naar-gratis" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="lede">Get it here</a>. No model yet? The steps use a sample character that comes with the add-on.</p>
           <p>Does your character already have a rig? <a href="#pro" data-umami-event="hulp-naar-pro" data-umami-event-pagina="gratis-hulp">See what Pro does differently</a>.</p>
         </div>
       </div>
     </section>
 
-    <section class="band">
+    <section class="band" id="start">
       <div class="wrap">
         <figure class="frame" style="margin: 0 0 2rem; padding: 1.2rem">
           <svg viewBox="-75 0 150 126" role="img" aria-label="Drawing of the sample character from the front. 1: the first knee. 2: the chest. 3: the other knee." style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto"><g fill="#9fb0cc"><ellipse cx="0" cy="18" rx="13" ry="13"/><ellipse cx="0" cy="52" rx="17" ry="20"/><ellipse cx="0" cy="72" rx="14" ry="10"/><ellipse cx="16" cy="42" rx="7" ry="7"/><ellipse cx="-16" cy="42" rx="7" ry="7"/><ellipse cx="36" cy="42" rx="5.5" ry="5.5"/><ellipse cx="-36" cy="42" rx="5.5" ry="5.5"/><ellipse cx="62" cy="42" rx="6" ry="6"/><ellipse cx="-62" cy="42" rx="6" ry="6"/><ellipse cx="11" cy="96" rx="7.5" ry="7.5"/><ellipse cx="-11" cy="96" rx="7.5" ry="7.5"/><ellipse cx="11" cy="118" rx="6" ry="4"/><ellipse cx="-11" cy="118" rx="6" ry="4"/><path d="M0 36L0 27" stroke="#9fb0cc" stroke-width="11" stroke-linecap="round"/><path d="M16 42L60 42" stroke="#9fb0cc" stroke-width="10.6" stroke-linecap="round"/><path d="M-16 42L-60 42" stroke="#9fb0cc" stroke-width="10.6" stroke-linecap="round"/><path d="M10 72L11 96" stroke="#9fb0cc" stroke-width="15" stroke-linecap="round"/><path d="M-10 72L-11 96" stroke="#9fb0cc" stroke-width="15" stroke-linecap="round"/><path d="M11 96L11 117" stroke="#9fb0cc" stroke-width="13" stroke-linecap="round"/><path d="M-11 96L-11 117" stroke="#9fb0cc" stroke-width="13" stroke-linecap="round"/></g><path d="M-11 96L-40 96" stroke="#13213a" stroke-width="0.8"/><circle cx="-11" cy="96" r="1.8" fill="#13213a"/><circle cx="-40" cy="96" r="6" fill="#13213a"/><text x="-40" y="98.8" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">1</text><path d="M0 52L40 70" stroke="#13213a" stroke-width="0.8"/><circle cx="0" cy="52" r="1.8" fill="#13213a"/><circle cx="40" cy="70" r="6" fill="#13213a"/><text x="40" y="72.8" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">2</text><path d="M11 96L40 96" stroke="#13213a" stroke-width="0.8"/><circle cx="11" cy="96" r="1.8" fill="#13213a"/><circle cx="40" cy="96" r="6" fill="#13213a"/><text x="40" y="98.8" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">3</text></svg>
@@ -78,8 +84,15 @@
           </ol>
 
           <h2 id="stuck">Stuck?</h2>
+          <p>Find what you see on your screen.</p>
           <ul>
+            <li><strong>&ldquo;Too thin here for a ball joint&rdquo;, wherever you try?</strong> The joint goes where the 3D cursor is, and a normal click does not move it. Click the part you want to cut, hold <strong>Shift</strong> and right click on the spot, then click <em>Place joint</em>. Still too thin on your own model? Then it is usually too small: <a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="te-dun">make it about 30 cm tall</a> and try a thick spot first, like a shoulder. The red wire ball only marks the spot, so don't click it.</li>
             <li><strong>Too close or too thin at the second knee?</strong> Nothing was cut. In version 0.1.14 or older, turn off <em>Exploded view</em> and set <em>Bend</em> to 0. In every version: click the chest (2), set the 3D cursor on the other knee (3) where you see it now, and click <em>Place joint</em>.</li>
+            <li><strong>&ldquo;Not watertight&rdquo;, but no <em>Make watertight</em> button?</strong> Click <em>Check mesh</em> in the <em>Click Joints</em> tab, under <em>1 Place</em>. Then the button appears. It makes a watertight copy and hides your original. On a detailed model Blender can look frozen for minutes, so let it run.</li>
+            <li><strong>&ldquo;This limb is joined to another part&rdquo; or &ldquo;too close to this limb&rdquo;?</strong> Something touches the limb there: the other leg, a coat or long hair. Pick a spot where the limb is free all around. Pro does not solve this: with a long coat, or trousers whose legs touch, it usually skips the knees and hips.</li>
+            <li><strong>Can't see the sample character?</strong> It is 12 cm tall and probably stands inside the grey start cube. Click the cube and press <strong>H</strong>. Then click <em>Sample character</em> in the list at the top right and choose <em>View &gt; Frame Selected</em> above the 3D view.</li>
+            <li><strong><em>Place joint</em> is grey?</strong> Click the character itself, not its skeleton (the armature).</li>
+            <li><strong>Can't find your STL files?</strong> If you never saved your Blender file, they went to a temporary folder. Save the file and click <em>Export STL</em> again. Now look for the folder <code>click_joints</code> next to it.</li>
             <li><strong>Made a cut in the wrong place?</strong> Press <strong>Ctrl + Z</strong> immediately, then set the 3D cursor again. Do not undo a refused cut.</li>
             <li><strong>Something else?</strong> Tell us where it stopped: <a href="/click-joints/feedback/?utm_source=gratis-hulp" data-umami-event="naar-feedback" data-umami-event-pagina="gratis-hulp">one question, one click</a>.</li>
           </ul>
@@ -87,6 +100,7 @@
 
           <h2 id="own">Now your own character</h2>
           <p>Save a copy of your file, scale the character to about 30 cm and click <em>Check mesh</em>. If it says the mesh is not watertight, click <em>Make watertight</em>. Then do the same round for every joint: cursor, <em>Place joint</em>, <em>Exploded view</em> off, click the next part. Print one joint before you print the whole figure. Every setting is in the <a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="eigen-figuur">docs</a>.</p>
+          <p><strong>How many rounds is a whole figure?</strong> Nine: the neck, two shoulders, two elbows, two hips and two knees. You can stop after any of them and export what you have.</p>
           <p><strong>Tabletop miniature?</strong> A figure of about 32 mm is too small for these joints, in the free version and in Pro. They work best on figures of about 25 cm or taller.</p>
 
           <h2 id="pro">Does your character have a rig? Skip the rounds.</h2>
