@@ -185,7 +185,7 @@
             </li>
             <li id="size">
               <h3>Make it about 30 cm tall</h3>
-              <p>Select the armature, press <strong>S</strong> and scale it until the character is about 0.3 m tall. To check, select the mesh, press <strong>N</strong> and read <em>Dimensions</em> Z. Thin anime arms need this size for a hinge; much smaller, and the elbows are skipped. Is the height right? Then skip <a href="/click-joints/docs/#convert">Convert to mm</a>, even if the Click Joints panel shows it. Only click it when the unit is wrong, and check the height again.</p>
+              <p>Is Blender&rsquo;s start cube still there? Click <em>Cube</em> in the list at the top right and press <strong>Delete</strong>. Then click <em>Armature</em> in that list, move the mouse over the character, press <strong>S</strong>, type <strong>0.18</strong> and press <strong>Enter</strong>. The seven VRoid sample characters we use come out 27 to 35 cm tall that way. The character is now small on your screen: choose <em>View &gt; Frame Selected</em>. To check the height, select the mesh, press <strong>N</strong> and read <em>Dimensions</em> Z. Thin anime arms need this size for a hinge; much smaller, and joints are skipped. Is the height right? Then skip <a href="/click-joints/docs/#convert">Convert to mm</a>, even if the Click Joints panel shows it. Only click it when the unit is wrong, and check the height again.</p>
             </li>
             <li id="joints">
               <h3>Place the joints with Click Joints</h3>
@@ -222,13 +222,13 @@
             <li><strong>The cut would leave a loose piece or lose a part: 6 of 32.</strong> Mostly wide sleeves and trouser legs.</li>
             <li><strong>The neck is short, thin or covered by a collar or hair: 3 of 32.</strong></li>
           </ul>
-          <p><strong>Clothes you cannot see.</strong> VRoid can hide part of a garment with a transparent texture. In VRoid Studio you see shorts, but the full trouser leg can still be in the file, and it gets fused too. In one sample file, two thirds of the trouser faces were invisible. Your own export may not have this. Check it in Blender: <em>Solid</em> view, the grey one you start in, shows the real shape.</p>
+          <p><strong>Clothes you cannot see.</strong> VRoid can hide part of a garment with a transparent texture. In VRoid Studio you see shorts, but the full trouser leg can still be in the file, and it gets fused too. In one sample file, two thirds of the trouser faces were invisible. Most of our sample files were saved with old VRoid Studio versions (0.8 to 0.13), so your own export may not have this. Check it in Blender: <em>Solid</em> view, the grey one you start in, shows the real shape.</p>
 
           <h3 id="open-legs">Hips or knees missing: open the legs a little</h3>
           <p>Do this after step 4 and before <em>Make watertight</em> or <em>Figure from rig</em>. Already clicked? Press <strong>Ctrl + Z</strong> until your whole character is back.</p>
           <ol class="fix-steps">
-            <li>Click <em>Armature</em> in the list at the top right. With the mouse over the character, press <strong>Ctrl + Tab</strong> for Pose Mode, then <strong>Alt + Z</strong> to see the bones.</li>
-            <li>Choose <em>View &gt; Viewpoint &gt; Front</em>, then <em>View &gt; Frame All</em>. You may see the back of the character. That is fine.</li>
+            <li>Click <em>Armature</em> in the list at the top right. Choose <em>View &gt; Viewpoint &gt; Front</em>, then <em>View &gt; Frame Selected</em>. You may see the back of the character. That is fine.</li>
+            <li>With the mouse over the character, press <strong>Ctrl + Tab</strong> for Pose Mode, then <strong>Alt + Z</strong> to see the bones.</li>
             <li>Click the upper leg bone on the <strong>left of your screen</strong>. Press <strong>R</strong>, then <strong>Y</strong>, type <strong>10</strong> and press <strong>Enter</strong>.</li>
             <li>Click the upper leg bone on the <strong>right</strong>. Same keys, but type <strong>-10</strong>.</li>
             <li>Press <strong>Alt + Z</strong>, then <strong>Ctrl + Tab</strong> to go back. Click the body and go on with step 5.</li>
@@ -255,13 +255,14 @@
               <tr><td>AvatarSample_D</td><td>9</td><td>7</td><td>not tried</td></tr>
               <tr><td>Sendagaya Shino</td><td>6</td><td>6</td><td>8</td></tr>
               <tr><td>Sakurada Fumiriya</td><td>3</td><td>7</td><td>not tried</td></tr>
-              <tr><td>AvatarSample_C (long coat)</td><td>3</td><td>3</td><td>5</td></tr>
-              <tr><td>AvatarSample_A</td><td>2</td><td>4</td><td>4</td></tr>
+              <tr><td>AvatarSample_C (long coat)</td><td>3</td><td>3</td><td>4</td></tr>
+              <tr><td>AvatarSample_A</td><td>2</td><td>3</td><td>3</td></tr>
               <tr><td>AvatarSample_B (long dress)</td><td>0</td><td>6</td><td>not tried</td></tr>
             </tbody>
           </table>
           <p class="small">Joints out of 9, Click Joints Pro 1.2.30, Blender 5.3.0, 30 cm tall, December 2026. HairSample_Female got 8 without changes and 9 with both changes together.</p>
-          <p>With the elbow at 90&deg;, Shino gained both shoulders and AvatarSample_C one shoulder and a hip. AvatarSample_A gained the neck and a hip, but no shoulder.</p>
+          <p>With the elbow at 90&deg;, Shino gained both shoulders and AvatarSample_C one shoulder. AvatarSample_A gained the neck, but no shoulder. On Shino the new shoulder cuts also ran down the sides of the hair, jumper and skirt, so check how it looks.</p>
+          <p><strong>Look at every hip.</strong> Click Joints Pro also placed one hip on AvatarSample_A, with either change, and one on AvatarSample_C with the elbow at 90&deg;. Both legs still hung together there: the cut on C went straight through the coat. The panel called them <em>Good fit</em>, but we left them out of the table. A good hip lets one leg come off, not both.</p>
           <p><strong>It does not always help.</strong> AvatarSample_D lost both hips with the legs at 10&deg;, and kept all 9 joints at 8&deg;. So count the joints before and after, and keep the better one. On AvatarSample_B six joints were placed, but the long dress came out torn. A long coat or dress is still hard: closer-fitting clothes leave more room.</p>
           <p>These are counts from Blender, not prints. A joint that was placed can still be too tight or too loose on your printer, so print one joint first.</p>
         </div>
