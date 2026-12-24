@@ -26,8 +26,8 @@
       kop = r.rig ? "Automatic Weights will probably fail on this mesh" : "Automatic Weights may well fail on this mesh";
       uitleg = twee + schat + ` Blender gives ${n === 1 ? "a hidden point" : `those ${g(n)} points`} no weight, and often it stops with the Bone Heat error and leaves much more without weights.` + gewicht;
     } else if (alleenDubbel) {
-      kop = zonder || !uitExport ? "Merge the doubled points first" : "With the doubled points merged, this mesh looks fine";
-      uitleg = twee + schat + gewicht + (zonder || !uitExport ? "" : " Already merged them in Blender? Then the export split the seams again, and your mesh is fine on this point. If it still fails, go to step 2.");
+      kop = zonder || !uitExport ? "Merge the doubled points first" : `${mv(rauw, "hidden part")} in this file, ${g(gelast)} after merging doubled points`;
+      uitleg = twee + schat + gewicht + (zonder || !uitExport ? "" : " Did you download this model? Then your Blender scene probably has the doubled points too, and Automatic Weights can fail: start with step 1. Already merged them in Blender? Then the export split the seams again: go to step 2.");
     } else {
       kop = over.length ? "We found no hidden parts in the meshes we could check" : "We found no hidden parts in this mesh";
       uitleg = (r.rig ? "Every loose part we checked can see its nearest bone." : `No loose part seems to lie behind another one.${schat} It can miss small closed parts, such as a button on a coat.`) + gewicht + " If you still get the error, look at the bones first: see step 1.";

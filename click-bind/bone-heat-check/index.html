@@ -12,12 +12,15 @@
   <link rel="alternate icon" href="/assets/app-icon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://dortus.com/click-bind/bone-heat-check/" />
-  <meta property="og:title" content="Free Bone Heat Weighting check for your Blender mesh" />
+  <meta property="og:title" content="Why does Bone Heat Weighting fail? Drop your mesh and see" />
   <meta property="og:description" content="Drop your .glb, .obj or .stl and see which parts can make Automatic Weights fail in Blender, with the free fixes in order. Your file is not uploaded." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dortus.com/click-bind/bone-heat-check/" />
   <meta property="og:site_name" content="Dortus" />
-  <meta property="og:image" content="https://dortus.com/click-bind/media/og-1200.jpg" />
+  <meta property="og:image" content="https://dortus.com/click-bind/bone-heat-check/og-bone-check.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A character drawn as points. The parts that cannot see their nearest bone are orange." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="pagina.css" />
@@ -59,6 +62,7 @@
             <strong>Drop a .glb, .obj or .stl here</strong>
             <span>or click to choose a file. It stays on your computer: your file is not uploaded.</span>
           </label>
+          <p>No file at hand? <button type="button" id="proef" class="proef">Try it with a sample knight</button> <span class="small">(176 KB, by <a href="https://kaylousberg.itch.io/kaykit-adventurers" rel="noopener">KayKit</a>, CC0). In Blender 5.3 it gave the error until we merged its doubled points.</span></p>
           <p>How to make the file: in Blender, select the mesh and its armature and choose File &gt; Export &gt; glTF 2.0. Under Include, tick Selected Objects.</p>
           <p id="stand" role="status" aria-live="polite"></p>
 

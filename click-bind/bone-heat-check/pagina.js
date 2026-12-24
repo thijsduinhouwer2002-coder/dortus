@@ -20,7 +20,7 @@
     w.onerror = (e) => { e.preventDefault(); w.terminate(); gestart ? klaar({ fout: "The check stopped halfway, probably because the model is too heavy for this browser. Export only the mesh that fails." }) : hier(); };
     w.postMessage({ naam, buf });
   }
-  async function pak(f) {
+  async function pak(f, proef) {
     if (!f) return;
     const nr = ++beurt, obj = /\.obj$/i.test(f.name);
     $("uit").hidden = true;
@@ -33,7 +33,7 @@
       if (nr !== beurt) return;
       if (a.fout) return zeg(a.fout, true);
       laatste = a.uit;
-      $("eigen").checked = laatste.uitBlender; // Blenders export knipt naden open, dus dan telt de telling na samenvoegen
+      $("eigen").checked = laatste.uitBlender && !proef; // Blenders export knipt naden open, dus dan telt de telling na samenvoegen
       $("eigenrij").hidden = !(laatste.soort === "glb" && laatste.stukken.some((s) => s.dubbel));
       const v = toon();
       $("uit").hidden = false;
@@ -41,7 +41,7 @@
       $("kop").focus({ preventScroll: true }); // zo leest een schermlezer de uitslag voor
       $("kop").scrollIntoView({ block: "start" });
       // alleen soort bestand en ja of nee, nooit de naam of iets uit het model
-      if (window.umami) window.umami.track("bone-heat-check-klaar", { soort: laatste.soort, botten: laatste.rig ? "ja" : "nee", verborgen: v.rauw ? "ja" : "nee", nasamenvoegen: v.gelast ? "ja" : "nee" });
+      if (window.umami) window.umami.track(proef ? "bone-heat-check-proef" : "bone-heat-check-klaar", { soort: laatste.soort, botten: laatste.rig ? "ja" : "nee", verborgen: v.rauw ? "ja" : "nee", nasamenvoegen: v.gelast ? "ja" : "nee" });
     });
   }
   function toon() {
@@ -83,6 +83,17 @@
     });
   }
   $("kies").addEventListener("change", (e) => { pak(e.target.files[0]); e.target.value = ""; });
+  $("proef").addEventListener("click", async () => { // het eigen bestand van de bezoeker wint altijd, ook als dit nog laadt
+    const nr = ++beurt;
+    $("uit").hidden = true;
+    zeg("Loading the sample ...");
+    try {
+      const r = await fetch("sample-knight.glb");
+      if (!r.ok) throw 0;
+      const b = await r.blob();
+      if (nr === beurt) pak(new File([b], "sample-knight.glb"), true);
+    } catch (e) { if (nr === beurt) zeg("The sample could not be loaded. Try again, or drop your own file.", true); }
+  });
   $("eigen").addEventListener("change", toon);
   ["dragover", "dragleave", "drop"].forEach((t) => window.addEventListener(t, (e) => {
     e.preventDefault();

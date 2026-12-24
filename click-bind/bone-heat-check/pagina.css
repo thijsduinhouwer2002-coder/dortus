@@ -16,3 +16,6 @@
 .bhc #stappen > li { margin: 0 0 1.3rem; }
 .bhc #stappen strong { display: block; color: var(--ink); }
 .bhc #stappen ul { margin: 0.5rem 0 0; }
+.bhc .proef { padding: 0.45rem 0.9rem; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--paper-2); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.bhc .proef:hover { border-color: var(--ink); }
+.bhc .proef:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
