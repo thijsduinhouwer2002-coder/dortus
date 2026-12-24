@@ -8,3 +8,5 @@
 figure img { width: 100%; height: auto; display: block; }
 .prose figure { margin-inline: 0; }
 .wil button + p, .wil #dank + .small, #dank { margin-top: 1rem; }
+.prose ol { padding-left: 1.3rem; }
+.prose ol li { margin-bottom: .5rem; }
