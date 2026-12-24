@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Free Bone Heat Weighting check for your Blender mesh</title>
+  <meta name="description" content="Drop your .glb, .obj or .stl and see which parts can make Automatic Weights fail in Blender, with the free fixes in order. Your file is not uploaded." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-bind/bone-heat-check/" />
+  <meta property="og:title" content="Free Bone Heat Weighting check for your Blender mesh" />
+  <meta property="og:description" content="Drop your .glb, .obj or .stl and see which parts can make Automatic Weights fail in Blender, with the free fixes in order. Your file is not uploaded." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/click-bind/bone-heat-check/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-bind/media/og-1200.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="pagina.css" />
+  <script defer src="/utm-door.js"></script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-bind/gids/bone-heat-weighting-failed/">Free guide</a>
+        <a class="nav-hide-sm" href="#sure">How sure is this</a>
+        <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="bone-heat-check" data-umami-event-plek="nav">Click Bind</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head" style="margin-bottom: 0">
+          <p class="eyebrow">Free check &middot; Rigging in Blender</p>
+          <h1>Why does Bone Heat Weighting fail on my mesh?</h1>
+          <p class="lede">Drop your character here. You get the likely cause of &ldquo;Bone Heat Weighting: failed to find solution&rdquo; and the free fixes in Blender, in the order to try them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band bhc">
+      <div class="wrap">
+        <div class="prose">
+
+          <label id="vak" class="vak" for="kies">
+            <input id="kies" type="file" />
+            <strong>Drop a .glb, .obj or .stl here</strong>
+            <span>or click to choose a file. It stays on your computer: your file is not uploaded.</span>
+          </label>
+          <p>How to make the file: in Blender, select the mesh and its armature and choose File &gt; Export &gt; glTF 2.0. Under Include, tick Selected Objects.</p>
+          <p id="stand" role="status" aria-live="polite"></p>
+
+          <div id="uit" hidden>
+            <h2 id="kop" tabindex="-1"></h2>
+            <p id="uitleg"></p>
+            <p id="eigenrij"><label><input type="checkbox" id="eigen" /> I exported this .glb from Blender myself</label></p>
+            <figure>
+              <canvas id="beeld" width="900" height="520" role="img" aria-label="Your model from two sides. Hidden parts are orange."></canvas>
+              <figcaption>Two sides of your model. <span id="oranje" class="oranje"></span></figcaption>
+            </figure>
+            <p id="cijfers" class="small"></p>
+            <h3>What to do, in this order</h3>
+            <p>Save a copy of your file first, and press Ctrl+Z until the failed parenting is gone.</p>
+            <ol id="stappen"></ol>
+            <p>No error does not mean that every point has a weight. In Edit Mode, in vertex select, choose Select &gt; Select All by Trait &gt; Ungrouped Vertices. Nothing selected is what you want.</p>
+            <p>The order follows your file, so it can differ from <a href="/click-bind/gids/bone-heat-weighting-failed/">our guide</a>.</p>
+            <div id="wetenvak"><h3>Also seen</h3><ul id="weten"></ul></div>
+          </div>
+
+          <h2 id="sure">How sure is this?</h2>
+          <p>Likely, not certain. We ran the check on 17 rigged models that we had already bound in Blender 5.3, with the doubled points they came with. It found hidden parts in 13 of them. Blender gave the error on 10 of those, and on the other 3 it left points without weights and said nothing. In the 4 where the check found nothing hidden, every point got a weight. For one of the failing models we then merged the doubled points in Blender. The error was gone and every point got a weight, as the check had said.</p>
+          <p>Blender can fail for other reasons too. A .glb does not store where a bone ends, so the check estimates that the way Blender&rsquo;s importer can. Without bones in the file it is a rougher estimate, and it can miss small closed parts.</p>
+          <p>All the fixes, step by step: <a href="/click-bind/gids/bone-heat-weighting-failed/">our free guide to this error</a>.</p>
+          <p class="small">Rather not do the voxel copy by hand? We make <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="bone-heat-check" data-umami-event-plek="onder">Click Bind</a> ($14.99), a Blender add-on with a button that does it for you. Your character needs a rig that already fits. On the 98 characters we tested, it came out about level with the two best free ways, a voxel copy and Surface Heat, so try the free steps first.</p>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Bind is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="kern.js" defer></script>
+  <script src="advies.js" defer></script>
+  <script src="pagina.js" defer></script>
+</body>
+</html>

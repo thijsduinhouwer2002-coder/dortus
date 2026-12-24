@@ -35,6 +35,7 @@
 ## Rigging in Blender
 
 - [Bone Heat Weighting: failed to find solution, free fixes](https://dortus.com/click-bind/gids/bone-heat-weighting-failed/): why Automatic Weights fail in Blender and how to fix it for free, step by step.
+- [Free Bone Heat Weighting check](https://dortus.com/click-bind/bone-heat-check/): drop a .glb, .obj or .stl and see which parts of the mesh can make Automatic Weights fail in Blender, with the free fixes in order. Runs in the browser, the file is not uploaded.
 - [Alternatives to Automatic Weights in Blender](https://dortus.com/click-bind/gids/automatic-weights-alternatives/): eight free and paid options with prices, maker links and what was not tested. Dortus makes one of them, Click Bind.
 - [Korean: Bone Heat Weighting error, free fixes](https://dortus.com/ko/click-bind/gids/bone-heat-weighting-failed/)
 - [Simplified Chinese: Bone Heat Weighting error, free fixes](https://dortus.com/zh-hans/click-bind/gids/bone-heat-weighting-failed/)

@@ -1,0 +1,18 @@
+/* Alleen wat /styles.css niet heeft; alles onder .bhc, zodat het nergens anders iets raakt. */
+.bhc .vak { position: relative; display: block; margin: 0 0 1.2rem; padding: 2.6rem 1.2rem; border: 2px dashed var(--line-strong); border-radius: var(--r); background: var(--paper-2); color: var(--ink-2); text-align: center; cursor: pointer; }
+.bhc .vak strong { display: block; font-family: var(--display); font-size: 1.25rem; color: var(--ink); }
+.bhc .vak input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.bhc .vak.over, .bhc .vak:hover, .bhc .vak:focus-within { border-color: var(--ink); }
+.bhc .vak:focus-within { outline: 3px solid var(--brand); outline-offset: 3px; }
+.bhc .prose { padding-top: 0; }
+.bhc #stand:empty { margin: 0; }
+.bhc #stand.mis { color: #a61b1b; font-weight: 600; }
+.bhc #kop { margin-top: 1.4rem; padding-top: 0; border-top: 0; scroll-margin-top: 5.5rem; }
+.bhc figure { margin: 1.4rem 0; }
+.bhc canvas { display: block; width: 100%; height: auto; background: var(--paper-2); border-radius: var(--r-sm); }
+.bhc figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--ink-3); }
+.bhc .oranje { color: #b83a08; font-weight: 600; }
+.bhc ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+.bhc #stappen > li { margin: 0 0 1.3rem; }
+.bhc #stappen strong { display: block; color: var(--ink); }
+.bhc #stappen ul { margin: 0.5rem 0 0; }

@@ -95,7 +95,7 @@
       <div class="wrap">
         <div class="in-short-card">
           <h2 id="in-short-title" class="in-short-label">In short</h2>
-          <p>Click Cuts is a Blender add-on that splits a model that is too big for your 3D printer into parts that fit your bed. You pick your printer and click Split to fit: it plans the cuts, adds round pins or holes for disc magnets, engraves a part number on the cut faces and checks every part. A small fit test print tells you which clearance fits your printer. It works in Blender 4.2 or newer. This page is the full guide.</p>
+          <p>Click Cuts is a Blender add-on that splits a model that is too big for your 3D printer into parts that fit your bed. You pick your printer and click Split to fit: it plans the cuts, adds round pins or holes for disc magnets and engraves part numbers where they fit, and checks every part. A small fit test print tells you which clearance fits your printer. It works in Blender 4.2 or newer. This page is the full guide.</p>
           <ul class="cc-toc" aria-label="On this page">
             <li><a href="#start">Getting started</a></li>
             <li><a href="#fit-test">Fit test</a></li>
@@ -122,8 +122,8 @@
           <ol class="cc-steps">
             <li>Under Your printer, pick your printer. Not in the list? Pick Custom size and type your bed size in mm (X, Y, Z).</li>
             <li>Click your model in the viewport. The panel shows its name and face count, for example &ldquo;Statue: 500 faces&rdquo;.</li>
-            <li>Click Split to fit. Click Cuts plans the cuts, cuts the model into parts that fit your bed, adds pins and pin holes, and engraves a part number on the cut faces. The result box says, for example, &ldquo;8 parts, all fit the bed&rdquo; and &ldquo;12 pins, 0.20 mm clearance&rdquo;.</li>
-            <li>Save your .blend (Ctrl+S), then click Export parts (STL). Every part and the pins are written in millimeters, one file per part: piece_01.stl, piece_02.stl and so on, plus pins_5mm_x12.stl.</li>
+            <li>Click Split to fit. Click Cuts plans the cuts, cuts the model into parts that fit your bed, adds pins and pin holes where they fit, and engraves a part number where there is room. The result box says, for example, &ldquo;8 parts, all fit the bed&rdquo; and &ldquo;12 pins, 0.20 mm clearance&rdquo;.</li>
+            <li>Save your .blend (Ctrl+S), then click Export parts (STL). Every part and the pins are written in millimeters, one file per part: piece_01.stl, piece_02.stl and so on, plus the pins (for example pins_5mm_x12.stl) and a README.txt that lists the parts.</li>
           </ol>
         </div>
         <figure class="frame cc-shot">
@@ -132,10 +132,14 @@
           </span>
           <figcaption><strong>Three steps in one tab.</strong> Pick your printer, Split to fit, Export as STL in millimeters.</figcaption>
         </figure>
+        <div class="btns" style="margin-top: 1.6rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus-cuts-gids&amp;utm_medium=click-cuts&amp;utm_campaign=gids" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="click-cuts" data-umami-event-plek="gids">Get Click Cuts, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
         <div class="prose" style="padding-block: 0; margin-top: 1.8rem">
           <p><strong>Where the files go:</strong> into a click_cuts folder next to your .blend file. Not saved yet? Then they go to a temporary folder, and the panel says so under Export parts. To pick your own folder, open More settings, step 4, Folder.</p>
           <p><strong>Your original model is kept:</strong> it is hidden, not changed. The parts are in a new collection called Click Cuts pieces. Click Split to fit again and the old parts are replaced. Ctrl+Z undoes a split.</p>
-          <p><strong>Open model?</strong> If the model has holes, Split to fit first makes a watertight copy (the panel then shows the name with &ldquo;(closed)&rdquo;). The original stays hidden and unchanged.</p>
+          <p><strong>Open model?</strong> If the model has holes, Split to fit first makes a watertight copy (the panel then shows the name with &ldquo;(closed)&rdquo;). It joins loose seams and fills the holes. If that is not enough, it makes a voxel copy, which can lose small details and takes longer. The original stays hidden and unchanged.</p>
+          <p><strong>Helmet or armor without a wall?</strong> Give it a wall first, with a Solidify modifier, and apply it. Otherwise Click Cuts may close the openings, and the helmet comes out solid instead of hollow.</p>
           <p><strong>Wrong unit?</strong> If your model is 1000 times too big or too small (a model made in mm, in a scene in meters), Split to fit stops and tells you. Open More settings, step 2, and click Convert to mm. The model itself does not change.</p>
           <p><strong>Too big for your bed?</strong> If a model needs more than 200 parts, Split to fit stops and the panel says how big it is, for example &ldquo;Too big: 2,000 x 2,000 x 2,000 mm&rdquo;. Scale it down (S) or pick a bigger printer. Trying it on the default cube? It is 2 m: press S, type 0.2 and press Enter first.</p>
         </div>
@@ -235,9 +239,9 @@
           <h3>1 Printer</h3>
           <p>Margin (mm), the room kept free on every side of the bed (default 2 mm). The panel shows the usable size.</p>
           <h3>2 Cuts</h3>
-          <p>Make watertight (a closed copy, with Voxel (mm) for the detail). Plan cuts places the cut planes so every part fits with as few parts as possible. Each cut has its own row, for example Cut X (mm): drag or type to move it, or remove it with the X. Add cut: X, Y or Z adds one. Moved a cut? Click Split to fit again: your moved cuts are kept.</p>
+          <p>Make watertight (a closed copy, with Voxel (mm) for the detail). Plan cuts places the cut planes so every part fits with as few parts as possible. Each cut has its own row, for example Cut X (mm): drag or type to move it, or remove it with the X. Add cut: X, Y or Z adds one. Moved a cut? Click Split to fit again: your moved cuts are kept. If a part gets too big for the bed that way, Check turns it red.</p>
           <h3>3 Joints and numbers</h3>
-          <p>Joint (Pins or Magnets). For pins: Pin diameter (mm) (default 5), Smaller pins on small faces (down to 3 mm, on by default) and Pin length (mm) (default 12; each hole is half this deep plus 0.3 mm). Clearance (mm) (default 0.20) and the fit test. Min. wall (mm), the least material around every hole (default 1.2). Engrave numbers: the cut faces get their part number and its neighbor, for example 3-5 on part 3 where it meets part 5, with Number depth (mm) (default 0.6). Split cuts again with these settings.</p>
+          <p>Joint (Pins, Magnets or Rods). For pins: Pin diameter (mm) (default 5), Smaller pins on small faces (down to 3 mm, on by default) and Pin length (mm) (default 12; each hole is half this deep plus 0.3 mm). Clearance (mm) (default 0.20) and the fit test. Min. wall (mm), the least material around every hole (default 1.2). Engrave numbers: the cut faces get their part number and its neighbor, for example 3-5 on part 3 where it meets part 5, with Number depth (mm) (default 0.6). Split cuts again with these settings.</p>
           <h3>4 Check and export</h3>
           <p>Every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue the parts in number order: each next part fits onto one you already have. Lay parts flat, Folder, and Export. Keep the format on STL (the default): one file per part, plus the pins. There is a 3MF choice too, but its files can contain triangles with no area, so use STL for now.</p>
         </div>
@@ -279,7 +283,7 @@
           </details>
           <details>
             <summary>Which connectors?</summary>
-            <p>Printed pins (round, or a D-pin with one flat side where a face only has room for one pin, so the part cannot spin), or holes for disc magnets (5x2, 6x2, 6x3, 8x3 or 10x3 mm; you buy the magnets). The magnet hole gets your clearance on the diameter and 0.3 mm extra depth for glue. No dovetails or snap keys.</p>
+            <p>Printed pins (round, or a D-pin with one flat side where a face only has room for one pin, so the part cannot spin), or holes for disc magnets (5x2, 6x2, 6x3, 8x3 or 10x3 mm; you buy the magnets), or holes for a rod you buy, such as a metal rod or wooden dowel. The magnet hole gets your clearance on the diameter and 0.3 mm extra depth for glue. No dovetails or snap keys.</p>
           </details>
           <details>
             <summary>How do I glue the magnets?</summary>
@@ -299,7 +303,7 @@
           </details>
           <details>
             <summary>Can I move the cuts?</summary>
-            <p>Yes. Open More settings, step 2: every cut has a row, for example Cut X (mm). Drag or type to move it, or remove it. Then click Split to fit again: your moved cuts are kept.</p>
+            <p>Yes. Open More settings, step 2: every cut has a row, for example Cut X (mm). Drag or type to move it, or remove it. Then click Split to fit again: your moved cuts are kept. If a part gets too big for the bed that way, Check turns it red.</p>
           </details>
           <details>
             <summary>Do parts lie flat for printing?</summary>
@@ -315,11 +319,15 @@
           </details>
           <details>
             <summary>Thin or hollow models?</summary>
-            <p>Some joints have no room for a pin or magnet; Click Cuts tells you which ones to glue.</p>
+            <p>Tested with version 1.1.21 on a hollow helmet of our own, 330 mm at its longest, in 8 parts. With a 3 mm wall, 10 of the 12 joints got pins, in small bosses Click Cuts adds on the inside. With a 2 mm wall it was 6 of 12, and the cut faces were too narrow for part numbers. Joints without a pin you glue without one; the notes under More settings say which. Magnets and rods found no room on the 3 mm helmet. The result line can say &ldquo;all fit the bed&rdquo; while some joints have no pin, so read the notes too. Give a helmet without a wall a Solidify modifier first.</p>
+          </details>
+          <details>
+            <summary>Can one part be several loose bits?</summary>
+            <p>Yes. On 15 of our 23 test models at least one part came out as two or more loose bits, for example both legs on one side of a cut. They stay in one STL. Click Cuts does not warn about this, and a small bit may have no pin or number. Look at every part in Blender or your slicer before you print; Draw cut or moving a cut can help.</p>
           </details>
           <details>
             <summary>Does it fix broken meshes?</summary>
-            <p>Make watertight makes a closed copy (voxel remesh). Very large or detailed models may need to be cleaned first.</p>
+            <p>It closes the mesh, but it does not repair the design. Split to fit joins loose seams and fills holes first, and keeps the detail. If that is not enough, it makes a voxel copy: 10 of our 23 test models needed one. Details smaller than the voxel size, 1 mm by default, can get lost, and it takes longer. On two small game characters the split took about half a minute on a 4-core test machine. Very large or detailed models may need to be cleaned first.</p>
           </details>
           <details>
             <summary>Split to fit says &ldquo;Wrong unit?&rdquo;</summary>
@@ -395,7 +403,7 @@
           <h2>Privacy</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p>Click Cuts works offline. It makes no network connections, has no telemetry and needs no account. It writes files only when you press Export, in the folder you choose or next to your .blend file. Your fit test clearance is kept in Blender's own preferences. Your original model is hidden, not changed. Nothing is sent to Dortus.</p>
+          <p>Click Cuts works offline. The add-on itself makes no network connections (help, video and rating buttons open a web page in your browser when you click them), has no telemetry and needs no account. It writes your parts only when you press Export: in the folder you choose, next to your .blend file, or in a temporary folder if you have not saved yet. A small file on your computer remembers if it already asked for a rating. Your fit test clearance is kept in Blender's own preferences. Your original model is hidden, not changed. Nothing is sent to Dortus.</p>
         </div>
       </div>
     </section>
