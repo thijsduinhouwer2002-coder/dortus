@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Click Together for Blender: help and problems</title>
+  <meta name="description" content="How to use the Blender add-on Click Together, which characters it works with, and where to report a problem." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/touch/help/" />
+  <meta property="og:title" content="Click Together for Blender: help" />
+  <meta property="og:description" content="How to use it, which characters work, and where to report a problem." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/touch/help/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/touch/help/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Two anime characters with their arms out, and the same two after one button press, shaking hands." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/touch/touch.css" />
+  <script defer src="/utm-door.js"></script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head" style="margin-bottom: 0">
+          <p class="eyebrow">Blender add-on</p>
+          <h1>Click Together: help</h1>
+          <p class="lede">Pick two characters, pick a pose, press one button. Here is how it works, and what to do when it doesn&rsquo;t.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h2>How to use it</h2>
+          <ol>
+            <li>Put both characters in one scene, roughly the same size. In the 3D view, press <strong>N</strong> and open the <strong>Click Together</strong> tab.</li>
+            <li>Select both characters and press <strong>Use Selected</strong>. The active one becomes the first.</li>
+            <li>Choose a pose and press <strong>Make Them Touch</strong>. The second character comes to the first.</li>
+            <li>Not happy? Change the <strong>Variation</strong> number and press it again. Ctrl+Z takes you back.</li>
+          </ol>
+          <p>It starts from the rest pose and replaces the pose your characters have now. The face and hair stay as they are. In Caught Punch, the first character throws the punch. Press <strong>Swap</strong> to turn that around.</p>
+
+          <h2>Which characters work</h2>
+          <ul>
+            <li><strong>Works:</strong> plain skeletons, such as VRoid, Mixamo and Unreal-style characters. We tested VRoid characters imported with the VRM add-on too.</li>
+            <li><strong>Often goes wrong:</strong> wide sleeves, thick clothes, long loose hair near the hands, and very big heads.</li>
+            <li><strong>Does not work:</strong> control rigs, such as a generated Rigify rig or a rig with IK, and two characters where one is more than twice as tall as the other.</li>
+          </ul>
+
+          <h2>Common messages</h2>
+          <ul>
+            <li><strong>A message that starts with &ldquo;Not quite&rdquo;:</strong> they still overlap, do not touch everywhere, or an elbow bends too far. Try another Variation number. Two or three tries is normal with thick clothes.</li>
+            <li><strong>&ldquo;Both characters share one animation&rdquo;:</strong> give the second character its own copy. Click the number next to the action name.</li>
+            <li><strong>&ldquo;is set to Rest Position&rdquo;:</strong> switch it to Pose Position in the Data tab of the armature.</li>
+            <li><strong>&ldquo;Looks like a control rig&rdquo;</strong> or <strong>&ldquo;steered by a constraint or driver&rdquo;:</strong> use the plain version of your character, without the controls.</li>
+          </ul>
+
+          <div class="wil" id="problem">
+            <h2>Report a problem</h2>
+            <p>Tell us your Blender version, where the characters come from, and the message in the panel.</p>
+            <p><a class="btn btn-primary" href="https://github.com/thijsduinhouwer2002-coder/dortus/issues" data-umami-event="touch-probleem" data-umami-event-pagina="touch-help">Report it on GitHub</a></p>
+            <p class="small">No GitHub account? <a href="mailto:support@dortus.com?subject=Click%20Together" data-umami-event="touch-mail" data-umami-event-pagina="touch-help">Email us</a>.</p>
+          </div>
+
+          <div class="wil">
+            <h2>Which pose do you miss?</h2>
+            <p class="keuzes" id="poses">
+              <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch-help" data-umami-event-pose="hug">Hug</button>
+              <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch-help" data-umami-event-pose="arm-on-shoulder">Arm around the shoulder</button>
+              <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch-help" data-umami-event-pose="fight">More fight poses</button>
+              <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch-help" data-umami-event-pose="sitting">Sitting together</button>
+              <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch-help" data-umami-event-pose="dancing">Dancing</button>
+              <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="touch-help" data-umami-event-pose="other">Something else</button>
+            </p>
+            <p id="dank" role="status"></p>
+            <p class="small">We count clicks, not names.</p>
+          </div>
+
+          <p>Click Together is free and open source (GPL). We built it with help from AI and test every version in Blender 4.2 and 5.3.</p>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Made by <a href="/">Dortus</a>. <a href="/privacy.html">Privacy</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="help.js" defer></script>
+</body>
+</html>
