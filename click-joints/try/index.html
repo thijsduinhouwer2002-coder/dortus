@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Bend a jointed 3D robot in your browser · Click Joints for Blender</title>
+  <meta name="description" content="Tap a knee or elbow, drag, and see the joint Click Joints Pro made for a poseable 3D print figure. Free to try in your browser, no Blender needed." />
+  <meta name="theme-color" content="#1d1426" />
+  <link rel="icon" href="/assets/dortus-door-small.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/dortus-door-512.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/try/" />
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="robot.webp" as="image" fetchpriority="high" />
+  <link rel="stylesheet" href="/dortus.css" />
+  <link rel="stylesheet" href="try.css" />
+  <meta property="og:title" content="Tap a knee. Drag it. That's the joint you get." />
+  <meta property="og:description" content="Bend a robot with the joints Click Joints Pro made for it, in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/click-joints/try/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/try/og.jpg" />
+  <meta property="og:image:alt" content="3D render of a toy robot with a bent knee and elbow. The joints are gold." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body class="cj">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
+      <nav aria-label="Main"><a href="/click-joints/">Click Joints</a><a href="/click-joints/#compare">Pricing</a><a href="/click-joints/docs/" data-umami-event="naar-docs" data-umami-event-pagina="click-joints-try" data-umami-event-plek="nav">Docs</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section id="try" aria-labelledby="kop">
+      <div class="try-text">
+        <h1 id="kop">Tap a knee. <em>Now bend it.</em></h1>
+        <p class="lead">Do this with your own VRoid avatar or Mixamo character. Click Joints cuts it into parts with moving joints, ready to 3D print. It runs in Blender, a free 3D program for your computer.</p>
+      </div>
+      <div class="try-stage">
+        <canvas aria-hidden="true"></canvas>
+        <div class="try-photo"><img src="robot.webp" width="1200" height="1200" alt="A toy robot in one solid piece, with a dot on its neck, shoulders, elbows, hips and knees." /></div>
+        <div class="try-dots" role="group" aria-label="Add a joint">
+          <button type="button" class="try-dot" aria-label="Neck" style="left:50.02%;top:21.45%"></button>
+          <button type="button" class="try-dot" aria-label="Left shoulder" style="left:61.49%;top:29.56%"></button>
+          <button type="button" class="try-dot main" aria-label="Left elbow" style="left:66.72%;top:43.21%"></button>
+          <button type="button" class="try-dot" aria-label="Right shoulder" style="left:38.91%;top:28.54%"></button>
+          <button type="button" class="try-dot main" aria-label="Right elbow" style="left:33.7%;top:40.75%"></button>
+          <button type="button" class="try-dot" aria-label="Left hip" style="left:55.81%;top:51.69%"></button>
+          <button type="button" class="try-dot main" aria-label="Left knee" style="left:56.73%;top:69.7%"></button>
+          <button type="button" class="try-dot" aria-label="Right hip" style="left:44.54%;top:50.62%"></button>
+          <button type="button" class="try-dot main" aria-label="Right knee" style="left:44.83%;top:68.09%"></button>
+        </div>
+        <p class="try-load" role="status">Loading the robot…</p>
+      </div>
+      <div class="try-panel">
+        <p class="try-say" aria-live="polite">Tap a knee or elbow, then drag.</p>
+        <p class="try-kind"></p>
+        <div class="try-bend" hidden><input type="range" min="0" max="120" value="0" step="1" /></div>
+        <div class="try-buttons">
+          <button type="button" class="btn try-all">Add all 9 joints</button>
+          <button type="button" class="btn try-apart" aria-pressed="false" hidden>Take apart</button>
+          <button type="button" class="btn try-reset" hidden>Start over</button>
+        </div>
+        <div class="try-buy">
+          <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-cj-try&amp;utm_medium=click-joints&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints-try" data-umami-event-plek="demo">Get Pro, $19</a>
+          <a class="btn big" href="/click-joints/#install" data-umami-event="naar-gratis" data-umami-event-pagina="click-joints-try" data-umami-event-plek="demo">Try it free</a>
+        </div>
+        <p class="note sale-xmas"><a style="color:#ffd25c;font-weight:700" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-try&amp;utm_medium=click-joints&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints-try" data-umami-event-plek="xmas-30">30% off on Gumroad · Dec 22–26</a></p>
+        <p class="note">Pay once, for your own figures. Selling prints? <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=dortus-cj-try&amp;utm_medium=click-joints&amp;utm_campaign=studio" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="click-joints-try" data-umami-event-plek="demo">Get Studio, $49</a>. 14-day money back on Gumroad, tax not included.</p>
+        <p class="note only-phone"><a href="mailto:?subject=Click%20Joints&amp;body=https%3A%2F%2Fdortus.com%2Fclick-joints%2Ftry%2F" data-umami-event="mail-link" data-umami-event-pagina="click-joints-try" data-umami-event-plek="demo">On your phone? Email yourself the link</a></p>
+        <noscript><p class="note">Bending the robot needs JavaScript. You can <a href="/click-joints/#demo-pro">watch the recording</a> instead.</p></noscript>
+      </div>
+    </section>
+
+    <section aria-labelledby="verschil">
+      <div class="section-head">
+        <h2 id="verschil">Free or Pro?</h2>
+        <p>Free adds ball joints and pins, one at a time, where you put them. Pro reads your character's rig (the bones inside it), adds hinges too, and does the whole figure in one click.</p>
+      </div>
+      <figure class="try-avatar">
+        <img src="/click-joints/media/results/vroid-pose.jpg" width="800" height="1000" loading="lazy" alt="Render, not a print: a VRoid sample avatar as a figure, posed on its joints." />
+        <figcaption><strong>A VRoid avatar after the same click</strong>This is a render, not a photo of a print. In this pose Pro placed 8 joints and skipped the neck.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="eerlijk">
+      <div class="section-head">
+        <h2 id="eerlijk">Is this what I get?</h2>
+      </div>
+      <div class="works">
+        <div>
+          <h3>Same joints</h3>
+          <p>Pro 1.2.30 made these nine joints in our own 30 cm robot, in one click with the standard settings. The shapes and the stops come from that file. We made it lighter for the web and coloured everything Pro made gold.</p>
+        </div>
+        <div>
+          <h3>Your character may differ</h3>
+          <p>Pro can skip a joint. On our VRoid sample it placed 9 of 9, on our Mixamo test figure 7, without the hips, and on one buyer's own model 4: both elbows and both knees. It also picks the joint type: this robot got ball joints at the hips, the VRoid sample got hinges. Check every joint before you print.</p>
+        </div>
+        <div>
+          <h3>In Blender it works like this</h3>
+          <p>You click <em>Figure from rig</em> and move a <em>Bend</em> slider instead of dragging a leg. Then you export one STL per part, the file your printer software opens. This page is a 3D preview, not a photo of a print.</p>
+        </div>
+      </div>
+      <p class="plans-note">Want to see it in Blender itself? <a href="/click-joints/#demo-pro" data-umami-event="naar-click-joints" data-umami-event-pagina="click-joints-try" data-umami-event-plek="onder">Watch the recording</a>. Not sure about your own character? <a href="/click-joints/#pro-demo" data-umami-event="naar-pro-demo" data-umami-event-pagina="click-joints-try" data-umami-event-plek="onder">Email it to us</a> and see its joints first, free.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>&copy; 2026 Dortus</div>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/">Click Joints</a><a href="/click-joints/docs/">Docs</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/click-joints/#support">Support</a></nav>
+      <p class="tm">Blender is a trademark of the Blender Foundation. Dortus is not affiliated with the Blender Foundation. 3D view: <a href="licenses.txt">three.js</a>.</p>
+    </div>
+  </footer>
+  <script type="module" src="try.js"></script>
+  <script src="/sale-2212.js" defer></script>
+</body>
+</html>
