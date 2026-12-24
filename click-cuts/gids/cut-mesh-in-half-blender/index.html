@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Cut a mesh in half in Blender, both halves closed · Dortus</title>
+  <meta name="description" content="Duplicate the mesh, then use Bisect with Fill on both: Clear Outer on one, Clear Inner on the copy. Two closed halves, plus the fix when Fill does nothing." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-cuts/gids/cut-mesh-in-half-blender/" />
+  <meta property="og:title" content="Cut a mesh in half in Blender and keep both halves closed" />
+  <meta property="og:description" content="Duplicate the mesh, then use Bisect with Fill on both: Clear Outer on one, Clear Inner on the copy. Two closed halves, plus the fix when Fill does nothing." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-cuts/gids/cut-mesh-in-half-blender/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-cuts/gids/cut-mesh-in-half-blender/cut-in-half-closed.jpg" />
+  <meta property="og:image:alt" content="A chess pawn cut in half twice. On the left, without Fill, both halves are open and you see the red inside. On the right, with Fill, both halves have a closed cut face." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>.prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }
+    .cut-table { overflow-x: auto; margin: 0 0 1rem; } .cut-table table { border-collapse: collapse; width: 100%; font-size: 0.95rem; } .cut-table th, .cut-table td { text-align: left; vertical-align: top; padding: 0.5rem 0.8rem 0.5rem 0; border-bottom: 1px solid var(--line); }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Cut a mesh in half in Blender and keep both halves closed",
+  "description": "Duplicate the mesh, then use Bisect with Fill on both: Clear Outer on one, Clear Inner on the copy. Two closed halves, plus the fix when Fill does nothing.",
+  "image": "https://dortus.com/click-cuts/gids/cut-mesh-in-half-blender/cut-in-half-closed.jpg",
+  "mainEntityOfPage": "https://dortus.com/click-cuts/gids/cut-mesh-in-half-blender/",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  },
+  "inLanguage": "en"
+}
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-cuts/">Click Cuts</a>
+        <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-cut-in-half-nav">Free tool</a>
+        <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus-gids-cut-in-half&amp;utm_medium=gids&amp;utm_campaign=zoek2412" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-cut-in-half">Get it <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Blender for 3D printing</p>
+          <h1 style="margin-bottom: 0.9rem">Cut a mesh in half in Blender and keep both halves closed</h1>
+          <p class="lede">
+            <strong>Short answer:</strong> duplicate the object first. In Edit Mode, run Mesh &gt; Bisect on the original with
+            <em>Fill</em> and <em>Clear Outer</em>. Run it on the copy with the same plane, <em>Fill</em> and <em>Clear Inner</em>.
+            You get two closed halves that meet exactly.
+          </p>
+          <p class="note tool-note">Fill does nothing? Your mesh is probably not closed. <a href="#fails">Jump to the fix</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <figure class="frame" style="margin: 0 0 2.5rem">
+          <span class="frame-media">
+            <img src="/click-cuts/gids/cut-mesh-in-half-blender/cut-in-half-closed.jpg" alt="A chess pawn cut in half twice. On the left, without Fill, both halves are open and you see the red inside. On the right, with Fill, both halves have a closed cut face." width="1600" height="900" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>The same cut, without and with Fill.</strong> Red is the inside of the mesh. Render from Blender.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="bisect">Way 1: Bisect, step by step</h3>
+          <p>Bisect cuts along one flat plane. We use an 80 mm chess pawn, cut through the middle. All names and numbers on this page are from Blender 5.3.1. Our scene is set to millimetres: Scene Properties, Units, Unit Scale 0.001 and Length Millimeters. Set this before you add or import anything.</p>
+          <ol>
+            <li><strong>Make the copy first.</strong> In Object Mode, select the model, press Shift+D and then Esc. The copy stays in the same place. Bisect throws one side away, so you need both.</li>
+            <li><strong>Select only the original.</strong> The two lie on top of each other, so click it in the Outliner, top right. Press Tab for Edit Mode, then A to select everything. Bisect only cuts what is selected.</li>
+            <li><strong>Mesh &gt; Bisect.</strong> Drag a line across the model. It does not have to be straight; you fix that in the next step.</li>
+            <li><strong>Open the Bisect box</strong> at the bottom left of the viewport. It can be folded shut: click the little arrow. Type the plane (see below) and tick <em>Fill</em> and <em>Clear Outer</em>.</li>
+            <li><strong>Now the copy.</strong> Press Tab to leave Edit Mode, select the copy in the Outliner, and repeat steps 2 to 4 with the same plane. This time tick <em>Fill</em> and <em>Clear Inner</em>.</li>
+          </ol>
+          <p>On the pawn, both halves came out with 0 open edges, and together they had the volume of the original.</p>
+        </div>
+
+        <figure class="frame" style="margin: 1.5rem auto 2.5rem; max-width: 620px">
+          <span class="frame-media">
+            <img src="/click-cuts/gids/cut-mesh-in-half-blender/bisect-fill-clear-outer-inner.jpg" alt="Two Blender screens. First the original pawn with Plane Point 0, 0, 0, Plane Normal 1, 0, 0, Fill and Clear Outer on: the left half stays. Then the copy with the same plane, Fill and Clear Inner on: the right half stays." width="1100" height="1540" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>Same plane, other side.</strong> Screens from Blender 5.3.1. The half with the black wires is the one you are editing.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="exact">A perfectly straight cut: Plane Point and Plane Normal</h3>
+          <ul>
+            <li><strong>Plane Normal</strong> is the direction the plane faces. <code>1, 0, 0</code> cuts into left and right. <code>0, 1, 0</code> cuts into front and back. <code>0, 0, 1</code> cuts into top and bottom. <code>1, 0, 1</code> is a 45 degree cut.</li>
+            <li><strong>Plane Point</strong> is any point the cut goes through. For a flat cut at a height of 40 mm: Point <code>0, 0, 40</code> and Normal <code>0, 0, 1</code>. These are positions in the scene, so a model that was moved needs the moved numbers.</li>
+            <li><strong>Clear Outer</strong> removes the side the normal points to. <strong>Clear Inner</strong> removes the other side.</li>
+            <li><strong>Tick only one Clear per object.</strong> With Fill and no Clear you still have one mesh, now with a wall inside it.</li>
+          </ul>
+
+          <h3 id="boolean">Way 2: a Boolean with a block</h3>
+          <p>Choose this if you want to see and move the cut before you make it, or if the model is made of overlapping parts.</p>
+          <ol>
+            <li>Add &gt; Mesh &gt; Cube. Make it bigger than the model and move it until one side sits where you want the cut. For the pawn: a 100 mm cube at X 50.01, Y 0, Z 40.</li>
+            <li>Duplicate the model with Shift+D, Esc.</li>
+            <li>On the original: Add Modifier &gt; Generate &gt; Boolean, <em>Difference</em>, with the cube as Object.</li>
+            <li>On the copy: the same modifier with <em>Intersect</em>.</li>
+            <li>Apply both modifiers, then delete the cube.</li>
+          </ol>
+          <p><strong>Why 50.01 and not 50?</strong> The pawn has a line of points exactly in the middle. With the block right on that line, the default <em>Exact</em> solver left 144 and 152 open edges. Moved by 0.01 mm, both halves were closed with all three solvers. Many symmetrical models have such a middle line. Bisect had no trouble with it on the pawn.</p>
+
+          <h3 id="fails">Fill does nothing or leaves holes? Here is why</h3>
+          <p>Fill needs a clean, closed outline to fill. More than one outline is fine: a ring, and a helmet with a 3 mm wall, both closed without trouble. We cut these shapes and counted the open edges on both halves:</p>
+          <div class="cut-table"><table>
+            <thead><tr><th scope="col">Model</th><th scope="col">Bisect with Fill</th><th scope="col">What to do</th></tr></thead>
+            <tbody>
+              <tr><td>Closed solid, ring, or helmet with a wall</td><td>0 open edges</td><td>Nothing, you are done</td></tr>
+              <tr><td>Helmet that is one thin surface</td><td>122 and 118 open</td><td>Add thickness first</td></tr>
+              <tr><td>Game knight, straight from a GLB file</td><td>1,316 and 1,798 open</td><td>Repair, then Boolean</td></tr>
+              <tr><td>Two closed shapes that overlap in the cut</td><td>0 open, but a wrong cut face</td><td>Boolean with Self Intersection</td></tr>
+            </tbody>
+          </table></div>
+          <p><strong>Check your own model:</strong> in Edit Mode with vertex select on (press 1), press Alt+A to deselect everything, then use Select &gt; Select All by Trait &gt; Non Manifold. If anything lights up, the mesh has open edges or walls inside.</p>
+
+          <p><strong>A thin surface without a wall.</strong> There is nothing inside to close. Add a Solidify modifier, set the thickness, apply it, and then cut.</p>
+
+          <p><strong>A figure made of loose, overlapping parts.</strong> Game characters are often built like this: belt, body and boots are separate shells pushed into each other. File formats such as GLB can also split the mesh along its edges. This fixed our knight:</p>
+          <ol>
+            <li>In Edit Mode, press A, then Mesh &gt; Merge &gt; By Distance. Open edges went from 2,968 to 102.</li>
+            <li>Mesh &gt; Clean Up &gt; Fill Holes, and set <em>Sides</em> to 0, which means holes of any size. Now 0 open edges. Skip this step if the model has an opening you want to keep.</li>
+            <li>Cut with a block as in way 2, solver <em>Exact</em>. Under Solver Options, tick <em>Self Intersection</em> on both modifiers. This also joins the overlapping parts into one skin.</li>
+          </ol>
+          <p>We cut the knight in three places this way. All six pieces had 0 open edges. If the shading looks smeared after merging, that is only the display: the shape of our knight did not change. Do not skip Self Intersection: without it, Exact made whole halves disappear on overlapping parts.</p>
+        </div>
+
+        <figure class="frame" style="margin: 1.5rem 0 2.5rem">
+          <span class="frame-media">
+            <img src="/click-cuts/gids/cut-mesh-in-half-blender/fill-fails-loose-parts.jpg" alt="The lower part of a knight figure after a cut at the waist. Left: after Bisect with Fill it is still open and you look inside. Right: after the repair and a Boolean cut the top is closed." width="1600" height="1000" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>The same knight, the same cut.</strong> Left: Bisect with Fill on the imported file. Right: Merge by Distance, Fill Holes, then a Boolean with Self Intersection. Render from Blender; figure by KayKit (CC0).</figcaption>
+        </figure>
+
+        <div class="prose">
+          <p><strong>Still not closed?</strong> Use Voxel Remesh as a last step before cutting: Object Data properties, Remesh, Voxel Size, then <em>Voxel Remesh</em>. At 0.4 mm it made our 120 mm knight closed, and Bisect with Fill then worked. You lose fine detail and sharp edges, so do it on a copy.</p>
+          <p><strong>Knife Project is not the tool for this.</strong> It only draws a line in the surface. After it, our pawn was still one piece.</p>
+
+          <h3 id="pins">Add pin holes so the halves line up</h3>
+          <p>One cylinder can make the hole in both halves, so the holes are always opposite each other. For a 5 mm pin with 0.2 mm of room all around, the hole is 5.4 mm wide:</p>
+          <ol>
+            <li>Add &gt; Mesh &gt; Cylinder. In the box at the bottom left: 64 vertices, Radius 2.7 mm, Depth 12.6 mm.</li>
+            <li>Turn it so it goes straight through the cut face, with its centre exactly on the cut. For our left and right cut: rotate Y 90, location X 0.</li>
+            <li>On both halves, add a Boolean, <em>Difference</em>, with this cylinder, and apply. Each half gets a hole 6.3 mm deep.</li>
+            <li>For the pin, add a new cylinder with Radius 2.5 mm and Depth 12 mm. That leaves 0.3 mm at each end.</li>
+          </ol>
+          <p>Use two pins if there is room, so the halves cannot turn. Treat 0.2 mm as a starting number: print a small test block first, because every printer is different. More in <a href="/click-cuts/gids/3d-print-connectors-blender/">3D print connectors in Blender</a>.</p>
+        </div>
+
+        <figure class="frame" style="margin: 1.5rem 0 2.5rem">
+          <span class="frame-media">
+            <img src="/click-cuts/gids/cut-mesh-in-half-blender/pin-holes.jpg" alt="Two closed halves of a chess pawn, each with two round holes of 5.4 mm in the cut face, and two pins of 5 mm in front." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>Two holes per half, made with the same cylinders.</strong> Render from Blender, sizes in mm.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="export">Export both halves as STL in millimetres</h3>
+          <ol>
+            <li>Select one half in Object Mode. File &gt; Export &gt; STL (.stl).</li>
+            <li>Tick <em>Selection Only</em>, leave Scale at 1 and leave <em>Scene Unit</em> off. Is your Unit Scale still 1, and does the N panel show the real size, such as 80 mm? Then set Scale to 1000. Export, then do the same for the other half. Or select both and tick <em>Batch</em> as well: you get one file per object.</li>
+          </ol>
+          <p>An STL holds bare numbers, and slicers read them as millimetres. Is your scene set to millimetres with Unit Scale 0.001? Then <em>Scene Unit</em> makes the file 1000 times too small: our 80 mm pawn became 0.08. With it off, the file was 80 high.</p>
+
+          <h3 id="other">Free ways without Blender</h3>
+          <p>For one straight cut you may not need Blender at all. PrusaSlicer, Bambu Studio and OrcaSlicer have a cut tool. Our <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-cut-in-half">free STL splitter</a> cuts an STL in your browser into parts that fit your printer, with pin holes on both sides of each cut that has room for one. Your file is not uploaded.</p>
+
+          <h3 id="click-cuts">More than one cut? Click Cuts</h3>
+          <p>For one cut, the steps above are all you need. We make <a href="/click-cuts/">Click Cuts</a>, a paid Blender add-on ($19 once, excluding tax, Blender 4.5 or newer), for models that need many cuts:</p>
+          <ul>
+            <li><strong>It does:</strong> plan the cuts so every part fits your printer, add pins and pin holes where they fit, check every part, and export them as STL in millimetres. With <em>Draw cut</em> you drag a line across a part after the split, and that part is cut in two with pins.</li>
+            <li><strong>It does not:</strong> find the best place for a seam by itself, or save a surface without thickness. Such a surface can disappear, so give it a wall first and look at every part before you print.</li>
+          </ul>
+        </div>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.5rem 0 2.5rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus-gids-cut-in-half&amp;utm_medium=gids&amp;utm_campaign=zoek2412" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-cut-in-half">Get Click Cuts on Gumroad <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="/click-cuts/">See how Click Cuts works</a>
+        </div>
+
+        <div class="prose">
+          <h3 id="more">Read next</h3>
+          <ul>
+            <li><a href="/click-cuts/gids/split-model-3d-print-blender/">Split a model that is too big for your printer</a>: where to cut and how to plan several parts.</li>
+            <li><a href="/tools/split/split-stl-in-slicer/">Split an STL in your slicer</a>.</li>
+          </ul>
+          <p class="small">Blender manual: <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/bisect.html" rel="noopener">Bisect</a>, <a href="https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html" rel="noopener">Boolean modifier</a>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">No Blender? <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-cut-in-half-footer">Split an STL for your printer bed in your browser, free</a>.</p>
+      <p class="footer-legal">
+        Click Cuts is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

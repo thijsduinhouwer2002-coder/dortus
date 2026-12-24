@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>How do I export a posed character as an STL in Blender?</title>
+  <meta name="description" content="Leave the modifier alone: File &gt; Export &gt; STL exports the pose when Apply Modifiers is on, even with shape keys. Every step tested in Blender 5.3.1." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/gids/export-posed-character-stl/" />
+  <meta property="og:title" content="How do I export a posed character as an STL in Blender?" />
+  <meta property="og:description" content="You do not need to apply the Armature modifier. The STL exporter does it for you, shape keys included." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-joints/gids/export-posed-character-stl/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/gids/export-posed-character-stl/1-posed-stl.jpg" />
+  <meta property="og:image:alt" content="Two renders of the same knight from two STL files. Apply Modifiers off gives a stiff T-pose, Apply Modifiers on gives the posed figure with one arm up." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>.prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How do I export a posed character as an STL in Blender?",
+  "description": "Leave the modifier alone: File > Export > STL exports the pose when Apply Modifiers is on, even with shape keys. Every step tested in Blender 5.3.1.",
+  "image": "https://dortus.com/click-joints/gids/export-posed-character-stl/1-posed-stl.jpg",
+  "url": "https://dortus.com/click-joints/gids/export-posed-character-stl/",
+  "mainEntityOfPage": "https://dortus.com/click-joints/gids/export-posed-character-stl/",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "inLanguage": "en",
+  "proficiencyLevel": "Beginner",
+  "dependencies": "Blender 5.3.1",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  }
+}
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/click-joints/">Click Joints</a>
+        <a href="/click-joints/#pro">Pro</a>
+        <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-pose-stl&amp;utm_medium=gids&amp;utm_campaign=zoek2412" data-umami-event="naar-extensions" data-umami-event-pagina="gids-pose-stl">Free download <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Blender to STL</p>
+          <h1 style="margin-bottom: 0.9rem">How do I export a posed character as an STL in Blender?</h1>
+          <p class="lede">
+            <strong>Pose it, select the mesh, then File &gt; Export &gt; STL (.stl) with Apply Modifiers on.</strong>
+            The pose goes into the file. You do not have to apply the Armature modifier first, so the error
+            &ldquo;Modifier cannot be applied to a mesh with shape keys&rdquo; does not matter for an STL.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <figure class="frame" style="margin: 0 0 2.4rem">
+          <span class="frame-media"><img src="1-posed-stl.jpg" alt="Two renders of the same knight from two STL files. Apply Modifiers off gives a stiff T-pose, Apply Modifiers on gives the posed figure with one arm up." width="1600" height="900" style="display:block; width:100%; height:auto" /></span>
+          <figcaption>One knight, one pose, two exports. The only difference is the Apply Modifiers box. Blender renders of the two STL files.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h2 id="export">Export the pose</h2>
+          <ol>
+            <li><strong>Pose the character</strong> in Pose Mode and set the face with the shape key values. Go back to Object Mode.</li>
+            <li><strong>Select every mesh you want to print:</strong> body, hair, clothes. Selecting only the armature gives you an empty STL.</li>
+            <li><strong>Choose File &gt; Export &gt; STL (.stl)</strong> and turn on <em>Selection Only</em>.</li>
+            <li><strong>Keep Apply Modifiers on.</strong> It is on by default. Turn it off and you lose the pose and the shape keys.</li>
+            <li><strong>Set Scale.</strong> An STL has no unit, and slicers usually read 1 as 1 mm. In Blender&rsquo;s default scene, 1 is 1 metre. So use the height you want in mm, divided by the height in metres (Dimensions Z, press N). Our knight is 2.562 m tall. For 150 mm: 150 / 2.562 = 58.55. The STL came out 150.0 high.<br />Several meshes? The N panel only shows the size of the active one. Export once with Scale 1, read the height of the whole figure in your slicer (ours is 2.562), and divide by that number instead.</li>
+            <li><strong>Click Export STL.</strong> Your character, rig and shape keys stay as they were.</li>
+          </ol>
+        </div>
+
+        <figure class="frame" style="margin: 2rem auto 2.4rem; max-width: 448px">
+          <span class="frame-media"><img src="2-export-settings.jpg" alt="The STL export settings in Blender 5.3.1: Selection Only, Scale, Scene Unit, Apply Modifiers switched on, and Properties set to Render." width="448" height="567" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+          <figcaption>The export settings as they open in Blender 5.3.1. Turn on Selection Only and change Scale. Leave the rest.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h2 id="wrong">The STL is still wrong?</h2>
+          <table>
+            <thead><tr><th>What you see</th><th>Cause and fix</th></tr></thead>
+            <tbody>
+              <tr><td>T-pose, neutral face</td><td>Apply Modifiers is off. Turn it on.</td></tr>
+              <tr><td>T-pose, but the face is right</td><td>The armature is set to <em>Rest Position</em>. Select it, open its Data tab and click <em>Pose Position</em>. Or the camera icon on the Armature modifier is off: the export looks at that icon, not at the screen icon, because <em>Properties</em> is set to Render.</td></tr>
+              <tr><td>Tiny in the slicer</td><td>Scale is still 1. Use the sum in step 5. Changing the scene&rsquo;s Length to Millimeters did not change our file. <em>Scene Unit</em> did nothing at the default Unit Scale of 1, and made the model 1000 times smaller at a Unit Scale of 0.001.</td></tr>
+              <tr><td>Extra objects in the file</td><td>Selection Only is off. Then even a cube we had hidden with the eye icon was exported.</td></tr>
+              <tr><td>Huge file</td><td>The export uses the <em>Render</em> level of a Subdivision modifier. With Viewport 1 and Render 3 we got 398,208 triangles. With Properties set to <em>Viewport</em>: 24,888.</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="freeze">When you do need to freeze the pose</h2>
+          <p>For sculpting, cutting or cleaning up the posed shape, you want a plain mesh. That is when you click Apply on the Armature modifier and Blender 5.3.1 stops you:</p>
+        </div>
+
+        <figure class="frame" style="margin: 1.4rem auto 2.4rem; max-width: 600px">
+          <span class="frame-media"><img src="3-error.jpg" alt="Blender 5.3.1 shows Report: Error, Modifier cannot be applied to a mesh with shape keys, next to the Armature modifier." width="600" height="500" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+          <figcaption>The error in Blender 5.3.1. It appears for other modifiers too, such as Subdivision and Remesh.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="convert">The short way: Convert to Mesh</h3>
+          <ol>
+            <li>In Object Mode, select the mesh and press <strong>Shift+D</strong>, then Esc. Work on this copy. Do not use Alt+D: that copy shares its mesh, and converting it also changed our original.</li>
+            <li>Choose <strong>Object &gt; Convert &gt; Mesh</strong>. Pose, expression and all modifiers are now part of the mesh itself. On our knight no point moved.</li>
+          </ol>
+          <p><em>What you lose on the copy:</em> the shape keys and every modifier, so bones no longer bend it. Materials, UVs and vertex groups stay. The original still follows the rig. The copy is still parented to the armature, so moving the whole armature object moves it along.</p>
+          <p><em>One difference with the export:</em> Convert uses what you see in the viewport, so the Viewport level of Subdivision and the screen icon on each modifier.</p>
+
+          <h3 id="apply-all">The other way: Apply All, then Apply</h3>
+          <p>Use this if you want to keep other modifiers live. On a Shift+D copy, open the Data tab, and in the small arrow menu next to the Shape Keys list choose <strong>Apply All</strong>. The current expression becomes the mesh. Now Apply works on the Armature modifier. The result was the same as with Convert.</p>
+
+          <h3 id="not">What does not work</h3>
+          <ul>
+            <li><strong>Delete All</strong> clears the error, but you lose the expression: the mesh goes back to Basis.</li>
+            <li><strong>Leaving only Basis.</strong> One shape key is enough to get the same error.</li>
+            <li><strong>New Combined.</strong> It adds a shape key, so the error stays.</li>
+            <li><strong>Pose &gt; Apply &gt; Apply Pose as Rest Pose</strong> on its own. The bones keep the pose, but our mesh jumped back to the T-pose.</li>
+          </ul>
+
+          <h2 id="closed">Posed is not the same as printable</h2>
+          <p>Game characters are often made of loose, open pieces. Our posed knight had 15 pieces and 102 open edges. You can fix that without applying anything: add a <strong>Remesh</strong> modifier below the Armature modifier, set it to Voxel, and export as above. With a Voxel Size of 0.02 m on the 2.562 m knight, the STL was one closed piece with 0 open edges. Another pose or model can leave a few loose crumbs. A smaller voxel keeps more detail and makes a bigger file. Thin sheets like hair and skirts need thickness first: see <a href="/avatar/gids/vrm-to-stl/">VRM to STL</a>.</p>
+
+          <h2 id="poseable">Rather change the pose after printing?</h2>
+          <p>An STL like this is a statue: one pose, fixed. For a figure with moving arms and legs, the model needs joints before you export. That is what our Blender add-on Click Joints makes. The free version places one ball or pin joint at a time, where you put the 3D cursor. Click Joints Pro ($19) reads the rig and places hinges and ball joints with one button, <em>Figure from rig</em>. Results vary by model, and some joints may be skipped, so check every joint. For a statue you do not need it.</p>
+        </div>
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.4rem">
+          <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-pose-stl&amp;utm_medium=gids&amp;utm_campaign=zoek2412" data-umami-event="naar-extensions" data-umami-event-pagina="gids-pose-stl">Try the free Click Joints</a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-pose-stl&amp;utm_medium=gids&amp;utm_campaign=zoek2412" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-pose-stl">Get Click Joints Pro, $19</a>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem">Price excludes tax. Sales tax or VAT is added at checkout where it applies.</p>
+
+        <div class="prose" style="margin-top: 2.2rem">
+          <p><strong>Related:</strong> <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character to 3D print</a>, <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid to 3D print</a> and <a href="/click-joints/gids/articulated-figure-3d-print-blender/">an articulated figure from any rig</a>.</p>
+          <p class="small">How we checked: Blender 5.3.1, a CC0 knight by KayKit that we bound to its rig and gave one shape key. We measured each exported STL. Your character may have more modifiers, so look at the STL in your slicer before you print.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Mixamo is a trademark of Adobe. Dortus is not affiliated with the Blender Foundation or Adobe.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
