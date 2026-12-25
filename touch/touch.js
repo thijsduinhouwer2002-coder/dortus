@@ -14,7 +14,7 @@
   poses.forEach(function (button) {
     button.addEventListener("click", function () {
       button.setAttribute("aria-pressed", "true");
-      done.textContent = "Noted, thank you.";
+      done.textContent = done.getAttribute("data-dank") || "Noted, thank you.";
       setTimeout(function () { poses.forEach(function (b) { b.disabled = true; }); }, 0);
     });
   });

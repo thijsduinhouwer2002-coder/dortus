@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>VRoidキャラ2人で手をつなぐポーズをBlenderで｜無料アドオン Click Together</title>
+  <meta name="description" content="Blenderで2人のキャラクターを、手がちゃんと触れるポーズにする無料アドオン。手をつなぐ、握手、ハイタッチなど。VRoidやMixamoのキャラクターでテスト済み。登録不要。使い方と、まだうまくいかないこともまとめました。" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/ja/touch/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/touch/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/touch/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/touch/" />
+  <meta property="og:title" content="うちの子2人の手が、ちゃんと触れる" />
+  <meta property="og:description" content="手をつなぐ、握手、ハイタッチ。2人のキャラクターを触れ合うポーズにする、Blenderの無料アドオンです。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://dortus.com/ja/touch/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/touch/high-five.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="笑顔でハイタッチをする、アニメ調のキャラクター2人。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/touch/touch.css" />
+  <style>
+    html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3, html[lang="ja"] .faq summary { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.4; }
+    html[lang="ja"] .eyebrow { letter-spacing: 0.04em; }
+    .hero-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; align-items: center; }
+    @media (min-width: 900px) { .hero-split { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.4rem; } }
+    .hero-split h1 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); }
+    .hero-figure { margin: 0; }
+    .prose p, .prose li { line-height: 1.8; }
+    .prose > figure:first-child { margin-top: 0; }
+    .prose th { width: 36%; }
+    .prose th, .prose td { word-break: normal; line-height: 1.75; }
+    .nb { white-space: nowrap; }
+    .prose .faq { margin-bottom: 2rem; }
+  </style>
+  <script defer src="/utm-door.js"></script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Click Together",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Blender 4.2 or newer",
+  "softwareVersion": "0.1.4",
+  "inLanguage": "en",
+  "description": "2人のキャラクターを、手がちゃんと触れるポーズにするBlenderの無料アドオン。手をつなぐ、握手、ハイタッチ、パンチを受け止める、ハグ、肩に腕を回すポーズ。",
+  "image": "https://dortus.com/touch/high-five.jpg",
+  "url": "https://dortus.com/ja/touch/",
+  "downloadUrl": "https://dortus.com/touch/click-together-0.1.4.zip",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  }
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="メニュー">
+        <a href="#how">使い方</a>
+        <a class="nav-hide-sm" href="#limits">できること</a>
+        <a href="#faq">質問</a>
+        <a href="/touch/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap hero-split">
+        <div class="hero-text">
+          <p class="eyebrow">無料のテスト版 &middot; Blenderアドオン</p>
+          <h1>うちの子2人の手が、ちゃんと触れる</h1>
+          <p class="lede">手をつなぐ、握手、ハイタッチ。Click Together は、2人がちゃんと触れるところまで両方を動かします。浮いた手を、ボーンひとつずつ直す手間が減ります。2人を選んで、ポーズを選んで、ボタンを1回押すだけです。</p>
+          <div class="btns">
+            <a class="btn btn-light" id="download" href="/touch/click-together-0.1.4.zip" download data-umami-event="proef-download" data-umami-event-pagina="ja-touch" data-umami-event-plek="hero" data-umami-event-versie="0.1.4">無料でダウンロード（zip）</a>
+          </div>
+          <p class="small" style="margin-top:.8rem">バージョン 0.1.4、Blender 4.2 以降。無料のオープンソース（GPL）です。アカウントもメールアドレスも不要です。アドオンの画面は英語です。</p>
+        </div>
+        <figure class="frame hero-figure">
+          <span class="frame-media">
+            <img src="/touch/high-five.jpg" fetchpriority="high" width="1200" height="630" style="display:block; width:100%; height:auto" alt="笑顔で手のひらを合わせ、ハイタッチをするアニメ調のキャラクター2人。" />
+          </span>
+          <figcaption class="small" style="margin-top:0.5rem">3Dレンダー。ハイタッチのポーズは Click Together の結果です。笑顔、顔と目の向き、ライト、背景はあとから加えました。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <figure>
+            <a href="/touch/floating-and-touching-ja.jpg"><img src="/touch/floating-and-touching-ja.jpg" width="1600" height="896" alt="同じ手のアップ2枚。左は指のあいだにすき間があり「浮いている手（再現）」、右は指が触れています。" /></a>
+            <figcaption>手をつなぐポーズのアップです。右はアドオンの結果です。左は再現で、1人を横に7.5cmずらして、すき間を見せています。3Dレンダー。</figcaption>
+          </figure>
+
+          <h2 id="how">インストールと使い方（5ステップ）</h2>
+          <ol>
+            <li><a href="/touch/click-together-0.1.4.zip" download data-umami-event="proef-download" data-umami-event-pagina="ja-touch" data-umami-event-plek="stappen" data-umami-event-versie="0.1.4">zipをダウンロード</a>します。解凍はしません。</li>
+            <li>Blenderで<strong>編集 &gt; プリファレンス &gt; エクステンションを入手</strong>（Edit &gt; Preferences &gt; Get Extensions）を開きます。右上の小さな矢印から<strong>ディスクからインストール</strong>（Install from Disk）を選び、zipを指定します。</li>
+            <li>キャラクターを2人読み込みます。VRoidの .vrm ファイルは、コピーして拡張子を <strong>.glb</strong> に変え、<strong>ファイル &gt; インポート &gt; glTF 2.0</strong>（File &gt; Import）で読み込んでください。2人が同じ場所に重なるので、1人を横に動かし、だいたい同じ大きさにそろえます。</li>
+            <li>3Dビューで<strong>Nキー</strong>を押し、<strong>Click Together</strong> タブを開きます。2人とも選択して（2人目は Shift を押しながらクリック）、<strong>Use Selected</strong> を押します。</li>
+            <li>ポーズを選んで、<strong>Make Them Touch</strong> を押します。気に入らないときは <strong>Variation</strong> の数字を変えて、もう一度押してください。Ctrl+Z で元に戻せます。</li>
+          </ol>
+          <p>レストポーズから計算するので、<strong>今のポーズは上書きされます</strong>。テスト版なので、試す前にファイルを保存してください。</p>
+
+          <figure>
+            <a href="/touch/start-and-result-ja.jpg"><img src="/touch/start-and-result-ja.jpg" width="1600" height="840" loading="lazy" alt="左は腕を横に広げた2人のキャラクター。右はボタンを1回押したあとで、2人が並んで手をつないでいます。" /></a>
+            <figcaption>左は読み込んだまま（1人を横に動かしただけ）、右は <strong>Make Them Touch</strong> を1回押したあと（手をつなぐ、Variation 0）。3Dレンダーです。ボーンの手直しはしていません。</figcaption>
+          </figure>
+
+          <h2 id="limits">できること、まだできないこと</h2>
+          <table>
+            <thead>
+              <tr><th scope="col">ポーズ</th><th scope="col">テストの結果</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">手をつなぐ<br />握手<br />ハイタッチ<br />パンチを受け止める</th><td><strong>うまくいきます。</strong>リアル系とアニメ調のキャラクターで試しました。1ポーズ<span class="nb">約10秒〜1分</span>です（パソコンの性能によって変わります）。手をつなぐポーズは、このページの2人で4回試して、4回とも成功しました。</td></tr>
+              <tr><th scope="row">ハグ<br />肩に腕を回す</th><td><strong>うまくいくときと、いかないときがあります。</strong>以前のテストでは、ハグは4組中2組で成功しました。肩に腕を回すポーズは、このページの2人を含め、試したVRoidのキャラクターでは失敗し、体が重なりました。ハグは時間も長く、当方のパソコンでは<span class="nb">約5分</span>かかりました。体が重なったままのときは、パネルに表示されます。</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><strong>よく崩れるもの：</strong>下ろした長い髪、広い袖、厚い服、とても大きい頭。</li>
+            <li><strong>まだ使えないもの：</strong>Rigifyで生成したリグやIK付きのリグなどのコントロールリグ。普通のボーンだけのキャラクターが必要です。身長が2倍以上違う2人にも使えません。</li>
+            <li><strong>できるのは静止ポーズです。</strong>アニメーションやVRChat用のポーズデータは作れません。</li>
+          </ul>
+
+          <figure>
+            <a href="/touch/six-poses-ja.jpg"><img src="/touch/six-poses-ja.jpg" width="1800" height="1350" loading="lazy" alt="同じ2人の6つのポーズ。手をつなぐ、握手、ハイタッチ、パンチを受け止める、ハグ、そして後ろから見た、腕が体にめり込んでいる肩に腕を回すポーズ。" /></a>
+            <figcaption>同じ2人で試した6つのポーズです。3Dレンダーで、ポーズの手直しはしていません。肩に腕を回すポーズは失敗し、体が重なったままです。</figcaption>
+          </figure>
+
+          <h2 id="faq">よくある質問</h2>
+          <div class="faq">
+            <details>
+              <summary>VRoidのキャラクター（.vrm）で使えますか？</summary>
+              <p>はい、VRoidでテストしています。ただし、Blenderだけでは .vrm ファイルを開けません。ファイルをコピーして拡張子を .vrm から .glb に変え、glTFとして読み込んでください。VRMアドオンで読み込んだキャラクターのボーンも読み取れるように作っていますが、うまくいかないときは .glb の方法でお試しください。</p>
+            </details>
+            <details>
+              <summary>VRoid以外のキャラクターでも使えますか？</summary>
+              <p>MixamoやUnreal系のキャラクターなど、普通のボーンを持つキャラクターでテストしています。</p>
+            </details>
+            <details>
+              <summary>読み込んだら、ボーンに灰色の球が表示されました。</summary>
+              <p>ビューポートオーバーレイのメニューで「ボーン」（Bones）をオフにしてください。</p>
+            </details>
+            <details>
+              <summary>「Not quite」と表示されました。</summary>
+              <p>体がまだ重なっている、触れていないところがある、またはひじが曲がりすぎている、という意味です。Variation の数字を変えて、もう一度試してください。厚い服では、<span class="nb">2〜3回</span>試すのが普通です。</p>
+            </details>
+            <details>
+              <summary>どちらのキャラクターが動きますか？</summary>
+              <p>あとから選んだ（アクティブな）キャラクターが1人目になり、2人目が1人目のところへ来ます。パンチを受け止めるポーズでは、1人目がパンチを出します。入れ替えるときは <strong>Swap</strong> を押してください。</p>
+            </details>
+            <details>
+              <summary>顔や髪も変わりますか？</summary>
+              <p>いいえ。顔と髪はそのままです。</p>
+            </details>
+            <details>
+              <summary>本当に無料ですか？</summary>
+              <p>はい。無料のオープンソース（GPL）です。アカウントもメールアドレスも必要ありません。</p>
+            </details>
+          </div>
+          <p>ほかのメッセージの意味は<a href="/touch/help/" hreflang="en">英語のヘルプページ</a>にあります。</p>
+
+          <div class="wil">
+            <h2>フル版があったら、ほしいですか？</h2>
+            <p>もっと多くのポーズ、よりきれいなハグ、Rigifyなどのコントロールリグへの対応。これは有料アドオンになる予定で、ほしい方が十分にいる場合だけ作ります。</p>
+            <button type="button" class="btn btn-primary" id="wil" data-umami-event="wil-dit" data-umami-event-pagina="ja-touch" data-umami-event-vraag="volledige-versie">フル版がほしい</button>
+            <div id="dank" hidden>
+              <p role="status" id="vraag" tabindex="-1"><strong>ありがとうございます！</strong>いちばんほしいポーズはどれですか？</p>
+              <p class="keuzes">
+                <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="ja-touch" data-umami-event-pose="handshake">握手</button>
+                <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="ja-touch" data-umami-event-pose="high-five">ハイタッチ</button>
+                <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="ja-touch" data-umami-event-pose="holding-hands">手をつなぐ</button>
+                <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="ja-touch" data-umami-event-pose="hug">ハグ</button>
+                <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="ja-touch" data-umami-event-pose="arm-on-shoulder">肩に腕を回す</button>
+                <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="ja-touch" data-umami-event-pose="fight">戦闘ポーズ</button>
+                <button type="button" data-umami-event="wil-pose" data-umami-event-pagina="ja-touch" data-umami-event-pose="other">そのほか</button>
+              </p>
+              <p id="dank2" role="status" data-dank="記録しました。ありがとうございます。"></p>
+            </div>
+            <p class="small">数えるのはクリックだけで、お名前は記録しません。うまくいかなかったときや、ご連絡がほしい方は<a href="mailto:support@dortus.com?subject=Click%20Together" data-umami-event="wil-mail" data-umami-event-pagina="ja-touch">メール</a>をどうぞ（英語で対応します）。</p>
+          </div>
+
+          <h2>次は、うちの子を机の上に</h2>
+          <p>VRoidのキャラクターを、3Dプリントできる可動フィギュアにする方法もあります。有料アドオン Click Joints Pro がリグを読み取り、ひじ、ひざ、肩などに関節を入れます。結果はモデルによって違います。画像とテスト結果を、先にご覧ください。</p>
+          <p><a class="btn btn-primary" href="/ja/avatar/" data-umami-event="naar-avatar" data-umami-event-pagina="ja-touch" data-umami-event-plek="onder">アバターを可動フィギュアにする <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Together は <a href="/">Dortus</a> が作っています。<a href="/privacy.html" hreflang="en">プライバシー（英語）</a>。Blender は Blender Foundation の商標です。VRoid は所有者の商標です。Dortus は Blender Foundation、pixiv（VRoid）とは関係ありません。画像のキャラクターは、VRoid Project の AvatarSample 2体（初期のVRoid Studioアルファ版、<a href="https://opengameart.org/content/vroid-studio-cc0-models" hreflang="en">OpenGameArt</a> でCC0として公開）です。
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="/touch/touch.js" defer></script>
+</body>
+</html>

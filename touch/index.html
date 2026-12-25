@@ -12,20 +12,48 @@
   <link rel="alternate icon" href="/assets/app-icon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://dortus.com/touch/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/touch/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/touch/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/touch/" />
   <meta property="og:title" content="How do you get two characters to actually touch?" />
   <meta property="og:description" content="A free Blender add-on for handshakes, high fives, holding hands and more." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dortus.com/touch/" />
   <meta property="og:site_name" content="Dortus" />
-  <meta property="og:image" content="https://dortus.com/touch/og.jpg" />
+  <meta property="og:image" content="https://dortus.com/touch/high-five.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Two anime characters shaking hands, giving a high five and hugging." />
+  <meta property="og:image:alt" content="Two smiling anime characters giving each other a high five, palm against palm." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="touch.css" />
+  <style>
+    .hero-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; align-items: center; }
+    @media (min-width: 900px) { .hero-split { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.4rem; } }
+    .hero-split h1 { font-size: clamp(1.9rem, 4vw, 3rem); }
+    .hero-figure { margin: 0; }
+    .prose > figure:first-child { margin-top: 0; }
+  </style>
   <script defer src="/utm-door.js"></script>
   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Click Together",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Blender 4.2 or newer",
+  "softwareVersion": "0.1.4",
+  "inLanguage": "en",
+  "description": "Free Blender add-on that poses two characters until they really touch: handshake, high five, holding hands, caught punch, hug and arm on shoulder.",
+  "image": "https://dortus.com/touch/high-five.jpg",
+  "url": "https://dortus.com/touch/",
+  "downloadUrl": "https://dortus.com/touch/click-together-0.1.4.zip",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" }
+}
+</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,18 +61,29 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Language"><a href="/ja/touch/" hreflang="ja" lang="ja">日本語</a></nav>
     </div>
   </header>
 
   <main id="main">
 
-    <section class="page-head guide-head">
-      <div class="wrap">
-        <div class="head" style="margin-bottom: 0">
+    <section class="world-hero world-hero-blue">
+      <div class="wrap hero-split">
+        <div class="hero-text">
           <p class="eyebrow">Free early version &middot; Blender add-on</p>
-          <h1>How do you get two characters to actually touch?</h1>
-          <p class="lede">Posing two characters together in Blender is slow work. The hands float, or they go straight through each other. Click Together moves both characters until they really make contact. Pick two characters, pick a pose, press one button.</p>
+          <h1>Make your two characters really touch</h1>
+          <p class="lede">A high five, a handshake, holding hands. Click Together moves both characters until their hands really meet, so you don&rsquo;t have to fix floating fingers one bone at a time. Pick two characters, pick a pose, press one button.</p>
+          <div class="btns">
+            <a class="btn btn-light" id="download" href="click-together-0.1.4.zip" download data-umami-event="proef-download" data-umami-event-pagina="touch" data-umami-event-plek="hero" data-umami-event-versie="0.1.4">Download for free (zip)</a>
+          </div>
+          <p class="small" style="margin-top:.8rem">Version 0.1.4, for Blender 4.2 and newer. Free and open source (GPL). No account, no email.</p>
         </div>
+        <figure class="frame hero-figure">
+          <span class="frame-media">
+            <img src="high-five.jpg" fetchpriority="high" width="1200" height="630" style="display:block; width:100%; height:auto" alt="Two smiling anime characters giving each other a high five, palm against palm." />
+          </span>
+          <figcaption class="small" style="margin-top:0.5rem">3D render. The high five is the result of the add-on. We added the smiles, turned the heads and eyes a little, and set up the light and background.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -52,25 +91,40 @@
       <div class="wrap">
         <div class="prose">
 
-          <div class="wil">
-            <h2>Try it for free</h2>
-            <p><a class="btn btn-primary" id="download" href="click-together-0.1.4.zip" download data-umami-event="proef-download" data-umami-event-pagina="touch" data-umami-event-versie="0.1.4">Download Click Together (zip)</a></p>
-            <p class="small">Version 0.1.4, for Blender 4.2 and newer. Free and open source (GPL). No account, no email.</p>
-          </div>
-
           <figure>
-            <a href="panel-before-after.jpg"><img src="panel-before-after.jpg" width="1748" height="600" alt="Two screenshots of Blender. Left: two anime characters with their arms out, next to the Click Together panel. Right: after one press of the button they shake hands, and the panel says They touch." /></a>
-            <figcaption>One press of the button, in Blender 5.3. Left before, right after.</figcaption>
+            <a href="floating-and-touching.jpg"><img src="floating-and-touching.jpg" width="1600" height="896" alt="Two close-ups of the same hands. Left: a gap between the fingers, labelled Floating, recreated. Right: the fingers touch." /></a>
+            <figcaption>Holding hands, up close. Right is the result of the add-on. Left is recreated: we slid one character 7.5 cm to the side to show the gap you know from posing by hand. 3D render.</figcaption>
           </figure>
 
           <h2>How to use it</h2>
           <ol>
             <li>In Blender, open <strong>Edit &gt; Preferences &gt; Get Extensions</strong>. Click the small arrow at the top right, choose <strong>Install from Disk</strong> and pick the zip.</li>
-            <li>Import your two characters and make them roughly the same size. In the 3D view, press <strong>N</strong> and open the <strong>Click Together</strong> tab.</li>
+            <li>Import your two characters. For a VRoid .vrm file: copy it, change .vrm to <strong>.glb</strong> and import it with <strong>File &gt; Import &gt; glTF 2.0</strong>. They land on the same spot, so move one to the side, and make them roughly the same size.</li>
+            <li>In the 3D view, press <strong>N</strong> and open the <strong>Click Together</strong> tab.</li>
             <li>Select both characters and press <strong>Use Selected</strong>.</li>
             <li>Choose a pose and press <strong>Make Them Touch</strong>. Not happy with the result? Change the <strong>Variation</strong> number and press it again. Ctrl+Z takes you back.</li>
           </ol>
           <p>It starts from the rest pose and replaces the pose your characters have now. In Caught Punch, the first character throws the punch.</p>
+
+          <figure>
+            <a href="start-and-result.jpg"><img src="start-and-result.jpg" width="1600" height="840" loading="lazy" alt="Left: two anime characters with their arms straight out, as imported. Right: the same two after one press of the button, standing side by side and holding hands." /></a>
+            <figcaption>Left: as imported, with one character moved to the side. Right: after one press of <strong>Make Them Touch</strong> (Holding Hands, Variation 0). 3D render, no bones fixed by hand.</figcaption>
+          </figure>
+
+          <figure>
+            <a href="six-poses.jpg"><img src="six-poses.jpg" width="1800" height="1350" loading="lazy" alt="Six pictures of the same two anime characters: holding hands, handshake, high five, caught punch, hug, and, seen from behind, an arm on the shoulder that sinks into the other character." /></a>
+            <figcaption>All six poses on the same two characters. 3D render, no pose fixed by hand. The arm on the shoulder went wrong here: they still overlap.</figcaption>
+          </figure>
+
+          <h2>What works, and what doesn&rsquo;t yet</h2>
+          <ul>
+            <li><strong>Works well:</strong> handshake, high five, holding hands and caught punch, on human and anime characters. A pose takes 10 seconds to about a minute, depending on your computer. Holding hands worked in all four tries with the two characters on this page.</li>
+            <li><strong>Hit and miss:</strong> hug and arm on shoulder. In an earlier test the hug worked for two of four pairs. The arm on the shoulder failed on the VRoid characters we tried, also on this page. Hugs take longer: about five minutes on our PC. The panel tells you when the bodies still overlap.</li>
+            <li><strong>Often goes wrong:</strong> long loose hair, wide sleeves, thick clothes and very big heads.</li>
+            <li><strong>Does not work yet:</strong> control rigs, such as a generated Rigify rig or a rig with IK. You need a plain skeleton.</li>
+          </ul>
+          <p>We tested it on VRoid, Mixamo and Unreal-style characters, among others. Blender does not open a .vrm file by itself. We tested VRoid files with the .glb route from step 2. If you then see grey balls on the bones, turn off <strong>Bones</strong> in the viewport overlays menu. Click Together is also made to read the bones of characters imported with the VRM add-on. If that does not work, use the .glb route.</p>
+          <p>This is an early version. Save your file before you try it. A message you don&rsquo;t understand? See the <a href="/touch/help/">help page</a>.</p>
 
           <div class="wil">
             <h2>Should we build the full version?</h2>
@@ -92,22 +146,9 @@
             <p class="small">We count clicks, not names. No account and no email needed. Want to hear from us, or did something go wrong? <a href="mailto:support@dortus.com?subject=I%20want%20this%3A%20two%20characters%20that%20touch" data-umami-event="wil-mail" data-umami-event-pagina="touch">Email us</a>.</p>
           </div>
 
-          <figure>
-            <a href="two-characters-touching.jpg"><img src="two-characters-touching.jpg" width="1800" height="1586" alt="Two pairs of anime characters shaking hands, giving a high five, holding hands, catching a punch and hugging, with close-ups of the hands. In the last two pictures an arm around the shoulder still cuts through the other character." /></a>
-            <figcaption>From our prototype, no pose fixed by hand. The last two pictures show an arm around the shoulder that went wrong.</figcaption>
-          </figure>
-
-          <h2>What works, and what doesn&rsquo;t yet</h2>
-          <ul>
-            <li><strong>Works well:</strong> handshake, high five, holding hands and caught punch, on human and anime characters. In our tests about 10 to 20 seconds per pose. Slower computers take longer.</li>
-            <li><strong>Hit and miss:</strong> hug and arm on shoulder. These can take a minute or more. The panel tells you when the bodies still overlap.</li>
-            <li><strong>Often goes wrong:</strong> long loose hair, wide sleeves, thick clothes and very big heads.</li>
-            <li><strong>Does not work yet:</strong> control rigs, such as a generated Rigify rig or a rig with IK. You need a plain skeleton.</li>
-          </ul>
-          <p>We tested it on VRoid, Mixamo and Unreal-style characters, among others. Blender does not open a .vrm file by itself. You can copy the file, change .vrm to .glb and import it as glTF. That is how we tested it. If you then see grey balls on the bones, turn off <strong>Bones</strong> in the viewport overlays menu. We have not tried it with the VRM add-on yet.</p>
-          <p>This is an early version, and we built it with help from AI. Save your file before you try it.</p>
-
           <p>How do you do this now? Tell us through <a href="/support.html">our support page</a>. We read everything.</p>
+
+          <p class="small">The characters in the images are two VRoid Project sample avatars from an early VRoid Studio alpha, listed as CC0 on <a href="https://opengameart.org/content/vroid-studio-cc0-models">OpenGameArt</a>.</p>
 
         </div>
       </div>
