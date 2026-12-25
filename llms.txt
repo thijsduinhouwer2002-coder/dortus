@@ -21,6 +21,7 @@
 - [Articulated figure in Blender for 3D printing](https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/)
 - [Make a ball joint in Blender for 3D printing](https://dortus.com/click-joints/gids/ball-joint-3d-print-blender/)
 - [Hinge joint in Blender for 3D printing (end stop)](https://dortus.com/click-joints/gids/hinge-joint-3d-print-blender/)
+- [Action figure joints for 3D printing: 6 ways compared](https://dortus.com/click-joints/gids/action-figure-joints-3d-print/): ready-made body, Blender by hand, slicer, free and paid add-ons, print service, with prices and limits. Dortus makes one of them, Click Joints.
 - [How to make a 3D model poseable for 3D printing](https://dortus.com/click-joints/gids/make-model-poseable-3d-print/)
 - [Mixamo character to 3D printed action figure](https://dortus.com/click-joints/gids/mixamo-character-3d-print/)
 - [Export a posed character as an STL in Blender, also with shape keys](https://dortus.com/click-joints/gids/export-posed-character-stl/)
