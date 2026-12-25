@@ -1,0 +1,2 @@
+/* Never let a slow visit counter hold up a click: the counter waits for its server before it follows a link. After 0.6 seconds we follow it anyway; the count is still sent. */
+(function(){var f=window.fetch;if(!f)return;window.fetch=function(u){var p=f.apply(this,arguments);if(String(u).indexOf("/api/send")<0)return p;return Promise.race([p.then(function(r){return r.text()}).then(function(t){return new Response(t)}),new Promise(function(_,n){setTimeout(function(){n(new Error("slow"))},600)})])}})();
