@@ -132,9 +132,9 @@
           <h3 id="fuse">Step 5: fuse it into one closed mesh</h3>
           <ol>
             <li>Delete skin that sits fully under clothes.</li>
-            <li>Select all meshes and choose Object, Convert, Mesh. This makes the thickness from step 4 real. If you join first, Blender keeps the modifiers of only one object.</li>
+            <li>Save your file first, so you can come back and make a part thicker later. Then select all meshes and choose Object, Convert, Mesh. This makes the thickness from step 4 real. If you join first, Blender keeps the modifiers of only one object.</li>
             <li>Join all meshes into one (Ctrl J).</li>
-            <li>Save your file. Open the <em>Data</em> tab (green triangle) and its <em>Remesh</em> panel. Choose <em>Voxel</em>, set <em>Voxel Size</em> to 0.5 mm and click <em>Voxel Remesh</em>. This makes one closed, solid shape. Smaller, such as 0.3 mm, is sharper but slower. Change the number before you click: it starts at 0.1 mm, and that can use up your memory.</li>
+            <li>Open the <em>Data</em> tab (green triangle) and its <em>Remesh</em> panel. Choose <em>Voxel</em>, set <em>Voxel Size</em> to 0.5 mm and click <em>Voxel Remesh</em>. This makes one closed, solid shape. Smaller, such as 0.3 mm, is sharper but slower. Change the number before you click: it starts at 0.1 mm, and that can use up your memory.</li>
             <li>Look closely at the hair, fingers and skirt. Thin parts can disappear in this step: press Ctrl Z to go back, make them thicker and try again.</li>
             <li>Remove loose crumbs: in Edit Mode, press Alt A to deselect, hover over the figure and press L, then Ctrl I to invert, then X and <em>Vertices</em>.</li>
             <li>Check the mesh with the free <strong>3D Print Toolbox</strong> (on Blender Extensions): no open edges, no intersecting faces.</li>
