@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>VRMをSTLに変換する方法：服も髪も3Dプリントできる厚みに</title>
+  <meta name="description" content="VRMを無料のBlenderでSTLに変換する手順。大きさがmmで合わない、スカートやそでが消える、髪が薄すぎる、Tポーズになるなどの原因と直し方、3Dプリントできる厚みのつけ方まで説明します。" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/ja/avatar/gids/vrm-to-stl/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/avatar/gids/vrm-to-stl/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/avatar/gids/vrm-to-stl/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/avatar/gids/vrm-to-stl/" />
+  <meta property="og:title" content="VRMをSTLに変換する方法：服も髪も3Dプリントできる厚みに" />
+  <meta property="og:description" content="無料のBlenderだけで、VRMを3DプリントできるSTLに。大きさの合わせ方と、髪やスカートの厚みのつけ方。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://dortus.com/ja/avatar/gids/vrm-to-stl/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/gids/make-manifold-deletes-object/3-skirt.jpg" />
+  <meta property="og:image:alt" content="スカートのある騎士のモデルを下から見た3つのレンダー。厚みをつけてからリメッシュした右だけが、きれいなスカートになっている。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.3; }
+    html[lang="ja"] .eyebrow { letter-spacing: 0.04em; }
+    .prose p, .prose li { line-height: 1.8; }
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }
+    .prose h2, .prose h3 { scroll-margin-top: 5rem; }
+    .prose .frame { margin: 1.4rem 0 1.8rem; }
+    .tel { overflow-x: auto; margin: 0 0 1.1rem; }
+    .tel table { border-collapse: collapse; width: 100%; font-size: 0.95rem; word-break: normal; }
+    .tel th, .tel td { text-align: left; vertical-align: top; padding: 0.5rem 0.9rem 0.5rem 0; border-bottom: 1px solid #d5d9df; line-height: 1.6; }
+    .tel th { white-space: nowrap; }
+    .tel.breed table { min-width: 34rem; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "VRMをSTLに変換する方法：服も髪も3Dプリントできる厚みに",
+  "description": "VRMを無料のBlenderでSTLに変換する手順。大きさがmmで合わない、スカートやそでが消える、髪が薄すぎる、Tポーズになるなどの原因と直し方、3Dプリントできる厚みのつけ方まで説明します。",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "ja",
+  "url": "https://dortus.com/ja/avatar/gids/vrm-to-stl/",
+  "mainEntityOfPage": "https://dortus.com/ja/avatar/gids/vrm-to-stl/",
+  "image": "https://dortus.com/click-joints/gids/make-manifold-deletes-object/3-skirt.jpg",
+  "about": [
+    "VRM",
+    "STL",
+    "Blender",
+    "VRoid",
+    "3Dプリント"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  }
+}
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="メインメニュー">
+        <a href="/ja/avatar/">アバターをフィギュアに</a>
+        <a class="btn btn-primary" href="/ja/click-joints/joint-check/?utm_source=dortus-gids-ja-vrm-stl&amp;utm_medium=gids&amp;utm_campaign=nav" data-umami-event="naar-joint-check" data-umami-event-pagina="ja-gids-vrm-stl" data-umami-event-plek="nav">無料チェック <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">ガイド &middot; VRMから3Dプリントへ</p>
+          <h1 style="margin-bottom: 0.9rem">VRMをSTLに変換する方法。服も髪も、3Dプリントできる厚みに</h1>
+          <p class="lede">画面の中のアバターを、机の上に置けるフィギュアに。VRMをSTLに変換するだけなら、無料のBlenderで数分です。ところが、そのSTLをスライサーで開くと、スカートやそでが消えていたり、髪がプリントできないほど薄かったり、モデルが点のように小さかったりします。このページでは、まず最短の変換方法を、そのあとで、髪やスカートに厚みをつけて「プリントできるSTL」にする手順を説明します。</p>
+          <p style="margin-top:0.8rem">メニュー名は「日本語（英語）」で書いています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h2 id="quick">変換だけなら：最短の手順</h2>
+          <p>.vrm の中身は、glTFという3D形式です。名前を変えるだけで、Blenderの標準機能で開けます。</p>
+          <ol>
+            <li>ファイルのコピーを作り、名前を <em>avatar.vrm</em> から <em>avatar.glb</em> に変えます。Windowsで「.vrm」の部分が見えないときは、エクスプローラーの「表示」から「ファイル名拡張子」をオンにします。</li>
+            <li>Blender（4.2以降）を開きます。最初からある立方体などは、A キー、Delete キーの順に押して消します。</li>
+            <li>ファイル &gt; インポート &gt; glTF 2.0（File &gt; Import &gt; glTF 2.0）で、avatar.glb を開きます。</li>
+            <li>体、顔、髪のメッシュをすべて選びます。画面右上の一覧で、<em>Armature</em> の左にある三角を押して中を開き、Ctrl キーを押しながらクリックすると確実です。</li>
+            <li>ファイル &gt; エクスポート &gt; STL（File &gt; Export &gt; STL）を選びます。選択物のみ（Selection Only）をオンにし、スケール（Scale）に<strong>「作りたい高さ（mm）÷ 元の高さ（m）」</strong>を入れます。身長1.5 mのアバターを300 mmにするなら、300 ÷ 1.5 = 200 です。元の高さがわからなければ、1000を入れて実物大で書き出し、スライサーの拡大・縮小で高さを合わせてもかまいません。</li>
+          </ol>
+          <p>STLには単位がなく、多くのスライサーは数字の1を1 mmとして読みます。VRMはメートル単位なので、スケールが1のままだと、身長1.5 mのアバターが1.5 mmになってしまいます。</p>
+          <p>形を確認するだけなら、これで十分です。プリントするなら、続きを読んでください。</p>
+
+          <h2 id="why">なぜ、変換しただけではプリントできないのか</h2>
+          <p>VRMは、画面に映すためのデータです。STLに変換しても、形がそのままコピーされるだけで、足りない厚みは増えません。変換サイトを使っても、Blenderを使っても、ここは同じです。</p>
+          <ul>
+            <li><strong>厚みがない。</strong>スカート、そで、リボンは、紙より薄い「面」だけでできていることがあります。スライサーでは、消えるか、切れ切れになります。髪は形が残っていても、細くて薄いので、そのままではプリントしにくいところです。</li>
+            <li><strong>パーツがばらばら。</strong>体、顔、目、髪、服が別々の形のまま重なっています。</li>
+            <li><strong>色が消える。</strong>STLに色はありません。目や口はほとんどがテクスチャなので、顔はのっぺりします。目はプリントのあとで塗るか、シールを貼ります。</li>
+            <li><strong>Tポーズのまま。</strong>腕を横に伸ばした形は、プリントしにくく、飾っても少しさびしく見えます。</li>
+          </ul>
+          <p>「VRChat用のモデルをSTLに変換して開いたら、消えてしまった」という体験は、<a href="https://ascii.jp/elem/000/004/427/4427351/">ASCIIの連載記事</a>（2026年8月）にも書かれています。筆者は、厚みのない板のような部分が原因らしいと考え、リメッシュという機能で解決しています。</p>
+
+          <h2 id="printable">プリントできるSTLにする、7つの手順</h2>
+          <p>高さ300 mmの、動かない置物を作る例です。プリンターに入らないときは、作りたい高さに読みかえてください。上の手順1から3でアバターを開いたところから始めます。先に、ファイル &gt; 名前を付けて保存（File &gt; Save As）で保存しておいてください。</p>
+
+          <h3 id="pose">1. ポーズと表情を決める</h3>
+          <p>画面右上の一覧で <em>Armature</em>（日本語表示でも英語のままです）をクリックし、3Dビューの左上でオブジェクトモード（Object Mode）をポーズモード（Pose Mode）に切り替えます。ボーンをクリックして R キーで回します。腕を体に近づけると、プリントしやすくなります。表情は、顔のメッシュを選び、データ（Data）タブのシェイプキー（Shape Keys）で調整します。</p>
+
+          <h3 id="freeze">2. ポーズをメッシュに固定する</h3>
+          <p>オブジェクトモードに戻り、体、顔、髪のメッシュをすべて選びます。オブジェクト &gt; 変換 &gt; メッシュ（Object &gt; Convert &gt; Mesh）を選ぶと、いまのポーズと表情がそのまま形になります。シェイプキーがあると出る「モディファイアーを適用できない」というエラーも、この方法なら避けられます。終わったら、<em>Armature</em> を選び、H キーで隠します。</p>
+
+          <h3 id="merge">3. 切れ目をつなぐ</h3>
+          <p>読み込んだモデルは、テクスチャの境目で点が2つに分かれていることがあります。このまま厚みをつけると、そこにすき間ができます。メッシュをすべて選んで Tab キーを押し、編集モード（Edit Mode）で A キー、M キー、距離で（By Distance）の順に選びます。結合距離（Merge Distance）は 0.0001 m のままにします。Tab キーで戻ります。<strong>必ず、次の縮小より先に行ってください。</strong></p>
+
+          <h3 id="scale">4. 大きさをmmで決める</h3>
+          <ol>
+            <li>シーン（Scene）タブの単位（Units）で、単位の倍率（Unit Scale）を 0.001、長さ（Length）をミリメートル（Millimeters）にします。身長1.5 mのアバターは1.5 mmになりますが、これで正常です。</li>
+            <li>いまの高さを測ります。メッシュをすべて選び、Shift + D キー、Esc キー、Ctrl + J キーの順に押すと、1つにまとまったコピーができます。N キーを押し、寸法（Dimensions）の Z の数字をメモしたら、コピーは Delete キーで消します。</li>
+            <li>もう一度メッシュをすべて選び、S キー、<strong>「作りたい高さ ÷ いまの高さ」</strong>の答え、Enter キーの順に押します。1.5を300にするなら、300 ÷ 1.5 = 200 です。身長はモデルによって違うので（Blenderで測ったVRoidの6体は1.61〜1.92 m）、必ず自分の数字で計算してください。画面からはみ出したら、ビュー &gt; 選択をフレームイン（View &gt; Frame Selected）を選びます。</li>
+            <li>Ctrl + A キーでスケール（Scale）を選びます。これを忘れると、次の「厚み」が思った数字になりません。</li>
+          </ol>
+
+          <h3 id="thickness">5. 髪とスカートに厚みをつける</h3>
+          <p>ここがいちばん大事なところです。スカートが体のメッシュに含まれているときは、先に切り離します。体を選んで Tab キー、A キー、P キー、マテリアルで（By Material）の順に選び、もう一度 Tab キーを押すと、服が別のオブジェクトになります。VRoidのモデルでは、後ろ髪の一部も体のメッシュに入っていることがあります。切り離した後ろ髪にも、忘れずに厚みをつけてください。</p>
+          <ol>
+            <li>スカートを選び、モディファイアー（Modifiers）タブで、モディファイアーを追加 &gt; 生成 &gt; ソリッド化（Add Modifier &gt; Generate &gt; Solidify）を選びます。</li>
+            <li>モード（Mode）を複雑（Complex）にします。</li>
+            <li><strong>「幅」を 1.5 mm にします。</strong>日本語表示のBlenderでは、厚みを決める Thickness が「幅」と表示されます。「厚み」という項目を探しても見つからないので、注意してください。</li>
+            <li><strong>髪は、モードをシンプル（Simple）のままにします。</strong>「幅」は同じ 1.5 mm です。複雑にすると、髪から長いトゲが飛び出すことがあります。</li>
+            <li>そでやリボンは、スカートと同じ設定から始めます。トゲが出たら、モードをシンプルに戻します。</li>
+            <li>厚みの目安は、高さ300 mmなら1〜2 mm、150 mmなら約1 mmです。</li>
+            <li>細いひだの中で面がぶつかるときは、オフセット（Offset）を -1 から 1 に変えて、広いほうへ厚みをつけます。</li>
+          </ol>
+          <p>スカートの上のふちは、体に少し埋まっている必要があります。近いだけで触れていないと、最後に別のパーツとして残ります。</p>
+
+          <figure class="frame">
+            <span class="frame-media"><img src="/click-joints/gids/make-manifold-deletes-object/3-skirt.jpg" alt="同じ騎士のモデルを下から見た3つのレンダー。左はスカートの底がふさがり、中央は布が切れ切れになり、右は薄い壁のあるきれいなスカートになっている。" width="1204" height="609" loading="lazy" /></span>
+            <figcaption><strong>厚みをつけるかどうかで、これだけ変わります。</strong>左：Make Manifold だけでは、スカートの底がふさがりました。中央：リメッシュだけでは、布が3,388個の破片になりました。右：1.5 mmのソリッド化のあとにリメッシュ。Blender 5.3.1 のレンダーで、プリントした写真ではありません。</figcaption>
+          </figure>
+
+          <h3 id="remesh">6. 全体を、1つの閉じた形にする</h3>
+          <ol>
+            <li>まつげや口の中など、細かすぎるパーツや、服の下に完全に隠れた肌があれば、先に削除します。</li>
+            <li>メッシュをすべて選び、もう一度、オブジェクト &gt; 変換 &gt; メッシュ（Object &gt; Convert &gt; Mesh）を選びます。つけた厚みが形になります。</li>
+            <li>Ctrl + J キーで1つに統合し、ファイルを別名で保存します。</li>
+            <li>データ（Data）タブのリメッシュ（Remesh）でボクセル（Voxel）を選び、ボクセルサイズ（Voxel Size）を 0.5 mm にして、ボクセルリメッシュ（Voxel Remesh）を押します。値を小さくするほど細かくなりますが、とても重くなります。</li>
+            <li>小さな破片が残っていたら消します。編集モードでフィギュア本体にマウスを重ねて L キー、Ctrl + I キーで選択を反転し、X キーから頂点（Vertices）を選びます。</li>
+            <li>髪、指、スカートをよく見ます。消えたところがあれば、Ctrl + Z で戻り、厚みを増やしてやり直します。</li>
+          </ol>
+          <p>穴が残っていないかは、編集モードで 2 キーを押し、Alt + A で選択を外してから、選択 &gt; 特徴で全選択 &gt; 非多様体（Select &gt; Select All by Trait &gt; Non Manifold）で確認できます。何も選ばれなければ、閉じています。</p>
+
+          <h3 id="export">7. STLで書き出す</h3>
+          <p>ファイル &gt; エクスポート &gt; STL（File &gt; Export &gt; STL）で、選択物のみ（Selection Only）をオンにします。大きさは手順4で決めたので、<strong>今度はスケールを 1 のまま</strong>にし、シーンの単位（Scene Unit）はオフのままにします。スライサーで開いて、高さが300 mmになっているか、レイヤーごとのプレビューでスカートやそで、髪の先が消えていないかを確認してください。</p>
+
+          <h2 id="trouble">うまくいかないとき</h2>
+          <div class="tel"><table>
+            <thead><tr><th>スライサーでの見え方</th><th>原因と直し方</th></tr></thead>
+            <tbody>
+              <tr><td>点のように小さい</td><td>メートルのまま書き出しています。最短の手順なら、スケールに「高さ（mm）÷ 元の高さ（m）」を入れます。7つの手順のあとなら、シーンの単位（Scene Unit）をオフにします。</td></tr>
+              <tr><td>スカートやそでが消える、切れ切れになる</td><td>厚みがありません。手順5に戻ります。ボクセルサイズは、いちばん薄いところの半分以下にします。</td></tr>
+              <tr><td>髪が細すぎる、途中で切れる</td><td>薄すぎます。手順5で髪にも厚みをつけ、足りなければ「幅」を増やします。</td></tr>
+              <tr><td>髪や服から長いトゲが出る</td><td>ソリッド化のモードが複雑（Complex）になっています。シンプル（Simple）に変えます。</td></tr>
+              <tr><td>TポーズのSTLになる</td><td>モディファイアーを適用（Apply Modifiers）がオフです。書き出しの画面でオンにします。</td></tr>
+              <tr><td>何も入っていない</td><td>アーマチュアだけを選んで書き出しています。メッシュを選びます。</td></tr>
+              <tr><td>スカートの底がふさがる</td><td>自動修復が、スカートの口を「穴」だと判断しています。修復の前に、ソリッド化で厚みをつけます。</td></tr>
+              <tr><td>ファイルが重すぎる</td><td>ボクセルサイズを大きくします。私たちの高さ300 mmの騎士のモデルは、0.5 mmで118 MBでした。0.7 mmなら、計算上は約半分です。</td></tr>
+            </tbody>
+          </table></div>
+
+          <h2 id="service">3Dプリンターがない場合</h2>
+          <p>STLがあれば、3Dプリントサービスに出せます。たとえば DMM.make は、STLをmm単位で受け付け、1ファイルにつき容量は100 MBまで、つながっていない形（シェル）は100個までです（<a href="https://make.dmm.com/print/datarules/">3Dデータの作成ルール</a>）。必要な厚みは素材ごとに違い、フルカラー素材（J850）では最小1 mm、色をきれいに出すには2 mm以上が推奨されています（<a href="https://make.dmm.com/print/material/full-color-material-j850/">素材のページ</a>）。どちらも2026年12月25日に確認しました。色つきで頼む場合は、STLではなく、OBJや3MFなどの色を持てる形式が必要です。</p>
+          <p>いくらかかるかは、<a href="/ja/avatar/gids/avatar-figure-cost/">アバターのフィギュア化にかかる費用</a>にまとめました。購入したアバターの場合は、プリントの前に利用規約も確認してください。</p>
+
+          <h2 id="poseable">プリントしたあとも、ポーズを変えたい方へ</h2>
+          <p>ここまでの手順でできるのは、ポーズが決まった置物です。腕や脚が動くフィギュアにするには、書き出す前に、関節でメッシュを切り分ける必要があります。自分で作る場合は、<a href="/ja/click-joints/gids/ball-joint-3d-print-blender/">ボールジョイントの作り方と寸法表</a>をご覧ください。</p>
+          <p>私たちのBlenderアドオン <a href="/ja/avatar/">Click Joints Pro</a> は、VRMに入っているボーンを読み取り、ワンクリックで関節をまとめて入れます。結果はモデルによって違い、入らない関節もあります。その場合は、手順2の「ポーズの固定」をせず、ボーンを残しておきます。インポートの画面では、Bone Dir を「Temperance」にしてください。ボーンが正しい向きになります。VRoidの .vrm なら、買う前に、どこに関節が入りそうかをブラウザで無料チェックできます。ファイルはアップロードされません。</p>
+
+          <h2 id="tested">このページで確認したこと</h2>
+          <p>スカートの比較、1.5 mmの厚み、ボクセル0.5 mm、ポーズの固定は、CC0の騎士のモデルを使い、Blender 5.3.1 で試した結果です（<a href="/click-joints/gids/make-manifold-deletes-object/">英語の詳しい記録</a>）。VRoidのモデル1体でも、Blender 5.3.0 で読み込みからSTLまで試し、高さ300 mmの閉じたメッシュになりました（小さな破片は残りました）。このモデルの髪は、厚みをつける前は、約7割が0.8 mmより薄い状態でした。髪は厚みをつけなくても形が残りましたが、スカートとそでは切れ切れになりました。髪の「シンプル」の設定は、VRoidのモデル6体で確認しています。いずれもBlenderの中での結果で、プリントはしていません。日本語のメニュー名は、Blenderの公開ソースコードの翻訳ファイルで確認しました。</p>
+          <p>VRoid Studioでの書き出しから始めたい方は、<a href="/ja/avatar/gids/vroid-figure-3d-print/">VRoidアバターをフィギュアにする方法</a>へどうぞ。</p>
+        </div>
+
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+          <a class="btn btn-primary" href="/ja/click-joints/joint-check/?utm_source=dortus-gids-ja-vrm-stl&amp;utm_medium=gids&amp;utm_campaign=check" data-umami-event="naar-joint-check" data-umami-event-pagina="ja-gids-vrm-stl">どこに関節が入る？無料チェック <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://dortus.booth.pm/items/9296940?utm_source=dortus-gids-ja-vrm-stl-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-booth-gratis" data-umami-event-pagina="ja-gids-vrm-stl">無料版 Click Joints（BOOTH、¥0）</a>
+          <a class="btn btn-line" href="https://dortus.booth.pm/items/9296907?utm_source=dortus-gids-ja-vrm-stl-pro&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-gids-vrm-stl">Click Joints Pro（BOOTH、¥3,000）</a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-ja-vrm-stl&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="ja-gids-vrm-stl">Gumroadで購入（$19）</a>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem">Gumroad：$19<span data-sale-only hidden>、12月26日までは30%オフの$13.30</span>。価格は税抜です。日本を含む対象地域では、購入時に税が加算されます。</p>
+        <p class="small" style="margin-top:.3rem">BOOTHのアカウントがない方は、<a href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-ja-vrm-stl-extensions&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="ja-gids-vrm-stl">Blender Extensions</a>から無料版を入手できます。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints は <a href="/">Dortus</a> が作っています。Blender は Blender Foundation の商標です。VRoid と VRChat はそれぞれの所有者の商標です。Dortus は Blender Foundation、pixiv（VRoid）、VRChat とは関係ありません。
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="/ko/click-joints/sale-ko.js" defer></script>
+</body>
+</html>

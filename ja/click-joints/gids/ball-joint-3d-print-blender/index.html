@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Blenderでボールジョイントを作る方法：3Dプリント用の寸法表つき</title>
+  <meta name="description" content="可動フィギュアの関節を自作する手順。Blenderの標準機能だけで、3Dプリント用のボールジョイントを作ります。太さ10〜20 mmの寸法表、すき間の目安、曲がらないときの直し方つき。" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/ja/click-joints/gids/ball-joint-3d-print-blender/" />
+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/click-joints/gids/ball-joint-3d-print-blender/" />
+  <link rel="alternate" hreflang="en" href="https://dortus.com/click-joints/gids/ball-joint-3d-print-blender/" />
+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-joints/gids/ball-joint-3d-print-blender/" />
+  <meta property="og:title" content="Blenderでボールジョイントを作る方法：3Dプリント用の寸法表つき" />
+  <meta property="og:description" content="可動フィギュアの関節を、Blenderの標準機能だけで自作。そのまま入力できる寸法表と、曲がらない原因の直し方。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://dortus.com/ja/click-joints/gids/ball-joint-3d-print-blender/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/gids/ball-joint-3d-print-blender/3-exploded.jpg" />
+  <meta property="og:image:alt" content="首のついたボールと、丸い山の形をした受けのパーツを離して表示したBlenderの画面。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.3; }
+    html[lang="ja"] .eyebrow { letter-spacing: 0.04em; }
+    .prose p, .prose li { line-height: 1.8; }
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }
+    .prose h2, .prose h3 { scroll-margin-top: 5rem; }
+    .prose .frame { margin: 1.4rem 0 1.8rem; }
+    .tel { overflow-x: auto; margin: 0 0 1.1rem; }
+    .tel table { border-collapse: collapse; width: 100%; font-size: 0.95rem; word-break: normal; }
+    .tel th, .tel td { text-align: left; vertical-align: top; padding: 0.5rem 0.9rem 0.5rem 0; border-bottom: 1px solid #d5d9df; line-height: 1.6; }
+    .tel th { white-space: nowrap; }
+    .tel.breed table { min-width: 34rem; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Blenderでボールジョイントを作る方法：3Dプリント用の寸法表つき",
+  "description": "可動フィギュアの関節を自作する手順。Blenderの標準機能だけで、3Dプリント用のボールジョイントを作ります。太さ10〜20 mmの寸法表、すき間の目安、曲がらないときの直し方つき。",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "ja",
+  "url": "https://dortus.com/ja/click-joints/gids/ball-joint-3d-print-blender/",
+  "mainEntityOfPage": "https://dortus.com/ja/click-joints/gids/ball-joint-3d-print-blender/",
+  "image": "https://dortus.com/click-joints/gids/ball-joint-3d-print-blender/3-exploded.jpg",
+  "about": [
+    "Blender",
+    "ボールジョイント",
+    "可動フィギュア",
+    "3Dプリント",
+    "クリアランス"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  }
+}
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="メインメニュー">
+        <a href="/ja/avatar/">アバターをフィギュアに</a>
+        <a class="btn btn-primary" href="/ja/click-joints/joint-check/?utm_source=dortus-gids-ja-ball-joint&amp;utm_medium=gids&amp;utm_campaign=nav" data-umami-event="naar-joint-check" data-umami-event-pagina="ja-gids-ball-joint" data-umami-event-plek="nav">無料チェック <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">ガイド &middot; 可動フィギュアの関節</p>
+          <h1 style="margin-bottom: 0.9rem">Blenderでボールジョイントを作る方法。3Dプリント用の寸法表つき</h1>
+          <p class="lede">机の上で、首や腕のポーズを変えて遊べるフィギュアを、自分の3Dプリンターで。その最初の壁が、関節です。球と穴を作るだけに見えて、実際には「入らない」「ゆるい」「少ししか曲がらない」が起きます。このページでは、Blenderの標準機能だけでボールジョイントを作る手順を、そのまま入力できる寸法表つきで説明します。</p>
+          <p style="margin-top:0.8rem">メニュー名は「日本語（英語）」で書いています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h2 id="short">先に答え：基本の寸法</h2>
+          <ul>
+            <li><strong>ボールの直径：</strong>関節の、いちばん細いところの約60%。太さ16 mmの腕なら、8〜9.5 mmです。</li>
+            <li><strong>すき間（クリアランス）：</strong>まず片側 0.2 mm。受けの直径は、ボールより 0.4 mm 大きくなります。</li>
+            <li><strong>受けの入り口：</strong>ボールの直径の約85〜90%。ボールより少し狭いので、押し込むとはまり、抜けにくくなります。</li>
+            <li><strong>受けのまわりの壁：</strong>1.5 mm以上。</li>
+            <li><strong>つなぎ目：</strong>まっすぐ切らずに、<strong>ボールと同じ中心の、大きな球</strong>で切ります。曲がる角度は、ここで大きく変わります。</li>
+          </ul>
+          <p>どれも出発点の数字です。プリンターや素材によって合う値は違うので、フィギュア全体の前に、関節を1か所だけプリントして確認してください。</p>
+
+          <h2 id="why">なぜ、まっすぐ切ると曲がらないのか</h2>
+          <p>よくある作り方は、腕を平らに切り、片方に球、もう片方に穴をつける方法です。ところが、これでは、切り口どうしの角がすぐにぶつかります。太さ16 mm、ボール8 mmの形で計算すると、次のようになりました。</p>
+          <div class="tel"><table>
+            <thead><tr><th>切り方</th><th>切り口のすき間</th><th>ぶつかる角度</th></tr></thead>
+            <tbody>
+              <tr><td>平らに切る</td><td>0.2 mm</td><td>約1.5&deg;</td></tr>
+              <tr><td>平らに切る</td><td>1 mm</td><td>約7.5&deg;</td></tr>
+              <tr><td>平らに切る</td><td>2 mm</td><td>約15&deg;</td></tr>
+              <tr><td><strong>大きな球で切る</strong></td><td><strong>0.2 mm</strong></td><td><strong>約26&deg;</strong></td></tr>
+            </tbody>
+          </table></div>
+          <p>平らに切ると、曲げるために大きなすき間が必要になり、関節が目立ちます。大きな球で切れば、片方が丸い山、もう片方が丸い皿になり、すき間は0.2 mmのまま、中で回ります。</p>
+
+          <figure class="frame">
+            <span class="frame-media"><img src="/click-joints/gids/ball-joint-3d-print-blender/3-exploded.jpg" alt="Blenderの画面。首のついたボールと、丸い山の形をした受け側のパーツを、軸の方向に離して表示している。ボール側の切り口は、皿のようにくぼんでいる。" width="1550" height="920" loading="lazy" /></span>
+            <figcaption><strong>目指す形。</strong>右のパーツは、皿の形にくぼんだ切り口から、首とボールが出ています。左のパーツは、先が丸い山になり、中に受けがあります。無料アドオン Click Joints で作った例の、Blenderの画面です。</figcaption>
+          </figure>
+
+          <h2 id="numbers">寸法表（単位はmm、曲がる角度は約25&deg;）</h2>
+          <p>切る場所の太さに近い列を使ってください。「高さ」は、ボールの中心を0としたときの、部品の中心の位置です。</p>
+          <div class="tel breed"><table>
+            <thead><tr><th>部品</th><th>太さ10</th><th>太さ12</th><th>太さ16</th><th>太さ20</th></tr></thead>
+            <tbody>
+              <tr><td>ボール：半径</td><td>3.0</td><td>3.5</td><td>4.0</td><td>6.0</td></tr>
+              <tr><td>受け：半径</td><td>3.2</td><td>3.7</td><td>4.2</td><td>6.2</td></tr>
+              <tr><td>首（円柱）：半径</td><td>1.5</td><td>1.7</td><td>2.0</td><td>3.1</td></tr>
+              <tr><td>首：深度／高さ</td><td>9／-4.5</td><td>10／-5</td><td>12／-6</td><td>14／-7</td></tr>
+              <tr><td>入り口（円錐）：半径1</td><td>6.3</td><td>7.1</td><td>8.5</td><td>10.7</td></tr>
+              <tr><td>入り口：半径2</td><td>2.1</td><td>2.5</td><td>2.9</td><td>4.3</td></tr>
+              <tr><td>入り口：深度／高さ</td><td>7.8／-5.1</td><td>8.7／-5.65</td><td>10.5／-6.75</td><td>12／-8</td></tr>
+              <tr><td>つなぎ目の球・小：半径</td><td>5.9</td><td>6.9</td><td>8.9</td><td>10.9</td></tr>
+              <tr><td>つなぎ目の球・大：半径</td><td>6.1</td><td>7.1</td><td>9.1</td><td>11.1</td></tr>
+            </tbody>
+          </table></div>
+          <p>この寸法で円柱を切り、少しずつ傾けて、2つのパーツがぶつかる角度を計算しました。4つの太さすべてで、約24〜27&deg;で初めて触れました。Blender 5.3.0 と 4.2 で組み立てても、4つとも、穴のない2つのパーツになりました。計算上の値で、プリントした結果ではありません。</p>
+
+          <h2 id="steps">Blenderで作る手順（太さ16 mmで練習）</h2>
+          <p>いきなりフィギュアを切らず、まず円柱で練習するのがおすすめです。できた2つは、そのままプリンターのテストに使えます。</p>
+
+          <h3 id="setup">1. mm単位にして、円柱を置く</h3>
+          <ol>
+            <li>新しいファイルを開き、最初からあるものをすべて消します（A キー、Delete キー）。</li>
+            <li>シーン（Scene）タブの単位（Units）で、単位の倍率（Unit Scale）を 0.001、長さ（Length）をミリメートル（Millimeters）にします。</li>
+            <li>Shift + A キーで、メッシュ &gt; 円柱（Mesh &gt; Cylinder）を追加します。左下に出るパネルで、半径（Radius）を 8 mm、深度（Depth）を 60 mm にします。画面右上の一覧で、名前を「元」に変えます。</li>
+            <li>続けて R キー、Z キー、1、Enter キーで、1&deg;だけ回します。見た目は変わりませんが、必ず行ってください。回さないと、円柱と球の点がぴったり重なり、手順3の計算が失敗することがあります。</li>
+          </ol>
+
+          <h3 id="tools">2. 道具になる形を、7つ作る</h3>
+          <p>どれも、同じ場所（原点）に追加します。3Dカーソルは動かさないでください（動かしたときは、Shift + C キーで原点に戻ります）。追加した直後に、左下のパネルで大きさを入力し、名前をつけてください。</p>
+          <ol>
+            <li><strong>ボール：</strong>UV球、半径 4 mm。セグメントは64、リングは32にすると、なめらかになります（ほかの球も同じ）。</li>
+            <li><strong>受け：</strong>UV球、半径 4.2 mm。</li>
+            <li><strong>首：</strong>円柱、頂点64、半径 2 mm、深度 12 mm。そのまま G キー、Z キー、-6、Enter キーで下げます。</li>
+            <li><strong>入り口：</strong>円錐（Cone）、頂点64、半径1が 8.5 mm、半径2が 2.9 mm、深度 10.5 mm。G キー、Z キー、-6.75、Enter キー。</li>
+            <li><strong>つなぎ目・小：</strong>UV球、半径 8.9 mm。</li>
+            <li><strong>つなぎ目・大：</strong>UV球、半径 9.1 mm。</li>
+            <li><strong>箱：</strong>立方体、サイズ 100 mm。G キー、Z キー、50.01、Enter キー。箱の底が、ボールの中心の高さに来ます。0.01だけずらすのは、球の点と箱の面がちょうど重なって、計算が失敗するのを避けるためです。</li>
+          </ol>
+
+          <h3 id="boolean">3. ブーリアンで切り分ける</h3>
+          <p>「元」を選び、Shift + D キー、Esc キーで複製します。1つを「ボール側」、もう1つを「受け側」とします。それぞれに、モディファイアー（Modifiers）タブで、モディファイアーを追加 &gt; 生成 &gt; ブーリアン（Add Modifier &gt; Generate &gt; Boolean）を、次の順番で追加します。ソルバー（Solver）は、どれも正確（Exact）のままにします。</p>
+          <div class="tel"><table>
+            <thead><tr><th>対象</th><th>順番に追加するブーリアン</th></tr></thead>
+            <tbody>
+              <tr><td><strong>箱</strong></td><td>合成（Union）：つなぎ目・小</td></tr>
+              <tr><td><strong>ボール側</strong></td><td>差分（Difference）：箱 &rarr; 差分：つなぎ目・大 &rarr; 合成：ボール &rarr; 合成：首</td></tr>
+              <tr><td><strong>受け側</strong></td><td>交差（Intersect）：箱 &rarr; 差分：受け &rarr; 差分：入り口</td></tr>
+            </tbody>
+          </table></div>
+          <p>道具の7つを選んで H キーで隠すと、2つのパーツだけが見えます。隠しても、ブーリアンは効いたままです。</p>
+
+          <h3 id="check">4. 曲げて確認する</h3>
+          <ol>
+            <li>確認用のコピーを作ります。ボール側と受け側を選び、Shift + D キー、Esc キーで複製し、そのままオブジェクト &gt; 変換 &gt; メッシュ（Object &gt; Convert &gt; Mesh）を選びます。元の2つは H キーで隠します。</li>
+            <li>コピーの受け側だけを選び、R キー、X キー、20、Enter キーで20&deg;傾けます。練習の円柱では、回転の中心がボールの中心と同じなので、そのまま正しく回ります。</li>
+            <li>2つのパーツが、どこかで重なっていないか見ます。Alt + Z キーで透かすと、中が見やすくなります。20&deg;では重ならず、27&deg;まで傾けると首が入り口に当たります。</li>
+            <li>確認が終わったら、コピーを削除し、元の2つを画面右上の一覧の目のアイコンで表示します。</li>
+          </ol>
+
+          <p>コピーを使うのには理由があります。ブーリアンが残ったままのパーツを傾けると、外側だけが傾き、受けの穴は元の向きのままです。これでは、ぶつかっていても重なって見えません。</p>
+
+          <h3 id="export">5. 1つずつ書き出す</h3>
+          <p>ボール側だけを選び、ファイル &gt; エクスポート &gt; STL（File &gt; Export &gt; STL）で、選択物のみ（Selection Only）をオンにします。モディファイアーを適用（Apply Modifiers）はオン、スケール（Scale）は1のままです。受け側も同じように書き出します。</p>
+
+          <h2 id="figure">自分のフィギュアに使うとき</h2>
+          <ul>
+            <li><strong>先に、閉じた1つのメッシュにします。</strong>穴や、厚みのない布があると、ブーリアンが失敗します。直し方は<a href="/ja/avatar/gids/vrm-to-stl/#thickness">VRMをSTLに変換する方法</a>の手順5と6にあります。大きさも、先に決めておきます。点の多いメッシュでは、ブーリアンに時間がかかります。止まったように見えても、しばらく待ってください。</li>
+            <li><strong>道具をまとめて動かします。</strong>隠した道具は選べないので、先に Alt + H キーで表示します。関節の中心に Shift + 右クリックで3Dカーソルを置き、正面と横の両方から、腕の真ん中にあるか確認します。次に、道具をすべて選び、最後に「ボール」を Shift + クリックします。3Dビューの上のピボットポイントをアクティブ要素（Active Element）に変え、オブジェクト &gt; スナップ &gt; 選択物 &rarr; カーソル（オフセット維持）（Object &gt; Snap &gt; Selection to Cursor (Keep Offset)）を選びます。これで、ボールの中心がカーソルに合います。</li>
+            <li><strong>箱は、切り離したい手足の側に向けます。</strong>手足が真上に伸びていないときは、ピボットポイントをアクティブ要素のままにして、道具をまとめて R キーで回します。</li>
+            <li><strong>箱は、切り離したい手足だけを囲む大きさにします。</strong>大きすぎると、反対の腕や髪まで切れます。</li>
+            <li><strong>曲げて確認するときは、</strong>手順4と同じようにコピーを作り、ピボットポイントを3Dカーソル（3D Cursor）に変えてから傾けます。関節の中心で回るようになります。</li>
+            <li><strong>つなぎ目の球は、手足の表面より外に出します。</strong>ボールの中心から、いちばん遠い表面までの距離に、約1 mm足した半径が目安です。小と大の差は 0.2 mm のままにします。</li>
+          </ul>
+
+          <h2 id="trouble">プリントしてみて、合わなかったら</h2>
+          <div class="tel"><table>
+            <thead><tr><th>症状</th><th>変えるところ</th></tr></thead>
+            <tbody>
+              <tr><td>きつくて入らない、回らない</td><td>「受け」の半径を 0.05〜0.1 mm ずつ大きくします。</td></tr>
+              <tr><td>ゆるくて、ポーズが保てない</td><td>「受け」の半径を 0.05 mm ずつ小さくします。</td></tr>
+              <tr><td>すぐ抜ける</td><td>「入り口」を少し下げて（G キー、Z キー、-0.2）、口を狭くします。</td></tr>
+              <tr><td>首が折れる</td><td>首を太くします。太くするほど、曲がる角度は小さくなります。太さ16 mmの例では、半径2.3 mmで約21&deg;です。FDM方式では、一般に層と層の間が折れやすいので、首を横に寝かせた向きでも試します。</td></tr>
+              <tr><td>受けのまわりが割れる</td><td>壁が薄すぎます。ボールを小さくするか、フィギュア全体を大きくします。</td></tr>
+            </tbody>
+          </table></div>
+          <p>すき間の目安は、情報源によっても違います。3DプリンターメーカーのFlashforgeは、FDM方式のPLAやPETGについて、摩擦で止まる関節に0.2〜0.3 mm、なめらかに動かすなら0.4〜0.5 mmをすすめています（<a href="https://www.flashforge.com/blogs/news/how-to-3d-print-action-figures">英語の記事</a>）。同じ記事では、レジンの目安は0.05〜0.1 mmと、もっと小さくなっています。0.1 mmの差で固さが大きく変わるので、すき間だけを変えたテスト用のパーツを、いくつか並べて出すのが近道です。</p>
+
+          <h2 id="buy">市販の関節を使うほうがいい場合</h2>
+          <p>何度も動かして遊ぶなら、市販のボールジョイントを組み込む方法もあります。自作の関節を何十時間も試したあとで、市販品に戻ったという<a href="https://note.com/tibimeka_ws777/n/n2aae34f33f83">製作者の記録</a>もあります。理由は、くり返し動かすと、保持力が落ちてしまうことでした。その場合は、受けの外側の寸法に合わせて、差分で円柱の穴をあけるだけです。部品の寸法は、買う前にメーカーのページで確認してください。</p>
+          <p>ひじやひざには、どの方向にも曲がるボールより、1方向にだけ曲がって止まるヒンジのほうが向いています。</p>
+
+          <h2 id="addon">ここまでの作業を、ボタン1つで：無料の Click Joints</h2>
+          <p>私たちは、この「大きな球で切る」ボールジョイントを自動で作る、無料のBlenderアドオンを公開しています。このページの寸法も、同じ考え方で計算したものです。</p>
+          <ol>
+            <li>関節を入れたい場所を Shift + 右クリックします。</li>
+            <li><em>Place joint</em> を押します。ボールの大きさは自動で選ばれます。</li>
+            <li>壁の厚みと曲がる角度を画面で確認して、STLで書き出します。</li>
+          </ol>
+
+          <figure class="frame">
+            <span class="frame-media"><img src="/click-joints/gids/ball-joint-3d-print-blender/4-too-far.jpg" alt="Blenderの画面。ボールジョイントを限界より傾けたところ。分度器の20度を超えた部分と、首が受けに当たる場所が赤く表示されている。" width="1550" height="920" loading="lazy" /></span>
+            <figcaption><strong>曲げすぎると、当たる場所が赤くなります。</strong>この例では、20&deg;が限界です。Blender 5.3 の画面で、プリントした写真ではありません。</figcaption>
+          </figure>
+
+          <p>無料版は、関節を1か所ずつ入れます。はじめての方は、<a href="/ja/click-joints/free/">サンプルキャラクターの両ひざで練習する9つの手順</a>からどうぞ。アドオンの画面は英語です。</p>
+          <p>全身の関節を1か所ずつ作るのは大変、という方には、有料の <a href="/ja/avatar/">Click Joints Pro</a>（BOOTH ¥3,000、買い切り）があります。キャラクターのボーンを読み取り、首、肩、ひじ、股関節、ひざの9か所を対象に、まとめて関節を入れます。ひじとひざは、止まる角度のあるヒンジです。結果はモデルによって違い、スキップされる関節もあります。VRoidの .vrm なら、どこに入りそうかを、先に無料でチェックできます。</p>
+        </div>
+
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+          <a class="btn btn-primary" href="/ja/click-joints/joint-check/?utm_source=dortus-gids-ja-ball-joint&amp;utm_medium=gids&amp;utm_campaign=check" data-umami-event="naar-joint-check" data-umami-event-pagina="ja-gids-ball-joint">どこに関節が入る？無料チェック <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://dortus.booth.pm/items/9296940?utm_source=dortus-gids-ja-ball-joint-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-booth-gratis" data-umami-event-pagina="ja-gids-ball-joint">無料版 Click Joints（BOOTH、¥0）</a>
+          <a class="btn btn-line" href="https://dortus.booth.pm/items/9296907?utm_source=dortus-gids-ja-ball-joint-pro&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-gids-ball-joint">Click Joints Pro（BOOTH、¥3,000）</a>
+          <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-ja-ball-joint&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="ja-gids-ball-joint">Gumroadで購入（$19）</a>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem">Gumroad：$19<span data-sale-only hidden>、12月26日までは30%オフの$13.30</span>。価格は税抜です。日本を含む対象地域では、購入時に税が加算されます。</p>
+        <p class="small" style="margin-top:.3rem">BOOTHのアカウントがない方は、<a href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-ja-ball-joint-extensions&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="ja-gids-ball-joint">Blender Extensions</a>から無料版を入手できます。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints は <a href="/">Dortus</a> が作っています。Blender は Blender Foundation の商標です。VRoid と VRChat はそれぞれの所有者の商標です。Dortus は Blender Foundation、pixiv（VRoid）、VRChat とは関係ありません。
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="/ko/click-joints/sale-ko.js" defer></script>
+</body>
+</html>
