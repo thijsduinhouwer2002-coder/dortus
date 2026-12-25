@@ -31,7 +31,7 @@
     "name": "Click Cuts",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Blender 4.5 or newer (Windows, macOS, Linux)",
-    "softwareVersion": "1.1.21",
+    "softwareVersion": "1.1.22",
     "url": "https://dortus.com/click-cuts/",
     "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" }
@@ -48,6 +48,27 @@
     .cc-panel h3:first-child { margin-top: 0; }
     .prose p + p { margin-top: 0.8rem; }
     .cc-shot { margin: 1.8rem 0 0; }
+    .cc-hero { display: grid; gap: 1.2rem; }
+    .cc-hero h1 { margin-bottom: 0; }
+    .cc-hero .eyebrow { margin-bottom: 0.7rem; }
+    .cc-hero .lede { margin-bottom: 1.2rem; }
+    .cc-hero-film video { background: #0b0710; cursor: pointer; }
+    .cc-compare { max-width: 46rem; }
+    .cc-hero-film { position: relative; }
+    .cc-pause { position: absolute; top: 0.6rem; left: 0.6rem; padding: 0.3rem 0.7rem; min-height: 1.75rem; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 6px; background: rgba(11, 7, 16, 0.7); color: #fff; font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    @media (min-width: 900px) {
+      .cc-small { display: none; }
+      .cc-hero { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 3rem; }
+      .cc-hero-film { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+      .cc-hero-head { align-self: end; }
+    }
+    @media (max-width: 899px) {
+      .cc-wide { display: none; }
+      .cc-hero-film figcaption { padding: 0.45rem 0.8rem; font-size: 0.82rem; }
+      .world-hero { padding-top: 1.4rem; }
+      .cc-hero-body { display: flex; flex-direction: column; }
+      .cc-hero-body .btns { order: -1; margin-bottom: 1rem; }
+    }
     main [id] { scroll-margin-top: 5.5rem; }
   </style>
 </head>
@@ -71,23 +92,68 @@
   <main id="main">
 
     <section class="world-hero world-hero-blue">
-      <div class="wrap">
-        <p class="eyebrow enter enter-1">Click Cuts &middot; Pick your printer. Click once. Every part fits.</p>
-        <h1 class="enter enter-1">Click Cuts guide: split models for 3D printing in Blender</h1>
-        <p class="lede enter enter-2">
-          Is your model too big for your 3D printer? Pick your printer and click Split to fit. Click Cuts plans the cuts, adds pins and part numbers where they fit, and checks every part.
-        </p>
-        <div class="btns enter enter-2">
-          <a class="btn btn-light" href="https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-cuts&amp;utm_campaign=hero" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="click-cuts" data-umami-event-plek="hero">Get Click Cuts, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-line" href="#start">Read the guide <span class="arrow" aria-hidden="true">&darr;</span></a>
+      <div class="wrap cc-hero">
+        <div class="cc-hero-head">
+          <p class="eyebrow">Click Cuts &middot; Blender add-on</p>
+          <h1>Too big for your 3D printer? Split it in one click.</h1>
         </div>
-        <p class="small enter enter-2" style="margin: 0.9rem 0 0">$19 once on Gumroad, excluding tax &middot; 14-day money back guarantee &middot; Blender 4.5 or newer</p>
-        <p class="note tool-note enter enter-2" style="margin-top: 1.4rem">No Blender? <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-click-cuts">Split your STL in the browser, free</a>: pick your printer, click Split and get parts that fit your bed, with pin holes on both sides of each cut that has room for one. Your file is not uploaded.</p>
-        <figure class="frame enter" style="margin: 2.4rem 0 0">
-          <span class="frame-media">
-            <img src="hero.jpg" alt="Click Cuts. Pick your printer. Click once. Every part fits. Left: a horse statue, 520 mm tall, sticks far out of a gold box that marks a 256 mm printer bed. Right, after 1 click: the same statue in 12 colored parts with 48 pins, every part fits the bed." width="1600" height="900" style="display:block; width:100%; height:auto" />
-          </span>
+        <figure class="frame cc-hero-film">
+          <video id="cc-loop" src="split-loop.mp4" poster="split-loop.jpg" width="1000" height="800" autoplay muted loop playsinline aria-label="A 520 mm horse statue next to a gold box that marks a 256 mm printer bed. It splits into 12 colored parts with pins and goes back together."></video>
+          <button type="button" class="cc-pause" id="cc-pause" hidden>Pause</button>
+          <figcaption><span class="cc-wide">520 mm statue, 256 mm bed: 12 parts with pins. Rendered in Blender with the add-on&rsquo;s own cuts.</span><span class="cc-small">Render: a 520 mm statue in 12 parts, with pins.</span></figcaption>
         </figure>
+        <div class="cc-hero-body">
+          <p class="lede">Pick your printer and click Split to fit. Click Cuts splits your model into parts for your printer bed and adds pins, pin holes and part numbers where they fit.</p>
+          <div class="btns">
+            <a class="btn btn-light" href="https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-cuts&amp;utm_campaign=hero" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="click-cuts" data-umami-event-plek="hero">Get Click Cuts, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-line" href="#film">See it on a helmet <span class="arrow" aria-hidden="true">&darr;</span></a>
+          </div>
+          <p class="small" style="margin: 0.9rem 0 0">$19 once on Gumroad, excluding tax &middot; 14-day money back guarantee &middot; Blender 4.5 or newer</p>
+          <p class="small" style="margin: 0.5rem 0 0">No Blender? <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-click-cuts">Split your STL in the browser, free</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="film">
+      <div class="wrap">
+        <div class="head">
+          <h2>A 36 cm helmet on an 18 cm printer</h2>
+          <p class="lede">In this film Click Cuts splits a helmet for a Bambu Lab A1 mini into 12 parts that all fit the bed, without placing a single cut by hand. Where the 4 mm wall is too thin for a pin, the pin goes into a small block on the inside. Two small joints have no room for a pin, and the panel tells you which.</p>
+        </div>
+        <figure class="frame cc-shot">
+          <video id="cc-helmet" src="helmet.mp4" poster="helmet.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="Film with voice, 1 minute 35: splitting a helmet for a small 3D printer in Blender with Click Cuts.">
+            <track kind="captions" src="helmet.vtt" srclang="en" label="English" default />
+          </video>
+          <figcaption><strong>1 minute 35, with sound.</strong> Real Blender recording and renders of the split helmet, not photos of a print.</figcaption>
+        </figure>
+        <div class="btns" style="margin-top: 1.6rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-cuts&amp;utm_campaign=film" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="click-cuts" data-umami-event-plek="film">Get Click Cuts, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-grey" id="compare">
+      <div class="wrap">
+        <div class="head">
+          <h2>Free splitter or Click Cuts?</h2>
+          <p class="lede">Our free browser splitter makes parts with pin holes too. For a simple model it may be all you need. Click Cuts is for when you want a say in the cuts, or have thin walls, magnets or many parts.</p>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <table class="cc-compare">
+            <thead><tr><th scope="col"><span class="visually-hidden">What</span></th><th scope="col">Free splitter</th><th scope="col">Click Cuts, $19</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Works in</th><td>Your browser</td><td>Blender 4.5 or newer</td></tr>
+              <tr><th scope="row">Cuts</th><td>Planned for you</td><td>Planned for you. Move them, or draw your own</td></tr>
+              <tr><th scope="row">Joints</th><td>Pins</td><td>Pins, disc magnets or rods (magnets and rods not included)</td></tr>
+              <tr><th scope="row">Thin walls, like a helmet</th><td>No pins where the wall is too thin</td><td>Pins in small blocks on the inside, where there is room</td></tr>
+              <tr><th scope="row">Part numbers</th><td>In the file names only</td><td>Engraved, where there is room</td></tr>
+              <tr><th scope="row">Fit test</th><td>On a <a href="/tools/pins/">separate free page</a></td><td>Built in, and remembered per printer and material</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="btns" style="margin-top: 1.6rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-cuts&amp;utm_campaign=compare" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="click-cuts" data-umami-event-plek="compare">Get Click Cuts, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
       </div>
     </section>
 
@@ -95,7 +161,7 @@
       <div class="wrap">
         <div class="in-short-card">
           <h2 id="in-short-title" class="in-short-label">In short</h2>
-          <p>Click Cuts is a Blender add-on that splits a model that is too big for your 3D printer into parts that fit your bed. You pick your printer and click Split to fit: it plans the cuts, adds round pins or holes for disc magnets and engraves part numbers where they fit, and checks every part. A small fit test print tells you which clearance fits your printer. Use it in Blender 4.5 or newer (<a href="#faq-blender">why</a>). This page is the full guide.</p>
+          <p>Click Cuts is a Blender add-on that splits a model that is too big for your 3D printer into parts that fit your bed. You pick your printer and click Split to fit: it plans the cuts, adds round pins or holes for disc magnets and engraves part numbers where they fit, and checks every part. A small fit test print tells you which clearance fits your printer. Use it in Blender 4.5 or newer (<a href="#faq-blender">why</a>). The full guide is below.</p>
           <ul class="cc-toc" aria-label="On this page">
             <li><a href="#start">Getting started</a></li>
             <li><a href="#fit-test">Fit test</a></li>
@@ -116,7 +182,7 @@
           <h2>Getting started</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p id="install"><strong>Install:</strong> open Blender 4.5 or newer. On Linux, get Blender from blender.org. The version from Ubuntu&rsquo;s own packages does not cut properly. Drag click_cuts-1.1.21.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
+          <p id="install"><strong>Install:</strong> open Blender 4.5 or newer. On Linux, get Blender from blender.org. The version from Ubuntu&rsquo;s own packages does not cut properly. Drag click_cuts-1.1.22.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
           <p><strong>Open the panel:</strong> in the 3D viewport press N and open the Click Cuts tab. Or click your model, then right-click it and choose Split to fit (Click Cuts): it splits and opens the tab for you.</p>
           <h3 id="first-split">Your first split</h3>
           <ol class="cc-steps">
@@ -267,7 +333,7 @@
           </details>
           <details>
             <summary>How do I install it?</summary>
-            <p>Drag click_cuts-1.1.21.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.</p>
+            <p>Drag click_cuts-1.1.22.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.</p>
           </details>
           <details id="faq-folder">
             <summary>The install failed or I got a folder instead of a zip. What now?</summary>
@@ -430,5 +496,6 @@
   </footer>
 
   <script src="/site.js" defer></script>
+  <script src="film.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:03.136
+This helmet is thirty-six centimeters tall.
+
+00:00:03.186 --> 00:00:05.935
+Too big for a small printer in one piece.
+
+00:00:05.985 --> 00:00:10.100
+So let's split it into parts that fit, with pins, in Blender.
+
+00:00:10.917 --> 00:00:14.616
+This box is the print space of a Bambu Lab A1 mini.
+
+00:00:14.666 --> 00:00:17.188
+Eighteen centimeters on every side.
+
+00:00:17.238 --> 00:00:19.247
+The helmet is twice as tall.
+
+00:00:20.000 --> 00:00:23.040
+We're using Click Cuts, our add-on for Blender.
+
+00:00:23.090 --> 00:00:24.750
+Press N, and open its tab.
+
+00:00:25.458 --> 00:00:26.525
+Pick your printer.
+
+00:00:26.575 --> 00:00:27.518
+Not in the list?
+
+00:00:27.568 --> 00:00:29.628
+Then type in the size of your bed.
+
+00:00:30.417 --> 00:00:32.927
+Click the helmet, and then click Split to fit.
+
+00:00:34.125 --> 00:00:34.691
+That's it.
+
+00:00:34.741 --> 00:00:37.215
+Twelve parts, and every one fits the bed.
+
+00:00:37.265 --> 00:00:39.555
+You didn't have to place a single cut.
+
+00:00:40.458 --> 00:00:41.476
+Now look inside.
+
+00:00:41.526 --> 00:00:45.147
+The wall of this helmet is only four millimeters thick.
+
+00:00:45.197 --> 00:00:46.882
+That's too thin for a pin.
+
+00:00:46.932 --> 00:00:52.288
+So Click Cuts adds small round blocks on the inside, with the pin holes in there.
+
+00:00:52.338 --> 00:00:55.092
+The pins line the parts up while you glue.
+
+00:00:55.142 --> 00:00:58.028
+And from the outside, you only see the seam.
+
+00:00:58.833 --> 00:01:01.950
+Two small joints have no room for a pin at all.
+
+00:01:02.000 --> 00:01:06.463
+The panel tells you which ones, so you know where to use only glue.
+
+00:01:07.250 --> 00:01:08.446
+Got a bigger printer?
+
+00:01:08.496 --> 00:01:10.700
+Pick it, and click Split to fit again.
+
+00:01:11.917 --> 00:01:16.087
+On a Bambu Lab A1, the same helmet is only four parts.
+
+00:01:16.875 --> 00:01:19.116
+Every printer is a little different.
+
+00:01:19.166 --> 00:01:21.279
+So print the small fit test first.
+
+00:01:21.329 --> 00:01:24.015
+It shows you how tight your pins should be.
+
+00:01:25.000 --> 00:01:26.726
+Then click Export parts.
+
+00:01:26.776 --> 00:01:30.500
+You get one STL file for every part, plus the pins.
+
+00:01:31.583 --> 00:01:35.587
+So, pick your printer, click once, and print it in parts.
+
