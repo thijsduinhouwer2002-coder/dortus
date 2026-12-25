@@ -40,8 +40,8 @@
       { "@type": "HowToStep", "name": "Import the .vrm", "text": "Install the VRM add-on from Blender Extensions and import the file, or rename a copy to .glb and use the glTF importer. Delete the start cube first." },
       { "@type": "HowToStep", "name": "Pose it and keep the pose", "text": "Pose the model in Pose Mode, apply the shape keys you want, then apply the Armature modifier." },
       { "@type": "HowToStep", "name": "Merge, then scale to millimetres", "text": "Merge split corners with M, By Distance. Set Unit Scale to 0.001 and Length to Millimeters, measure the height of the whole model, scale the meshes and the skeleton together by the height you want divided by that number, and apply the scale." },
-      { "@type": "HowToStep", "name": "Give it thickness", "text": "Add a Solidify modifier to hair, skirts and sleeves, about 1.5 mm at 300 mm tall. Set Mode to Complex for a separate skirt, and leave it on Simple for hair and for a dress in one piece with its sleeves." },
-      { "@type": "HowToStep", "name": "Fuse and check", "text": "Convert the modifiers to mesh, join the meshes, fuse them into one closed mesh with a Voxel Remesh of 0.5 mm, delete loose crumbs, and check for open edges with the 3D Print Toolbox." },
+      { "@type": "HowToStep", "name": "Give it thickness", "text": "Add a Solidify modifier to hair, skirts and sleeves, at 300 mm tall about 1.5 mm for clothes and 1 mm with Offset 1 for hair. Leave Mode on Simple for hair and for dresses and tops with sleeves, and start with Complex for a separate skirt. Delete the eyelashes and eyebrows, but keep the eyes." },
+      { "@type": "HowToStep", "name": "Fuse and check", "text": "Save under a new name, convert the modifiers to mesh and join the meshes. Fuse them into one closed mesh with a Voxel Remesh of 0.5 mm with Volume off under Preserve. Delete loose crumbs, add a Smooth modifier with Repeat 10, and check for open edges with the 3D Print Toolbox." },
       { "@type": "HowToStep", "name": "Export STL", "text": "File, Export, STL, with Selection Only on, Scale at 1 and Scene Unit off." }
     ],
     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
@@ -120,26 +120,38 @@
 
           <h3 id="thickness">Step 4: give the thin parts thickness</h3>
           <p>Is the skirt part of the body mesh? Split it off first: select the body, press Tab, A, P and choose <em>By Material</em>, then Tab again. On VRoid models a piece of the back hair can be in the body mesh too. It needs thickness like the rest of the hair.</p>
-          <p>Then add a <em>Solidify</em> modifier to each thin part. For <em>Thickness</em>, use about 1 mm at 150 mm tall and 1 to 2 mm at 300 mm; we used 1.5 mm. The right <em>Mode</em> depends on the part:</p>
+          <p>Then add a <em>Solidify</em> modifier to each thin part: Modifier tab (the wrench), Add Modifier, Generate. For <em>Thickness</em>, use about 1 mm at 150 mm tall and 1 to 2 mm at 300 mm. We used 1.5 mm for clothes and 1 mm for hair. The other settings depend on the part:</p>
           <ul>
-            <li><strong>Hair: leave Mode on Simple.</strong> <em>Complex</em> gave long spikes on five of the six VRoid models we tried. <em>Simple</em> gave none.</li>
-            <li><strong>Dress in one piece with its sleeves: leave Mode on Simple.</strong> On our sample avatar <em>Complex</em> gave two spikes of about 7 mm at the armpits, and <em>Simple</em> gave none.</li>
-            <li><strong>Separate skirt: set Mode to Complex.</strong> Do you see spikes? Go back to <em>Simple</em>.</li>
-            <li><strong>Sleeves, coat tails and ribbons:</strong> start with <em>Complex</em>. Do you see spikes? Go back to <em>Simple</em>.</li>
+            <li><strong>Hair: leave Mode on Simple and set Offset to 1,</strong> so the hair grows outward. Hair is so thin that thickness on the inside pokes out on the other side. <em>Complex</em> gave long spikes on five of the six VRoid models we tried. <em>Simple</em> gave none.</li>
+            <li><strong>Dresses and tops with sleeves: leave Mode on Simple.</strong> <em>Complex</em> gave spikes on all three we tried, such as two of about 7 mm at the armpits of a dress.</li>
+            <li><strong>Separate skirts, trousers, coat tails and ribbons: start with Complex.</strong> Do you see spikes? Go back to <em>Simple</em>.</li>
           </ul>
-          <p>Delete eyelashes and eyebrows if they are separate pieces: they are too small to print. Keep the white of the eyes. When we deleted every eye part, the whole face fell out in step 5.</p>
+          <p><strong>Clean up the face.</strong> Eyelashes and eyebrows are loose sheets, too small to print. This removes them:</p>
+          <ol>
+            <li>Select the face mesh and press / to see only the face (or choose View, Local View, Toggle Local View).</li>
+            <li>Press Tab, then Alt A. Point at the nose and press L. Point at each eye and press L too.</li>
+            <li>Press Ctrl I, then X and <em>Vertices</em>. Press Tab and / to go back.</li>
+          </ol>
+          <p>Do not skip the eyes: when we deleted every eye part, the face fell out in step 5.</p>
 
           <h3 id="fuse">Step 5: fuse it into one closed mesh</h3>
           <ol>
-            <li>Delete skin that sits fully under clothes.</li>
-            <li>Save your file first, so you can come back and make a part thicker later. Then select all meshes and choose Object, Convert, Mesh. This makes the thickness from step 4 real. If you join first, Blender keeps the modifiers of only one object.</li>
+            <li>Does skin poke through the clothes? Delete the skin that sits fully under them.</li>
+            <li>Choose File, Save As and give the file a new name, so you can come back and make a part thicker later.</li>
+            <li>Select all meshes and choose Object, Convert, Mesh. This makes the thickness from step 4 real. If you join first, Blender keeps the modifiers of only one object.</li>
             <li>Join all meshes into one (Ctrl J).</li>
-            <li>Open the <em>Data</em> tab (green triangle) and its <em>Remesh</em> panel. Choose <em>Voxel</em>, set <em>Voxel Size</em> to 0.5 mm and click <em>Voxel Remesh</em>. This makes one closed, solid shape. Smaller, such as 0.3 mm, is sharper but slower. Change the number before you click: it starts at 0.1 mm, and that can use up your memory.</li>
-            <li>Look closely at the hair, fingers and skirt. Thin parts can disappear in this step: press Ctrl Z to go back, make them thicker and try again.</li>
-            <li>Remove loose crumbs: in Edit Mode, press Alt A to deselect, hover over the figure and press L, then Ctrl I to invert, then X and <em>Vertices</em>.</li>
+            <li>Open the <em>Data</em> tab (green triangle) and its <em>Remesh</em> panel. Choose <em>Voxel</em> and set <em>Voxel Size</em> to 0.5 mm. Do this before you click anything else: it starts at 0.1 mm, and that can use up your memory. Turn off <em>Volume</em> under Preserve, then click <em>Voxel Remesh</em>. This makes one closed, solid shape.</li>
+            <li>Look closely at the hair, fingers and skirt. Thin parts can disappear in this step. If so, go back to the file you saved, make them thicker and try again.</li>
+            <li>Remove loose crumbs: press Tab, then Alt A. Point at the figure and press L, then Ctrl I, then X and <em>Vertices</em>. Press Tab again.</li>
+            <li>Smooth out the small steps: in the Modifier tab, choose Add Modifier, Deform, <em>Smooth</em> and set <em>Repeat</em> to 10. The STL export includes it.</li>
             <li>Check the mesh with the free <strong>3D Print Toolbox</strong> (on Blender Extensions): no open edges, no intersecting faces.</li>
           </ol>
-          <p>With these settings and 0.5 mm voxels, a VRoid sample avatar came out 299.9 mm tall with 0 open edges in Blender 5.3.0: one large piece and about 20 crumbs to delete. We measured this in Blender, not on a print.</p>
+          <p><strong>What to expect.</strong> We tried this on three VRoid models in Blender 5.3.0. After deleting 13 to 19 crumbs, each was one piece with 0 open edges, 300.6 to 301.1 mm tall. How clean it looks depends on the model:</p>
+          <ul>
+            <li><strong>Hair:</strong> no spikes, but you still see small steps.</li>
+            <li><strong>Eyes:</strong> almost flat and ready to paint on two models, hollow and rough on the third.</li>
+            <li><strong>Clothes:</strong> a dress came out clean. A pleated skirt and wide trousers came out blocky.</li>
+          </ul>
 
           <h3 id="export">Step 6: export STL</h3>
           <p>Select the mesh and use File, Export, STL (.stl), with <em>Selection Only</em> on. Leave <em>Scale</em> at 1 and <em>Scene Unit</em> off. Open it in your slicer and check the height: it should match the millimetres from step 3. Is it 1000 times too small, such as 0.3 instead of 300 mm? Then <em>Scene Unit</em> was on. Want colours or several parts in one file? 3MF can do that, but Blender needs an extra add-on to export it.</p>
