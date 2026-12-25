@@ -92,6 +92,11 @@
             <li><strong>The wall is too thin.</strong> The hollow eats into the part. Next to the socket only a thin skin is left, and it cracks when you push the ball in.</li>
             <li><strong>It does not bend far.</strong> The neck of the ball hits the rim of the socket after a few degrees. You find out when the figure can not lift its arm.</li>
           </ul>
+          <p>Two more traps are in Blender itself:</p>
+          <ul>
+            <li><strong>Points that line up exactly.</strong> If you practise on a plain cylinder with spheres on the same axis, the Boolean can fail. We built a joint with a round cut, made with a larger sphere around the ball, in limbs of 10, 12, 16 and 20 mm: three of the four came out broken. Turn the limb cylinder 1&deg; first (R, Z, 1, Enter), before you copy it or add a Boolean. Then all four came out closed.</li>
+            <li><strong>A bend test that never hits.</strong> While the Boolean modifiers are still live, the hollow does not turn along with the part, so you see no collision at any angle. Duplicate both parts (Shift D, Esc), choose Object, Convert, Mesh, and hide the originals. Put the 3D cursor in the centre of the ball, set the pivot point to 3D Cursor and rotate one part of the copy.</li>
+          </ul>
           <p>The steps below use Click Joints, a free Blender add-on made by us at Dortus. It does the cut and shows those three numbers on the model. If you prefer to work by hand, the numbers in the section <a href="#numbers">What gap and wall to use</a> still apply. Want the joint to come off the printer already assembled? See <a href="/click-joints/gids/print-in-place-joints/">print-in-place joints for figures</a>.</p>
 
           <h3 id="steps">Step by step</h3>

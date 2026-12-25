@@ -36,7 +36,7 @@
       { "@type": "HowToStep", "name": "Pick a joint per body part", "text": "Hinges for elbows, knees and ankles, which bend one way. Ball joints for shoulders, hips and neck, which turn in all directions." },
       { "@type": "HowToStep", "name": "Check the model", "text": "Millimetres, watertight, and arms and legs that do not touch the body where the joint goes." },
       { "@type": "HowToStep", "name": "Cut and model the joint", "text": "Cut the limb at the joint and model a ball and socket or a hinge pin, with a clearance of about 0.20 mm." },
-      { "@type": "HowToStep", "name": "Check the range", "text": "Rotate the part to see how far it bends before it hits, and add an end stop on a hinge." },
+      { "@type": "HowToStep", "name": "Check the range", "text": "Apply the Booleans on a copy, rotate the part to see how far it bends before it hits, and add an end stop on a hinge." },
       { "@type": "HowToStep", "name": "Print a test", "text": "Print a small test with several clearances before the full figure, then export every part as STL or 3MF." }
     ],
     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
@@ -102,10 +102,12 @@
           <h3 id="ball">A ball joint by hand</h3>
           <ol>
             <li>Put the 3D cursor in the middle of the limb, where it should turn (Shift right click on the surface, then move it inward).</li>
-            <li>Cut the limb there: Bisect with Fill, keeping both sides as separate objects.</li>
+            <li>Practising on a plain cylinder? Turn it 1&deg; around its own axis first. If its points line up exactly with those of a sphere, a Boolean can fail.</li>
+            <li>Duplicate the limb, so you have one object for each side. On both, use Bisect with Fill and clear the half you do not need. Do not cut through the centre of the ball: let the socket part reach past it, or the ball falls out. On a 16 mm limb with an 8 mm ball, 2 mm past the centre gave an opening of 7.4 mm.</li>
+            <li>Leave a gap between the two cut faces, or a flat cut can not turn. In that same limb the faces hit at 1.5&deg; with a 0.2 mm gap and at 15&deg; with 2 mm. A round cut, made with a larger sphere around the centre of the ball, hit at 26&deg; with a 0.2 mm gap. We measured that in Blender.</li>
             <li>Add a UV sphere for the ball, with a short neck (a cylinder) into one part, and join them with a Boolean Union.</li>
             <li>On the other part, a Boolean Difference with a copy of the ball that is a little bigger: the socket. The difference in radius is your clearance.</li>
-            <li>Rotate the part and watch where the neck hits the socket edge. That is how far it turns.</li>
+            <li>Check the bend on a copy: duplicate both parts, choose Object, Convert, Mesh, and hide the originals. With live Booleans the hollow does not turn along, so you never see a collision. Put the 3D cursor in the middle of the ball, set the pivot point to 3D Cursor, rotate one part and watch where the neck or the cut faces hit. That is how far it turns.</li>
           </ol>
           <p>Full walk-through with numbers: <a href="/click-joints/gids/ball-joint-3d-print-blender/">ball joint for 3D printing in Blender</a>.</p>
 
@@ -114,7 +116,7 @@
             <li>Cut the limb at the knee or elbow.</li>
             <li>Model a tongue on one part and a fork on the other, with a hole across both for a pin.</li>
             <li>Make the pin thinner than the hole, with your clearance on every side. 0.2 mm all round means the hole is 0.4 mm wider than the pin: a 5 mm hole gets a 4.6 mm pin.</li>
-            <li>Add a block behind the joint so it stops before it bends backwards. Rotate it in Blender to check where it stops.</li>
+            <li>Add a block behind the joint so it stops before it bends backwards. Apply the Booleans on a copy, then rotate it in Blender to check where it stops.</li>
           </ol>
           <p>Full walk-through: <a href="/click-joints/gids/hinge-joint-3d-print-blender/">hinge joint with an end stop</a>.</p>
 

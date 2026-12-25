@@ -30,19 +30,19 @@
     "@context": "https://schema.org",
     "@type": "HowTo",
     "name": "How to convert a VRM file to STL for 3D printing",
-    "description": "Open a .vrm in Blender, pose it, scale it to millimetres, give thin hair and clothes thickness, fuse the parts into one closed mesh, check it and export STL, so the file actually prints.",
+    "description": "Open a .vrm in Blender, pose it, merge split corners, scale it to millimetres, give thin hair and clothes thickness, fuse the parts into one closed mesh, check it and export STL, so the file actually prints.",
     "tool": [
       { "@type": "HowToTool", "name": "A .vrm file" },
       { "@type": "HowToTool", "name": "Blender 4.2 or newer (free), with the free VRM add-on" },
       { "@type": "HowToTool", "name": "The free 3D Print Toolbox, to check the mesh" }
     ],
     "step": [
-      { "@type": "HowToStep", "name": "Import the .vrm", "text": "Install the VRM add-on from Blender Extensions and import the file, or rename it to .glb and use the glTF importer." },
+      { "@type": "HowToStep", "name": "Import the .vrm", "text": "Install the VRM add-on from Blender Extensions and import the file, or rename a copy to .glb and use the glTF importer. Delete the start cube first." },
       { "@type": "HowToStep", "name": "Pose it and keep the pose", "text": "Pose the model in Pose Mode, apply the shape keys you want, then apply the Armature modifier." },
-      { "@type": "HowToStep", "name": "Scale to millimetres", "text": "Set Unit Scale to 0.001 and Length to millimetres, scale the model to the height you want and apply the scale." },
-      { "@type": "HowToStep", "name": "Give it thickness", "text": "Add a Solidify modifier to hair, skirts and other thin sheets." },
-      { "@type": "HowToStep", "name": "Fuse and check", "text": "Join the meshes, fuse them into one closed mesh with a Voxel Remesh, and check for open edges with the 3D Print Toolbox." },
-      { "@type": "HowToStep", "name": "Export STL", "text": "File, Export, STL, with Selection Only on." }
+      { "@type": "HowToStep", "name": "Merge, then scale to millimetres", "text": "Merge split corners with M, By Distance. Set Unit Scale to 0.001 and Length to Millimeters, measure the height of the whole model, scale the meshes and the skeleton together by the height you want divided by that number, and apply the scale." },
+      { "@type": "HowToStep", "name": "Give it thickness", "text": "Add a Solidify modifier to hair, skirts and sleeves, about 1.5 mm at 300 mm tall. Set Mode to Complex for the skirt and leave it on Simple for hair." },
+      { "@type": "HowToStep", "name": "Fuse and check", "text": "Convert the modifiers to mesh, join the meshes, fuse them into one closed mesh with a Voxel Remesh of 0.5 mm, delete loose crumbs, and check for open edges with the 3D Print Toolbox." },
+      { "@type": "HowToStep", "name": "Export STL", "text": "File, Export, STL, with Selection Only on, Scale at 1 and Scene Unit off." }
     ],
     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
     "inLanguage": "en"
@@ -89,7 +89,7 @@
           <h3 id="why">Why a plain conversion is not enough</h3>
           <p>A .vrm is a game avatar: a glTF file with a mesh, a skeleton, textures, expressions and settings for swaying hair. An .stl is much simpler: only the outside surface of a shape, with no colour, no bones and no unit. A converter copies the mesh as it is. It does not know what a printer needs. The usual results:</p>
           <ul>
-            <li><strong>Hair, skirts, sleeves and eyelashes are single sheets</strong> with no thickness. A slicer shows them as empty or prints a few loose strings.</li>
+            <li><strong>Skirts and sleeves fall apart, and hair is too thin.</strong> Skirts and sleeves are often single sheets with no thickness. When we fused a VRoid sample avatar in Blender without adding any, they ended up in shreds. The hair kept its shape, but at 300 mm tall about 70% of it was thinner than 0.8 mm.</li>
             <li><strong>The model is many separate pieces</strong> that overlap: body, face, eyes, hair, clothes. Some slicers handle that, but hidden skin under clothes and the insides of the eyes print too.</li>
             <li><strong>The size is wrong.</strong> A VRM is in metres, at life size. An .stl has no unit and slicers read it as millimetres, so a 1.6 metre avatar arrives as a tiny 1.6 mm speck, or at full size if the converter scaled it.</li>
             <li><strong>It stands in a T-pose</strong> with the arms straight out, which is a hard shape to print and probably not the pose you want.</li>
@@ -98,7 +98,7 @@
           <p>So the real work is not the file format. It is turning a screen model into a solid one. Here is how.</p>
 
           <h3 id="import">Step 1: open the .vrm in Blender</h3>
-          <p>Use Blender 4.2 or newer. Install the free <strong>VRM add-on for Blender</strong> from Blender Extensions, then File, Import, VRM. No add-on? A .vrm is a glTF file inside: rename <em>avatar.vrm</em> to <em>avatar.glb</em> and use File, Import, glTF 2.0, with <em>Bone Dir</em> set to <em>Temperance</em>.</p>
+          <p>Use Blender 4.2 or newer. Delete the cube that Blender starts with (click it, press Delete), or it ends up in your print. Install the free <strong>VRM add-on for Blender</strong> from Blender Extensions, then File, Import, VRM. No add-on? A .vrm is a glTF file inside: make a copy, rename it from <em>avatar.vrm</em> to <em>avatar.glb</em> and use File, Import, glTF 2.0, with <em>Bone Dir</em> set to <em>Temperance</em>.</p>
 
           <h3 id="pose">Step 2: pose it and keep the pose</h3>
           <ul>
@@ -108,28 +108,45 @@
           </ul>
           <p>Want a figure you can pose after printing instead? Skip this step and see <a href="#poseable">the poseable route</a> below.</p>
 
-          <h3 id="scale">Step 3: scale it to millimetres</h3>
-          <p>In the Scene tab, under Units, set <em>Unit Scale</em> to 0.001 and <em>Length</em> to Millimeters. Now one Blender unit is one millimetre, which is what the STL file and your slicer will use. Select all meshes, press N and scale until <em>Dimensions</em> shows the height you want, for example 150 or 300 mm. Apply the scale (Ctrl A, Scale). At 150 mm, anime fingers and wrists are very thin. Want joints too? Start at about 25 to 30 cm: in a Blender test with our VRoid sample avatar, Pro placed only four of the nine joints at 17 cm.</p>
+          <h3 id="scale">Step 3: merge split corners, then scale to millimetres</h3>
+          <ol>
+            <li><strong>Merge first.</strong> An imported model is often split along the texture seams, and thickness would leave gaps there. Select all meshes: in the list at the top right, open the skeleton with the small triangle and Ctrl click the body, face and hair. With the mouse over the 3D view, press Tab, then A, then M and choose <em>By Distance</em>. Keep <em>Merge Distance</em> at 0.0001 m and press Tab again. Do this before you scale.</li>
+            <li><strong>Set the units.</strong> In the Scene tab, under Units, set <em>Unit Scale</em> to 0.001 and <em>Length</em> to Millimeters. Now one Blender unit is one millimetre, which is what the STL file and your slicer will use. A 1.7 m avatar now reads 1.7 mm. That is fine.</li>
+            <li><strong>Measure the height.</strong> <em>Dimensions</em> shows only one object at a time, so measure a joined copy: select all meshes, press Shift D, Esc, then Ctrl J. Press N, write down the Z number under <em>Dimensions</em> and delete the copy.</li>
+            <li><strong>Scale.</strong> Select all meshes again and Ctrl click the skeleton too, so the bones grow along. Press S, type the height you want divided by the height you measured, and press Enter. For 300 mm from 1.737 that is 300 &divide; 1.737 = 172.7. Use your own number: six VRoid models we measured were 1.61 to 1.92 m tall. Is the model out of view? Choose View, Frame Selected.</li>
+            <li><strong>Apply the scale</strong> (Ctrl A, Scale). Without this, the thickness in step 4 comes out wrong.</li>
+          </ol>
+          <p>At 150 mm, anime fingers and wrists are very thin. Want joints too? Start at about 25 to 30 cm: in a Blender test with our VRoid sample avatar, Pro placed only four of the nine joints at 17 cm.</p>
 
           <h3 id="thickness">Step 4: give the thin parts thickness</h3>
-          <p>Select the hair and add a Solidify modifier, about 1 mm at 150 mm tall and 1 to 2 mm at 300 mm. Do the same for skirts, sleeves, coat tails and ribbons. Delete eyelashes and the inside of the eyes and mouth if they are separate pieces: they are too small to print and can leave holes.</p>
+          <p>Is the skirt part of the body mesh? Split it off first: select the body, press Tab, A, P and choose <em>By Material</em>, then Tab again. On VRoid models a piece of the back hair can be in the body mesh too. It needs thickness like the rest of the hair.</p>
+          <p>Then add a <em>Solidify</em> modifier to each thin part. For <em>Thickness</em>, use about 1 mm at 150 mm tall and 1 to 2 mm at 300 mm; we used 1.5 mm. The right <em>Mode</em> depends on the part:</p>
+          <ul>
+            <li><strong>Hair: leave Mode on Simple.</strong> <em>Complex</em> gave long spikes on five of the six VRoid models we tried. <em>Simple</em> gave none.</li>
+            <li><strong>Skirt: set Mode to Complex.</strong> Is it a dress in one piece with the sleeves? Then look at the armpits. On our sample avatar <em>Complex</em> gave two spikes of about 7 mm there, and <em>Simple</em> gave none.</li>
+            <li><strong>Sleeves, coat tails and ribbons:</strong> start with <em>Complex</em>. Do you see spikes? Go back to <em>Simple</em>.</li>
+          </ul>
+          <p>Delete eyelashes and the inside of the eyes and mouth if they are separate pieces: they are too small to print and can leave holes.</p>
 
           <h3 id="fuse">Step 5: fuse it into one closed mesh</h3>
           <ol>
             <li>Delete skin that sits fully under clothes.</li>
+            <li>Select all meshes and choose Object, Convert, Mesh. This makes the thickness from step 4 real. If you join first, Blender keeps the modifiers of only one object.</li>
             <li>Join all meshes into one (Ctrl J).</li>
-            <li>Add a Remesh modifier set to <em>Voxel</em>. A voxel size of 0.3 to 0.5 mm is a good start at 300 mm tall; smaller is sharper but slower. This makes one closed, solid shape.</li>
-            <li>Look closely at the hair, fingers and skirt. Thin parts can disappear in this step: make them thicker in step 4 and try again.</li>
-            <li>Apply the modifiers and check the mesh with the free <strong>3D Print Toolbox</strong> (on Blender Extensions): no open edges, no intersecting faces.</li>
+            <li>Save your file. Open the <em>Data</em> tab (green triangle) and its <em>Remesh</em> panel. Choose <em>Voxel</em>, set <em>Voxel Size</em> to 0.5 mm and click <em>Voxel Remesh</em>. This makes one closed, solid shape. Smaller, such as 0.3 mm, is sharper but slower. Change the number before you click: it starts at 0.1 mm, and that can use up your memory.</li>
+            <li>Look closely at the hair, fingers and skirt. Thin parts can disappear in this step: press Ctrl Z to go back, make them thicker and try again.</li>
+            <li>Remove loose crumbs: in Edit Mode, press Alt A to deselect, hover over the figure and press L, then Ctrl I to invert, then X and <em>Vertices</em>.</li>
+            <li>Check the mesh with the free <strong>3D Print Toolbox</strong> (on Blender Extensions): no open edges, no intersecting faces.</li>
           </ol>
+          <p>With these settings and 0.5 mm voxels, a VRoid sample avatar came out 299.9 mm tall with 0 open edges in Blender 5.3.0: one large piece and about 20 crumbs to delete. We measured this in Blender, not on a print.</p>
 
           <h3 id="export">Step 6: export STL</h3>
-          <p>Select the mesh and use File, Export, STL (.stl), with <em>Selection Only</em> on. Open it in your slicer and check the height: it should match the millimetres from step 3. Is it 1000 times too small or too big? Then the Unit Scale from step 3 was not set before you scaled. Want colours or several parts in one file? 3MF can do that, but Blender needs an extra add-on to export it.</p>
+          <p>Select the mesh and use File, Export, STL (.stl), with <em>Selection Only</em> on. Leave <em>Scale</em> at 1 and <em>Scene Unit</em> off. Open it in your slicer and check the height: it should match the millimetres from step 3. Is it 1000 times too small, such as 0.3 instead of 300 mm? Then <em>Scene Unit</em> was on. Want colours or several parts in one file? 3MF can do that, but Blender needs an extra add-on to export it.</p>
 
           <h3 id="poseable">Or: convert it to a poseable figure</h3>
           <p>A single .stl gives you a statue in one pose. Your .vrm already has a full humanoid skeleton, so it can also become a figure with working joints. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
           <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. We recommend Blender 4.5 or newer: in 4.2 Pro can skip many joints. Then you export every part as STL or 3MF.</p>
-          <p>For this route, keep the skeleton: do steps 1, 3 and 4, and do not apply the Armature modifier. We tested it on a VRoid sample avatar, not on every VRM. If a bone name is not recognised, Pro may skip that joint without a warning, so check every joint. You can try a missing one by hand: put the 3D cursor on the knee or elbow and click a preset.</p>
+          <p>For this route, keep the skeleton: do steps 1, 3 and 4, and do not apply the Armature modifier. In step 3, do scale the skeleton along with the meshes: if you scale only the meshes, the bones stay tiny and no longer match the body. We tested it on a VRoid sample avatar, not on every VRM. If a bone name is not recognised, Pro may skip that joint without a warning, so check every joint. You can try a missing one by hand: put the 3D cursor on the knee or elbow and click a preset.</p>
         </div>
 
         <figure class="frame avatar-fig">

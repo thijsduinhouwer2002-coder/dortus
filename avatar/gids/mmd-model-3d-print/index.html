@@ -104,16 +104,16 @@
           </ul>
 
           <h3 id="scale">Step 3: scale it to millimetres</h3>
-          <p>Set the scene unit to millimetres (Scene properties, Units: Unit Scale 0.001, Length Millimeters). Select the model, press N and look at <em>Dimensions</em>. Scale it to the height you want, for example 300 mm, and apply the scale (Ctrl A, Scale).</p>
+          <p>Set the scene unit to millimetres (Scene properties, Units: Unit Scale 0.001, Length Millimeters). Select the model, press N and look at <em>Dimensions</em>. Select the mesh and the armature together, scale them to the height you want, for example 300 mm, and apply the scale (Ctrl A, Scale). Scale only the mesh and the bones no longer match the body.</p>
 
           <h3 id="fix">Step 4: make it printable</h3>
           <p>An MMD model is built to look good on screen while it dances. Before you print:</p>
           <ul>
-            <li><strong>Hair, skirts and ribbons are thin sheets.</strong> They have no thickness, so a printer cannot print them. Click Joints Pro 1.2.25 gives thin clothing such as a skirt a little thickness (about 0.75 mm at 300 mm tall), so it stays in your parts (Thin clothing: Add thickness). For hair, or for a sturdier print, add a Solidify modifier by hand (1 to 2 mm at 300 mm tall).</li>
+            <li><strong>Hair, skirts and ribbons are thin sheets.</strong> They have no thickness, so a printer cannot print them. Click Joints Pro 1.2.25 gives thin clothing such as a skirt a little thickness (about 0.75 mm at 300 mm tall), so it stays in your parts (Thin clothing: Add thickness). For hair, or for a sturdier print, add a Solidify modifier by hand (1 to 2 mm at 300 mm tall). Leave Mode on Simple for hair: Complex can give long spikes.</li>
             <li><strong>Hidden body parts.</strong> Some models have skin under the clothes. In a print it pokes through or adds weight. Delete what sits fully under the clothes.</li>
             <li><strong>Small floating parts.</strong> Eye highlights, eyelashes and face lines are often separate planes just in front of the face. Delete them; you paint the face after printing.</li>
             <li><strong>Accessories and extra bones.</strong> Weapons, wings or a second outfit are often separate meshes. Delete or hide what you do not want in the print. Hair and skirts often have extra physics bones; that is fine.</li>
-            <li><strong>One closed mesh.</strong> Join body, hair and clothes (Ctrl J) and fuse them, for example with a Voxel Remesh. Thin cloth without thickness can disappear in that step: check the result.</li>
+            <li><strong>One closed mesh.</strong> Apply the Solidify modifiers first, then join body, hair and clothes (Ctrl J) and fuse them, for example with a Voxel Remesh. Thin cloth without thickness can disappear in that step: check the result.</li>
             <li><strong>Check for open edges</strong> with the free 3D Print Toolbox before you export.</li>
           </ul>
 

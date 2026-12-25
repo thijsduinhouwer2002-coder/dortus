@@ -37,7 +37,7 @@
   "headline": "Blender Make Manifold deletes my object? Do this first",
   "description": "Press Ctrl+Z, merge the split corners with M, By Distance, then run Make Manifold again. Tested in Blender 5.3.1, with fixes for skirts, capes and hair.",
   "datePublished": "2026-12-24",
-  "dateModified": "2026-12-24",
+  "dateModified": "2026-12-25",
   "inLanguage": "en",
   "url": "https://dortus.com/click-joints/gids/make-manifold-deletes-object/",
   "mainEntityOfPage": "https://dortus.com/click-joints/gids/make-manifold-deletes-object/",
@@ -163,10 +163,10 @@
           <ol>
             <li>Scale the figure to print size, in millimetres: <a href="/avatar/gids/vrm-to-stl/#scale">how to do that</a>. Then press Ctrl+A and choose <em>Scale</em>. Skip this and the thickness is scaled along: our 1.5 mm became 194 mm.</li>
             <li>In Edit Mode, hover over the skirt and press L. Press P and choose <em>Selection</em>. It is now its own object.</li>
-            <li>Select that object and add a <em>Solidify</em> modifier. Set <em>Mode</em> to <em>Complex</em> and <em>Thickness</em> to 1.5 mm. That is what we used at 300 mm tall. Apply the modifier.</li>
+            <li>Select that object and add a <em>Solidify</em> modifier. Set <em>Mode</em> to <em>Complex</em> and <em>Thickness</em> to 1.5 mm. That is what we used at 300 mm tall. For hair, leave <em>Mode</em> on <em>Simple</em>. Apply the modifier.</li>
             <li>Make sure the sheet sinks a little into the body where it should be attached. A cape that only comes close stays a loose part.</li>
           </ol>
-          <p>Why <em>Complex</em>? Where three sheets met at one edge, <em>Simple</em> left 4 edges with more than two faces. <em>Complex</em> left none.</p>
+          <p>Why <em>Complex</em>? Where three sheets met at one edge, <em>Simple</em> left 4 edges with more than two faces. <em>Complex</em> left none. Hair is the exception: on five of six VRoid models, <em>Complex</em> gave the hair long spikes, and <em>Simple</em> gave none.</p>
 
           <h3 id="tight">Solidify still gives a mess in tight bends?</h3>
           <p>If the thickness is larger than the room inside a bend, the new faces run through each other. Non Manifold does not show this: our test bend had 0 open edges and 160 pairs of crossing faces. Two things fixed it:</p>
@@ -183,7 +183,7 @@
           <ol>
             <li>Apply your modifiers. Select all parts, press Shift+D and Enter, then Ctrl+J to join the copies. Hide the originals.</li>
             <li>In the Properties editor open the <em>Data</em> tab and its <em>Remesh</em> panel. Choose <em>Voxel</em>, set <em>Voxel Size</em> to 0.5 mm and click <em>Voxel Remesh</em>. Stay well below your thinnest wall.</li>
-            <li>Remove crumbs: in Edit Mode hover over the figure and press L, then Ctrl+I to invert. Does it select only tiny bits? Press X and choose <em>Vertices</em>. Is the cape selected? Then it does not touch the body.</li>
+            <li>Remove crumbs: in Edit Mode press Alt+A to deselect, hover over the figure and press L, then Ctrl+I to invert. Does it select only tiny bits? Press X and choose <em>Vertices</em>. Is the cape selected? Then it does not touch the body.</li>
           </ol>
           <p>On the 300 mm knight this took seconds and gave one closed mesh with 0 open edges. The price: about 1.2 million faces, a 118 MB STL, and no UV map on the copy. A much smaller voxel can use up your memory, so save first.</p>
 
