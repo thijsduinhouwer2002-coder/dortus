@@ -19,3 +19,27 @@
     });
   });
 })();
+
+/* The clip plays by itself while it is on screen. Not when someone asked for less motion or less data: then the still stays, with a play button. */
+(function () {
+  "use strict";
+  var clip = document.getElementById("clip");
+  if (!clip || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  var byUs = false;
+  var stopped = false;
+  clip.addEventListener("play", function () { stopped = false; });
+  clip.addEventListener("pause", function () { if (!byUs) { stopped = true; } byUs = false; });
+  new IntersectionObserver(function (entries) {
+    var visible = entries[entries.length - 1].isIntersecting;
+    if (visible && clip.paused && !stopped) {
+      clip.muted = true;
+      var started = clip.play();
+      if (started) { started.catch(function () {}); }
+    } else if (!visible && !clip.paused) {
+      byUs = true;
+      clip.pause();
+    }
+  }, { threshold: 0.4 }).observe(clip);
+})();
