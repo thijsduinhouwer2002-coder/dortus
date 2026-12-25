@@ -40,7 +40,7 @@
       { "@type": "HowToStep", "name": "Import the .vrm", "text": "Install the VRM add-on from Blender Extensions and import the file, or rename a copy to .glb and use the glTF importer. Delete the start cube first." },
       { "@type": "HowToStep", "name": "Pose it and keep the pose", "text": "Pose the model in Pose Mode, apply the shape keys you want, then apply the Armature modifier." },
       { "@type": "HowToStep", "name": "Merge, then scale to millimetres", "text": "Merge split corners with M, By Distance. Set Unit Scale to 0.001 and Length to Millimeters, measure the height of the whole model, scale the meshes and the skeleton together by the height you want divided by that number, and apply the scale." },
-      { "@type": "HowToStep", "name": "Give it thickness", "text": "Add a Solidify modifier to hair, skirts and sleeves, about 1.5 mm at 300 mm tall. Set Mode to Complex for the skirt and leave it on Simple for hair." },
+      { "@type": "HowToStep", "name": "Give it thickness", "text": "Add a Solidify modifier to hair, skirts and sleeves, about 1.5 mm at 300 mm tall. Set Mode to Complex for a separate skirt, and leave it on Simple for hair and for a dress in one piece with its sleeves." },
       { "@type": "HowToStep", "name": "Fuse and check", "text": "Convert the modifiers to mesh, join the meshes, fuse them into one closed mesh with a Voxel Remesh of 0.5 mm, delete loose crumbs, and check for open edges with the 3D Print Toolbox." },
       { "@type": "HowToStep", "name": "Export STL", "text": "File, Export, STL, with Selection Only on, Scale at 1 and Scene Unit off." }
     ],
@@ -123,7 +123,8 @@
           <p>Then add a <em>Solidify</em> modifier to each thin part. For <em>Thickness</em>, use about 1 mm at 150 mm tall and 1 to 2 mm at 300 mm; we used 1.5 mm. The right <em>Mode</em> depends on the part:</p>
           <ul>
             <li><strong>Hair: leave Mode on Simple.</strong> <em>Complex</em> gave long spikes on five of the six VRoid models we tried. <em>Simple</em> gave none.</li>
-            <li><strong>Skirt: set Mode to Complex.</strong> Is it a dress in one piece with the sleeves? Then look at the armpits. On our sample avatar <em>Complex</em> gave two spikes of about 7 mm there, and <em>Simple</em> gave none.</li>
+            <li><strong>Dress in one piece with its sleeves: leave Mode on Simple.</strong> On our sample avatar <em>Complex</em> gave two spikes of about 7 mm at the armpits, and <em>Simple</em> gave none.</li>
+            <li><strong>Separate skirt: set Mode to Complex.</strong> Do you see spikes? Go back to <em>Simple</em>.</li>
             <li><strong>Sleeves, coat tails and ribbons:</strong> start with <em>Complex</em>. Do you see spikes? Go back to <em>Simple</em>.</li>
           </ul>
           <p>Delete eyelashes and the inside of the eyes and mouth if they are separate pieces: they are too small to print and can leave holes.</p>
