@@ -1,10 +1,10 @@
 # Dortus
 
-> Dortus makes Blender add-ons and free browser tools for 3D printing. The main product is Click Joints: it turns a VRoid avatar (.vrm), a Blender rig or a model from tools like Meshy or Tripo into a poseable, 3D printable action figure with ball joints and hinges. Free version, Pro $19, Studio $49.
+> Dortus makes Blender add-ons and free browser tools for 3D printing. The main product is Click Joints: it turns a character with a rig (a VRoid avatar, a Blender rig, or a rigged model from tools like Meshy or Tripo) into 3D printable parts with ball joints and hinges, for a poseable action figure. Free version, Pro $19, Studio $49.
 
 ## Click Joints
 
-- [Click Joints](https://dortus.com/click-joints/): ball joint Blender add-on for poseable 3D print figures. The free add-on makes 3D print ball joints; Pro places joints from a VRoid, VRChat or Mixamo rig. Results vary a lot by model: 9 of 9 joints on one VRoid sample avatar, 0 to 8 on six others with clothes.
+- [Click Joints](https://dortus.com/click-joints/): ball joint Blender add-on for poseable 3D print figures. The free add-on makes 3D print ball joints; Pro places joints from a VRoid, VRChat or Mixamo rig. Results vary a lot by model: 9 of 9 joints on one VRoid sample avatar, 0 to 8 on six others with clothes, 4 on a Meshy character and 5 on a Tripo character.
 - [Click Joints docs](https://dortus.com/click-joints/docs/): your first poseable 3D print figure in 4 steps, then every setting explained, with tips for VRoid, VRChat and Mixamo rigs.
 - [First steps with the free Click Joints](https://dortus.com/click-joints/free/): from a new Blender file to three STL files with two ball joints at the knees, on the sample character in the free add-on.
 - [Bend a jointed robot in your browser](https://dortus.com/click-joints/try/): a 3D preview of the joints Click Joints Pro made in our own sample robot. No Blender needed. Other characters may get fewer joints.
@@ -24,6 +24,7 @@
 - [Action figure joints for 3D printing: 6 ways compared](https://dortus.com/click-joints/gids/action-figure-joints-3d-print/): ready-made body, Blender by hand, slicer, free and paid add-ons, print service, with prices and limits. Dortus makes one of them, Click Joints.
 - [How to make a 3D model poseable for 3D printing](https://dortus.com/click-joints/gids/make-model-poseable-3d-print/)
 - [Mixamo character to 3D printed action figure](https://dortus.com/click-joints/gids/mixamo-character-3d-print/)
+- [Make a Meshy or Tripo character poseable for 3D printing](https://dortus.com/click-joints/gids/ai-3d-model-poseable/): what Pro placed on one character from each tool (4 and 5 of 9 joints), three tips that make room for joints, and every step to STL.
 - [Export a posed character as an STL in Blender, also with shape keys](https://dortus.com/click-joints/gids/export-posed-character-stl/)
 - [Make Manifold deletes your object: what to do first](https://dortus.com/click-joints/gids/make-manifold-deletes-object/)
 - [Print-in-place joints for figures: when they work](https://dortus.com/click-joints/gids/print-in-place-joints/)
