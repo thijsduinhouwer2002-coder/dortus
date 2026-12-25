@@ -31,6 +31,7 @@
 
 ## Guides: avatars
 
+- [How to pose VRoid models in Blender](https://dortus.com/avatar/gids/pose-vroid-blender/): import a .vrm, hide the hair and skirt bones, the angles for arms, elbows, fingers, head and legs, and how to save the pose. Done on two VRoid sample models.
 - [How to 3D print your VRoid or VRM avatar](https://dortus.com/avatar/gids/vroid-vrm-to-3d-print/)
 - [How to 3D print your VRChat avatar](https://dortus.com/avatar/gids/vrchat-avatar-3d-print/)
 - [VRChat avatar figure: three ways to make yours](https://dortus.com/avatar/gids/vrchat-avatar-figure/)
