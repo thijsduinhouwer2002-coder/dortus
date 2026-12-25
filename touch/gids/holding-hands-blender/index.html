@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Holding hands in Blender: pose two characters with IK · Dortus</title>
+  <meta name="description" content="How to pose two characters holding hands in Blender: one empty per wrist, IK on both forearms, then palms and fingers. With checks for gaps and crossing fingers." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/touch/gids/holding-hands-blender/" />
+  <meta property="og:title" content="Holding hands in Blender: two characters, hands that really meet" />
+  <meta property="og:description" content="Step by step with IK, how to spot floating and crossing fingers, and a free add-on that does the first pass." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/touch/gids/holding-hands-blender/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/touch/help/start-and-result-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Two anime characters with their arms out, and the same two side by side, holding hands." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/touch/touch.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to pose two characters holding hands in Blender",
+    "description": "Give each wrist an empty, let both arms follow with inverse kinematics, bring the empties together, then turn the palms and close the fingers.",
+    "image": "https://dortus.com/touch/help/start-and-result-og.jpg",
+    "tool": [
+      { "@type": "HowToTool", "name": "Blender (free)" },
+      { "@type": "HowToTool", "name": "Two characters with a plain skeleton" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "Set up the two characters", "url": "https://dortus.com/touch/gids/holding-hands-blender/#setup", "text": "Import both characters and put them side by side at the same scale. For VRoid files, set Bone Dir to Temperance." },
+      { "@type": "HowToStep", "name": "Let the forearm bone reach the wrist", "url": "https://dortus.com/touch/gids/holding-hands-blender/#forearm", "text": "If the forearm bone stops before the wrist, snap the 3D cursor to the hand bone in Pose Mode, switch to Edit Mode and snap the tip of the forearm bone to the cursor." },
+      { "@type": "HowToStep", "name": "Put an empty on each wrist", "url": "https://dortus.com/touch/gids/holding-hands-blender/#empties", "text": "Lower the arm, bend the elbow a little, snap the 3D cursor to the hand bone and add a sphere empty there, once per character." },
+      { "@type": "HowToStep", "name": "Make the arms follow", "url": "https://dortus.com/touch/gids/holding-hands-blender/#ik", "text": "Give each forearm bone an Inverse Kinematics constraint with Chain Length 2 and the wrist empty as the target." },
+      { "@type": "HowToStep", "name": "Bring the wrists together", "url": "https://dortus.com/touch/gids/holding-hands-blender/#together", "text": "Move the empties next to each other with room for the palms, parent one to the other and move the pair." },
+      { "@type": "HowToStep", "name": "Turn the palms and close the fingers", "url": "https://dortus.com/touch/gids/holding-hands-blender/#fingers", "text": "Put both skeletons in Pose Mode, share the twist between forearm and hand, then curl the fingers, thumbs last." },
+      { "@type": "HowToStep", "name": "Check for gaps and crossing", "url": "https://dortus.com/touch/gids/holding-hands-blender/#check", "text": "Orbit around the hands, give every object its own colour, and look through the camera." }
+    ],
+    "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script defer src="/utm-door.js"></script>
+  <script defer src="/teller-wacht.js"></script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary"><a href="/touch/">Click Together</a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Posing in Blender</p>
+          <h1 style="margin-bottom: 0.9rem">Holding hands in Blender: two characters, hands that really meet</h1>
+          <p class="lede">Don&rsquo;t rotate the arms until the hands happen to line up. Put an empty on each wrist, let both arms follow with IK, and bring the two empties together. Then turn the palms and close the fingers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <figure>
+            <a href="/touch/floating-and-touching.jpg"><img src="/touch/floating-and-touching.jpg" width="1600" height="896" alt="Two close-ups of the same hands. Left: a gap between the fingers, labelled Floating, recreated. Right: the fingers touch." /></a>
+            <figcaption>Left: the gap you want to get rid of (recreated). Right: hands that meet, made with our free add-on. 3D render.</figcaption>
+          </figure>
+
+          <p>The menu names below are from Blender 5.3. The steps are for a plain skeleton, such as a VRoid or Mixamo character. A control rig like Rigify usually has its own IK hand controls: use those instead of the empties, and start at step 5.</p>
+
+          <h2 id="setup">Step 1: set up the two characters</h2>
+          <ol>
+            <li>Import both. For a VRoid .vrm: copy it, change .vrm to <strong>.glb</strong> and use <strong>File &gt; Import &gt; glTF 2.0</strong>. Under <strong>Bones &amp; Skin</strong>, set <strong>Bone Dir</strong> to <strong>Temperance</strong>. Then the bones lie along the arms and fingers.</li>
+            <li>Check that they have the same scale. Put them side by side, close enough to reach each other with bent elbows.</li>
+            <li>Can&rsquo;t see the bones? Select the skeleton, open its <strong>Data</strong> tab and turn on <strong>Viewport Display &gt; In Front</strong>.</li>
+            <li>The top left corner of the viewport shows the name of the bone you clicked. Wrong bone? Click the same spot again, and Blender picks the one behind it.</li>
+          </ol>
+
+          <h2 id="forearm">Step 2: let the forearm bone reach the wrist</h2>
+          <p>IK brings the <em>tip</em> of the forearm bone to the target. In the two VRoid files we used, that tip is about 15 cm before the wrist. If your forearm bone already ends at the hand bone, go to step 3.</p>
+
+          <figure>
+            <a href="forearm-bone.jpg"><img src="forearm-bone.jpg" width="1200" height="648" loading="lazy" alt="An arm in Blender with its bones, twice. Before: the forearm bone stops halfway and a dotted line runs on to the hand. After: the forearm bone ends at the wrist." /></a>
+            <figcaption>The forearm bone before and after this step. The arm itself does not change.</figcaption>
+          </figure>
+
+          <ol>
+            <li>Do this before you pose anything. Select the skeleton, press <strong>Ctrl Tab</strong> for Pose Mode and click the hand bone of the arm that will hold hands (<em>J_Bip_L_Hand</em> or <em>J_Bip_R_Hand</em> in a VRoid file).</li>
+            <li>Press <strong>Shift S</strong> and choose <strong>Cursor to Selected</strong>. The 3D cursor jumps to the wrist.</li>
+            <li>Press <strong>Tab</strong> for Edit Mode. In a VRoid file, a second bone (<em>J_Sec_</em> and then <em>LowerArm</em>) starts right at the tip of the forearm bone. Click it and press <strong>H</strong> to hide it.</li>
+            <li>Click the small ball at the tip of the forearm bone, press <strong>Shift S</strong> and choose <strong>Selection to Cursor</strong>.</li>
+            <li>Press <strong>Tab</strong> to leave Edit Mode, then <strong>Ctrl Tab</strong> for Object Mode. Do the same for the other character.</li>
+          </ol>
+
+          <h2 id="empties">Step 3: put an empty on each wrist</h2>
+          <ol>
+            <li>In Pose Mode, lower the arm and bend the elbow a little, the way a real elbow bends. IK keeps bending it that way. On our VRoid files, <strong>R Z Z</strong> on the forearm bone does it.</li>
+            <li>Click the hand bone and use <strong>Shift S &gt; Cursor to Selected</strong> again. The arm has moved, so the wrist has too.</li>
+            <li>Press <strong>Ctrl Tab</strong> to go back to Object Mode. Choose <strong>Add &gt; Empty &gt; Sphere</strong> and make it just bigger than the wrist, so you can still click it. Call it <em>Wrist A</em>.</li>
+            <li>Do the same for the other character: <em>Wrist B</em>.</li>
+          </ol>
+
+          <h2 id="ik">Step 4: make the arms follow</h2>
+          <ol>
+            <li>In Pose Mode, click the <strong>forearm</strong> bone, not the hand. In a VRoid file it is called <em>J_Bip_L_LowerArm</em> or <em>J_Bip_R_LowerArm</em>.</li>
+            <li>Open the <strong>Bone Constraints</strong> tab and choose <strong>Add Bone Constraint &gt; Inverse Kinematics</strong>.</li>
+            <li>Set <strong>Chain Length</strong> to 2: forearm and upper arm. At 0, the whole chain up through the body bends along.</li>
+            <li>Set <strong>Target</strong> to that character&rsquo;s wrist empty. The arm should stay where it is. If it jumps, the forearm bone does not reach the wrist: remove the constraint and do step 2.</li>
+            <li>Repeat for the other character.</li>
+          </ol>
+
+          <h2 id="together">Step 5: bring the wrists together</h2>
+          <ol>
+            <li>In Object Mode, move <em>Wrist B</em> next to <em>Wrist A</em> with <strong>G</strong>. Not on the same spot: the palms have to fit between the two wrists. Check from the front and from the side.</li>
+            <li>Click <em>Wrist B</em>, Shift click <em>Wrist A</em>, press <strong>Ctrl P</strong> and choose <strong>Object</strong>. Now <em>Wrist A</em> carries both hands.</li>
+            <li>Move <em>Wrist A</em> until both arms look relaxed. If an arm goes straight or a wrist lets go of its empty, the empties are out of reach: raise them, or move the characters closer together.</li>
+          </ol>
+
+          <h2 id="fingers">Step 6: turn the palms, close the fingers</h2>
+          <ol>
+            <li>Select both skeletons and press <strong>Ctrl Tab</strong>. You can now pose both characters at once.</li>
+            <li>Turn the palms towards each other. With a hand bone selected, <strong>R Y Y</strong> twists it around its own length. Give the forearm about half of that twist, or the wrist can pinch like a candy wrapper.</li>
+            <li>Curl the fingers of one hand, then wrap the other hand around it. Set <strong>Transform Pivot Point</strong> to <strong>Individual Origins</strong>, select the three bones of one finger and press <strong>R X X</strong>. That closed the fingers on our VRoid files. If yours bend sideways, try <strong>R Z Z</strong>.</li>
+            <li>Thumbs last, with <strong>R Z Z</strong> on VRoid. They hide small gaps.</li>
+          </ol>
+          <p>Want to keep the pose without IK? Select the upper arm and forearm bones, choose <strong>Pose &gt; Apply &gt; Apply Visual Transform to Pose</strong>, then remove the two constraints.</p>
+
+          <h2 id="check">Check for floating and crossing</h2>
+          <p>Hands that look perfect from the front can still be centimetres apart in depth.</p>
+          <ul>
+            <li><strong>Look from three sides.</strong> Select a hand bone, choose <strong>View &gt; Frame Selected</strong>, zoom out until you see both hands, and orbit: from above, from below, and along the fingers. A gap shows up when you see background between the palms.</li>
+            <li><strong>Give each character its own colour.</strong> In Solid view, open the <strong>Viewport Shading</strong> menu and choose <strong>Random</strong> under <strong>Object</strong>. A patch of one colour in the middle of the other hand is a finger poking through.</li>
+            <li><strong>Cut the bodies away.</strong> Press <strong>Alt B</strong> and drag a box around the hands. Press Alt B again to go back.</li>
+            <li><strong>Finish in the camera</strong> (<strong>Numpad 0</strong>). For a still image, a tiny overlap that the camera never sees is fine.</li>
+          </ul>
+
+          <h2 id="mistakes">Common mistakes</h2>
+          <ul>
+            <li><strong>The upper arm does not move along.</strong> The constraint is on the hand bone, so a chain of 2 stops at the forearm. Put it on the forearm bone.</li>
+            <li><strong>The elbow points the wrong way.</strong> Add another empty behind the elbow and set it as <strong>Pole Target</strong>. The arm may turn the wrong way at first: change <strong>Pole Angle</strong> until the elbow points at the empty.</li>
+            <li><strong>Fingers first.</strong> Every change to the arm undoes your finger work. Wrists, palms, fingers, in that order.</li>
+          </ul>
+
+          <h2 id="add-on">Or let a free <span style="white-space:nowrap">add-on</span> do the first pass</h2>
+          <p>We make <a href="/touch/">Click Together</a>, a free Blender add-on for this job. You select two characters, choose Holding Hands and press <strong>Make Them Touch</strong>. It searches for a pose where the hands touch.</p>
+
+          <figure>
+            <a href="/touch/start-and-result.jpg"><img src="/touch/start-and-result.jpg" width="1600" height="840" loading="lazy" alt="Left: two anime characters with their arms straight out, as imported. Right: the same two after one press of the button, standing side by side and holding hands." /></a>
+            <figcaption>Before and after one press of the button, Variation 0. 3D render, no bones fixed by hand.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>What went well:</strong> holding hands worked in all four tries with these two VRoid characters. A try takes 10 seconds to about a minute, depending on your computer.</li>
+            <li><strong>What you may still have to fix:</strong> &ldquo;touching&rdquo; is not &ldquo;no overlap at all&rdquo;. In those four tries the deepest overlap was about 2 to 3 cm on characters of 1.6 to 1.7 metres. Up close, a few finger edges cross. An elbow can also get a sharp fold.</li>
+            <li><strong>What goes wrong:</strong> an arm around the shoulder failed on these two. Hugs are hit and miss: two of four pairs in an earlier test. Long loose hair, wide sleeves and very big heads are hard.</li>
+            <li><strong>What it does not do:</strong> animation, and control rigs such as Rigify. It also stops when there is still IK on the arms, so use a fresh import.</li>
+          </ul>
+          <p>Save your file first: the add-on replaces the pose your characters have now.</p>
+          <p>
+            <a class="btn btn-primary" href="/touch/click-together-0.1.4.zip" download data-umami-event="proef-download" data-umami-event-pagina="gids-holding-hands" data-umami-event-plek="gids" data-umami-event-versie="0.1.4">Download Click Together (free zip)</a>
+          </p>
+          <p class="small">Version 0.1.4, for Blender 4.2 and newer. Open source (GPL). No account, no email. <a href="/touch/">How to install and use it</a> &middot; <a href="/touch/help/">Help</a></p>
+
+          <p>Want one of these characters as a real figure? See <a href="/avatar/gids/vroid-vrm-to-3d-print/">how to 3D print your VRoid or VRM avatar</a>.</p>
+
+          <p class="small">The characters in the images are two VRoid Project sample avatars from an early VRoid Studio alpha, listed as CC0 on <a href="https://opengameart.org/content/vroid-studio-cc0-models">OpenGameArt</a>.</p>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Made by <a href="/">Dortus</a>. <a href="/privacy.html">Privacy</a>. Blender is a trademark of the Blender
+        Foundation. VRoid is a trademark of pixiv. Dortus is not affiliated with the Blender Foundation or pixiv.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

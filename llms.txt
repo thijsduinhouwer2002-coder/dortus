@@ -39,6 +39,12 @@
 - [How to 3D print an MMD model (PMX to STL)](https://dortus.com/avatar/gids/mmd-model-3d-print/)
 - [Japanese: VRoid avatar as a 3D printed figure](https://dortus.com/ja/avatar/gids/vroid-figure-3d-print/)
 
+## Posing two characters in Blender: Click Together
+
+- [Click Together](https://dortus.com/touch/): free Blender add-on that poses two characters until their hands touch. Handshake, high five, holding hands and caught punch work well; hugs are hit and miss, and an arm around the shoulder failed on the VRoid characters we tried.
+- [Holding hands in Blender](https://dortus.com/touch/gids/holding-hands-blender/): pose two characters by hand with IK, step by step, and check for floating and crossing fingers.
+- [Click Together help](https://dortus.com/touch/help/): which characters work, and what the messages mean.
+
 ## Rigging in Blender
 
 - [Bone Heat Weighting: failed to find solution, free fixes](https://dortus.com/click-bind/gids/bone-heat-weighting-failed/): why Automatic Weights fail in Blender and how to fix it for free, step by step.
