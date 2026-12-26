@@ -31,7 +31,7 @@
     "name": "Click Cuts",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Blender 4.5 or newer (Windows, macOS, Linux)",
-    "softwareVersion": "1.1.22",
+    "softwareVersion": "1.1.23",
     "url": "https://dortus.com/click-cuts/",
     "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" }
@@ -183,7 +183,7 @@
           <h2>Getting started</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p id="install"><strong>Install:</strong> open Blender 4.5 or newer. On Linux, get Blender from blender.org. The version from Ubuntu&rsquo;s own packages does not cut properly. Drag click_cuts-1.1.22.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
+          <p id="install"><strong>Install:</strong> open Blender 4.5 or newer. On Linux, get Blender from blender.org. The version from Ubuntu&rsquo;s own packages does not cut properly. Drag click_cuts-1.1.23.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
           <p><strong>Open the panel:</strong> in the 3D viewport press N and open the Click Cuts tab. Or click your model, then right-click it and choose Split to fit (Click Cuts): it splits and opens the tab for you.</p>
           <h3 id="first-split">Your first split</h3>
           <ol class="cc-steps">
@@ -306,7 +306,7 @@
           <h3>1 Printer</h3>
           <p>Margin (mm), the room kept free on every side of the bed (default 2 mm). The panel shows the usable size.</p>
           <h3>2 Cuts</h3>
-          <p>Make watertight (a closed copy, with Voxel (mm) for the detail). Plan cuts places the cut planes so every part fits with as few parts as possible. Each cut has its own row, for example Cut X (mm): drag or type to move it, or remove it with the X. Add cut: X, Y or Z adds one. Moved a cut? Click Split to fit again: your moved cuts are kept. If a part gets too big for the bed that way, Check turns it red.</p>
+          <p>Make watertight (a closed copy, with Voxel (mm) for the detail). Plan cuts places the cut planes so every part fits. Each cut has its own row, for example Cut X (mm): drag or type to move it, or remove it with the X. Add cut: X, Y or Z adds one. Moved a cut? Click Split to fit again: your moved cuts are kept. If a part gets too big for the bed that way, Check turns it red.</p>
           <h3>3 Joints and numbers</h3>
           <p>Joint (Pins, Magnets or Rods). For pins: Pin diameter (mm) (default 5), Smaller pins on small faces (down to 3 mm, on by default) and Pin length (mm) (default 12; each hole is half this deep plus 0.3 mm). Clearance (mm) (default 0.20) and the fit test. Min. wall (mm), the least material around every hole (default 1.2). Engrave numbers: the cut faces get their part number and its neighbor, for example 3-5 on part 3 where it meets part 5, with Number depth (mm) (default 0.6). Split cuts again with these settings.</p>
           <h3>4 Check and export</h3>
@@ -317,7 +317,7 @@
           <h2>Big models</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p>Models with a million faces or more show a time estimate under Split to fit, and a memory line when they need 8 GB or more. Tested on a 1 million face scan in Blender 5.3: about 40 seconds (2-core test machine).</p>
+          <p>Models with a million faces or more show a time estimate under Split to fit, and a memory line when they need 8 GB or more. Tested on a 1 million face scan in Blender 5.3: about 1 minute (2 cores).</p>
         </div>
       </div>
     </section>
@@ -334,7 +334,7 @@
           </details>
           <details>
             <summary>How do I install it?</summary>
-            <p>Drag click_cuts-1.1.22.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.</p>
+            <p>Drag click_cuts-1.1.23.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.</p>
           </details>
           <details id="faq-folder">
             <summary>The install failed or I got a folder instead of a zip. What now?</summary>
@@ -390,7 +390,7 @@
           </details>
           <details>
             <summary>Can one part be several loose bits?</summary>
-            <p>Yes. On 15 of our 23 test models at least one part came out as two or more loose bits, for example both legs on one side of a cut. They stay in one STL. Click Cuts does not warn about this, and a small bit may have no pin or number. Look at every part in Blender or your slicer before you print; Draw cut or moving a cut can help.</p>
+            <p>Sometimes. With One solid part per number on, Split to fit keeps a loose chunk on its neighbor or gives it its own number. But a part you cut with Draw cut or Add free cut, or a model with a closed hollow inside, can still come out as two or more loose bits, in one STL, and Click Cuts may not warn about it. A small bit may have no pin or number. Look at every part in Blender or your slicer before you print.</p>
           </details>
           <details>
             <summary>Does it fix broken meshes?</summary>
@@ -410,7 +410,7 @@
           </details>
           <details>
             <summary>How fast is it?</summary>
-            <p>Tested on a 1 million face scan in Blender 5.3: about 40 seconds (2-core test machine). Big models show a time estimate under Split to fit.</p>
+            <p>Tested on a 1 million face scan in Blender 5.3: about 1 minute (2 cores). Big models show a time estimate under Split to fit.</p>
           </details>
           <details>
             <summary>How much memory?</summary>
