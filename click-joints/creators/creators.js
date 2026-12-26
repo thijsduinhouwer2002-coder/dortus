@@ -7,7 +7,7 @@
       var k = e.currentTarget, el = document.getElementById(k.getAttribute("data-copy"));
       if (!el || !navigator.clipboard) return;
       navigator.clipboard.writeText(el.textContent.trim()).then(function () {
-        var oud = k.textContent; k.textContent = "Copied"; setTimeout(function () { k.textContent = oud; }, 1500);
+        var oud = k.textContent; k.textContent = k.getAttribute("data-copied") || "Copied"; setTimeout(function () { k.textContent = oud; }, 1500);
       });
     });
   }
