@@ -58,6 +58,14 @@
 - [Click Bind](https://dortus.com/click-bind/): Blender add-on that tries another way to bind a character to the rig it already has when Automatic Weights fail. Results vary by model.
 - [Click Bind help](https://dortus.com/click-bind/help/): install it, bind a first character, read the report, fix an arm or hand that pulls the wrong way, and when the free routes are enough.
 
+## Posing hands and feet: Click Grip
+
+- [Click Grip](https://dortus.com/click-grip/): Blender add-on, $15. Click a spot and the hand grabs it, the foot steps on it and the body follows. For Rigify, Mixamo and VRoid/VRM skeletons with finger bones, not for Auto-Rig Pro or other control rigs.
+
+## Hard and soft parts in one print: Click Flex
+
+- [Click Flex](https://dortus.com/click-flex/): Blender add-on, $9. Splits a solid model into a hard body and a soft TPU part with an anchor inside, for printers that print two materials in one job. The strength of the joint has not been tested yet.
+
 ## Splitting models: Click Cuts
 
 - [Click Cuts](https://dortus.com/click-cuts/): Blender add-on that cuts a model into parts that fit your printer bed, with connector pins or magnet holes, part numbers and a fit test.

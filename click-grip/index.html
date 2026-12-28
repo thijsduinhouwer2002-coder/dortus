@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Click Grip: click to grab, step and climb (Blender add-on)</title>
+  <meta name="description" content="Click a cup and the hand grabs it. Click a rung and the foot steps on it. Pose Rigify, Mixamo and VRoid characters in Blender with clicks. $15 once." />
+  <meta name="theme-color" content="#1d1426" />
+  <link rel="icon" href="/assets/dortus-door-small.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/dortus-door-512.png" />
+  <link rel="canonical" href="https://dortus.com/click-grip/" />
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/dortus.css" />
+  <style>
+    .droom video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; border: 1px solid var(--line); background: #0d0a14; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+    .film-box { position: relative; }
+    .film-box video { cursor: pointer; }
+    .film-box button { position: absolute; right: 16px; bottom: 16px; font-family: var(--text); cursor: pointer; }
+    .film-box button[hidden] { display: none; }
+    .cj-hero h1 em { display: inline-block; }
+    @media (min-width: 901px) { .feat:nth-child(even) { grid-template-columns: 1.35fr 1fr; } }
+  </style>
+  <meta property="og:title" content="Click a rung. Up you go. Click Grip for Blender" />
+  <meta property="og:description" content="Click a spot. The hand grabs it, the foot steps on it, and the body follows. For Rigify, Mixamo and VRoid characters." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/click-grip/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-grip/media/og-1200.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:image:alt" content="3D render of an anime character climbing a ladder. Text: Click a rung. Up you go." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Click Grip",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Blender 4.5 or newer",
+  "softwareVersion": "0.6.0",
+  "url": "https://dortus.com/click-grip/",
+  "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
+  "offers": {
+    "@type": "Offer",
+    "name": "Click Grip",
+    "price": "15",
+    "priceCurrency": "USD",
+    "url": "https://duinhouwer8.gumroad.com/l/click-grip",
+    "availability": "https://schema.org/InStock"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://dortus.com/#org",
+    "name": "Dortus",
+    "url": "https://dortus.com/"
+  },
+  "description": "Blender add-on for posing characters with clicks. The hand grabs the spot you click, the foot steps on it and the body follows. For Rigify, Mixamo and VRoid/VRM skeletons with finger bones.",
+  "image": "https://dortus.com/click-grip/media/og-1200.jpg"
+}
+  </script>
+  <script defer src="/teller-wacht.js"></script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+  <script defer src="/film-knop.js"></script>
+</head>
+<body class="cj">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
+      <nav aria-label="Main"><a href="#how">How it works</a><a href="#animate">Animation</a><a href="#fit">Is it for me?</a><a href="#faq">Questions</a><a href="/click-flex/" data-umami-event="naar-click-flex" data-umami-event-pagina="click-grip" data-umami-event-plek="nav">Click Flex</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <section class="cj-hero" aria-labelledby="kop">
+      <h1 id="kop">Click a spot. <em>The hand grabs it.</em></h1>
+      <p class="lead">Posing a hand around a cup means turning an arm, a wrist and fifteen finger bones. This Blender add-on does it in one click. Feet work too: click a ladder rung and the foot steps on it.</p>
+      <figure class="droom">
+        <div class="film-box" data-film="click-grip">
+        <video controls muted playsinline preload="none" width="1280" height="720" poster="media/hero-1600.jpg" src="media/film.mp4" aria-label="Film, 47 seconds, no sound: a character grabs a cup after one click, holds a bar in different ways, climbs a ladder in Blender and holds a sword"></video>
+        <button type="button" class="btn gold" hidden><span aria-hidden="true">&#9654;</span> Play film</button>
+        </div>
+        <figcaption>47 seconds, no sound. The scenes in the dark room are 3D renders. The Blender window is a real recording. The ladder part is sped up 1.5 times.</figcaption>
+      </figure>
+      <p class="demo-line"><strong>Check your skeleton first.</strong> Click Grip works with Rigify, Mixamo and VRoid/VRM characters that have finger bones.</p>
+      <div class="cta">
+        <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-grip?utm_source=dortus-com&amp;utm_medium=click-grip&amp;utm_campaign=click-grip&amp;utm_content=click-grip-gumroad-hero" data-umami-event="koop-gumroad-grip" data-umami-event-pagina="click-grip" data-umami-event-plek="hero">Get Click Grip, $15</a>
+        <a class="btn big" href="#fit">Is it right for me?</a>
+      </div>
+      <p class="note">$15 once, no subscription. Price excludes tax. 14-day money back guarantee on Gumroad. Blender 4.5 or newer.</p>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <h2 id="how-title">Press. Click. Pick a grip.</h2>
+      </div>
+      <ol class="steps">
+        <li><strong>Press Grab or Step</strong>Let Click Grip take the nearest hand or foot, or choose one yourself.</li>
+        <li><strong>Click a spot</strong>A cup, a sword, a ladder rung, a floor or a wall. The hand grabs it or the foot steps on it.</li>
+        <li><strong>Scroll, then press Enter</strong>Scroll to see other grips. Press Enter when you like one.</li>
+      </ol>
+      <figure class="droom">
+        <img src="media/steps-1600.jpg" srcset="media/steps-800.jpg 800w, media/steps-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 880px" width="1600" height="900" loading="lazy" alt="Three Blender screenshots: the Grab or Step button in the Click Grip panel, a click on a red cup, and the character holding the cup." />
+        <figcaption>Screenshots of the add-on in Blender.</figcaption>
+      </figure>
+    </section>
+
+    <section id="what" aria-labelledby="what-title">
+      <div class="section-head">
+        <h2 id="what-title">Hands, feet and the whole body.</h2>
+      </div>
+      <div class="feats">
+        <div class="feat">
+          <div class="feat-text">
+            <h3>The fingers close until they touch.</h3>
+            <p>Click on the cup. The arm reaches, the wrist turns and the fingers close around it.</p>
+          </div>
+          <figure><img src="media/cup-1600.jpg" srcset="media/cup-800.jpg 800w, media/cup-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 880px" width="1600" height="900" loading="lazy" alt="Two 3D renders of an anime character beside a red cup. Before: arms down. After one click: the hand holds the cup." /></figure>
+        </div>
+        <div class="feat">
+          <div class="feat-text">
+            <h3>Not the grip you wanted? Scroll.</h3>
+            <p>The same bar can be held in more than one way. Scroll through the grips and keep the one that fits your scene.</p>
+          </div>
+          <figure><img src="media/other-grips-1600.jpg" srcset="media/other-grips-800.jpg 800w, media/other-grips-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 880px" width="1600" height="900" loading="lazy" alt="Three 3D renders of the same character holding a red bar in three different ways." /></figure>
+        </div>
+        <div class="feat">
+          <div class="feat-text">
+            <h3>Click a rung. Up you go.</h3>
+            <p>Click on a floor, a step, a bar or a wall. The foot goes there and the knee follows. Too far to reach? The back bends along. Once both feet are placed, the body moves with your clicks, so your character climbs.</p>
+            <p style="margin-top: 10px">The climbing clip in the film took 12 clicks. Only the head was turned separately.</p>
+          </div>
+          <figure><img src="media/cup-sword-ladder-1600.jpg" srcset="media/cup-sword-ladder-800.jpg 800w, media/cup-sword-ladder-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 880px" width="1600" height="900" loading="lazy" alt="Three 3D renders: the character holds a cup, holds a sword, and climbs a ladder." /></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="animate" aria-labelledby="animate-title">
+      <div class="section-head">
+        <h2 id="animate-title">It holds on while you animate.</h2>
+        <p>Click different spots on different frames, then press Keep Holding. Click Grip adds a keyframe on every frame: each hand and foot holds on, lets go in time and moves to the next spot. It also follows moving objects.</p>
+      </div>
+      <figure class="droom">
+        <img src="media/climb-1600.jpg" srcset="media/climb-800.jpg 800w, media/climb-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 880px" width="1600" height="900" loading="lazy" alt="Blender screen recording: the character climbs a ladder after a press on Keep Holding in the Click Grip panel." />
+        <figcaption>A frame from the film: a screen recording in Blender 5.3.</figcaption>
+      </figure>
+    </section>
+
+    <section id="fit" aria-labelledby="fit-title">
+      <div class="section-head">
+        <h2 id="fit-title">Is it right for your character?</h2>
+      </div>
+      <div class="works">
+        <div><h3>Works with</h3><p>Rigify, Mixamo and VRoid/VRM skeletons with finger bones. Tested on one or more characters of each. Things you grab must be mesh objects.</p></div>
+        <div><h3>Does not work with</h3><p>Auto-Rig Pro and other control rigs. Characters without finger bones cannot use the hands.</p></div>
+        <div><h3>Blender version</h3><p>Blender 4.5 and newer. Tested in 4.5.18 and 5.3.1, on Linux.</p></div>
+      </div>
+      <h3 style="margin: 32px 0 6px; font: 700 20px/1.3 var(--head)">Good to know before you buy</h3>
+      <ul style="margin: 0; padding-left: 20px; color: var(--ink-2); max-width: 70ch">
+        <li>An arm can pass through the character's own body. Scroll to another grip if that happens.</li>
+        <li>A leg can touch something when the body moves on after your click.</li>
+        <li>On a very thin edge, such as a thin tabletop, a finger or thumb can sink in a little.</li>
+        <li>Click Grip forgets what a hand holds when you close Blender. Your keyframes stay.</li>
+        <li>The foot does not bend at the toes.</li>
+      </ul>
+    </section>
+
+    <section id="price" aria-labelledby="price-title">
+      <div class="box" style="margin-top: 44px">
+        <div>
+          <h3 id="price-title">$15 once. 14-day money back guarantee.</h3>
+          <p>You get one ZIP with the add-on and a short PDF manual. No subscription. Price excludes tax. Sales tax or VAT is added at checkout where it applies.</p>
+        </div>
+        <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-grip?utm_source=dortus-com&amp;utm_medium=click-grip&amp;utm_campaign=click-grip&amp;utm_content=click-grip-gumroad-prijs" data-umami-event="koop-gumroad-grip" data-umami-event-pagina="click-grip" data-umami-event-plek="prijs">Get Click Grip, $15</a>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">Questions</h2>
+      </div>
+      <div class="ask">
+        <details open>
+          <summary>Will it work on my character?</summary>
+          <p>It should if your character has a Rigify, Mixamo or VRoid/VRM skeleton with finger bones. Auto-Rig Pro and other control rigs are not supported.</p>
+        </details>
+        <details>
+          <summary>Can two characters touch each other?</summary>
+          <p>For that we have a free add-on: <a href="/touch/">Click Together</a> poses two characters until their hands meet.</p>
+        </details>
+        <details>
+          <summary>My character has no working rig yet. What then?</summary>
+          <p>Click Grip needs a character that already follows its bones. If Automatic Weights fail in Blender, try <a href="/click-bind/gids/bone-heat-weighting-failed/">the free fixes</a> first.</p>
+        </details>
+        <details>
+          <summary>Did AI make this?</summary>
+          <p>An AI assistant wrote the code and tested it in Blender. The add-on itself has no generative AI in it.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final" aria-label="Get Click Grip">
+      <h2>Your next pose is a few clicks away.</h2>
+      <div class="cta">
+        <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-grip?utm_source=dortus-com&amp;utm_medium=click-grip&amp;utm_campaign=click-grip&amp;utm_content=click-grip-gumroad-onder" data-umami-event="koop-gumroad-grip" data-umami-event-pagina="click-grip" data-umami-event-plek="onder">Get Click Grip, $15</a>
+      </div>
+    </section>
+
+    <section class="about" aria-label="About">
+      <p>Click Grip 0.6.0 is made by Dortus, a small company in the Netherlands, also the makers of <a href="/click-joints/">Click Joints</a>. License: GPL 3.0 or later. Questions or bugs: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>&copy; 2026 Dortus</div>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/">Click Joints</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a></nav>
+      <p class="tm">Blender is a trademark of the Blender Foundation. Mixamo, VRoid and Auto-Rig Pro are names of their owners. Dortus is not affiliated with any of them.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -67,6 +67,13 @@
   <link rel="preload" href="/assets/home-joints.jpg" as="image" />
   <link rel="stylesheet" href="/dortus.css" />
   <link rel="stylesheet" href="/home-opening.css" />
+  <style>
+    .new-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .new-pair img { display: block; width: 100%; height: auto; border-radius: 12px; margin-bottom: 16px; }
+    .new-pair p { margin: 0 0 18px; color: var(--ink-2); font-size: 15px; }
+    .new-price { color: var(--gold); margin-left: 6px; }
+    @media (max-width: 900px) { .new-pair { grid-template-columns: 1fr; } }
+  </style>
   <script defer src="/home-opening.js"></script>
   <script defer src="/teller-wacht.js"></script>
   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
@@ -77,7 +84,7 @@
   <header>
     <div class="wrap">
       <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
-      <nav aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="home" data-umami-event-plek="nav">Click Joints</a><a href="/avatar/" data-umami-event="naar-avatar" data-umami-event-pagina="home" data-umami-event-plek="nav">VRoid avatars</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="home" data-umami-event-plek="nav">Beginner guide</a><a href="/click-joints/#support">Support</a></nav>
+      <nav aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="home" data-umami-event-plek="nav">Click Joints</a><a href="/avatar/" data-umami-event="naar-avatar" data-umami-event-pagina="home" data-umami-event-plek="nav">VRoid avatars</a><a href="/click-flex/" data-umami-event="naar-click-flex" data-umami-event-pagina="home" data-umami-event-plek="nav">Click Flex</a><a href="/click-grip/" data-umami-event="naar-click-grip" data-umami-event-pagina="home" data-umami-event-plek="nav">Click Grip</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="home" data-umami-event-plek="nav">Beginner guide</a><a href="/click-joints/#support">Support</a></nav>
     </div>
   </header>
 
@@ -117,6 +124,28 @@
         <p class="note">One payment on Gumroad. <a href="#pricing">Compare licences</a></p>
         <p class="home-check">Some joints may be skipped. Check every joint before you print, even if you see no warning. See the <a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="home" data-umami-event-plek="hero">beginner guide</a>.</p>
       </div>
+    </section>
+
+    <section id="new" aria-labelledby="nieuw">
+      <div class="section-head">
+        <h2 id="nieuw">New from Dortus</h2>
+        <p>Two more Blender add-ons: one for soft parts in a 3D print, one for posing hands and feet.</p>
+      </div>
+      <div class="new-pair">
+        <article class="plan">
+          <a href="/click-flex/" data-umami-event="naar-click-flex" data-umami-event-pagina="home" data-umami-event-plek="nieuw-beeld"><img src="/click-flex/media/hero-800.jpg" width="800" height="450" loading="lazy" alt="3D render of a dragon with a hard blue body and a soft red tail." /></a>
+          <h3>Click Flex <span class="new-price">$9</span></h3>
+          <p>Make a tail, a wing or a grip soft. The soft part hooks into the hard body with an anchor. For printers that print hard filament and TPU in one job.</p>
+          <a class="btn" href="/click-flex/" data-umami-event="naar-click-flex" data-umami-event-pagina="home" data-umami-event-plek="nieuw">See Click Flex</a>
+        </article>
+        <article class="plan">
+          <a href="/click-grip/" data-umami-event="naar-click-grip" data-umami-event-pagina="home" data-umami-event-plek="nieuw-beeld"><img src="/click-grip/media/hero-800.jpg" width="800" height="450" loading="lazy" alt="3D render of an anime character climbing a ladder." /></a>
+          <h3>Click Grip <span class="new-price">$15</span></h3>
+          <p>Click a cup and the hand grabs it. Click a rung and the foot steps on it. For Rigify, Mixamo and VRoid characters with finger bones.</p>
+          <a class="btn" href="/click-grip/" data-umami-event="naar-click-grip" data-umami-event-pagina="home" data-umami-event-plek="nieuw">See Click Grip</a>
+        </article>
+      </div>
+      <p class="plans-note">Prices exclude tax.</p>
     </section>
 
     <section id="pricing" aria-labelledby="prijzen">
@@ -273,7 +302,7 @@
       <nav aria-label="Footer"><a href="/click-joints/">Click Joints</a><a href="/click-joints/docs/">Docs</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/click-joints/#support">Support</a><a href="mailto:thijs@dortus.com">thijs@dortus.com</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="naar-ja" data-umami-event-pagina="home" data-umami-event-plek="footer">日本語</a></nav>
       <p class="other">For creators: <a href="/click-joints/#creators" data-umami-event="naar-affiliate" data-umami-event-pagina="home" data-umami-event-plek="footer">earn 40% of every Click Joints Pro sale you bring in</a>.</p>
       <p class="other"><a href="/click-joints/gids/">Guides</a>: <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid to 3D print</a> &middot; <a href="/avatar/gids/vrchat-avatar-3d-print/">VRChat avatar to 3D print</a> &middot; <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character to 3D print</a> &middot; <a href="/click-joints/gids/make-model-poseable-3d-print/">Make a model poseable</a> &middot; <a href="/click-joints/gids/ball-joint-3d-print-blender/">Ball joints in Blender</a> &middot; <a href="/click-joints/gids/print-in-place-joints/">Print-in-place joints</a> &middot; <a href="/click-joints/vroid/">No 3D model yet? Start in VRoid Studio</a> &middot; <a href="/click-joints/free/">First steps with the free version</a></p>
-      <p class="other">More from Dortus: <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="home" data-umami-event-plek="footer">Click Bind</a>, when Automatic Weights fail &middot; <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="home" data-umami-event-plek="footer">Click Cuts</a>, split big models to fit your printer &middot; <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="home" data-umami-event-plek="footer">free 3D printing tools</a></p>
+      <p class="other">More from Dortus: <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="home" data-umami-event-plek="footer">Click Bind</a>, when Automatic Weights fail &middot; <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="home" data-umami-event-plek="footer">Click Cuts</a>, split big models to fit your printer &middot; <a href="/click-flex/" data-umami-event="naar-click-flex" data-umami-event-pagina="home" data-umami-event-plek="footer">Click Flex</a>, hard and soft parts in one print &middot; <a href="/click-grip/" data-umami-event="naar-click-grip" data-umami-event-pagina="home" data-umami-event-plek="footer">Click Grip</a>, click to grab, step and climb &middot; <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="home" data-umami-event-plek="footer">free 3D printing tools</a></p>
       <p class="tm">Blender is a trademark of the Blender Foundation. VRoid is a trademark of its owner. Meshy and Tripo are named only as examples of tools; Dortus is not affiliated with the Blender Foundation, pixiv (VRoid), Meshy or Tripo.</p>
     </div>
   </footer>
