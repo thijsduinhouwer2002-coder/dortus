@@ -51,7 +51,7 @@
     "step": [
       { "@type": "HowToStep", "name": "Make your character in VRoid Studio", "text": "Pick preset items and move the sliders for face, body and outfit; draw hair with the pen tool." },
       { "@type": "HowToStep", "name": "Export VRM", "text": "In VRoid Studio, click the export icon at the top right, then Export VRM." },
-      { "@type": "HowToStep", "name": "Open it in Blender", "text": "Rename the .vrm to .glb and use File, Import, glTF 2.0 with Bone Dir set to Temperance, or use the free VRM Add-on for Blender." },
+      { "@type": "HowToStep", "name": "Open it in Blender", "text": "Rename the .vrm to .glb and use File, Import, glTF 2.0 with Bone Dir set to Temperance, so the bones point the right way." },
       { "@type": "HowToStep", "name": "Make it about 30 cm tall", "text": "Scale the character to about 30 cm, so thin arms have room for a joint." },
       { "@type": "HowToStep", "name": "Place the joints", "text": "Click Make watertight. Free: one joint per click at the 3D cursor. Pro: Figure from rig places the main joints from the skeleton. Results vary by model." },
       { "@type": "HowToStep", "name": "Export and print", "text": "Export every part as STL or 3MF in millimetres and print it at home or at a print service." }
@@ -159,9 +159,9 @@
             </li>
             <li id="blender">
               <h3>Open it in Blender</h3>
-              <p>Download Blender from <a href="https://www.blender.org/download/">blender.org</a>. It is free; you need version 4.2 or newer. For Pro we recommend 4.5 or newer: in 4.2 it can skip many joints. Already have an older Blender? A newer one installs next to it. There are two free ways to open a <code>.vrm</code>:</p>
-              <p><strong>The way we tested with Click Joints:</strong> rename <em>avatar.vrm</em> to <em>avatar.glb</em> (the import window only shows .glb and .gltf), then <em>File &gt; Import &gt; glTF 2.0</em>. Set <em>Bone Dir</em> to <em>Temperance</em>, so the bones point the right way.<br />
-              <strong>Or the VRM Add-on for Blender</strong> (free, on Blender Extensions). It adds <em>File &gt; Import &gt; VRM (.vrm)</em>, so you can open the file as it is. Not tested with Click Joints yet: if joints are skipped, use the first way.</p>
+              <p>Download Blender from <a href="https://www.blender.org/download/">blender.org</a>. It is free; you need version 4.2 or newer. For Pro we recommend 4.5 or newer: in 4.2 it can skip many joints. Already have an older Blender? A newer one installs next to it.</p>
+              <p><strong>Open the .vrm this way:</strong> rename <em>avatar.vrm</em> to <em>avatar.glb</em> (the import window only shows .glb and .gltf), then <em>File &gt; Import &gt; glTF 2.0</em>. Set <em>Bone Dir</em> to <em>Temperance</em>, so the bones point the right way. <strong>Do not skip Bone Dir:</strong> with the default setting, Pro can miss the neck, shoulders and hips. On the VRoid sample avatar we tested, that gave 4 of 9 joints instead of 9 (Pro 1.2.32). Already imported it? Delete that character and import the file again with Temperance.<br />
+              <strong>The free VRM Add-on for Blender</strong> also opens <code>.vrm</code> files, but do not use it for Pro right now. In our test with Pro 1.2.32, <em>Figure from rig</em> took about five times as long and skipped both shoulders.</p>
             </li>
             <li id="size">
               <h3>Make it about 30 cm tall</h3>
