@@ -3,7 +3,7 @@
 // productIds: the product ID from Gumroad (Product > Content > License key). Empty = Pro box stays hidden.
 export const PRO = {
   productIds: ["dC6UzZYlut4xUr394TB1PQ=="],
-  buyUrl: "https://duinhouwer8.gumroad.com/l/split-pro?utm_source=splittool&utm_medium=pro-koop&utm_campaign=tools-split",
+  buyUrl: "https://shop.dortus.com/l/split-pro?utm_source=splittool&utm_medium=pro-koop&utm_campaign=tools-split",
   price: "$19",
 };
 
