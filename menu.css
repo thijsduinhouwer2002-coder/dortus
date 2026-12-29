@@ -28,7 +28,7 @@
   .menu-btn[aria-expanded="true"] i { border-color: transparent; }
   .menu-btn[aria-expanded="true"] i::before, .menu-btn[aria-expanded="true"] i::after { content: ""; position: absolute; inset: 3px 0 auto; border-top: 2px solid currentColor; transform: rotate(45deg); }
   .menu-btn[aria-expanded="true"] i::after { transform: rotate(-45deg); }
-  .menu-js .menu-panel { display: none; position: absolute; z-index: 60; top: 100%; left: 12px; right: 12px; margin-top: 6px; padding: 10px 18px 16px; background: var(--m-bg); border: 1px solid var(--line-2, var(--line-strong, #c6cbd4)); border-radius: 16px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .65); max-height: calc(100vh - 90px); overflow: auto; }
+  .menu-js .menu-panel { display: none; position: absolute; z-index: 60; top: 100%; left: 12px; right: 12px; margin-top: 6px; padding: 10px 18px 16px; background: var(--m-bg); border: 1px solid var(--line-2, var(--line-strong, #c6cbd4)); border-radius: 16px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .65); max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow: auto; }
   .menu-js .menu-panel.open { display: block; }
   .menu-js .site-header .menu-main, .menu-js .site-header .menu-page { display: block; }
   .menu-js .site-header .menu-main a:not(.btn) { display: flex; align-items: center; min-height: 48px; padding: 0; font-size: 18px; border-bottom: 1px solid var(--line); }
