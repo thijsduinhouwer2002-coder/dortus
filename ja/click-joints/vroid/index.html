@@ -25,6 +25,8 @@
   <meta property="og:image:alt" content="レンダー画像：VRoidのサンプルアバターをClick Joints Proで色分けしたパーツに分け、関節の位置で少し離したところ。" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     .first-guide { background: var(--paper-2); }
     .guide-steps { list-style: none; counter-reset: g; padding: 0; margin: 1.2rem 0 0; }
@@ -85,13 +87,12 @@
   <a class="skip-link" href="#main">本文へ移動</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="メニュー">
-        <a href="/ja/avatar/">Click Joints</a>
-        <a class="nav-hide-sm lang-link" href="/click-joints/vroid/" hreflang="en" lang="en">English</a>
-        <a class="btn btn-primary" href="https://booth.pm/ja/items/9296940?utm_source=ja-vroidstart-header&amp;utm_medium=gids&amp;utm_campaign=gratis&amp;utm_content=header" data-umami-event="naar-booth-gratis" data-umami-event-pagina="ja-vroid-gids">無料版をダウンロード <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>メニュー</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="メインメニュー"><a href="/ja/avatar/" data-umami-event="naar-click-joints" data-umami-event-pagina="ja-vroid-gids" data-umami-event-plek="nav">Click Joints</a><a href="/ja/avatar/#price" data-umami-event="menu-prijs" data-umami-event-pagina="ja-vroid-gids" data-umami-event-plek="nav">価格</a><a href="/ja/avatar/gids/vroid-figure-3d-print/" data-umami-event="menu-gidsen" data-umami-event-pagina="ja-vroid-gids" data-umami-event-plek="nav">ガイド</a><a href="/ja/avatar/#support" data-umami-event="menu-support" data-umami-event-pagina="ja-vroid-gids" data-umami-event-plek="nav">サポート</a><a href="/click-joints/vroid/" hreflang="en" lang="en" data-umami-event="menu-en" data-umami-event-pagina="ja-vroid-gids" data-umami-event-plek="nav">English</a><a class="btn btn-primary" href="https://booth.pm/ja/items/9296940?utm_source=ja-vroidstart-header&amp;utm_medium=gids&amp;utm_campaign=gratis&amp;utm_content=header" data-umami-event="naar-booth-gratis" data-umami-event-pagina="ja-vroid-gids">無料版をダウンロード <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+      </div>
     </div>
   </header>
 

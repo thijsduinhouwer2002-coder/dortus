@@ -98,3 +98,8 @@ body {
   .plan.best .tag { position: absolute; top: 24px; right: 20px; font-size: 10px; }
   .plan.best h3 { padding-right: 112px; }
 }
+.new-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.new-pair img { display: block; width: 100%; height: auto; border-radius: 12px; margin-bottom: 16px; }
+.new-pair p { margin: 0 0 18px; color: var(--ink-2); font-size: 15px; }
+.new-price { color: var(--gold); margin-left: 6px; }
+@media (max-width: 900px) { .new-pair { grid-template-columns: 1fr; } }

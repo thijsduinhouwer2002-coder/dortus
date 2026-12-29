@@ -26,6 +26,8 @@
   <meta property="og:image:alt" content="3D render of a VRoid character. Green dots mark both shoulders, elbows, hips and knees. The neck has a white cross." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <link rel="stylesheet" href="pagina.css" />
   <script defer src="/utm-door.js"></script>
   <script defer src="/teller-wacht.js"></script>
@@ -35,14 +37,13 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/click-joints/docs/">Docs</a>
-        <a class="nav-hide-sm" href="#sure">How sure is this</a>
-        <a href="/ja/click-joints/joint-check/" hreflang="ja" lang="ja">日本語</a>
-        <a href="/click-joints/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=nav" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="nav">Click Joints</a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=nav" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="nav">Click Joints</a><a href="/click-joints/#compare" data-umami-event="menu-prijs" data-umami-event-pagina="joint-check" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="joint-check" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="joint-check" data-umami-event-plek="nav">Support</a><a href="/ja/click-joints/joint-check/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="joint-check" data-umami-event-plek="nav">日本語</a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="/click-joints/docs/">Docs</a><a href="#sure">How sure is this</a></nav>
+      </div>
     </div>
   </header>
 

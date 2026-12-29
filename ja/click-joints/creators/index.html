@@ -27,6 +27,8 @@
   <meta property="og:image:alt" content="3Dレンダー：Click Joints Proで関節付きのパーツに分けた、犬、VRoidのサンプルアバター、ロボット。「うちの子を、可動フィギュアに。」の文字入り。" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
     html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.4; }
@@ -75,13 +77,12 @@
   <a class="skip-link" href="#main">本文へ移動</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="メニュー">
-        <a href="/ja/avatar/">Click Joints</a>
-        <a href="/click-joints/creators/" hreflang="en" lang="en">English</a>
-        <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/affiliates?utm_source=dortus&amp;utm_medium=creator-kit-ja&amp;utm_campaign=click-joints" data-umami-event="affiliate-aanmelden" data-umami-event-pagina="ja-creators" data-umami-event-plek="menu">紹介リンクを申し込む <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>メニュー</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="メインメニュー"><a href="/ja/avatar/" data-umami-event="naar-click-joints" data-umami-event-pagina="ja-creators" data-umami-event-plek="nav">Click Joints</a><a href="/ja/avatar/#price" data-umami-event="menu-prijs" data-umami-event-pagina="ja-creators" data-umami-event-plek="nav">価格</a><a href="/ja/avatar/gids/vroid-figure-3d-print/" data-umami-event="menu-gidsen" data-umami-event-pagina="ja-creators" data-umami-event-plek="nav">ガイド</a><a href="/ja/avatar/#support" data-umami-event="menu-support" data-umami-event-pagina="ja-creators" data-umami-event-plek="nav">サポート</a><a href="/click-joints/creators/" hreflang="en" lang="en" data-umami-event="menu-en" data-umami-event-pagina="ja-creators" data-umami-event-plek="nav">English</a><a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/affiliates?utm_source=dortus&amp;utm_medium=creator-kit-ja&amp;utm_campaign=click-joints" data-umami-event="affiliate-aanmelden" data-umami-event-pagina="ja-creators" data-umami-event-plek="menu">紹介リンクを申し込む <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+      </div>
     </div>
   </header>
 

@@ -29,6 +29,8 @@
   <meta property="og:image:alt" content="블렌더 렌더 이미지: VRoid 샘플 아바타 두 개. 왼쪽은 자동 웨이트 결과로, 팔의 본만 올라가고 메시는 그대로입니다. 오른쪽은 Click Bind 결과로, 팔이 리그를 따라 움직입니다." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     html[lang="ko"] body { font-family: "Public Sans", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
     html[lang="ko"] h1, html[lang="ko"] h2, html[lang="ko"] h3 { font-family: "Archivo", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; letter-spacing: 0; line-height: 1.3; }
@@ -70,12 +72,12 @@
   <a class="skip-link" href="#main">본문으로 이동</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="메뉴">
-        <a href="#steps">무료 방법</a>
-        <a href="#click-bind">Click Bind</a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>메뉴</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="메뉴"><a href="#steps">무료 방법</a><a href="#click-bind">Click Bind</a></nav>
+      </div>
     </div>
   </header>
 

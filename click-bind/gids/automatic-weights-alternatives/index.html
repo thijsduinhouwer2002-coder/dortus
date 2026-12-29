@@ -21,6 +21,8 @@
   <meta property="og:image:alt" content="Render in Blender of the VRoid sample avatar twice: with Automatic Weights the arm bone rises but the mesh stays put; with Click Bind the arm follows the rig." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     .faq details { margin: 0 0 0.7rem; }
     .faq summary { font-weight: 700; cursor: pointer; }
@@ -76,13 +78,13 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#options">Options</a>
-        <a href="#faq">Questions</a>
-        <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="weights-compare" data-umami-event-plek="nav">Click Bind</a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="weights-compare" data-umami-event-plek="nav">Click Joints</a><a href="/click-bind/#price" data-umami-event="menu-prijs" data-umami-event-pagina="weights-compare" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="weights-compare" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="weights-compare" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="weights-compare" data-umami-event-plek="nav">日本語</a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="#options">Options</a><a href="#faq">Questions</a><a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="weights-compare" data-umami-event-plek="nav">Click Bind</a></nav>
+      </div>
     </div>
   </header>
 

@@ -28,6 +28,8 @@
   <meta property="og:image:alt" content="算圖：VRoid 範例角色被 Click Joints Pro 分成不同顏色的零件，在關節處稍微分開。" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     .hero-fig { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1.6rem 0 0.4rem; max-width: 820px; align-items: end; }
     .steps-list li { margin-bottom: 0.6rem; }
@@ -56,13 +58,12 @@
   <a class="skip-link" href="#main">跳到內容</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="選單">
-        <a class="nav-hide-sm" href="/zh-hans/avatar/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
-        <a class="nav-hide-sm" href="/avatar/" hreflang="en" lang="en">English</a>
-        <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=zh-hant-avatar&amp;utm_medium=landing&amp;utm_campaign=gratis&amp;utm_content=header" data-umami-event="naar-extensions" data-umami-event-pagina="zh-hant-avatar">免費下載 <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>選單</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="選單"><a href="/zh-hans/avatar/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/avatar/" hreflang="en" lang="en">English</a><a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=zh-hant-avatar&amp;utm_medium=landing&amp;utm_campaign=gratis&amp;utm_content=header" data-umami-event="naar-extensions" data-umami-event-pagina="zh-hant-avatar">免費下載 <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+      </div>
     </div>
   </header>
 

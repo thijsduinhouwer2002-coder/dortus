@@ -24,6 +24,8 @@
   <meta property="og:image:alt" content="3D render: a dog, a VRoid sample avatar and a robot in printable parts with joints, made with Click Joints Pro. Text: Your character, made to pose. Blender add-on." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     .kit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.6rem 1.4rem; margin-top: 1.2rem; align-items: start; }
     .kit-grid figure { margin: 0; }
@@ -46,14 +48,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/click-joints/">Click Joints</a>
-        <a href="/click-joints/#pro">Pro</a>
-        <a href="/ja/click-joints/creators/" hreflang="ja" lang="ja">日本語</a>
-        <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/affiliates?utm_source=dortus&amp;utm_medium=creator-kit&amp;utm_campaign=click-joints" data-umami-event="affiliate-aanmelden" data-umami-event-pagina="creators">Become an affiliate <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="creators" data-umami-event-plek="nav">Click Joints</a><a href="/click-joints/#compare" data-umami-event="menu-prijs" data-umami-event-pagina="creators" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="creators" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="creators" data-umami-event-plek="nav">Support</a><a href="/ja/click-joints/creators/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="creators" data-umami-event-plek="nav">日本語</a><a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/affiliates?utm_source=dortus&amp;utm_medium=creator-kit&amp;utm_campaign=click-joints" data-umami-event="affiliate-aanmelden" data-umami-event-pagina="creators">Become an affiliate <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+      </div>
     </div>
   </header>
 

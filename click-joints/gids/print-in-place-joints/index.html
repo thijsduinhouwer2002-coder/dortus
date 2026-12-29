@@ -21,6 +21,8 @@
   <meta property="og:image:alt" content="A limb in Blender cut into a ball and a socket, shown apart, with a 20 degree bend range drawn on the model." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     .compare { width: 100%; border-collapse: collapse; margin: 1.2rem 0 0.6rem; font-size: 0.97rem; }
     .compare th, .compare td { text-align: left; vertical-align: top; padding: 0.6rem 0.7rem; border-bottom: 1px solid rgba(127,127,127,0.25); }
@@ -53,13 +55,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/click-joints/">Click Joints</a>
-        <a href="/click-joints/#pro">Pro</a>
-        <a class="btn btn-primary" href="/click-joints/click-joints-free.zip" download data-umami-event="gratis-zip" data-umami-event-pagina="gids-print-in-place-joints" data-umami-event-plek="gids-menu" data-umami-event-versie="0.1.15">Free download <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="gids-print-in-place-joints" data-umami-event-plek="nav">Click Joints</a><a href="/click-joints/#compare" data-umami-event="menu-prijs" data-umami-event-pagina="gids-print-in-place-joints" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="gids-print-in-place-joints" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="gids-print-in-place-joints" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="gids-print-in-place-joints" data-umami-event-plek="nav">日本語</a><a class="btn btn-primary" href="/click-joints/click-joints-free.zip" download data-umami-event="gratis-zip" data-umami-event-pagina="gids-print-in-place-joints" data-umami-event-plek="gids-menu" data-umami-event-versie="0.1.15">Free download <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+      </div>
     </div>
   </header>
 

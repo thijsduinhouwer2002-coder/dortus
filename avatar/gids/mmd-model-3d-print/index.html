@@ -21,6 +21,8 @@
   <meta property="og:image:alt" content="Render of the free VRoid sample avatar cut into coloured parts by Click Joints Pro 1.2.25, with the parts pulled apart at the neck, shoulder and hip joints." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>.prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; } .avatar-fig { max-width: 760px; margin: 2rem auto 3rem; } .prose code { font-size: 0.92em; overflow-wrap: anywhere; }</style>
   <script type="application/ld+json">
   {
@@ -53,12 +55,13 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/avatar/">Avatar figure</a>
-        <a class="btn btn-primary" href="/avatar/">See how <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="gids-mmd-model-3d-print" data-umami-event-plek="nav">Click Joints</a><a href="/click-joints/#compare" data-umami-event="menu-prijs" data-umami-event-pagina="gids-mmd-model-3d-print" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="gids-mmd-model-3d-print" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="gids-mmd-model-3d-print" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="gids-mmd-model-3d-print" data-umami-event-plek="nav">日本語</a><a class="btn btn-primary" href="/avatar/">See how <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="/avatar/">Avatar figure</a></nav>
+      </div>
     </div>
   </header>
 

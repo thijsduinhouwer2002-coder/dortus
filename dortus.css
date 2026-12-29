@@ -214,3 +214,35 @@ footer .tm { margin-top: 12px; font-size: 13px; }
   .qs img { width: 96px; height: 80px; }
   .from-blender, .box { padding: 20px; }
 }
+
+/* ---------- What to expect, the free check and the proof line: / and /click-joints/ (29 Dec 2026) ---------- */
+.proof-line { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.proof-line a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+a.fit-check, .cj main a.fit-check:not(.btn) { display: block; margin: 16px 0 0; padding: 14px 18px; border: 1px solid var(--gold); border-radius: 14px; background: var(--card); color: var(--ink); text-decoration: none; line-height: 1.45; }
+a.fit-check:hover { background: #30213d; }
+.fit-check strong { display: block; font-size: 16px; color: var(--ink); }
+.fit-line { margin: 18px 0 0; font-size: 16px; color: var(--ink-2); }
+.fit-line strong { color: var(--ink); }
+.fit-line a, .cj main .fit-line a:not(.btn) { color: var(--gold); text-underline-offset: 3px; }
+.fit-check strong span { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.fit-check strong i { font-style: normal; }
+.fit-check small { display: block; margin-top: 4px; font-size: 14px; color: var(--ink-2); }
+.expect { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; }
+.expect-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+.expect-card.good { border-left: 4px solid #88edc4; }
+.expect-card.less { border-left: 4px solid #ffaba2; }
+.expect-card.tests { grid-column: 2; grid-row: 1 / 3; }
+.expect-card h3 { font: 700 20px/1.3 var(--head); margin: 0 0 8px; }
+.expect-card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.expect-card p + p { margin-top: 10px; }
+.expect-card ul { list-style: none; margin: 0 0 14px; padding: 0; }
+.expect-card li { display: grid; grid-template-columns: 11.5em 1fr 4em; gap: 12px; align-items: center; padding: 5px 0; font-size: 15px; color: var(--ink-2); }
+.expect-card li i { --n: 0; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--gold) calc(var(--n) * 100% / 9), #43314f 0); }
+.expect-card li b { color: var(--ink); text-align: right; white-space: nowrap; }
+.expect-card li em { font-style: normal; font-weight: 400; color: var(--ink-3); }
+.expect-card .b9 { --n: 9; } .expect-card .b8 { --n: 8; } .expect-card .b6 { --n: 6; } .expect-card .b3 { --n: 3; } .expect-card .b2 { --n: 2; }
+@media (max-width: 900px) {
+  .expect { grid-template-columns: 1fr; }
+  .expect-card.tests { grid-column: auto; grid-row: auto; }
+}
+@media (max-width: 420px) { .expect-card li { grid-template-columns: 9.5em 1fr 3.4em; gap: 8px; font-size: 14px; } .expect-card { padding: 18px; } }

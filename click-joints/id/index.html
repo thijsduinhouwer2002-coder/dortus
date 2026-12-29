@@ -21,6 +21,8 @@
   <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-joints/" />
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/dortus.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <meta property="og:title" content="Click Joints: karaktermu jadi action figure custom untuk print 3D (add-on Blender)" />
   <meta property="og:description" content="Ubah avatar VRoid, VRChat atau Mixamo kamu jadi action figure yang bisa digerakkan untuk print 3D: ball joint dan engsel di Blender. Juga untuk BJD. Gratis untuk mulai; Pro memasang sendi dari rig-mu dengan satu klik (hasilnya beda-beda per model)." />
   <meta property="og:type" content="website" />
@@ -56,9 +58,12 @@
   <a class="skip" href="#main">Langsung ke isi</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
-      <nav aria-label="Main"><a href="#steps">Cara kerja</a><a href="#pricing">Harga</a><a href="#faq">Tanya jawab</a><a href="/click-joints/" hreflang="en" lang="en">English</a></nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Menu"><a href="#steps">Cara kerja</a><a href="#pricing">Harga</a><a href="#faq">Tanya jawab</a><a href="/click-joints/" hreflang="en" lang="en">English</a></nav>
+      </div>
     </div>
   </header>
 
@@ -226,7 +231,7 @@
     <div class="wrap">
       <div>&copy; 2026 Dortus &middot; <a href="mailto:thijs@dortus.com">thijs@dortus.com</a></div>
       <nav aria-label="Bahasa"><a href="/click-joints/" hreflang="en" lang="en">English</a> <a href="/click-joints/de/" hreflang="de" lang="de">Deutsch</a> <a href="/click-joints/es/" hreflang="es" lang="es">Español</a> <a href="/click-joints/fr/" hreflang="fr" lang="fr">Français</a> <a href="/click-joints/id/" hreflang="id" lang="id" aria-current="page">Bahasa Indonesia</a> <a href="/ko/click-joints/" hreflang="ko" lang="ko">한국어</a> <a href="/click-joints/pt/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></nav>
-      <p class="other">Lainnya dalam bahasa Inggris: <a href="/click-joints/docs/" hreflang="en">Docs</a> &middot; <a href="/click-joints/gids/" hreflang="en">Guides</a> &middot; <a href="/privacy.html" hreflang="en">Privacy</a> &middot; <a href="/terms.html" hreflang="en">Terms</a></p>
+      <p class="other">Lainnya dalam bahasa Inggris: <a href="/click-joints/docs/" hreflang="en">Docs</a> &middot; <a href="/click-joints/gids/" hreflang="en">Guides</a> &middot; <a href="/privacy.html" hreflang="en">Privacy</a> &middot; <a href="/click-joints/#compare" hreflang="en">Licences</a></p>
       <p class="tm">Blender is a trademark of the Blender Foundation. Dortus is not affiliated with the Blender Foundation.</p>
     </div>
   </footer>

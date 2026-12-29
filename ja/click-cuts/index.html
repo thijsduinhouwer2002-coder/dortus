@@ -25,6 +25,8 @@
   <meta property="og:image:alt" content="520 mmの馬の像と256 mmのプリンターベッド。ワンクリックで同じ像を12パーツ、48本のピンに分割すると、すべてのパーツがベッドに収まる。" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,14 +64,13 @@
   <a class="skip-link" href="#main">本文へ移動</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="メインメニュー">
-        <a href="#start">ガイド</a>
-        <a href="#faq">よくある質問</a>
-        <a class="nav-hide-sm lang-link" href="/click-cuts/" hreflang="en" lang="en">English</a>
-        <a class="btn btn-primary" href="https://dortus.booth.pm/items/9304014?utm_source=dortus-ja&amp;utm_medium=click-cuts&amp;utm_campaign=nav-ja" data-umami-event="koop-booth-click-cuts" data-umami-event-pagina="click-cuts-ja" data-umami-event-plek="nav">購入 <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>メニュー</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="メインメニュー"><a href="/ja/avatar/" data-umami-event="naar-click-joints" data-umami-event-pagina="click-cuts-ja" data-umami-event-plek="nav">Click Joints</a><a href="/ja/avatar/gids/vroid-figure-3d-print/" data-umami-event="menu-gidsen" data-umami-event-pagina="click-cuts-ja" data-umami-event-plek="nav">ガイド</a><a href="/ja/avatar/#support" data-umami-event="menu-support" data-umami-event-pagina="click-cuts-ja" data-umami-event-plek="nav">サポート</a><a href="/click-cuts/" hreflang="en" lang="en" data-umami-event="menu-en" data-umami-event-pagina="click-cuts-ja" data-umami-event-plek="nav">English</a><a class="btn btn-primary" href="https://dortus.booth.pm/items/9304014?utm_source=dortus-ja&amp;utm_medium=click-cuts&amp;utm_campaign=nav-ja" data-umami-event="koop-booth-click-cuts" data-umami-event-pagina="click-cuts-ja" data-umami-event-plek="nav">購入 <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="menu-page" aria-label="メニュー"><a href="#start">ガイド</a><a href="#faq">よくある質問</a></nav>
+      </div>
     </div>
   </header>
 

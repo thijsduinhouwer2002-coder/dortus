@@ -29,6 +29,8 @@
   <meta property="og:image:alt" content="Render do Blender com dois avatares de exemplo do VRoid. À esquerda, com pesos automáticos, o osso do braço sobe e a malha não se mexe. À direita, com o Click Bind, o braço acompanha o rig." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     .prose ol { padding-left: 1.4rem; margin: 0 0 1.1rem; }
     .prose ol li { margin: 0 0 0.45rem; }
@@ -66,12 +68,12 @@
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="Menu">
-        <a href="#steps">Soluções grátis</a>
-        <a href="#click-bind">Click Bind</a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Menu"><a href="#steps">Soluções grátis</a><a href="#click-bind">Click Bind</a></nav>
+      </div>
     </div>
   </header>
 

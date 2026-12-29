@@ -20,6 +20,8 @@
   <link rel="alternate" hreflang="pt-BR" href="https://dortus.com/click-joints/pt/" />
   <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-joints/" />
   <link rel="stylesheet" href="/dortus.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>body { word-break: keep-all; } .cj-hero h1 { line-height: 1.2; } @media (min-width: 980px) { .cj-hero .demo { grid-column: 2; grid-row: 1 / 6; } }</style>
   <meta property="og:title" content="3D프린터 관절 피규어 만들기: 블렌더 애드온 Click Joints" />
   <meta property="og:description" content="내 캐릭터로 포즈를 바꿀 수 있는 관절 피규어를 만들어 보세요. 블렌더에서 구체관절과 힌지 관절을 넣고, 3D 프린터로 출력할 파츠를 STL로 내보냅니다. 무료로 시작할 수 있고, Pro는 리그를 읽어 클릭 한 번으로 관절을 넣습니다. 결과는 모델마다 다릅니다." />
@@ -56,9 +58,12 @@
   <a class="skip" href="#main">본문으로 건너뛰기</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
-      <nav aria-label="메뉴"><a href="#steps">사용 방법</a><a href="#pricing">가격</a><a href="#faq">질문</a><a href="/click-joints/" hreflang="en" lang="en">English</a></nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>메뉴</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="메뉴"><a href="#steps">사용 방법</a><a href="#pricing">가격</a><a href="#faq">질문</a><a href="/click-joints/" hreflang="en" lang="en">English</a></nav>
+      </div>
     </div>
   </header>
 
@@ -238,7 +243,7 @@
     <div class="wrap">
       <div>&copy; 2026 Dortus &middot; <a href="mailto:thijs@dortus.com">thijs@dortus.com</a></div>
       <nav aria-label="언어"><a href="/click-joints/" hreflang="en" lang="en">English</a> <a href="/click-joints/de/" hreflang="de" lang="de">Deutsch</a> <a href="/click-joints/es/" hreflang="es" lang="es">Español</a> <a href="/click-joints/fr/" hreflang="fr" lang="fr">Français</a> <a href="/click-joints/id/" hreflang="id" lang="id">Bahasa Indonesia</a> <a href="/ko/click-joints/" hreflang="ko" lang="ko" aria-current="page">한국어</a> <a href="/click-joints/pt/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></nav>
-      <p class="other">영어 페이지: <a href="/click-joints/docs/" hreflang="en">설명서</a> &middot; <a href="/click-joints/gids/" hreflang="en">가이드</a> &middot; <a href="/privacy.html" hreflang="en">개인정보</a> &middot; <a href="/terms.html" hreflang="en">이용 약관</a></p>
+      <p class="other">영어 페이지: <a href="/click-joints/docs/" hreflang="en">설명서</a> &middot; <a href="/click-joints/gids/" hreflang="en">가이드</a> &middot; <a href="/privacy.html" hreflang="en">개인정보</a> &middot; <a href="/click-joints/#compare" hreflang="en">라이선스</a></p>
       <p class="tm">Blender는 Blender Foundation의 상표입니다. Dortus는 Blender Foundation과 관계가 없습니다.</p>
     </div>
   </footer>

@@ -28,6 +28,8 @@
   <meta property="og:image:alt" content="Click Joints Pro 1.2.25 で VRoid の無料サンプルアバターをパーツに分けたレンダー画像。" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
     html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.3; }
@@ -58,7 +60,7 @@
   "name": "Click Joints Pro",
   "applicationCategory": "DesignApplication",
   "operatingSystem": "Blender 4.2 or newer (Windows, Linux)",
-  "softwareVersion": "1.2.31",
+  "softwareVersion": "1.2.33",
   "inLanguage": "ja",
   "description": "VRoid StudioやVRChatのアバター（VRM）を、Blenderで3Dプリント用の可動フィギュアに。Click Joints Pro がリグを読み取り、ひじとひざにストッパー付きヒンジ、肩と首にボールジョイント、股関節に脚を前に振るヒンジを入れます。手順、テスト結果、できないことをまとめました。",
   "image": "https://dortus.com/ja/avatar/og-2026-12.jpg?v=1225",
@@ -86,14 +88,13 @@
   <a class="skip-link" href="#main">本文へ移動</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="メニュー">
-        <a href="#how">手順</a>
-        <a class="nav-hide-sm" href="#tested">テスト結果</a>
-        <a class="nav-hide-sm lang-link" href="/avatar/" hreflang="en" lang="en">English</a>
-        <a class="btn btn-primary" href="https://dortus.booth.pm/items/9296907?utm_source=dortus-ja-avatar-menu&amp;utm_medium=avatar&amp;utm_campaign=menu" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-avatar" data-umami-event-plek="menu">BOOTHで見る <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>メニュー</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="メインメニュー"><a href="/ja/avatar/" aria-current="page" data-umami-event="naar-click-joints" data-umami-event-pagina="ja-avatar" data-umami-event-plek="nav">Click Joints</a><a href="#price" data-umami-event="menu-prijs" data-umami-event-pagina="ja-avatar" data-umami-event-plek="nav">価格</a><a href="/ja/avatar/gids/vroid-figure-3d-print/" data-umami-event="menu-gidsen" data-umami-event-pagina="ja-avatar" data-umami-event-plek="nav">ガイド</a><a href="#support" data-umami-event="menu-support" data-umami-event-pagina="ja-avatar" data-umami-event-plek="nav">サポート</a><a href="/avatar/" hreflang="en" lang="en" data-umami-event="menu-en" data-umami-event-pagina="ja-avatar" data-umami-event-plek="nav">English</a><a class="btn btn-primary" href="https://dortus.booth.pm/items/9296907?utm_source=dortus-ja-avatar-menu&amp;utm_medium=avatar&amp;utm_campaign=menu" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-avatar" data-umami-event-plek="menu">BOOTHで見る <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="menu-page" aria-label="メニュー"><a href="#how">手順</a><a href="#tested">テスト結果</a></nav>
+      </div>
     </div>
   </header>
 
@@ -112,7 +113,7 @@
             <a class="btn btn-line mail-link" data-umami-event="mail-link" data-umami-event-plek="ja-avatar-hero" href="mailto:?subject=Click%20Joints%20Pro&amp;body=https%3A%2F%2Fdortus.com%2Fja%2Favatar%2F">スマホの方：リンクを自分にメール</a>
           </div>
           <p class="small enter enter-3" style="margin-top:.6rem">気に入ったら、BOOTHで♡（スキ）を押してもらえるとうれしいです。</p>
-          <p class="lede enter enter-3 price-line">BOOTH：¥3,000。Gumroad：<strong>$19</strong>（税抜、日本を含む対象地域では購入時に税が加算されます）。どちらも買い切りで、同じアドオンです。</p>
+          <p id="price" class="lede enter enter-3 price-line">BOOTH：¥3,000。Gumroad：<strong>$19</strong>（税抜、日本を含む対象地域では購入時に税が加算されます）。どちらも買い切りで、同じアドオンです。</p>
           <p class="lede enter enter-3 free-kit-line"><a href="/ja/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="ja-avatar">VRoidサンプルアバターの無料プリントキット</a>もあります（CC0、10パーツ・9関節）。</p>
         </div>
         <figure class="frame enter hero-figure">

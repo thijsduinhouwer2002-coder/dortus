@@ -23,6 +23,8 @@
   <meta property="og:image" content="https://dortus.com/click-joints/poster-1200.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>.prose ol { padding-left: 1.6rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.5rem; }
     .vs { display: grid; gap: 1.1rem; margin-bottom: 1.4rem; }
     .vs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; max-width: 15rem; }
@@ -39,13 +41,13 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/click-joints/">Click Joints</a>
-        <a href="/click-joints/docs/" data-umami-event="naar-docs" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="nav">Docs</a>
-        <a href="/ja/click-joints/free/" hreflang="ja" lang="ja">日本語</a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="nav">Click Joints</a><a href="/click-joints/#compare" data-umami-event="menu-prijs" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="nav">Support</a><a href="/ja/click-joints/free/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="nav">日本語</a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="/click-joints/docs/" data-umami-event="naar-docs" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="nav">Docs</a></nav>
+      </div>
     </div>
   </header>
 
