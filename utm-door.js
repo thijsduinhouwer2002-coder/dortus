@@ -1,6 +1,6 @@
 /* Pass the visitor's own source on to Gumroad, so a sale shows where the visitor came from.
    A visitor who arrives with utm_source (a post, a mail, a video) keeps it for this visit, also on the next page.
-   Every link to gumroad.com then gets that utm_source, utm_medium and utm_campaign; the link's own three values move
+   Every link to our shop (shop.dortus.com, or gumroad.com) then gets that utm_source, utm_medium and utm_campaign; the link's own three values move
    to utm_content (unless the link already has one), so we still see which button it was.
    No utm on arrival: the links keep their own values. Nothing is stored after the tab closes (sessionStorage). */
 (function () {
@@ -33,7 +33,7 @@
     if (!a || !a.href) return;
     var u;
     try { u = new URL(a.href); } catch (e) { return; }
-    if (!/(^|\.)gumroad\.com$/.test(u.hostname)) return;
+    if (!/(^|\.)gumroad\.com$|^shop\.dortus\.com$/.test(u.hostname)) return;
     var p = u.searchParams;
     // already done (a script may set the link again later; then it no longer matches and is fixed again)
     if (KEYS.every(function (k) { return (p.get(k) || "") === (got[k] || ""); })) return;
@@ -44,7 +44,7 @@
     KEYS.forEach(function (k) { if (got[k]) p.set(k, got[k]); else p.delete(k); });
     a.href = u.href;
   };
-  var all = function () { Array.prototype.forEach.call(document.querySelectorAll('a[href*="gumroad.com"]'), fix); };
+  var all = function () { Array.prototype.forEach.call(document.querySelectorAll('a[href*="gumroad.com"], a[href*="//shop.dortus.com"]'), fix); };
   // links that scripts add or change later (Pro card after a split, header button for Blender visitors):
   // fix the link at the moment it is clicked, before the browser follows it
   var onUse = function (e) { var a = e.target && e.target.closest && e.target.closest("a[href]"); if (a) fix(a); };
