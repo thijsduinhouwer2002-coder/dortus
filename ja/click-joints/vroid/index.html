@@ -136,8 +136,8 @@
             <li id="blender">
               <h3>Blenderで開く</h3>
               <p><a href="https://www.blender.org/download/">blender.org</a> からBlenderをダウンロードします。無料で、バージョン4.2以降が必要です（Pro は4.5以降がおすすめです。4.2では、多くの関節がスキップされることがあります）。</p>
-              <p><strong><code>.vrm</code> はこの方法で開いてください：</strong><em>avatar.vrm</em> の名前を <em>avatar.glb</em> に変えて（読み込み画面には .glb と .gltf しか表示されません）、<em>File &gt; Import &gt; glTF 2.0</em> を選びます。<em>Bone Dir</em>（日本語表示では「ボーンの方向」）を <em>Temperance</em>（「テンペランス」）にすると、ボーンが正しい向きになります。<strong>Bone Dir の設定は忘れずに：</strong>初期設定のままだと、Pro で首・肩・股関節に関節が入らないことがあります。テストに使ったサンプルアバターでは、Temperance で9か所すべてに入った関節が、初期設定では4か所にしか入りませんでした（Pro 1.2.32）。すでに読み込んだ場合は、そのキャラクターを削除し、Temperance にしてファイルを読み込み直してください。<br />
-              <strong>VRM Add-on for Blender</strong>（無料）でも <code>.vrm</code> を開けますが、Pro では今のところ使わないでください。Pro 1.2.32 でのテストでは、<em>Figure from rig</em> に約5倍の時間がかかり、両肩の関節もスキップされました。</p>
+              <p><strong>方法1：</strong><em>avatar.vrm</em> の名前を <em>avatar.glb</em> に変えて（読み込み画面には .glb と .gltf しか表示されません）、<em>File &gt; Import &gt; glTF 2.0</em> を選びます。<em>Bone Dir</em>（日本語表示では「ボーンの方向」）を <em>Temperance</em>（「テンペランス」）にすると、ボーンが正しい向きになります。Pro 1.2.33 以降なら、初期設定のままでもかまいません。<br />
+              <strong>または VRM Add-on for Blender</strong>（無料、Blender Extensions）。<em>File &gt; Import &gt; VRM (.vrm)</em> が追加され、ファイルをそのまま開けます。この方法では Pro 1.2.33 以降を使ってください。テストに使ったVRoidのサンプルアバターでは、どちらの方法でも9か所すべてに関節が入りました。結果はモデルによって変わります。</p>
             </li>
             <li id="size">
               <h3>高さを約30 cmにする</h3>
