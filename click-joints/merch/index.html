@@ -24,6 +24,8 @@
   <meta property="og:image:alt" content="Render: a VRoid sample avatar as Click Joints Pro parts, posed on its joints." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     .merch-fig { margin: 1.6rem 0 0.4rem; max-width: 520px; }
     .guide-steps { list-style: none; counter-reset: g; padding: 0; margin: 1.2rem 0 0; }
@@ -72,13 +74,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/click-joints/">Click Joints</a>
-        <a class="nav-hide-sm lang-link" href="/ja/click-joints/merch/" hreflang="ja" lang="ja">日本語</a>
-        <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=merch_page&amp;utm_medium=click-joints&amp;utm_campaign=studio&amp;utm_content=header" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="merch" data-umami-event-plek="header">Get Studio, $49 <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="merch" data-umami-event-plek="nav">Click Joints</a><a href="/click-joints/#compare" data-umami-event="menu-prijs" data-umami-event-pagina="merch" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="merch" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="merch" data-umami-event-plek="nav">Support</a><a href="/ja/click-joints/merch/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="merch" data-umami-event-plek="nav">日本語</a><a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=merch_page&amp;utm_medium=click-joints&amp;utm_campaign=studio&amp;utm_content=header" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="merch" data-umami-event-plek="header">Get Studio, $49 <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+      </div>
     </div>
   </header>
 

@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>リグなしのドールに球体関節を入れる：Click Joints Pro はじめかた｜Blenderアドオン</title>
-  <meta name="description" content="リグのないドールの3Dモデルに、Blenderで球体関節を1か所入れるまでの8つの手順。Click Joints Pro 1.2.30 のボタン名、先にプリントする Fit test、よく出るメッセージと対処をまとめました。" />
+  <meta name="description" content="リグのないドールの3Dモデルに、Blenderで球体関節を1か所入れるまでの8つの手順。Click Joints Pro 1.2.33 のボタン名、先にプリントする Fit test、よく出るメッセージと対処をまとめました。" />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/assets/app-icon.png" />
@@ -22,6 +22,8 @@
   <meta property="og:image:alt" content="Blenderの画面。脚のメッシュの、ひざの位置に3Dカーソルがある。" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
     html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { font-family: "Archivo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; letter-spacing: 0; line-height: 1.35; }
@@ -61,20 +63,20 @@
   <a class="skip-link" href="#main">本文へ移動</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="メニュー">
-        <a href="#steps">手順</a>
-        <a href="#messages">メッセージ</a>
-        <a class="nav-hide-sm lang-link" href="/click-joints/docs/" hreflang="en" lang="en">English docs</a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>メニュー</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="メインメニュー"><a href="/ja/avatar/" data-umami-event="naar-click-joints" data-umami-event-pagina="ja-click-joints-docs" data-umami-event-plek="nav">Click Joints</a><a href="/ja/avatar/#price" data-umami-event="menu-prijs" data-umami-event-pagina="ja-click-joints-docs" data-umami-event-plek="nav">価格</a><a href="/ja/avatar/gids/vroid-figure-3d-print/" data-umami-event="menu-gidsen" data-umami-event-pagina="ja-click-joints-docs" data-umami-event-plek="nav">ガイド</a><a href="/ja/avatar/#support" data-umami-event="menu-support" data-umami-event-pagina="ja-click-joints-docs" data-umami-event-plek="nav">サポート</a><a href="/click-joints/docs/" hreflang="en" lang="en" data-umami-event="menu-en" data-umami-event-pagina="ja-click-joints-docs" data-umami-event-plek="nav">English</a></nav>
+        <nav class="menu-page" aria-label="メニュー"><a href="#steps">手順</a><a href="#messages">メッセージ</a></nav>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <section class="world-hero world-hero-blue">
       <div class="wrap">
-        <p class="eyebrow enter enter-1">Click Joints Pro 1.2.30 &middot; はじめかた</p>
+        <p class="eyebrow enter enter-1">Click Joints Pro 1.2.33 &middot; はじめかた</p>
         <h1 class="enter enter-1">自分のドールに、動く関節を。</h1>
         <p class="lede enter enter-2">リグのない3Dモデルに、球体関節を入れるための短いガイドです。まず1か所だけ、8つの手順で作ります。</p>
         <p class="lede enter enter-3">ボール関節の作成からSTLの書き出しまでは、Blenderで確認しました。はめ合いはプリンターや素材で変わるので、まず関節1か所だけをテストプリントしてください。</p>

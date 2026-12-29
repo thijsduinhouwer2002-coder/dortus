@@ -21,6 +21,8 @@
   <meta property="og:image:alt" content="A horse statue of 520 mm next to a 256 mm printer bed, and the same statue split into 12 parts with 48 pins, every part fits the bed." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>.prose ol { padding-left: 1.4rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.3rem; }</style>
   <script type="application/ld+json">
   {
@@ -51,13 +53,13 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/click-cuts/">Click Cuts</a>
-        <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-big-model-nav">Free tool</a>
-        <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus-big-model&amp;utm_medium=zoek&amp;utm_campaign=big-model" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-big-model">Get it <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="site-gids-big-model-nav" data-umami-event-plek="nav">Click Joints</a><a href="/click-cuts/#get" data-umami-event="menu-prijs" data-umami-event-pagina="site-gids-big-model-nav" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="site-gids-big-model-nav" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="site-gids-big-model-nav" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="site-gids-big-model-nav" data-umami-event-plek="nav">日本語</a><a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus-big-model&amp;utm_medium=zoek&amp;utm_campaign=big-model" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-big-model">Get it <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="/click-cuts/">Click Cuts</a><a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-gids-big-model-nav">Free tool</a></nav>
+      </div>
     </div>
   </header>
 

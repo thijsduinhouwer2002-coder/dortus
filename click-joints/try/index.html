@@ -14,6 +14,8 @@
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="robot.webp" as="image" fetchpriority="high" />
   <link rel="stylesheet" href="/dortus.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <link rel="stylesheet" href="try.css" />
   <meta property="og:title" content="Tap a knee. Drag it. See how the joint bends." />
   <meta property="og:description" content="Bend a robot with the joints Click Joints Pro made for it, in your browser." />
@@ -32,9 +34,13 @@
 <body class="cj">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
-      <nav aria-label="Main"><a href="/click-joints/">Click Joints</a><a href="/click-joints/#compare">Pricing</a><a href="/click-joints/docs/" data-umami-event="naar-docs" data-umami-event-pagina="click-joints-try" data-umami-event-plek="nav">Docs</a></nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="click-joints-try" data-umami-event-plek="nav">Click Joints</a><a href="/click-joints/#compare" data-umami-event="menu-prijs" data-umami-event-pagina="click-joints-try" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="click-joints-try" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="click-joints-try" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="click-joints-try" data-umami-event-plek="nav">日本語</a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="/click-joints/docs/" data-umami-event="naar-docs" data-umami-event-pagina="click-joints-try" data-umami-event-plek="nav">Docs</a></nav>
+      </div>
     </div>
   </header>
 
@@ -118,7 +124,7 @@
   <footer>
     <div class="wrap">
       <div>&copy; 2026 Dortus</div>
-      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/">Click Joints</a><a href="/click-joints/docs/">Docs</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/click-joints/#support">Support</a></nav>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/">Click Joints</a><a href="/click-joints/docs/">Docs</a><a href="/privacy.html">Privacy</a><a href="/click-joints/#compare">Licences</a><a href="/click-joints/#support">Support</a></nav>
       <p class="tm">Blender is a trademark of the Blender Foundation. Dortus is not affiliated with the Blender Foundation. 3D view: <a href="licenses.txt">three.js</a>.</p>
     </div>
   </footer>

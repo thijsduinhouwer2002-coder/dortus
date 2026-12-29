@@ -21,6 +21,8 @@
   <meta property="og:image:alt" content="Two renders of the same knight in Blender. Left: Make Manifold right away leaves scraps. Right: Merge by Distance first keeps the whole figure." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     .prose ol { padding-left: 1.4rem; margin: 0 0 1.1rem; }
     .prose ol li { margin: 0 0 0.45rem; }
@@ -69,13 +71,13 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#fixes">Free fixes</a>
-        <a href="#sheets">Skirts and capes</a>
-        <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="nav">Click Joints</a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="nav">Click Joints</a><a href="/click-joints/#compare" data-umami-event="menu-prijs" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="nav">日本語</a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="#fixes">Free fixes</a><a href="#sheets">Skirts and capes</a></nav>
+      </div>
     </div>
   </header>
 

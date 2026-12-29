@@ -19,6 +19,8 @@
   <meta property="og:site_name" content="Dortus" />
   <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     .print-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1.6rem 0 0; }
     .print-slot { border: 2px dashed var(--line); border-radius: 12px; padding: 1.4rem 1.2rem; min-height: 11rem; display: flex; flex-direction: column; justify-content: center; text-align: center; }
@@ -46,13 +48,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/click-joints/">Click Joints</a>
-        <a href="/click-joints/#pro">Pro</a>
-        <a class="btn btn-primary" href="#send" data-umami-event="prints-menu-send">Send your print <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="click-joints-prints" data-umami-event-plek="nav">Click Joints</a><a href="/click-joints/#compare" data-umami-event="menu-prijs" data-umami-event-pagina="click-joints-prints" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="click-joints-prints" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="click-joints-prints" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="click-joints-prints" data-umami-event-plek="nav">日本語</a><a class="btn btn-primary" href="#send" data-umami-event="prints-menu-send">Send your print <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+      </div>
     </div>
   </header>
 

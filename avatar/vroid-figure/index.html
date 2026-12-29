@@ -24,6 +24,8 @@
   <meta property="og:image:alt" content="3D render: a dog, a VRoid sample avatar and a robot in printable parts with joints, made with Click Joints Pro. Text: Your character, made to pose. Blender add-on." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     .hero-split { display: grid; grid-template-columns: 1fr; gap: 1.6rem; align-items: center; }
     @media (min-width: 900px) { .hero-split { grid-template-columns: 1.1fr 1fr; gap: 2.4rem; } }
@@ -100,15 +102,13 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#ways">Two ways</a>
-        <a class="nav-hide-sm" href="#pixivfactory">vs pixivFACTORY</a>
-        <a class="nav-hide-sm" href="#faq">Questions</a>
-        <a class="nav-hide-sm" href="/ja/avatar/gids/vroid-figure-after-pixivfactory/" hreflang="ja" lang="ja">日本語</a>
-        <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-vroid-figure&amp;utm_medium=landing&amp;utm_campaign=menu" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid-figure" data-umami-event-plek="menu">Get Pro <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="vroid-figure" data-umami-event-plek="nav">Click Joints</a><a href="/click-joints/#compare" data-umami-event="menu-prijs" data-umami-event-pagina="vroid-figure" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="vroid-figure" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="vroid-figure" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/gids/vroid-figure-after-pixivfactory/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="vroid-figure" data-umami-event-plek="nav">日本語</a><a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-vroid-figure&amp;utm_medium=landing&amp;utm_campaign=menu" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid-figure" data-umami-event-plek="menu">Get Pro <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="#ways">Two ways</a><a href="#pixivfactory">vs pixivFACTORY</a><a href="#faq">Questions</a></nav>
+      </div>
     </div>
   </header>
 

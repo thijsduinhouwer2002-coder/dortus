@@ -27,6 +27,8 @@
   <meta property="og:image:alt" content="Render of the free VRoid sample avatar cut into coloured parts by Click Joints Pro 1.2.25: 9 of 9 joints at 30 cm. Render in Blender, not a print." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     .mail-link { display: none; }
     @media (max-width: 680px) { .mail-link { display: inline-flex; } }
@@ -50,8 +52,8 @@
   "@type": "SoftwareApplication",
   "name": "Click Joints Pro",
   "applicationCategory": "DesignApplication",
-  "operatingSystem": "Blender 4.2 or newer (Windows, Linux)",
-  "softwareVersion": "1.2.31",
+  "operatingSystem": "Blender 4.2 or newer (Windows, macOS, Linux)",
+  "softwareVersion": "1.2.33",
   "inLanguage": "en",
   "description": "Your VRoid or VRChat avatar as a figure on your desk, in the pose you pick. Click Joints Pro turns your .vrm into a poseable 3D print with hinges and ball joints.",
   "image": "https://dortus.com/avatar/og-2026-12.jpg?v=1225",
@@ -81,15 +83,13 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#how">How it works</a>
-        <a class="nav-hide-sm" href="#tested">What we tested</a>
-        <a class="nav-hide-sm" href="#creators">For creators</a>
-        <a class="nav-hide-sm" href="/ja/avatar/" hreflang="ja" lang="ja">日本語</a>
-        <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-avatar&amp;utm_medium=avatar&amp;utm_campaign=menu" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="avatar" data-umami-event-plek="menu">Get Pro <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="avatar" data-umami-event-plek="nav">Click Joints</a><a href="/click-joints/#compare" data-umami-event="menu-prijs" data-umami-event-pagina="avatar" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="avatar" data-umami-event-plek="nav">Guides</a><a href="#support" data-umami-event="menu-support" data-umami-event-pagina="avatar" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="avatar" data-umami-event-plek="nav">日本語</a><a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-avatar&amp;utm_medium=avatar&amp;utm_campaign=menu" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="avatar" data-umami-event-plek="menu">Get Pro <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="#how">How it works</a><a href="#tested">What we tested</a><a href="#creators">For creators</a></nav>
+      </div>
     </div>
   </header>
 

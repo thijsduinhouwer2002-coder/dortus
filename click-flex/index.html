@@ -13,6 +13,8 @@
   <link rel="canonical" href="https://dortus.com/click-flex/" />
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/dortus.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <style>
     .droom video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; border: 1px solid var(--line); background: #0d0a14; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
     .film-box { position: relative; }
@@ -69,9 +71,13 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
-      <nav aria-label="Main"><a href="#how">How it works</a><a href="#anchor">The anchor</a><a href="#fit">Is it for me?</a><a href="#faq">Questions</a><a href="/click-grip/" data-umami-event="naar-click-grip" data-umami-event-pagina="click-flex" data-umami-event-plek="nav">Click Grip</a></nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="click-flex" data-umami-event-plek="nav">Click Joints</a><a href="#price" data-umami-event="menu-prijs" data-umami-event-pagina="click-flex" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="click-flex" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="click-flex" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="click-flex" data-umami-event-plek="nav">日本語</a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="#how">How it works</a><a href="#anchor">The anchor</a><a href="#fit">Is it for me?</a><a href="#faq">Questions</a><a href="/click-grip/" data-umami-event="naar-click-grip" data-umami-event-pagina="click-flex" data-umami-event-plek="nav">Click Grip</a></nav>
+      </div>
     </div>
   </header>
 
@@ -227,7 +233,7 @@
   <footer>
     <div class="wrap">
       <div>&copy; 2026 Dortus</div>
-      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/">Click Joints</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a></nav>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/">Click Joints</a><a href="/privacy.html">Privacy</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence (GPL)</a><a href="/click-joints/#support">Support</a></nav>
       <p class="tm">Blender is a trademark of the Blender Foundation. Bambu Studio, OrcaSlicer, PrusaSlicer and Snapmaker are names of their owners. Dortus is not affiliated with any of them.</p>
     </div>
   </footer>

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Click Joints: your VRoid avatar or 3D character as a poseable 3D printed figure · Dortus</title>
+  <title>Click Joints: 3D print your character as a poseable figure</title>
   <meta name="description" content="Build a poseable figure from a supported VRoid or Blender rig with Click Joints Pro. Preview bends and export separate STL or 3MF parts. Try one joint at a time for free." />
   <meta name="theme-color" content="#1d1426" />
   <link rel="icon" href="/assets/dortus-door-small.svg" type="image/svg+xml" />
@@ -52,7 +52,7 @@
         "name": "Click Joints",
         "url": "https://dortus.com/click-joints/",
         "applicationCategory": "DesignApplication",
-        "operatingSystem": "Windows, Linux (Blender 4.2 or newer)",
+        "operatingSystem": "Windows, macOS, Linux (Blender 4.2 or newer)",
         "description": "Click Joints adds ball and pin joints in Blender. Pro adds hinges and reads supported rigs. Results vary by model.",
         "publisher": { "@id": "https://dortus.com/#org" },
         "offers": [
@@ -66,14 +66,9 @@
   </script>
   <link rel="preload" href="/assets/home-joints.jpg" as="image" />
   <link rel="stylesheet" href="/dortus.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <link rel="stylesheet" href="/home-opening.css" />
-  <style>
-    .new-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .new-pair img { display: block; width: 100%; height: auto; border-radius: 12px; margin-bottom: 16px; }
-    .new-pair p { margin: 0 0 18px; color: var(--ink-2); font-size: 15px; }
-    .new-price { color: var(--gold); margin-left: 6px; }
-    @media (max-width: 900px) { .new-pair { grid-template-columns: 1fr; } }
-  </style>
   <script defer src="/home-opening.js"></script>
   <script defer src="/teller-wacht.js"></script>
   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
@@ -81,10 +76,14 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <div class="wrap">
+  <header class="site-header">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
-      <nav aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="home" data-umami-event-plek="nav">Click Joints</a><a href="/avatar/" data-umami-event="naar-avatar" data-umami-event-pagina="home" data-umami-event-plek="nav">VRoid avatars</a><a href="/click-flex/" data-umami-event="naar-click-flex" data-umami-event-pagina="home" data-umami-event-plek="nav">Click Flex</a><a href="/click-grip/" data-umami-event="naar-click-grip" data-umami-event-pagina="home" data-umami-event-plek="nav">Click Grip</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="home" data-umami-event-plek="nav">Beginner guide</a><a href="/click-joints/#support">Support</a></nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="home" data-umami-event-plek="nav">Click Joints</a><a href="#pricing" data-umami-event="menu-prijs" data-umami-event-pagina="home" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="home" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="home" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="home" data-umami-event-plek="nav">日本語</a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="#expect">What to expect</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="/avatar/" data-umami-event="naar-avatar" data-umami-event-pagina="home" data-umami-event-plek="nav">VRoid avatars</a><a href="#more">More from Dortus</a></nav>
+      </div>
     </div>
   </header>
 
@@ -121,31 +120,67 @@
           <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="hero">Get Pro · $19</a>
           <a class="btn" href="/click-joints/#install" data-umami-event="naar-gratis" data-umami-event-pagina="home" data-umami-event-plek="hero">Try it free</a>
         </div>
-        <p class="note">One payment on Gumroad. <a href="#pricing">Compare licences</a></p>
-        <p class="home-check">Some joints may be skipped. Check every joint before you print, even if you see no warning. See the <a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="home" data-umami-event-plek="hero">beginner guide</a>.</p>
+        <p class="proof-line"><a href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="bewijs-downloads" data-umami-event-pagina="home" data-umami-event-plek="hero">1,500+ downloads</a> of the free version on Blender Extensions <span aria-hidden="true">·</span> Featured in <a href="https://digitalproduction.com/2026/12/10/click-joints-blender-3d-printed-figures/?utm_source=dortus.com" data-umami-event="naar-digitalproduction" data-umami-event-pagina="home" data-umami-event-plek="hero">Digital Production</a> and <a href="https://www.moguravr.com/click-joints-pro-vroid-3dprint/" hreflang="ja" data-umami-event="naar-mogulive" data-umami-event-pagina="home" data-umami-event-plek="hero">MoguLive</a></p>
+        <a class="fit-check" href="/click-joints/joint-check/" data-umami-event="naar-gewrichtencheck" data-umami-event-pagina="home" data-umami-event-plek="hero">
+          <strong>Will it work on your VRoid character? <span>Check it free in your browser <i aria-hidden="true">→</i></span></strong>
+          <small>Your file is not uploaded. It is an estimate: in our comparison it was right for 79 of 90 joints.</small>
+        </a>
+        <p class="note">One payment on Gumroad. <a href="#pricing">Compare licences</a>. Results vary by model, so <a href="#expect">see what to expect</a>.</p>
       </div>
     </section>
 
-    <section id="new" aria-labelledby="nieuw">
+    <section id="expect" aria-labelledby="verwacht">
       <div class="section-head">
-        <h2 id="nieuw">New from Dortus</h2>
-        <p>Two more Blender add-ons: one for soft parts in a 3D print, one for posing hands and feet.</p>
+        <h2 id="verwacht">What to expect</h2>
+        <p>Pro tries nine joints: neck, shoulders, elbows, hips and knees. How many it places depends a lot on your model and its outfit.</p>
       </div>
-      <div class="new-pair">
-        <article class="plan">
-          <a href="/click-flex/" data-umami-event="naar-click-flex" data-umami-event-pagina="home" data-umami-event-plek="nieuw-beeld"><img src="/click-flex/media/hero-800.jpg" width="800" height="450" loading="lazy" alt="3D render of a dragon with a hard blue body and a soft red tail." /></a>
-          <h3>Click Flex <span class="new-price">$9</span></h3>
-          <p>Make a tail, a wing or a grip soft. The soft part hooks into the hard body with an anchor. For printers that print hard filament and TPU in one job.</p>
-          <a class="btn" href="/click-flex/" data-umami-event="naar-click-flex" data-umami-event-pagina="home" data-umami-event-plek="nieuw">See Click Flex</a>
-        </article>
-        <article class="plan">
-          <a href="/click-grip/" data-umami-event="naar-click-grip" data-umami-event-pagina="home" data-umami-event-plek="nieuw-beeld"><img src="/click-grip/media/hero-800.jpg" width="800" height="450" loading="lazy" alt="3D render of an anime character climbing a ladder." /></a>
-          <h3>Click Grip <span class="new-price">$15</span></h3>
-          <p>Click a cup and the hand grabs it. Click a rung and the foot steps on it. For Rigify, Mixamo and VRoid characters with finger bones.</p>
-          <a class="btn" href="/click-grip/" data-umami-event="naar-click-grip" data-umami-event-pagina="home" data-umami-event-plek="nieuw">See Click Grip</a>
-        </article>
+      <div class="expect">
+        <div class="expect-card good">
+          <h3>Works well</h3>
+          <p>A short skirt, or a dress above the knee, with a clear gap between the legs. In our tests those characters got both knees and both hips.</p>
+        </div>
+        <div class="expect-card less">
+          <h3>Often gets fewer joints</h3>
+          <p>A long coat, or trousers whose legs touch. The legs become one piece, so Pro usually skips the knees and hips. You can change the outfit in VRoid Studio before you export.</p>
+        </div>
+        <div class="expect-card tests">
+          <h3>What we measured</h3>
+          <ul>
+            <li><span>Sample avatar, skirt</span><i class="b9" aria-hidden="true"></i><b>9 <em>of 9</em></b></li>
+            <li><span>Wide dress</span><i class="b8" aria-hidden="true"></i><b>8 <em>of 9</em></b></li>
+            <li><span>Long hair, short skirt</span><i class="b6" aria-hidden="true"></i><b>6 <em>of 9</em></b></li>
+            <li><span>Trousers, waistcoat</span><i class="b3" aria-hidden="true"></i><b>3 <em>of 9</em></b></li>
+            <li><span>Long coat</span><i class="b3" aria-hidden="true"></i><b>3 <em>of 9</em></b></li>
+            <li><span>Sweater, wide trousers</span><i class="b2" aria-hidden="true"></i><b>2 <em>of 9</em></b></li>
+            <li><span>AvatarSample_B</span><i class="b0" aria-hidden="true"></i><b>0 <em>of 9</em></b></li>
+          </ul>
+          <p>Seven VRoid characters at 30 cm in Blender 5.3, one click each, nothing tuned by hand. The last four wore trousers or a long coat. <a href="/click-joints/docs/#results" data-umami-event="naar-docs" data-umami-event-pagina="home" data-umami-event-plek="expect">All test results</a></p>
+        </div>
       </div>
-      <p class="plans-note">Prices exclude tax.</p>
+      <a class="fit-check" href="/click-joints/joint-check/" data-umami-event="naar-gewrichtencheck" data-umami-event-pagina="home" data-umami-event-plek="expect">
+        <strong>Will it work on your VRoid character? <span>Check it free in your browser <i aria-hidden="true">→</i></span></strong>
+        <small>Your file is not uploaded. It is an estimate: in our comparison it was right for 79 of 90 joints.</small>
+      </a>
+    </section>
+
+    <section id="how" aria-labelledby="hoe">
+      <div class="section-head">
+        <h2 id="hoe">From VRoid to printable parts</h2>
+        <p>Three steps in Blender, on a character with a supported rig (its skeleton).</p>
+      </div>
+      <div class="how">
+        <ol class="steps">
+          <li><strong>Import your character</strong>Open a supported rig in Blender. Start at about 30 cm tall with the arms and legs apart.</li>
+          <li><strong>Choose Figure from rig</strong>Look for ball joints at the shoulders and hinges at the knees. The Bend control previews the range of motion.</li>
+          <li><strong>Test one joint</strong>Export one STL or 3MF per part in millimetres. Try one joint on your printer before making the whole figure. The fit depends on your printer and material.</li>
+        </ol>
+        <div>
+          <a class="stage" href="/avatar/" data-umami-event="naar-avatar" data-umami-event-pagina="home" data-umami-event-plek="home-example">
+            <img src="/avatar/figuren-2.jpg" width="1080" height="830" loading="lazy" alt="Blender render of a VRoid sample avatar beside the ten parts that Click Joints Pro made from it." />
+          </a>
+          <p class="stage-cap">Blender render of AvatarSample_D (CC0): nine of nine joints. <a href="/avatar/">See the VRoid example</a></p>
+        </div>
+      </div>
     </section>
 
     <section id="pricing" aria-labelledby="prijzen">
@@ -192,27 +227,9 @@
           <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=pricing&amp;utm_content=studio" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="home" data-umami-event-plek="prijzen">Get Studio, $49</a>
         </article>
       </div>
+      <p class="fit-line"><strong>Not sure it fits your character?</strong> <a href="/click-joints/joint-check/" data-umami-event="naar-gewrichtencheck" data-umami-event-pagina="home" data-umami-event-plek="prijzen">Check your VRoid file free in your browser</a>. It is an estimate, and your file is not uploaded.</p>
+      <p class="fit-line"><strong>Runs on Windows, Linux and Mac.</strong> We tested Pro in Blender 5.3 on a Mac with an Apple chip: 9 of 9 joints on the VRoid sample avatar.</p>
       <p class="plans-note">Pro and Studio: 14-day money back guarantee on Gumroad. Price excl. tax; VAT or sales tax is added at checkout where required. Pro is also on <a href="https://superhivemarket.com/products/click-joints-pro?utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=pricing" data-umami-event="koop-superhive-pro" data-umami-event-pagina="home" data-umami-event-plek="prijzen">Superhive</a>.</p>
-    </section>
-
-    <section id="how" aria-labelledby="hoe">
-      <div class="section-head">
-        <h2 id="hoe">From VRoid to printable parts</h2>
-        <p>On this 30 cm VRoid sample, Pro placed nine joints in Blender 5.3. On six others it placed 8, 6, 3, 3, 2 and 0. Check the outfit first: a short skirt or a dress above the knee works best. With a long coat, or trousers whose legs touch, Pro usually skips the knees and hips. <a href="/click-joints/docs/#results">See the test results</a>.</p>
-      </div>
-      <div class="how">
-        <ol class="steps">
-          <li><strong>Import your character</strong>Open a supported rig in Blender. Start at about 30 cm tall with the arms and legs apart.</li>
-          <li><strong>Choose Figure from rig</strong>Look for ball joints at the shoulders and hinges at the knees. Check every joint in Blender. The Bend control previews the range of motion.</li>
-          <li><strong>Test one joint</strong>Export one STL or 3MF per part in millimetres. Try one joint on your printer before making the whole figure. The fit depends on your printer and material.</li>
-        </ol>
-        <div>
-          <a class="stage" href="/avatar/" data-umami-event="naar-avatar" data-umami-event-pagina="home" data-umami-event-plek="home-example">
-            <img src="/avatar/figuren-2.jpg" width="1080" height="830" loading="lazy" alt="Blender render of a VRoid sample avatar beside the ten parts that Click Joints Pro made from it." />
-          </a>
-          <p class="stage-cap">Blender render of AvatarSample_D (CC0). <a href="/avatar/">See the VRoid example</a></p>
-        </div>
-      </div>
     </section>
 
     <section aria-labelledby="werkt">
@@ -236,30 +253,7 @@
       <p class="plans-note">Character won't follow its rig in Blender (&ldquo;Bone Heat Weighting: failed to find solution&rdquo;)? <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="home" data-umami-event-plek="werkt">Click Bind</a> tries another way to bind it to the rig you already have. Try <a href="/click-bind/gids/bone-heat-weighting-failed/">the free fixes</a> first.</p>
     </section>
 
-    <section id="click-cuts" aria-labelledby="knippen">
-      <div class="section-head">
-        <h2 id="knippen">Model too big for your printer?</h2>
-        <p>Click Cuts is another Blender add-on from Dortus. It splits a big statue, helmet or prop into parts for your printer bed. $19 once, excluding tax. Blender 4.5 or newer.</p>
-      </div>
-      <div class="how">
-        <div>
-          <ol class="steps">
-            <li><strong>Pick your printer</strong>Choose it from the list, or type in the size of your bed.</li>
-            <li><strong>Click Split to fit</strong>Click Cuts plans the cuts and adds pins, pin holes and part numbers where they fit.</li>
-            <li><strong>Export</strong>You get one STL per part, plus the pins.</li>
-          </ol>
-          <p class="cuts-go"><a class="btn btn-primary" href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="home" data-umami-event-plek="blok">See Click Cuts</a></p>
-        </div>
-        <div>
-          <a class="stage" href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="home" data-umami-event-plek="beeld">
-            <img src="/click-cuts/split-loop.jpg" width="1000" height="800" loading="lazy" alt="Blender render: a 520 mm horse statue split into 12 coloured parts with pins, next to a gold box that marks a 256 mm printer bed." />
-          </a>
-          <p class="stage-cap">Blender render: a 520 mm statue in 12 parts, next to a 256 mm print bed.</p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="vragen">
+    <section id="questions" aria-labelledby="vragen">
       <div class="section-head">
         <h2 id="vragen">Questions</h2>
       </div>
@@ -269,8 +263,8 @@
           <p>Yes. The <a href="/click-joints/docs/#first-figure">beginner guide</a> takes you from installing Blender to an STL in 4 steps. Blender itself is free.</p>
         </div>
         <div>
-          <h3>Will every joint fit?</h3>
-          <p>Results vary by model. Pro may skip a joint. You can try placing it by hand at a different spot. Check every joint, even if you see no warning.</p>
+          <h3>What if Pro skips a joint?</h3>
+          <p>You can try placing it by hand at a different spot. <a href="#expect">What to expect</a> shows how many joints our test characters got.</p>
         </div>
         <div>
           <h3>Pro or Studio?</h3>
@@ -291,6 +285,51 @@
       </div>
     </section>
 
+    <section id="more" aria-labelledby="nieuw">
+      <div class="section-head">
+        <h2 id="nieuw">More from Dortus</h2>
+        <p>Other Blender add-ons: soft parts in a 3D print, posing hands and feet, and splitting big models.</p>
+      </div>
+      <div class="new-pair">
+        <article class="plan">
+          <a href="/click-flex/" data-umami-event="naar-click-flex" data-umami-event-pagina="home" data-umami-event-plek="nieuw-beeld"><img src="/click-flex/media/hero-800.jpg" width="800" height="450" loading="lazy" alt="3D render of a dragon with a hard blue body and a soft red tail." /></a>
+          <h3>Click Flex <span class="new-price">$9</span></h3>
+          <p>Make a tail, a wing or a grip soft. The soft part hooks into the hard body with an anchor. For printers that print hard filament and TPU in one job.</p>
+          <a class="btn" href="/click-flex/" data-umami-event="naar-click-flex" data-umami-event-pagina="home" data-umami-event-plek="nieuw">See Click Flex</a>
+        </article>
+        <article class="plan">
+          <a href="/click-grip/" data-umami-event="naar-click-grip" data-umami-event-pagina="home" data-umami-event-plek="nieuw-beeld"><img src="/click-grip/media/hero-800.jpg" width="800" height="450" loading="lazy" alt="3D render of an anime character climbing a ladder." /></a>
+          <h3>Click Grip <span class="new-price">$15</span></h3>
+          <p>Click a cup and the hand grabs it. Click a rung and the foot steps on it. For Rigify, Mixamo and VRoid characters with finger bones.</p>
+          <a class="btn" href="/click-grip/" data-umami-event="naar-click-grip" data-umami-event-pagina="home" data-umami-event-plek="nieuw">See Click Grip</a>
+        </article>
+      </div>
+      <p class="plans-note">Prices exclude tax.</p>
+    </section>
+
+    <section id="click-cuts" aria-labelledby="knippen">
+      <div class="section-head">
+        <h2 id="knippen">Model too big for your printer?</h2>
+        <p>Click Cuts splits a big statue, helmet or prop into parts for your printer bed. $19 once, excluding tax. Blender 4.5 or newer.</p>
+      </div>
+      <div class="how">
+        <div>
+          <ol class="steps">
+            <li><strong>Pick your printer</strong>Choose it from the list, or type in the size of your bed.</li>
+            <li><strong>Click Split to fit</strong>Click Cuts plans the cuts and adds pins, pin holes and part numbers where they fit.</li>
+            <li><strong>Export</strong>You get one STL per part, plus the pins.</li>
+          </ol>
+          <p class="cuts-go"><a class="btn" href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="home" data-umami-event-plek="blok">See Click Cuts</a></p>
+        </div>
+        <div>
+          <a class="stage" href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="home" data-umami-event-plek="beeld">
+            <img src="/click-cuts/split-loop.jpg" width="1000" height="800" loading="lazy" alt="Blender render: a 520 mm horse statue split into 12 coloured parts with pins, next to a gold box that marks a 256 mm printer bed." />
+          </a>
+          <p class="stage-cap">Blender render: a 520 mm statue in 12 parts, next to a 256 mm print bed.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="about" aria-label="About">
       <p>Dortus is Thijs, from the Netherlands. Questions, bugs or ideas go straight to him: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>. Every release of Click Joints is tested in Blender before it ships. More detail: <a href="/click-joints/">Click Joints</a> and the <a href="/click-joints/docs/">documentation</a>.</p>
     </section>
@@ -299,7 +338,7 @@
   <footer>
     <div class="wrap">
       <div>&copy; 2026 Dortus</div>
-      <nav aria-label="Footer"><a href="/click-joints/">Click Joints</a><a href="/click-joints/docs/">Docs</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/click-joints/#support">Support</a><a href="mailto:thijs@dortus.com">thijs@dortus.com</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="naar-ja" data-umami-event-pagina="home" data-umami-event-plek="footer">日本語</a></nav>
+      <nav aria-label="Footer"><a href="/click-joints/">Click Joints</a><a href="/click-joints/docs/">Docs</a><a href="/privacy.html">Privacy</a><a href="/click-joints/#compare">Licences</a><a href="/click-joints/#support">Support</a><a href="mailto:thijs@dortus.com">thijs@dortus.com</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="naar-ja" data-umami-event-pagina="home" data-umami-event-plek="footer">日本語</a></nav>
       <p class="other">For creators: <a href="/click-joints/#creators" data-umami-event="naar-affiliate" data-umami-event-pagina="home" data-umami-event-plek="footer">earn 40% of every Click Joints Pro sale you bring in</a>.</p>
       <p class="other"><a href="/click-joints/gids/">Guides</a>: <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid to 3D print</a> &middot; <a href="/avatar/gids/vrchat-avatar-3d-print/">VRChat avatar to 3D print</a> &middot; <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character to 3D print</a> &middot; <a href="/click-joints/gids/make-model-poseable-3d-print/">Make a model poseable</a> &middot; <a href="/click-joints/gids/ball-joint-3d-print-blender/">Ball joints in Blender</a> &middot; <a href="/click-joints/gids/print-in-place-joints/">Print-in-place joints</a> &middot; <a href="/click-joints/vroid/">No 3D model yet? Start in VRoid Studio</a> &middot; <a href="/click-joints/free/">First steps with the free version</a></p>
       <p class="other">More from Dortus: <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="home" data-umami-event-plek="footer">Click Bind</a>, when Automatic Weights fail &middot; <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="home" data-umami-event-plek="footer">Click Cuts</a>, split big models to fit your printer &middot; <a href="/click-flex/" data-umami-event="naar-click-flex" data-umami-event-pagina="home" data-umami-event-plek="footer">Click Flex</a>, hard and soft parts in one print &middot; <a href="/click-grip/" data-umami-event="naar-click-grip" data-umami-event-pagina="home" data-umami-event-plek="footer">Click Grip</a>, click to grab, step and climb &middot; <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="home" data-umami-event-plek="footer">free 3D printing tools</a></p>

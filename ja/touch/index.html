@@ -27,6 +27,8 @@
   <meta property="og:image:alt" content="笑顔でハイタッチをする、アニメ調のキャラクター2人。" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
   <link rel="stylesheet" href="/touch/touch.css" />
   <style>
     html[lang="ja"] body { font-family: "Public Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
@@ -78,14 +80,13 @@
   <a class="skip-link" href="#main">本文へ移動</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap menu-wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-      <nav class="nav" aria-label="メニュー">
-        <a href="#how">使い方</a>
-        <a class="nav-hide-sm" href="#limits">できること</a>
-        <a href="#faq">質問</a>
-        <a href="/touch/" hreflang="en" lang="en">English</a>
-      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>メニュー</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="メインメニュー"><a href="/ja/avatar/" data-umami-event="naar-click-joints" data-umami-event-pagina="ja-touch" data-umami-event-plek="nav">Click Joints</a><a href="/ja/avatar/gids/vroid-figure-3d-print/" data-umami-event="menu-gidsen" data-umami-event-pagina="ja-touch" data-umami-event-plek="nav">ガイド</a><a href="/ja/avatar/#support" data-umami-event="menu-support" data-umami-event-pagina="ja-touch" data-umami-event-plek="nav">サポート</a><a href="/touch/" hreflang="en" lang="en" data-umami-event="menu-en" data-umami-event-pagina="ja-touch" data-umami-event-plek="nav">English</a></nav>
+        <nav class="menu-page" aria-label="メニュー"><a href="#how">使い方</a><a href="#limits">できること</a><a href="#faq">質問</a></nav>
+      </div>
     </div>
   </header>
 
