@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://app.kit.com; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>VRoid・VRMアバターを3Dプリントできる可動フィギュアに（球体関節）｜Click Joints Pro Blenderアドオン</title>
-  <meta name="description" content="VRoid StudioやVRChatのアバター（VRM）を、Blenderで3Dプリント用の可動フィギュアに。Click Joints Pro がリグを読み取り、ひじとひざにストッパー付きヒンジ、肩と首にボールジョイント、股関節に脚を前に振るヒンジを入れます。手順、テスト結果、できないことをまとめました。" />
+  <meta name="description" content="VRoid Studioのアバター（VRM）を、Blenderで3Dプリント用の可動フィギュアに。Click Joints Pro がリグを読み取り、ひじとひざにストッパー付きヒンジ、肩と首にボールジョイント、股関節に脚を前に振るヒンジを入れます。手順、テスト結果、できないことをまとめました。" />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/assets/app-icon.png" />
@@ -62,7 +62,7 @@
   "operatingSystem": "Blender 4.2 or newer (Windows, macOS, Linux)",
   "softwareVersion": "1.2.33",
   "inLanguage": "ja",
-  "description": "VRoid StudioやVRChatのアバター（VRM）を、Blenderで3Dプリント用の可動フィギュアに。Click Joints Pro がリグを読み取り、ひじとひざにストッパー付きヒンジ、肩と首にボールジョイント、股関節に脚を前に振るヒンジを入れます。手順、テスト結果、できないことをまとめました。",
+  "description": "VRoid Studioのアバター（VRM）を、Blenderで3Dプリント用の可動フィギュアに。Click Joints Pro がリグを読み取り、ひじとひざにストッパー付きヒンジ、肩と首にボールジョイント、股関節に脚を前に振るヒンジを入れます。手順、テスト結果、できないことをまとめました。",
   "image": "https://dortus.com/ja/avatar/og-2026-12.jpg?v=1225",
   "url": "https://dortus.com/ja/avatar/",
   "offers": [
@@ -158,7 +158,7 @@
           <li>ひざ：0〜135度曲がるヒンジ。ひじ：0〜約130度（135度のストッパーの手前で前腕が上腕に当たります）。このリグには曲がる範囲の設定がないので、135度はプリセットのストッパーです。</li>
           <li>股関節：脚を前に振れるヒンジ（左は0〜56度、右は0〜60度）（立つ・歩くポーズ向け）。脚を後ろや横には動かせません。</li>
           <li>首と両肩：ボールジョイント（±20度）。</li>
-          <li>Mixamo のボーン名を使ったテスト用フィギュアでは、7つの関節が入り、両方の股関節はスキップされました（Pro の理由：too close to another joint, keep 50 mm apart）。</li>
+          <li>Mixamo のボーン名を使ったテスト用フィギュアでは、7つの関節が入り、両方の股関節はスキップされました（Pro の理由：too close to another joint, keep 50 mm apart）。VRoid製ではない別のフィギュア10体では、Pro 1.2.34 が入れた関節は9か所中8、6、5、5、5、4、3、0、0、0か所でした（2026年12月31日）。</li>
           <li>顔の細かい部分は失われます。VRoidの目はテクスチャなので、プリントには出ません。髪にはすき間やギザギザが出ることがあります。目はプリントのあとで塗装してください。</li>
           <li>Pro 1.2.25 から、スカートのような厚みのない服には少しだけ厚みが付き、パーツに残ります。股関節がスカートを切るところでは、裾が破れることがあります（VRoidのサンプルアバターでは前側が破れました）。「Thin clothing」で Leave it out も選べます。</li>
           <li>脚がくっついているアバター（ズボンなど）では、股関節はスキップされます。ひざには関節が入る場合があります。ズボンなら、<a href="/ja/click-joints/vroid/#legs" data-umami-event="naar-benen-uitleg" data-umami-event-pagina="ja-avatar">Blenderで先に脚を少し開く方法</a>を試せます。</li>

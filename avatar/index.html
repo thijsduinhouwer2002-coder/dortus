@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://app.kit.com; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>VRoid or VRChat avatar to poseable 3D print figure · Click Joints</title>
-  <meta name="description" content="Your VRoid or VRChat avatar as a figure on your desk, in the pose you pick. Click Joints Pro turns your .vrm into a poseable 3D print with hinges and ball joints." />
+  <title>VRoid avatar (VRM) to poseable 3D print figure · Click Joints</title>
+  <meta name="description" content="Your VRoid avatar as a figure on your desk, in the pose you pick. Click Joints Pro cuts your .vrm into 3D print parts with hinges and ball joints. Results vary by outfit." />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/assets/app-icon.png" />
@@ -19,7 +19,7 @@
   <link rel="alternate" hreflang="ko" href="https://dortus.com/ko/avatar/" />
   <link rel="alternate" hreflang="x-default" href="https://dortus.com/avatar/" />
   <meta property="og:title" content="Your avatar, as a poseable figure on your desk" />
-  <meta property="og:description" content="Click Joints Pro reads your VRoid avatar's rig and turns it into a printable, poseable figure. Blender add-on." />
+  <meta property="og:description" content="Click Joints Pro reads your VRoid avatar's skeleton and cuts it into printable parts with joints. Results vary by outfit. Blender add-on." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dortus.com/avatar/" />
   <meta property="og:site_name" content="Dortus" />
@@ -55,7 +55,7 @@
   "operatingSystem": "Blender 4.2 or newer (Windows, macOS, Linux)",
   "softwareVersion": "1.2.33",
   "inLanguage": "en",
-  "description": "Your VRoid or VRChat avatar as a figure on your desk, in the pose you pick. Click Joints Pro turns your .vrm into a poseable 3D print with hinges and ball joints.",
+  "description": "Your VRoid avatar as a figure on your desk, in the pose you pick. Click Joints Pro cuts your .vrm into 3D print parts with hinges and ball joints. Results vary by outfit.",
   "image": "https://dortus.com/avatar/og-2026-12.jpg?v=1225",
   "url": "https://dortus.com/avatar/",
   "offers": [
@@ -129,7 +129,7 @@
         <ol class="steps">
           <li><strong>Import your avatar.</strong> Open your VRM in Blender with the glTF importer (rename .vrm to .glb first: the import window only shows .glb and .gltf) and Bone Dir set to Temperance, so the bones point the right way. Bought a VRChat avatar as FBX? Import it with File &gt; Import &gt; FBX instead; the other steps are the same (<a href="/click-joints/docs/#from-rig">more about Figure from rig</a>).</li>
           <li><strong>Scale it to about 30 cm.</strong> Thin anime arms need room for a hinge.</li>
-          <li><strong>Press Figure from rig.</strong> Pro reads the VRoid bone names and places the joints: hinges at the elbows and knees, each with an end stop (from your rig if it sets limits, otherwise a preset for that body part), hinges at the hips that swing the leg forward (some models get a ball joint there), and ball joints at the shoulders and neck.</li>
+          <li><strong>Press Figure from rig.</strong> Pro reads the VRoid bone names and tries to place nine joints: hinges at the elbows and knees, each with an end stop (from your rig if it sets limits, otherwise a preset for that body part), hinges at the hips that swing the leg forward (some models get a ball joint there), and ball joints at the shoulders and neck.</li>
           <li><strong>Check every joint.</strong> You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning.</li>
           <li><strong>Export</strong> every part as STL or 3MF, in millimetres.</li>
         </ol>
@@ -150,7 +150,7 @@
           <li>Knees: hinges that bend 0 to 135&deg;. Elbows: 0 to about 130&deg;, where the forearm meets the upper arm before the 135&deg; stop. The VRoid rig sets no limits, so 135&deg; is the preset stop.</li>
           <li>Hips: hinges that swing the leg forward, 0 to 56&deg; on the left and 0 to 60&deg; on the right, for standing and walking poses. The leg does not move back or sideways.</li>
           <li>Neck and shoulders: ball joints (&plusmn;20&deg;).</li>
-          <li>On a test figure with a Mixamo rig, Pro placed 7 joints and skipped both hips (<em>too close to another joint, keep 50 mm apart</em>).</li>
+          <li>We build and test Pro mainly on VRoid characters. On ten other rigged figures, none made in VRoid, Pro 1.2.34 placed 8, 6, 5, 5, 5, 4, 3, 0, 0 and 0 of the 9 joints (<a href="/click-joints/docs/#other-rigs">all ten figures</a>).</li>
           <li>VRChat avatars: we tested the bone names from CATS and Unity humanoid on our own test figure, not yet on an avatar bought from BOOTH.</li>
           <li>Faces lose detail. In VRoid the eyes are part of the colour picture, so they come out blank, and hair can get gaps and ragged edges. Plan to paint the eyes after printing.</li>
           <li>Since Pro 1.2.25, thin clothing such as a skirt gets a little thickness and stays in the parts. Where a hip joint cuts through a skirt, the hem can tear, as it did at the front on the VRoid sample avatar. You can choose Leave it out under Thin clothing. Every avatar is different: some joints may be skipped, so check every joint, even if you see no warning. <a href="/click-joints/#results">All results</a>.</li>
