@@ -69,6 +69,7 @@
 ## Splitting models: Click Cuts
 
 - [Click Cuts](https://dortus.com/click-cuts/): Blender add-on that cuts a model into parts that fit your printer bed, with connector pins or magnet holes, part numbers and a fit test.
+- [Click Cuts guide](https://dortus.com/click-cuts/docs/): install, first split, fit test, magnets, draw your own cut and FAQ.
 - [How to split a model for 3D printing in Blender](https://dortus.com/click-cuts/gids/split-model-3d-print-blender/)
 - [Cut a mesh in half in Blender, both halves closed](https://dortus.com/click-cuts/gids/cut-mesh-in-half-blender/)
 - [Model parts missing in the slicer: causes and fixes in Blender](https://dortus.com/click-cuts/gids/model-parts-missing-in-slicer/)
