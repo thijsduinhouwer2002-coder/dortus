@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Click Cuts guide: install, fit test, magnets and FAQ · Dortus</title>
+  <meta name="description" content="How to install Click Cuts in Blender, make your first split, print the fit test, use magnets, draw your own cut and fix common problems." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-cuts/docs/" />
+  <meta property="og:title" content="Click Cuts guide: every step and button explained" />
+  <meta property="og:description" content="Install, first split, fit test, magnets, draw your own cut and answers to common questions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/click-cuts/docs/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-cuts/poster-1200.jpg" />
+  <meta property="og:image:alt" content="Click Cuts. Pick your printer. Click once. Every part fits. A 520 mm horse statue in a gold box that marks a 256 mm printer bed, and after one click the same statue in 12 colored parts with 48 pins." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
+  <script defer src="/teller-wacht.js"></script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+  <style>
+    .cc-toc { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+    .cc-toc a { font-weight: 600; }
+    .cc-steps { margin: 1rem 0 0; padding-left: 1.4rem; }
+    .cc-steps li { margin: 0 0 0.7rem; }
+    .cc-panel h3 { margin-top: 1.6rem; }
+    .cc-panel h3:first-child { margin-top: 0; }
+    .prose p + p { margin-top: 0.8rem; }
+    .cc-shot { margin: 1.8rem 0 0; }
+    main [id] { scroll-margin-top: 5.5rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap menu-wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="site-click-cuts-docs-nav" data-umami-event-plek="nav">Click Joints</a><a href="/click-cuts/#get" data-umami-event="menu-prijs" data-umami-event-pagina="site-click-cuts-docs-nav" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="site-click-cuts-docs-nav" data-umami-event-plek="nav">Guides</a><a href="#support" data-umami-event="menu-support" data-umami-event-pagina="site-click-cuts-docs-nav" data-umami-event-plek="nav">Support</a><a href="/ja/click-cuts/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="site-click-cuts-docs-nav" data-umami-event-plek="nav">日本語</a><a class="btn btn-primary" href="https://shop.dortus.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-cuts-docs&amp;utm_campaign=nav" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="click-cuts-docs" data-umami-event-plek="nav">Get it, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="/click-cuts/">Click Cuts</a><a href="#start">Getting started</a><a href="#fit-test">Fit test</a><a href="#faq">FAQ</a></nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="world-hero world-hero-blue">
+      <div class="wrap">
+        <p class="eyebrow"><a href="/click-cuts/">Click Cuts</a> &middot; Guide</p>
+        <h1>The Click Cuts guide</h1>
+        <p class="lede">Install the add-on, split your first model, print the fit test and look up every setting.</p>
+        <ul class="cc-toc" aria-label="On this page">
+            <li><a href="#start">Getting started</a></li>
+            <li><a href="#fit-test">Fit test</a></li>
+            <li><a href="#magnets">Magnets</a></li>
+            <li><a href="#free-cut">Draw cut</a></li>
+            <li><a href="#flat">Lay parts flat</a></li>
+            <li><a href="#panel">The panel</a></li>
+            <li><a href="#big">Big models</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#film">Watch it on a helmet</a></li>
+          </ul>
+      </div>
+    </section>
+
+    <section class="band" id="start">
+      <div class="wrap">
+        <div class="head">
+          <h2>Getting started</h2>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <p id="install"><strong>Install:</strong> open Blender 4.5 or newer. On Linux, get Blender from blender.org. The version from Ubuntu&rsquo;s own packages does not cut properly. Drag click_cuts-1.1.23.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
+          <p><strong>Open the panel:</strong> in the 3D viewport press N and open the Click Cuts tab. Or click your model, then right-click it and choose Split to fit (Click Cuts): it splits and opens the tab for you.</p>
+          <h3 id="first-split">Your first split</h3>
+          <ol class="cc-steps">
+            <li>Under Your printer, pick your printer. Not in the list? Pick Custom size and type your bed size in mm (X, Y, Z).</li>
+            <li>Click your model in the viewport. The panel shows its name and face count, for example &ldquo;Statue: 500 faces&rdquo;.</li>
+            <li>Click Split to fit. Click Cuts plans the cuts, cuts the model into parts that fit your bed, adds pins and pin holes where they fit, and engraves a part number where there is room. The result box says, for example, &ldquo;8 parts, all fit the bed&rdquo; and &ldquo;12 pins, 0.20 mm clearance&rdquo;.</li>
+            <li>Save your .blend (Ctrl+S), then click Export parts (STL). Every part and the pins are written in millimeters, one file per part: piece_01.stl, piece_02.stl and so on, plus the pins (for example pins_5mm_x12.stl) and a README.txt that lists the parts.</li>
+          </ol>
+        </div>
+        <figure class="frame cc-shot">
+          <span class="frame-media">
+            <img src="../panel.jpg" alt="Three steps in one tab. The Click Cuts tab in Blender: 1 Your printer, Bambu Lab A1, with Horse (closed): 505,742 faces under it. 2 Split to fit, with the result 12 parts, all fit the bed, 48 pins, 0.20 mm clearance. 3 Export parts (STL). Under it More settings." width="1600" height="900" loading="lazy" />
+          </span>
+          <figcaption><strong>Three steps in one tab.</strong> Pick your printer, Split to fit, Export as STL in millimeters.</figcaption>
+        </figure>
+        <div class="btns" style="margin-top: 1.6rem">
+          <a class="btn btn-primary" href="https://shop.dortus.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus-cuts-gids&amp;utm_medium=click-cuts-docs&amp;utm_campaign=gids" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="click-cuts-docs" data-umami-event-plek="gids">Get Click Cuts, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="prose" style="padding-block: 0; margin-top: 1.8rem">
+          <p><strong>Where the files go:</strong> into a click_cuts folder next to your .blend file. Not saved yet? Then they go to a temporary folder, and the panel says so under Export parts. To pick your own folder, open More settings, step 4, Folder.</p>
+          <p><strong>Your original model is kept:</strong> it is hidden, not changed. The parts are in a new collection called Click Cuts pieces. Click Split to fit again and the old parts are replaced. Ctrl+Z undoes a split.</p>
+          <p><strong>Open model?</strong> If the model has holes, Split to fit first makes a watertight copy (the panel then shows the name with &ldquo;(closed)&rdquo;). It joins loose seams and fills the holes. If that is not enough, it makes a voxel copy, which can lose small details and takes longer. The original stays hidden and unchanged.</p>
+          <p><strong>Helmet or armor without a wall?</strong> Give it a wall first, with a Solidify modifier, and apply it. Otherwise Click Cuts may close the openings, and the helmet comes out solid instead of hollow.</p>
+          <p><strong>Wrong unit?</strong> If your model is 1000 times too big or too small (a model made in mm, in a scene in meters), Split to fit stops and tells you. Open More settings, step 2, and click Convert to mm. The model itself does not change.</p>
+          <p><strong>Too big for your bed?</strong> If a model needs more than 200 parts, Split to fit stops and the panel says how big it is, for example &ldquo;Too big: 2,000 x 2,000 x 2,000 mm&rdquo;. Scale it down (S) or pick a bigger printer. Trying it on the default cube? It is 2 m: press S, type 0.2 and press Enter first.</p>
+        </div>
+        <figure class="frame cc-shot">
+          <span class="frame-media">
+            <img src="../numbers.jpg" alt="Numbered for assembly. A horse statue split into 12 colored parts with 48 gold pins. A close-up shows part 9 dropping onto part 5: pin holes and the engraved number 5-9 on the cut face, 5 mm pins, 0.2 mm clearance." width="1600" height="900" loading="lazy" />
+          </span>
+          <figcaption><strong>Numbered for assembly.</strong> Cut faces get pin holes where a pin fits, and an engraved part number, like 5-9 where part 5 meets part 9.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band-grey" id="fit-test">
+      <div class="wrap">
+        <div class="head">
+          <h2>Print the fit test first</h2>
+          <p class="lede">Every printer prints holes a little differently. The fit test tells you which clearance fits yours, so pins are not loose or stuck.</p>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <ol class="cc-steps">
+            <li>Open More settings, step 3. In the box Fit test: print this first, pick your Material.</li>
+            <li>Click Make fit test. You get a small block with four holes for your own pin, each with its clearance engraved in front of it, plus four pins. Until you save a fit test, the clearance starts at a value for your material (PLA 0.20 mm: holes at 0.15, 0.20, 0.25 and 0.30 mm; Resin 0.10 mm: holes at 0.05, 0.10, 0.15 and 0.20 mm; PETG and ABS / ASA 0.25 mm; TPU 0.30 mm).</li>
+            <li>Click Export fit test (STL) and print the block and the pins.</li>
+            <li>Push a pin into every hole. Under &ldquo;Printed? Click the one that fits:&rdquo;, click the clearance where the pin goes in by hand and does not wobble.</li>
+          </ol>
+          <p>Click Cuts remembers that clearance for this printer and material. Next time you pick the same printer and material, it is used again (&ldquo;Saved for this printer: 0.20 mm&rdquo;).</p>
+          <p><strong>All four too loose or too tight?</strong> Set Clearance (mm) a step lower or higher and make a new fit test: the four holes move with it.</p>
+        </div>
+        <figure class="frame cc-shot">
+          <span class="frame-media">
+            <img src="../fit-test.jpg" alt="Pins that fit your printer. The fit test block with your 5 mm pin at four clearances, 0.15, 0.20, 0.25 and 0.30 mm, engraved in front of each hole. Then every cut gets that clearance: part 11 lowers onto part 7 with the pins and holes Click Cuts added." width="1600" height="900" loading="lazy" />
+          </span>
+          <figcaption><strong>Pins that fit your printer.</strong> Your own pin at four clearances. Pick the one that fits, and Click Cuts remembers it for that printer and material.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="magnets">
+      <div class="wrap">
+        <div class="head">
+          <h2>Magnets instead of pins</h2>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <p>Open More settings, step 3, and switch Joint to Magnets. Pick your magnet size under Magnet (mm): 5x2, 6x2, 6x3, 8x3 or 10x3 mm (diameter x thickness, for disc magnets). Then click Split to fit. Magnets are not included.</p>
+          <p>Each cut face gets a hole for a magnet on both sides, where it fits. The hole is as deep as the magnet plus 0.3 mm for glue, and has at least 1.2 mm of wall around it. Where a magnet does not fit, there is no hole and the notes tell you to glue that joint or pick a smaller magnet. The result box and step 4 count the magnets you need, for example &ldquo;16 magnet holes of 6x2 mm (magnets not included)&rdquo;.</p>
+          <p><strong>Clearance with magnets:</strong> the fit test uses a pin. With Magnets, your clearance goes on the diameter of the hole, half on each side: a 6 mm magnet with 0.20 mm clearance gets a hole of 6.2 mm across.</p>
+          <p><strong>Gluing the magnets:</strong> glue the magnets with matching poles. Glue the first magnet in one part. Then stick the next magnet onto the one already glued, and press it into the other part while they hold together. Now the poles always match.</p>
+        </div>
+        <figure class="frame cc-shot">
+          <span class="frame-media">
+            <img src="../magnets.jpg" alt="Magnet holes or pins. The horse statue in 12 parts with 90 magnet holes. A close-up of the cut face where part 9 sits on part 5: a 6 x 2 mm magnet in a 6.2 mm hole, next to the engraved number 5-9. 5 sizes, 5x2 to 10x3 mm, magnets not included." width="1600" height="900" loading="lazy" />
+          </span>
+          <figcaption><strong>Pins or magnets.</strong> Holes for disc magnets on both sides where they fit, with at least 1.2 mm wall around them.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band-grey" id="free-cut">
+      <div class="wrap">
+        <div class="head">
+          <h2>Choose where it cuts: Draw cut</h2>
+          <p><strong>Updating?</strong> Download the newest zip from the page where you bought it and install it the same way.</p>
+          <p class="lede">Split to fit cuts along the X, Y and Z axes. Want a cut somewhere else, for example an arm at the shoulder, or a cut that stays out of a face?</p>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <ol class="cc-steps">
+            <li>After a split, click the part you want to cut.</li>
+            <li>Under the result, click Draw cut. Drag a line across the part where you want it cut. The cut goes along your line, straight away from you, and only as wide as the line.</li>
+            <li>The part that comes off lights up white, with an arrow that says &ldquo;comes off&rdquo;. Wrong part? Click Flip side.</li>
+            <li>Click Cut piece. The part is cut in two, with pins (or magnet holes) and numbers like the other cuts.</li>
+          </ol>
+          <p>Want to set the angle exactly? Move (G), turn (R) and scale (S) the cut plane before you click Cut piece. It only cuts what lies inside its rectangle. Add free cut (More settings, step 4) gives the same cut plane without drawing.</p>
+        </div>
+        <figure class="frame cc-shot">
+          <span class="frame-media">
+            <img src="../draw-cut.jpg" alt="Draw your own cut. A horse statue split into 12 parts in Blender. An orange line is drawn under the chin, and the part that comes off lights up white with an arrow that says comes off. The Click Cuts panel shows 12 parts, all fit the bed, 48 pins, 0.20 mm clearance, and the buttons Draw cut, Cut piece and Flip side." width="1600" height="900" loading="lazy" />
+          </span>
+          <figcaption><strong>Draw your own cut.</strong> Drag a line under the chin or at the shoulder. The part that comes off lights up white before you cut.</figcaption>
+        </figure>
+
+        <div class="head" id="flat" style="margin-top: 3rem">
+          <h2>Lay parts flat</h2>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <p>On by default (More settings, step 4). On export, every part is turned so a cut face lies on the bed, if it still fits your printer. A part with no cut face that fits keeps its own way up. Your parts in the scene do not move; only the files are turned. Pins are already flat.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="panel">
+      <div class="wrap">
+        <div class="head">
+          <h2>The panel, step by step</h2>
+          <p class="lede">Split to fit does everything below in one click. Open More settings to change it.</p>
+        </div>
+        <div class="prose cc-panel" style="padding-block: 0">
+          <h3>1 Printer</h3>
+          <p>Margin (mm), the room kept free on every side of the bed (default 2 mm). The panel shows the usable size.</p>
+          <h3>2 Cuts</h3>
+          <p>Make watertight (a closed copy, with Voxel (mm) for the detail). Plan cuts places the cut planes so every part fits. Each cut has its own row, for example Cut X (mm): drag or type to move it, or remove it with the X. Add cut: X, Y or Z adds one. Moved a cut? Click Split to fit again: your moved cuts are kept. If a part gets too big for the bed that way, Check turns it red.</p>
+          <h3>3 Joints and numbers</h3>
+          <p>Joint (Pins, Magnets or Rods). For pins: Pin diameter (mm) (default 5), Smaller pins on small faces (down to 3 mm, on by default) and Pin length (mm) (default 12; each hole is half this deep plus 0.3 mm). Clearance (mm) (default 0.20) and the fit test. Min. wall (mm), the least material around every hole (default 1.2). Engrave numbers: the cut faces get their part number and its neighbor, for example 3-5 on part 3 where it meets part 5, with Number depth (mm) (default 0.6). Split cuts again with these settings.</p>
+          <h3>4 Check and export</h3>
+          <p>Every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue the parts in number order: each next part fits onto one you already have. Lay parts flat, Folder, and Export. Keep the format on STL (the default): one file per part, plus the pins. There is a 3MF choice too, but its files can contain triangles with no area, so use STL for now.</p>
+        </div>
+
+        <div class="head" id="big" style="margin-top: 3rem">
+          <h2>Big models</h2>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <p>Models with a million faces or more show a time estimate under Split to fit, and a memory line when they need 8 GB or more. Tested on a 1 million face scan in Blender 5.3: about 1 minute (2 cores).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-grey" id="faq">
+      <div class="wrap">
+        <div class="head">
+          <h2>FAQ</h2>
+        </div>
+        <div class="faq">
+          <details id="faq-blender">
+            <summary>Which Blender versions does it work with?</summary>
+            <p>Use 4.5 or newer. Click Cuts also installs in 4.2 to 4.4, but do not use it there: it can lose pieces of a model that is made of overlapping parts, and the panel can still say &ldquo;all fit the bed&rdquo;. In our test in 4.2 and 4.4, a figure split that way lost about 85% of its volume. The models that lost pieces there came out complete in Blender 4.5 and 5.3. A newer Blender is free and installs next to your old one. Still look at every part before you print. In any version, open surfaces without thickness, such as a cape or a helmet shell, can disappear. Did you split a model in an older Blender? Split it again in 4.5 or newer before you print. On Linux, get Blender from blender.org. The version from Ubuntu&rsquo;s own packages does not cut properly.</p>
+          </details>
+          <details>
+            <summary>How do I install it?</summary>
+            <p>Drag click_cuts-1.1.23.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.</p>
+          </details>
+          <details id="faq-folder">
+            <summary>The install failed or I got a folder instead of a zip. What now?</summary>
+            <p>Safari on a Mac can unzip downloads by itself, and Blender cannot install a folder. Download it again with another browser, such as Chrome or Firefox, and drag the zip into Blender without opening it. Also check your Blender version: click the Blender logo at the top left, then About Blender. Use Blender 4.5 or newer. In versions before 4.2, Click Cuts does not install at all. Still stuck? Send a message through the store with your Blender version and a screenshot of the error.</p>
+          </details>
+          <details id="faq-cookie">
+            <summary>Blender says "acquire(): cookie doesn't exist! (when it should)" when I install the zip?</summary>
+            <p>Your zip is fine. Blender's temporary folder for this session was removed while Blender was still open, so it cannot install anything until it starts again. Close every Blender window, open Blender again and choose Install from Disk once more. Still there after a restart? Send us your Blender version and system through the store and we will help.</p>
+          </details>
+          <details>
+            <summary>Why not just use my slicer's cut tool?</summary>
+            <p>A slicer cuts one plane at a time, and you set every cut and connector yourself. Click Cuts plans all the cuts so every part fits your bed, checks each part (green fits, orange or red tells you why), numbers the parts, and uses the clearance from your own fit test print.</p>
+          </details>
+          <details>
+            <summary>Which connectors?</summary>
+            <p>Printed pins (round, or a D-pin with one flat side where a face only has room for one pin, so the part cannot spin), or holes for disc magnets (5x2, 6x2, 6x3, 8x3 or 10x3 mm; you buy the magnets), or holes for a rod you buy, such as a metal rod or wooden dowel. The magnet hole gets your clearance on the diameter and 0.3 mm extra depth for glue. No dovetails or snap keys.</p>
+          </details>
+          <details>
+            <summary>How do I glue the magnets?</summary>
+            <p>Glue the magnets with matching poles: stick a magnet to the one already glued before you press it in.</p>
+          </details>
+          <details>
+            <summary>My pins are too loose or too tight. What do I do?</summary>
+            <p>Print the fit test first (More settings, step 3, Make fit test): one small block with your own pin at four clearances. Click the clearance where the pin goes in by hand and does not wobble. Click Cuts remembers it for that printer and material and uses it for every split after that. All four wrong? Set Clearance (mm) a step lower or higher and make a new fit test.</p>
+          </details>
+          <details>
+            <summary>Does the fit test work for magnets?</summary>
+            <p>The fit test uses a pin. With Magnets, the same clearance goes on the diameter of the magnet hole, half on each side: a 6 mm magnet with 0.20 mm clearance gets a hole of 6.2 mm across.</p>
+          </details>
+          <details>
+            <summary>Can I choose where it cuts, so it does not go through a character's face?</summary>
+            <p>Yes. Split to fit cuts along the X, Y and Z axes. After splitting, click a part, click Draw cut and drag a line where you want it cut, for example an arm at the shoulder or under the chin. The part that comes off lights up white before you cut, and it gets pins and numbers like the other cuts. Click Cuts does not find those places by itself.</p>
+          </details>
+          <details>
+            <summary>Can I move the cuts?</summary>
+            <p>Yes. Open More settings, step 2: every cut has a row, for example Cut X (mm). Drag or type to move it, or remove it. Then click Split to fit again: your moved cuts are kept. If a part gets too big for the bed that way, Check turns it red.</p>
+          </details>
+          <details>
+            <summary>Do parts lie flat for printing?</summary>
+            <p>Yes. Lay parts flat (on by default) turns every part on export so a flat face, usually a cut face, lies on the bed, if it still fits your printer. Otherwise the part keeps its own way up.</p>
+          </details>
+          <details>
+            <summary>A part is red. What now?</summary>
+            <p>The row in More settings, step 4 says why: too big (pick the right printer, or add a cut), not watertight (try Make watertight with a larger Voxel (mm)), or too little wall around a hole (a smaller pin or magnet, or a higher Min. wall (mm) so holes stay further from the edge). Orange means the wall around a hole is thinner than Min. wall (mm).</p>
+          </details>
+          <details>
+            <summary>In which order do I glue the parts?</summary>
+            <p>Glue the parts in number order: each next part fits onto one you already have. The numbers on a cut face, like 3-5, tell you which two parts meet there.</p>
+          </details>
+          <details>
+            <summary>Thin or hollow models?</summary>
+            <p>Tested with version 1.1.21 on a hollow helmet of our own, 330 mm at its longest, in 8 parts. With a 3 mm wall, 10 of the 12 joints got pins, in small bosses Click Cuts adds on the inside. With a 2 mm wall it was 6 of 12, and the cut faces were too narrow for part numbers. Joints without a pin you glue without one; the notes under More settings say which. Magnets and rods found no room on the 3 mm helmet. The result line can say &ldquo;all fit the bed&rdquo; while some joints have no pin, so read the notes too. Give a helmet without a wall a Solidify modifier first.</p>
+          </details>
+          <details>
+            <summary>Can one part be several loose bits?</summary>
+            <p>Sometimes. With One solid part per number on, Split to fit keeps a loose chunk on its neighbor or gives it its own number. But a part you cut with Draw cut or Add free cut, or a model with a closed hollow inside, can still come out as two or more loose bits, in one STL, and Click Cuts may not warn about it. A small bit may have no pin or number. Look at every part in Blender or your slicer before you print.</p>
+          </details>
+          <details>
+            <summary>Does it fix broken meshes?</summary>
+            <p>It closes the mesh, but it does not repair the design. Split to fit joins loose seams and fills holes first, and keeps the detail. If that is not enough, it makes a voxel copy: 10 of our 23 test models needed one. Details smaller than the voxel size, 1 mm by default, can get lost, and it takes longer. Whole open surfaces without thickness can disappear too: on one of our test figures, a knight, the helmet and the cape were gone, and the panel still said &ldquo;all fit the bed&rdquo;. On two small game characters the split took about half a minute on a 4-core test machine. Very large or detailed models may need to be cleaned first.</p>
+          </details>
+          <details>
+            <summary>Split to fit says &ldquo;Wrong unit?&rdquo;</summary>
+            <p>Your model is 1000 times too big or too small for the scene, usually a model made in mm in a scene in meters. Open More settings, step 2, and click Convert to mm. It sets the scene unit; your model does not change.</p>
+          </details>
+          <details>
+            <summary>Where are my files?</summary>
+            <p>In a click_cuts folder next to your .blend file, one file per part (piece_01.stl and so on) plus the pins, in millimeters. If the .blend is not saved yet, they go to a temporary folder: save first, or pick a Folder in More settings, step 4. Keep the format on STL (the default). Exported as 3MF before? Export again as STL and load all the parts into your slicer together.</p>
+          </details>
+          <details>
+            <summary>Is my original model changed?</summary>
+            <p>No. It is hidden, not changed, and the parts go into a new collection called Click Cuts pieces. Split again and the old parts are replaced. Ctrl+Z undoes a split.</p>
+          </details>
+          <details>
+            <summary>How fast is it?</summary>
+            <p>Tested on a 1 million face scan in Blender 5.3: about 1 minute (2 cores). Big models show a time estimate under Split to fit.</p>
+          </details>
+          <details>
+            <summary>How much memory?</summary>
+            <p>Very large models (3 million faces) need a lot of memory: about 5 GB in Blender 5.3.</p>
+          </details>
+          <details>
+            <summary>Does it work with Click Joints Pro?</summary>
+            <p>Yes, side by side. Splitting makes it fit on the bed. <a href="/click-joints/#pro">Click Joints Pro</a> makes it move.</p>
+          </details>
+          <details>
+            <summary>Can I sell what I print with it?</summary>
+            <p>The Click Cuts license covers the add-on, not your models or prints. What you may do with a model depends on that model's own license. Do you sell 3D print files? In the <a href="/maker-pack/" data-umami-event="naar-maker-pack" data-umami-event-pagina="click-cuts-docs" data-umami-event-plek="faq">Maker Pack, $99</a>, we prepare your first model, and you get Click Cuts and Click Joints Studio.</p>
+          </details>
+          <details>
+            <summary>Something does not work?</summary>
+            <p>Send a message through the store or mail <a href="mailto:thijs@dortus.com?subject=Click%20Cuts">thijs@dortus.com</a>, with your Blender version and, if you can, the model or a screenshot of the panel.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-grey" id="film">
+      <div class="wrap">
+        <div class="head">
+          <h2>A 36 cm helmet on an 18 cm printer</h2>
+          <p class="lede">In this film Click Cuts splits a helmet for a Bambu Lab A1 mini into 12 parts that all fit the bed, without placing a single cut by hand. Where the 4 mm wall is too thin for a pin, the pin goes into a small block on the inside. Two small joints have no room for a pin, and the panel tells you which.</p>
+        </div>
+        <figure class="frame cc-shot">
+          <video id="cc-helmet" src="../helmet.mp4" poster="../helmet.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="Film with voice, 1 minute 35: splitting a helmet for a small 3D printer in Blender with Click Cuts.">
+            <track kind="captions" src="../helmet.vtt" srclang="en" label="English" default />
+          </video>
+          <figcaption><strong>1 minute 35, with sound.</strong> Real Blender recording and renders of the split helmet, not photos of a print.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="privacy">
+      <div class="wrap">
+        <div class="head">
+          <h2>Privacy</h2>
+        </div>
+        <div class="prose" style="padding-block: 0">
+          <p>Click Cuts works offline. The add-on itself makes no network connections (help, video and rating buttons open a web page in your browser when you click them), has no telemetry and needs no account. It writes your parts only when you press Export: in the folder you choose, next to your .blend file, or in a temporary folder if you have not saved yet. A small file on your computer remembers if it already asked for a rating. Your fit test clearance is kept in Blender's own preferences. Your original model is hidden, not changed. Nothing is sent to Dortus.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-grey" id="support">
+      <div class="wrap">
+        <div class="head">
+          <h2>Support</h2>
+          <p class="lede">Made by Thijs at Dortus. Questions or bugs: send a message through the store or mail <a href="mailto:thijs@dortus.com?subject=Click%20Cuts">thijs@dortus.com</a>. Please mention your Blender version and, if you can, send the model or a screenshot of the panel.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">No Blender? <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="site-click-cuts-docs-footer">Split an STL for your printer bed in your browser, free</a>.</p>
+      <p class="footer-legal">
+        Click Cuts is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Dortus is not affiliated with the Blender Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="../film.js" defer></script>
+</body>
+</html>

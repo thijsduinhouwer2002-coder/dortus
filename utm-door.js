@@ -34,6 +34,8 @@
     var u;
     try { u = new URL(a.href); } catch (e) { return; }
     if (!/(^|\.)gumroad\.com$|^shop\.dortus\.com$/.test(u.hostname)) return;
+    // the click counter gets the source too, so we see per film who clicked through to the shop
+    if (a.getAttribute("data-umami-event")) a.setAttribute("data-umami-event-bron", String(got.utm_source).slice(0, 60));
     var p = u.searchParams;
     // already done (a script may set the link again later; then it no longer matches and is fixed again)
     if (KEYS.every(function (k) { return (p.get(k) || "") === (got[k] || ""); })) return;
