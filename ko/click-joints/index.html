@@ -71,7 +71,7 @@
 
     <section class="cj-hero" aria-labelledby="kop">
       <h1 id="kop">화면 속 내 캐릭터, <em>포즈를 바꿀 수 있는 관절 피규어로.</em></h1>
-      <p class="lead">Mixamo 캐릭터든 VRoid·VRChat 아바타든 내 책상 위로 옮겨 보세요. 블렌더 애드온 Click Joints는 캐릭터를 관절이 있는 파츠로 나누고, 3D 프린터로 출력할 수 있게 STL로 내보냅니다. Pro는 캐릭터의 리그(뼈대)를 읽어 클릭 한 번으로 관절을 넣습니다. 결과는 모델마다 다릅니다. 블렌더 경험이 없어도 됩니다.</p>
+      <p class="lead">VRoid 캐릭터를 내 책상 위로 옮겨 보세요. 블렌더 애드온 Click Joints는 캐릭터를 관절이 있는 파츠로 나누고, 3D 프린터로 출력할 수 있게 STL로 내보냅니다. Pro는 VRoid 캐릭터의 리그(뼈대)를 읽어 클릭 한 번으로 관절 9곳을 시도합니다. 결과는 모델마다 다릅니다. 블렌더 경험이 없어도 됩니다.</p>
       <div class="cta">
         <a class="btn gold big" href="https://shop.dortus.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-ko&amp;utm_medium=click-joints-taal&amp;utm_campaign=pro&amp;utm_content=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints-ko" data-umami-event-plek="hero">Click Joints Pro 구매, <b>$19</b></a>
         <a class="btn big" href="#free" data-umami-event="naar-gratis" data-umami-event-pagina="click-joints-ko" data-umami-event-plek="hero">무료로 써 보기</a>
@@ -89,7 +89,7 @@
         <p>Pro와 리그가 있는 캐릭터 기준입니다. 버튼과 메뉴 이름은 영어 화면 기준입니다.</p>
       </div>
       <ol class="qs" style="grid-template-columns:1fr">
-        <li><p><strong>캐릭터를 엽니다.</strong> 블렌더에 Click Joints를 설치하고 VRoid, VRChat 또는 Mixamo 캐릭터를 불러와 높이를 약 30 cm로 맞춥니다. VRoid 파일은 확장자 .vrm을 .glb로 바꾸고 <em>File &gt; Import &gt; glTF 2.0</em>으로 엽니다(Bone Dir: Temperance).</p><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="VRoid 샘플 아바타를 막 불러온 블렌더 화면. Click Joints 패널에 Figure from rig 버튼이 보입니다." width="600" height="402" loading="lazy" /></li>
+        <li><p><strong>캐릭터를 엽니다.</strong> 블렌더에 Click Joints를 설치하고 VRoid 캐릭터를 불러와 높이를 약 30 cm로 맞춥니다. VRoid 파일은 확장자 .vrm을 .glb로 바꾸고 <em>File &gt; Import &gt; glTF 2.0</em>으로 엽니다(Bone Dir: Temperance).</p><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="VRoid 샘플 아바타를 막 불러온 블렌더 화면. Click Joints 패널에 Figure from rig 버튼이 보입니다." width="600" height="402" loading="lazy" /></li>
         <li><p><strong><em>Figure from rig</em>를 한 번 클릭합니다.</strong> Pro가 리그를 읽어 구체관절(볼 조인트)과 힌지 관절을 넣습니다. 팔꿈치와 무릎의 힌지에는 끝에서 멈추는 스토퍼가 있습니다. <em>Bend</em>를 끌어 굽혀 보세요. 한계를 넘으면 파츠가 빨갛게 변합니다.</p><img src="/click-joints/media/results/vroid-front.jpg" alt="렌더 이미지: Figure from rig를 실행해 색깔별 파츠로 나뉜 VRoid 샘플 아바타." width="800" height="1000" loading="lazy" /></li>
         <li><p><strong>STL로 내보내 출력합니다.</strong> <em>Export STL</em>을 클릭하면 파츠마다 파일이 하나씩, mm 단위로 저장됩니다. 프린터마다 결과가 다르니, 전체를 출력하기 전에 내 모델의 관절 하나를 먼저 출력해 잘 맞는지 확인하세요. Pro에는 공차 테스트용 파츠도 있습니다(<a href="/click-joints/docs/#fittest" hreflang="en">영어 안내</a>).</p><img src="/click-joints/media/results/vroid-exploded.jpg" alt="렌더 이미지: 같은 아바타의 파츠를 목, 어깨, 고관절에서 벌린 모습." width="800" height="1000" loading="lazy" /></li>
       </ol>
@@ -109,7 +109,7 @@
         </figure>
         <figure>
           <img src="/click-joints/media/results/mixamo-rig-exploded.jpg" alt="렌더 이미지: Mixamo 리그가 있는 테스트 피규어의 파츠를 벌린 모습. 고관절 부분은 한 덩어리로 남아 있습니다." width="800" height="1000" loading="lazy" />
-          <figcaption><strong>Mixamo 리그 테스트 피규어: 9곳 중 7곳</strong>양쪽 고관절은 건너뛰었습니다. Pro가 표시한 이유: 30 cm에서 다른 관절과 너무 가까움.</figcaption>
+          <figcaption><strong>Mixamo 리그 테스트 피규어: 9곳 중 7곳</strong>양쪽 고관절은 건너뛰었습니다. Pro가 표시한 이유: 30 cm에서 다른 관절과 너무 가까움. VRoid로 만들지 않은 다른 피규어 10개에서는 8, 6, 5, 5, 5, 4, 3, 0, 0, 0곳이었습니다.</figcaption>
         </figure>
       </div>
       <div class="box" id="pro-demo">

@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://app.kit.com; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Click Joints: ball joint Blender add-on for poseable 3D print figures</title>
-  <meta name="description" content="Add joints for 3D printing in Blender. Try Click Joints free or use Pro with a VRoid, VRChat or Mixamo rig. Results vary by model." />
+  <meta name="description" content="Add joints for 3D printing in Blender. Try Click Joints free or use Pro on your VRoid character. Results vary by model." />
   <meta name="theme-color" content="#1d1426" />
   <link rel="icon" href="/assets/dortus-door-small.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/dortus-door-512.png" />
@@ -26,7 +26,7 @@
   <script src="/menu.js"></script>
   <link rel="stylesheet" href="pro-opening.css" />
   <meta property="og:title" content="Your character as a poseable figure on your desk · Click Joints" />
-  <meta property="og:description" content="Add joints for 3D printing in Blender. Try Click Joints free or use Pro with a VRoid, VRChat or Mixamo rig. Results vary by model." />
+  <meta property="og:description" content="Add joints for 3D printing in Blender. Try Click Joints free or use Pro on your VRoid character. Results vary by model." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dortus.com/click-joints/" />
   <meta property="og:site_name" content="Dortus" />
@@ -74,7 +74,7 @@
     "name": "Dortus",
     "url": "https://dortus.com/"
   },
-  "description": "Add joints for 3D printing in Blender. Try Click Joints free or use Pro with a VRoid, VRChat or Mixamo rig. Results vary by model.",
+  "description": "Add joints for 3D printing in Blender. Try Click Joints free or use Pro on your VRoid character. Results vary by model.",
   "image": "https://dortus.com/click-joints/og-droom-1200.jpg?v=2212"
 }
 </script>
@@ -99,8 +99,8 @@
   <main id="main" class="wrap">
 
     <section class="from-blender" id="from-blender" hidden aria-labelledby="from-blender-title">
-      <h2 id="from-blender-title">Pro adds the joints to your rigged figure in one click.</h2>
-      <p>The free version places one joint at a time. If your character has a rig, Pro tries up to nine in one click: neck, shoulders, elbows, hips and knees, with an end stop on the hinges. How many it places depends a lot on your model and its outfit: <a href="#yours" data-umami-event="naar-werkt-het" data-umami-event-pagina="click-joints" data-umami-event-plek="blender-landing">see what to expect</a>.</p>
+      <h2 id="from-blender-title">Pro tries nine joints on your VRoid character in one click.</h2>
+      <p>The free version places one joint at a time. A VRoid character has a rig (a skeleton), and Pro uses it to try up to nine in one click: neck, shoulders, elbows, hips and knees, with an end stop on the hinges. How many it places depends a lot on your model and its outfit: <a href="#yours" data-umami-event="naar-werkt-het" data-umami-event-pagina="click-joints" data-umami-event-plek="blender-landing">see what to expect</a>.</p>
       <p>Coming from the free version: just enable Pro. It turns the free Click Joints off for you and removes nothing. Your joints and settings stay in the .blend file.</p>
       <div class="cta">
         <a class="btn gold big" href="https://shop.dortus.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=blender&amp;utm_medium=addon-prefs&amp;utm_campaign=pro&amp;utm_content=blender-landing" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="blender-landing">Get Click Joints Pro, $19</a>
@@ -117,7 +117,7 @@
       <div class="pro-intro">
         <p class="eyebrow">Click Joints Pro <span>Blender 4.2+ add-on</span></p>
         <h1 id="kop">Your avatar.<br /><em>In moving parts.</em></h1>
-        <p class="lead">Turn your VRoid, VRChat or Mixamo character into a figure you can 3D print and pose. Pro reads the rig and adds the joints in one click.</p>
+        <p class="lead">Turn your VRoid character into a figure you can 3D print and pose. Pro reads its skeleton and tries nine joints in one click. How many you get depends on the outfit.</p>
       </div>
       <figure class="demo" id="demo-pro">
         <div id="droom">
@@ -154,7 +154,7 @@
     <section id="yours" aria-labelledby="yours-title">
       <div class="section-head">
         <h2 id="yours-title">What to expect</h2>
-        <p>Pro tries nine joints: neck, shoulders, elbows, hips and knees. For one click, your character needs two arms, two legs and a rig with bone names Pro knows, at about 25 cm or taller.</p>
+        <p>Pro tries nine joints: neck, shoulders, elbows, hips and knees. It works best on a VRoid character of about 25 cm or taller. Other characters need two arms, two legs and a rig with bone names Pro knows, and usually get fewer joints.</p>
       </div>
       <div class="expect" id="legs">
         <div class="expect-card good">
@@ -177,7 +177,7 @@
             <li><span>AvatarSample_B</span><i class="b0" aria-hidden="true"></i><b>0 <em>of 9</em></b></li>
           </ul>
           <p>Seven VRoid characters at 30 cm in Blender 5.3, one click each, nothing tuned by hand. The last four wore trousers or a long coat.</p>
-          <p><strong>Mixamo:</strong> 7 of 9 on our own test figure, without the hips. Two stocky game figures got 3 and 2.</p>
+          <p><strong>Not made in VRoid?</strong> Then expect fewer joints. On ten other rigged figures, none made in VRoid, Pro 1.2.34 placed 8, 6, 5, 5, 5, 4, 3, 0, 0 and 0 of the 9 joints. Four of those had a Mixamo rig: 5, 5, 4 and 3. <a href="/click-joints/docs/#other-rigs">All ten figures</a></p>
           <p><strong>VRChat:</strong> all 9 on our own bare test body with VRChat bone names. We haven&rsquo;t tried a BOOTH avatar yet.</p>
           <p><a href="docs/#results" data-umami-event="naar-docs" data-umami-event-pagina="click-joints" data-umami-event-plek="yours">All test results, joint by joint</a></p>
         </div>
@@ -225,7 +225,7 @@
       <ol class="qs">
         <li><p><strong>Install:</strong> <em>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</em>, and pick the zip (keep it zipped). Press N for the Click Joints tab.</p><img src="media/quickstart/stap1-install.png" alt="Blender Preferences, Get Extensions: the settings menu with Install from Disk." width="600" height="400" loading="lazy" /></li>
         <li><p style="grid-column: 1 / -1"><strong>Test your printer:</strong> print one joint from your model before the whole figure, because every printer is different. Pro has buttons that make small test joints. The guide shows how to choose the right clearance. <a href="docs/#fittest">Fit test guide</a>.</p></li>
-        <li><p><strong>Open:</strong> import your VRoid, VRChat or Mixamo character and scale it to about 30 cm.</p><img src="media/quickstart/stap3-avatar.png" alt="The VRoid sample avatar just after import, with Rig found: Armature and the Figure from rig button in the Click Joints panel." width="600" height="402" loading="lazy" /></li>
+        <li><p><strong>Open:</strong> import your VRoid character and scale it to about 30 cm.</p><img src="media/quickstart/stap3-avatar.png" alt="The VRoid sample avatar just after import, with Rig found: Armature and the Figure from rig button in the Click Joints panel." width="600" height="402" loading="lazy" /></li>
         <li><p><strong>Figure from rig (Pro):</strong> click once to add ball joints and hinges.</p><img src="media/results/vroid-front.jpg" alt="Render of the VRoid sample avatar after Figure from rig, cut into coloured parts." width="800" height="1000" loading="lazy" /></li>
         <li><p><strong>Look and bend:</strong> drag <em>Bend</em>. Past the stop, the parts turn red.</p><img src="pro-rig.jpg" alt="Click Joints Pro in Blender: a degree number at every joint and the joint list in the panel." width="1600" height="900" loading="lazy" /></li>
         <li><p><strong>Export:</strong> click <em>Export STL</em>. One file per part, in millimetres. Made a fit test? First hide every <em>Fit test</em> collection (the eye in the Outliner) and pick an empty <em>Folder</em>.</p><img src="media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" loading="lazy" /></li>
@@ -278,7 +278,7 @@
         </figure>
         <figure>
           <img src="media/results/mixamo-rig-exploded.jpg" alt="Render of a test figure with a Mixamo rig with the parts pulled apart; the hips stay in one piece." width="800" height="1000" loading="lazy" />
-          <figcaption><strong>Test figure with a Mixamo rig: 7 of 9</strong>Both hips skipped. Pro&rsquo;s reason: too close to another joint at 30 cm.</figcaption>
+          <figcaption><strong>Our own test figure with a Mixamo rig: 7 of 9</strong>Both hips skipped: too close to another joint at 30 cm. Four other figures with a Mixamo rig got 5, 5, 4 and 3.</figcaption>
         </figure>
       </div>
       <p class="qs-after">Our other test characters: <a href="docs/#results" data-umami-event="naar-docs" data-umami-event-pagina="click-joints" data-umami-event-plek="results">test results in the docs</a>.</p>
@@ -309,7 +309,7 @@
           <p class="who">For one person and your own figures.</p>
           <ul>
             <li>Everything in Free</li>
-            <li>Figure from rig: joints from your rig in one click</li>
+            <li>Figure from rig: tries nine joints in one click</li>
             <li>Hinges with end stops</li>
             <li>Fit test strip</li>
             <li>Body-part buttons: one joint at a time, also without a rig</li>
@@ -349,7 +349,7 @@
           </div>
           <p>Blender 4.2 or newer. Install the zip as in step 1 above; remove the Blender Extensions copy first. Or drag <a href="https://extensions.blender.org/download/sha256:daca3e723f8ff5503b5ea000db3484d0cd48efd5a2dfbd0fe10a13b658600dbf/add-on-click-joints-v0.1.15.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&amp;blender_version_min=4.2.0" data-umami-event="gratis-sleeplink" data-umami-event-pagina="click-joints">this link</a> into Blender; that version updates itself.</p>
           <p class="small">No account. GPL, <a href="https://github.com/thijsduinhouwer2002-coder/click-joints">source on GitHub</a>. Happy with it? A rating on <a href="https://extensions.blender.org/add-ons/click-joints/reviews/new/" data-umami-event="beoordeel-extensions" data-umami-event-pagina="click-joints" data-umami-event-plek="install">Blender Extensions</a> helps.</p>
-          <p style="margin-top: 28px"><strong>Does your character have a rig?</strong> Free adds one joint at a time. Pro reads a supported rig and adds the joints in one click.</p>
+          <p style="margin-top: 28px"><strong>Does your character have a rig?</strong> Free adds one joint at a time. Pro reads the rig and tries nine joints in one click. It does best on VRoid characters.</p>
           <div class="cta">
             <a class="btn" href="https://shop.dortus.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=install" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="install">Get Pro Personal · $19</a>
           </div>
@@ -363,7 +363,7 @@
       <div class="ask">
         <details>
           <summary>Will Pro work on my character?</summary>
-          <p><a href="#install" data-umami-event="twijfel-gratis" data-umami-event-pagina="click-joints">Try free first</a>: scale your figure to about 30 cm and place one ball joint at a shoulder. Green means the joint passed the add-on&rsquo;s own fit check. Pro reads Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped and Daz rigs. No rig? Then you <a href="#no-rig">place each joint by hand</a>. Still unsure? <a href="#pro-demo" data-umami-event="twijfel-demo" data-umami-event-pagina="click-joints">Send us your character</a>.</p>
+          <p><a href="#install" data-umami-event="twijfel-gratis" data-umami-event-pagina="click-joints">Try free first</a>: scale your figure to about 30 cm and place one ball joint at a shoulder. Green means the joint passed the add-on&rsquo;s own fit check. Pro is made for VRoid characters. It also knows bone names from Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, Biped and Daz, but figures from there usually get fewer joints. No rig? Then you <a href="#no-rig">place each joint by hand</a>. Still unsure? <a href="#pro-demo" data-umami-event="twijfel-demo" data-umami-event-pagina="click-joints">Send us your character</a>.</p>
         </details>
         <details id="avatar-licence">
           <summary>Can I print my avatar, or sell the prints?</summary>
