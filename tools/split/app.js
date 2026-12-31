@@ -419,11 +419,13 @@ $("zip").addEventListener("click", () => {
   document.body.append(a); a.click(); a.remove();
   showMail("zip");
 });
-// page notes: the "can turn" warning is counted per joint after splitting, so page and README say the same
-function pageNotes(r, po = {}) {
+// page notes: seams without a pin and the "can turn" warning are counted per seam, so page and README say the same
+function pageNotes(r, po = {}, max = 12) {
   const notes = r.notes.filter((x) => !x.startsWith("A cut face had room for only one magnet"));
-  const thin = notes.findIndex((x) => x.startsWith("A small cut face got no"));
-  if (thin >= 0 && r.bareFaces > 1) notes[thin] = notes[thin].replace("A small cut face got no", `${r.bareFaces} small cut faces got no`).replace("Glue it flat", "Glue them flat");
+  if (r.glue.length) {
+    const n = r.glue.length, list = r.glue.slice(0, max).map((g) => `${g.a + 1}+${g.b + 1}`).join(", ");
+    notes.push(`${n} seam${n === 1 ? " has" : "s have"} no ${po.magnets ? "magnets" : "pin"}, because there is no room for one with enough plastic around it. Glue ${n === 1 ? "this pair" : "these pairs"} of pieces flat: ${list}${n > max ? `, and ${n - max} more (see README.txt)` : ""}.`);
+  }
   if (!po.magnets) return notes;
   const one = r.joins.filter((j) => j.pins === 1).length;
   if (one) notes.unshift(`${one} of ${r.joins.length} joint${r.joins.length === 1 ? "" : "s"} ${one === 1 ? "has" : "have"} room for only one magnet: ${one === 1 ? "that joint" : "those joints"} can turn, so line ${one === 1 ? "it" : "them"} up by hand (see README).`);
@@ -432,21 +434,23 @@ function pageNotes(r, po = {}) {
 const pn = (i) => `piece_${String(i + 1).padStart(2, "0")}`;
 // joints without an engraved number, named by their pieces: "joint 3-4 (piece_03 and piece_04)"
 const noLabel = (r) => r.unlabelled.map((t) => { const [a, b] = t.split("-").map(Number); return `joint ${t} (${pn(a - 1)} and ${pn(b - 1)})`; }).join(", ");
+// One step = one cut: all its pins point the same way. Piece by piece would not work, because a piece with pins on
+// two sides (say one down and one sideways) can not slide onto both neighbours at once.
 function order(r, po = {}) {
   const w = po.magnets ? "magnet pair" : "pin";
-  const n = r.parts.length;
-  if (n < 2) return [];
-  const nb = r.parts.map(() => []);
-  for (const j of r.joins) { nb[j.a].push(j); nb[j.b].push(j); }
-  const inOrder = r.parts.every((_, i) => i === 0 || nb[i].some((j) => j.a < i));
-  const out = ["BUILD ORDER", inOrder ? "Start with piece_01. Every next piece joins one you already have, so you can put them together in number order." : "Start with piece_01 and go up. The list shows which pieces each part joins.", ""];
-  for (let i = 0; i < n; i++) {
-    const list = nb[i].map((j) => {
-      const o = j.a === i ? j.b : j.a;
-      return `${pn(o)} (${j.pins} ${w}${j.pins === 1 ? "" : "s"}${po.magnets && j.pins === 1 ? ", can turn: line it up by hand" : ""})`;
-    });
-    out.push(`${pn(i)}: ${list.length ? "joins " + list.join(", ") : `no ${w}s, glue it to the part it touches`}`);
-  }
+  if (!r.steps.length) return [];
+  const out = ["BUILD ORDER", "Follow the steps in this order. Pieces between [ ] are already together from an earlier step. Slide the two sides onto each other.", "Test every step without glue first.", ""];
+  r.steps.forEach((s, i) => {
+    const name = (g) => (g.length > 1 ? `[${g.map(pn).join(" + ")}]` : pn(g[0]));
+    const [one, two] = s.sides.map((side) => side.map(name));
+    out.push(`Step ${i + 1}: ${one.length + two.length === 2 ? `${one[0]} onto ${two[0]}` : `${one.join(" and ")} on one side, ${two.join(" and ")} on the other side`}`);
+    for (const q of s.seams) out.push(`   ${pn(q.a)} to ${pn(q.b)}: ${q.pins ? `${q.pins} ${w}${q.pins === 1 ? "" : "s"}${po.magnets && q.pins === 1 ? ", can turn: line it up by hand" : ""}` : `no ${w}, glue it flat`}`);
+  });
+  // pieces that hang on nothing: the model itself had separate pieces, or a cut left them loose
+  const sets = r.parts.map((_, i) => [i]);
+  for (const { groups } of r.steps) { const all = groups.flat().sort((x, y) => x - y); for (const i of all) sets[i] = all; }
+  const loose = [...new Set(sets)];
+  if (loose.length > 1) out.push("", `You end up with ${loose.length} separate pieces that are not attached to each other: ${loose.map((g) => (g.length > 1 ? `[${g.map(pn).join(" + ")}]` : pn(g[0]))).join(", ")}. The 3D view on the page shows where they go.`);
   out.push("");
   return out;
 }
@@ -471,7 +475,7 @@ function readme(r, b, clearance, po = {}) {
     `${fileName}, split to fit a ${b.join(" x ")} mm printer bed`,
     ...(fixNote ? ["", fixNote] : []),
     "",
-    po.magnets ? `${r.parts.length} parts (piece_01.stl and up) with ${r.pinCount} pairs of magnet holes: you need ${2 * r.pinCount} disc magnets of ${po.magD} x ${po.magH} mm. Units: millimeters.` : `${r.parts.length} parts (piece_01.stl and up) and ${r.pinCount} pins. Units: millimeters.`,
+    po.magnets ? `${r.parts.length} parts (piece_01.stl and up) with ${r.pinCount} pairs of magnet holes: you need ${2 * r.pinCount} disc magnets of ${po.magD} x ${po.magH} mm. Units: millimeters.` : `${r.parts.length} part${r.parts.length === 1 ? "" : "s"} (piece_01.stl${r.parts.length === 1 ? "" : " and up"}) and ${r.pinCount} pin${r.pinCount === 1 ? "" : "s"}. Units: millimeters.`,
     ...(po.flat ? ["Every part lies on its biggest flat face (after a cut that is nearly always the cut face)."] : []),
     ...(po.labels ? [`Labels: ${r.labelCount} of ${r.joins.length} joints have the same label engraved 0.6 mm deep on both cut faces, for example 2-3 on the faces where piece_02 and piece_03 meet.` + (r.unlabelled.length ? ` No room for a number on ${noLabel(r)}: that cut face is too small, so check the build order below for it.` : "")] : []),
     `${fileName}_all_parts.3mf has every part${po.magnets ? "" : " and pin"} in one file, named like the STL files. Open it in your slicer and use Arrange if parts sit outside the plate.`,
@@ -481,7 +485,7 @@ function readme(r, b, clearance, po = {}) {
       `Magnet holes: ${(po.magD + 2 * clearance).toFixed(2)} mm wide (${clearance.toFixed(2)} mm clearance), ${(po.magH + 0.2).toFixed(1)} mm deep on each side of a cut.`,
       "Glue the magnets in and check the poles before the glue sets: one side north up, the other side south up.",
       "Every printer is different: print two small parts first and check that a magnet fits.",
-    ] : [
+    ] : !r.pinCount ? [] : [
       `Pins: 5 mm (smaller on small faces, see the file names), 12 mm long. Holes: ${clearance.toFixed(2)} mm clearance, 6.3 mm deep on each side of a cut.`,
       "Files named dpins have one flat side: they go in the D-shaped holes.",
       "Every printer is different: print one pin and two small parts first and check the fit.",

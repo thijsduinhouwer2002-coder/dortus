@@ -95,11 +95,11 @@ export function proCard(r, clearance, c) {
   hint.append("Bought it already? ", k, " and split again.");
   box.append(buyLink("procardbuy", "na-knippen", "na-knippen"), hint);
   const dl = $("zip").closest(".st-dl"), cuts = cutsCard(r);
-  // right under the download buttons, above the file list. Cut faces without a pin: Split Pro does not solve
+  // right under the download buttons, above the file list. Seams without a pin: Split Pro does not solve
   // that and Click Cuts does, so then Click Cuts goes first.
   // No joint at all to number or put magnets in: then Split Pro adds too little to offer it.
   if (!r.joins.length) { dl.after(cuts); return; }
-  if (r.bareFaces) dl.after(cuts, box); else dl.after(box, cuts);
+  if (r.glue.length) dl.after(cuts, box); else dl.after(box, cuts);
   c.track("pro-kaart-getoond", { pagina: c.pagina, verbindingen: r.joins.length });
 }
 
@@ -107,12 +107,12 @@ export function proCard(r, clearance, c) {
 function cutsCard(r) {
   const box = document.createElement("div");
   box.className = "st-procard"; box.id = "cutscard";
-  const n = r.bareFaces || 0;
+  const n = r.glue.length;
   const h = document.createElement("h3");
-  h.textContent = n ? `${n} cut face${n === 1 ? " is" : "s are"} too thin for a pin` : "Want to choose where it cuts?";
+  h.textContent = n ? `${n} seam${n === 1 ? " has" : "s have"} no room for a pin` : "Want to choose where it cuts?";
   const p = document.createElement("p");
   p.textContent = n
-    ? "You can glue those flat. Or use Click Cuts, our add-on for Blender: it puts the pin in a small block on the inside where there is room, and you can place the cuts yourself. $19 once. Blender itself is free."
+    ? "You can glue flat what has no pin. Or use Click Cuts, our add-on for Blender: it puts the pin in a small block on the inside where there is room, and you can place the cuts yourself. $19 once. Blender itself is free."
     : "Click Cuts, our add-on for Blender, lets you place the cuts yourself, so a seam does not run through a face. $19 once. Blender itself is free.";
   const a = Object.assign(document.createElement("a"), { className: "btn btn-line", href: "/click-cuts/", textContent: "See Click Cuts" });
   a.dataset.umamiEvent = "naar-click-cuts"; a.dataset.umamiEventPagina = ctx.pagina; a.dataset.umamiEventPlek = n ? "na-knippen-dun" : "na-knippen";
