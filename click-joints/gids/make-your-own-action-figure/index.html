@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Make your own action figure with a 3D printer · Dortus</title>
+  <meta name="description" content="Your own character or yourself as a poseable 3D print: where to get the body, how to add the joints, what is free, and what the plastic costs." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/gids/make-your-own-action-figure/" />
+  <meta property="og:title" content="How to make your own action figure with a 3D printer" />
+  <meta property="og:description" content="Where to get the body, how to add the joints, what is free and what the plastic costs." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-joints/gids/make-your-own-action-figure/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/media/droom-hero-1280.jpg" />
+  <meta property="og:image:alt" content="3D render of a poseable anime-style figure standing on a desk with its hands on its hips." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
+  <style>
+    .prose h2, .prose h3 { scroll-margin-top: 5rem; }
+    .compare { width: 100%; border-collapse: collapse; margin: 1.2rem 0 0.6rem; font-size: 0.97rem; }
+    .compare th, .compare td { text-align: left; vertical-align: top; padding: 0.6rem 0.7rem; border-bottom: 1px solid rgba(127,127,127,0.25); overflow-wrap: break-word; }
+    .compare th { font-weight: 600; }
+    @media (max-width: 600px) {
+      .compare thead { display: none; }
+      .compare tr { display: block; padding: 0.5rem 0; border-bottom: 1px solid rgba(127,127,127,0.25); }
+      .compare th, .compare td { display: block; border: 0; padding: 0.2rem 0; }
+      .compare td::before { content: attr(data-k); display: block; font-weight: 600; font-size: 0.85rem; opacity: 0.75; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to make your own action figure with a 3D printer", "description": "Your own character or yourself as a poseable 3D print: where to get the body, how to add the joints, what is free, and what the plastic costs.", "image": "https://dortus.com/click-joints/media/droom-hero-1280.jpg", "datePublished": "2026-12-31", "publisher": {"@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/"}, "inLanguage": "en"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost to 3D print an action figure?", "acceptedAnswer": {"@type": "Answer", "text": "The plastic costs a few dollars. Our 30 cm sample figure takes about 130 to 200 g of PLA with supports, by the estimate of PrusaSlicer. At $15 to $25 a kilo that is about $2 to $5. The printer, paint and failed prints come on top."}}, {"@type": "Question", "name": "Can I make an action figure of myself?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in two ways. Build a character that looks like you in the free VRoid Studio, in anime style. Or turn a photo into a 3D model with a tool such as Meshy or Tripo. A photo model needs more work, and we have not tried one of a real person."}}, {"@type": "Question", "name": "Can I do it completely free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you have a printer. VRoid Studio, Blender and our free Click Joints cost nothing. You place each joint yourself, which takes time. Our ready-made sample figure is free too."}}, {"@type": "Question", "name": "Do I need to know Blender?", "acceptedAnswer": {"@type": "Answer", "text": "Not for a ready-made figure, or to add a neck joint with our browser tool. For a whole figure of your own you use Blender, and our guides show every click."}}, {"@type": "Question", "name": "Can I sell my action figure?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the character is yours, or its licence allows it. If you use Click Joints Pro, you also need the Studio version, $49."}}]}</script>
+  <script defer src="/teller-wacht.js"></script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap menu-wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="gids-action-figure" data-umami-event-plek="nav">Click Joints</a><a href="/click-joints/#compare" data-umami-event="menu-prijs" data-umami-event-pagina="gids-action-figure" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="gids-action-figure" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="gids-action-figure" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="gids-action-figure" data-umami-event-plek="nav">日本語</a><a class="btn btn-primary" href="/click-joints/click-joints-free.zip" download data-umami-event="gratis-zip" data-umami-event-pagina="gids-action-figure" data-umami-event-plek="gids-menu" data-umami-event-versie="0.1.15">Free download <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Poseable 3D prints</p>
+          <h1 style="margin-bottom: 0.9rem">How to make your own action figure with a 3D printer</h1>
+          <p class="droom" style="font-size: 1.4rem; line-height: 1.35; font-weight: 700; margin: 0 0 0.8rem">Your character, or you, on your desk, in the pose you pick.</p>
+          <p class="lede">
+            It takes three steps: get a body in 3D, give it joints, and print the parts.
+            All three can be free if you have a printer. The plastic costs a few dollars.
+          </p>
+          <p class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.1rem">
+            <a class="btn btn-primary" href="/avatar/free-kit/" data-umami-event="naar-gratis-kit" data-umami-event-pagina="gids-action-figure" data-umami-event-plek="kop">Print a ready-made one first, free</a>
+            <a class="btn btn-line" href="#body">Make my own</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <figure class="frame" style="margin: 0 0 2.4rem; max-width: 760px">
+          <span class="frame-media">
+            <img src="/click-joints/media/droom-hero-1280.jpg" alt="3D render: an anime-style figure with jointed elbows and knees stands on a desk, hands on its hips, next to a cup and a keyboard." width="1280" height="720" style="display:block; width:100%; height:auto" />
+          </span>
+          <figcaption><strong>A 3D render, not a photo of a print.</strong> A free VRoid sample character, cut into parts by Click Joints Pro and posed. The print has no colour: you paint it yourself.</figcaption>
+        </figure>
+
+        <div class="prose" style="padding-block: 0">
+          <h2 id="body">Step 1: get a body in 3D</h2>
+          <p><strong>What you need:</strong> a 3D printer and a computer (Windows or Mac). For your own character you also use Blender, a free 3D program. Your printer needs STL files, the usual file type for 3D prints.</p>
+          <p>Pick the row that fits what you want. The skeleton matters: it is the set of bones inside a 3D character, and it tells an add-on where the elbows and knees are.</p>
+          <table class="compare">
+            <thead><tr><th scope="col">You want</th><th scope="col">What you use</th><th scope="col">Cost</th><th scope="col">Good to know</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Any figure, painted by you</th><td data-k="What you use"><a href="https://www.printables.com/model/981111-dummy-13-version-10" rel="noopener">Dummy 13</a>, a jointed body with free files</td><td data-k="Cost">Free</td><td data-k="Good to know">No 3D work. It is not your character</td></tr>
+              <tr><th scope="row">A character you make up</th><td data-k="What you use"><a href="/click-joints/vroid/">VRoid Studio</a>, a character maker with sliders</td><td data-k="Cost">Free</td><td data-k="Good to know">Anime style. Comes with a skeleton, which helps with the joints</td></tr>
+              <tr><th scope="row">Yourself</th><td data-k="What you use"><a href="#yourself">VRoid Studio or a photo-to-3D tool</a></td><td data-k="Cost">Free, or the price of the tool</td><td data-k="Good to know">A photo model needs more work</td></tr>
+              <tr><th scope="row">Your VRChat or VTuber avatar</th><td data-k="What you use"><a href="/avatar/gids/vrchat-avatar-3d-print/">The file of your avatar</a></td><td data-k="Cost">Free</td><td data-k="Good to know">Check the licence of a bought avatar first</td></tr>
+              <tr><th scope="row">Another character with two arms and two legs</th><td data-k="What you use"><a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo</a> can add a skeleton if it has none</td><td data-k="Cost">Free</td><td data-k="Good to know">Not for animals or odd shapes</td></tr>
+            </tbody>
+          </table>
+
+          <h3 id="yourself">An action figure of yourself</h3>
+          <p><strong>The easier way: a character that looks like you.</strong> VRoid Studio has sliders for the face, hair, body and clothes. You get an anime version of you, with a skeleton, ready for step 2. Pick clothes that leave a clear gap between the legs. In our tests a short skirt did well; long coats and wide trousers did badly.</p>
+          <p><strong>The closer likeness: a photo.</strong> Tools like Meshy and Tripo turn a picture into a 3D model, and both can add a skeleton. Expect a solid statue with some odd spots. We ran two generated characters from these tools, not real people, and Click Joints Pro placed 4 and 5 of the 9 joints. <a href="/click-joints/gids/ai-3d-model-poseable/">Here are the steps and three tips that help</a>. Using someone else's photo? Ask them first.</p>
+
+          <h2 id="joints">Step 2: give it joints</h2>
+          <p>A full figure has nine: neck, two shoulders, two elbows, two hips and two knees. You can start with one.</p>
+          <ul>
+            <li><strong>Only a head that turns, free, no Blender.</strong> Do you already have an STL file? Drop it into the <a href="/tools/joint/" data-umami-event="naar-tools-joint" data-umami-event-pagina="gids-action-figure" data-umami-event-plek="stap2">ball joint tool in your browser</a> and click on the neck. You get two files: a ball and a socket. It cuts straight across, so it suits a neck better than an arm that hangs next to the body.</li>
+            <li><strong>A whole figure, free, in Blender.</strong> Our <a href="/click-joints/free/" data-umami-event="naar-gratis" data-umami-event-pagina="gids-action-figure" data-umami-event-plek="stap2">free Click Joints</a> adds ball and pin joints, one at a time. That is up to nine rounds, so take your time.</li>
+            <li><strong>A whole figure, $19, in Blender.</strong> <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="gids-action-figure" data-umami-event-plek="stap2">Click Joints Pro</a> reads the skeleton and tries all nine with one button. Knees and elbows get a stop, so they don't bend backwards.</li>
+          </ul>
+
+          <h3 id="free-or-pro">Free or paid: what we counted</h3>
+          <p>We make both versions, so don't just take our word for it: here are the numbers. Five models of 25 cm, picked before we started. We counted a joint when the two parts came apart cleanly in the right place, on screen.</p>
+          <table class="compare">
+            <thead><tr><th scope="col">Figure</th><th scope="col">Pro, $19</th><th scope="col">Free version</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Anime character from VRoid, in a skirt (our best sample)</th><td data-k="Pro, $19"><strong>9 of 9</strong>, one button</td><td data-k="Free version">6 of 9, by hand</td></tr>
+              <tr><th scope="row">Knight</th><td data-k="Pro, $19"><strong>4 of 9</strong>, one button</td><td data-k="Free version">3 of 9, by hand</td></tr>
+              <tr><th scope="row">Robot</th><td data-k="Pro, $19">4 of 9, one button</td><td data-k="Free version"><strong>5 of 9</strong>, by hand</td></tr>
+              <tr><th scope="row">Plain human without a skeleton</th><td data-k="Pro, $19"><strong>8 of 9</strong>, by hand</td><td data-k="Free version">6 of 9, by hand</td></tr>
+              <tr><th scope="row">Horse</th><td data-k="Pro, $19">1 of 5, by hand</td><td data-k="Free version">1 of 5, by hand</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size: 0.9rem">Our own test, 31 December 2026, Click Joints Pro 1.2.34 and free 0.1.15. For the free version a script placed each joint on a fixed spot, with up to three tries. With more patience you may get more. For the knight and the robot we first had to link the body to its skeleton. On six earlier characters without a skeleton, the hips mostly failed.</p>
+          <p>So Pro does not do every figure in one go. It is at its best on a human shape with a skeleton and a clear gap between the legs. Clothes matter a lot: six other VRoid characters got 8, 6, 3, 3, 2 and 0 joints. <a href="/click-joints/joint-check/" data-umami-event="naar-gewrichtencheck" data-umami-event-pagina="gids-action-figure" data-umami-event-plek="stap2">Check your VRoid character first</a>, free in your browser.</p>
+
+          <h2 id="print">Step 3: print, build and paint</h2>
+          <ol>
+            <li><strong>Make it 25 to 30 cm tall.</strong> On a smaller figure the arms get too thin for a joint, and joints are skipped.</li>
+            <li><strong>Test one joint first.</strong> Every printer is a little different. Start with 0.2 mm of space around the joint, and change it if the parts are stuck or loose.</li>
+            <li><strong>Print the parts with supports.</strong> All ten parts of our sample figure fit on one bed of 250 x 210 mm.</li>
+            <li><strong>Push the joints together.</strong> Press the ball straight into its socket. Don't force it: a thin part can break.</li>
+            <li><strong>Paint it.</strong> The file has no colour. On VRoid characters the eyes are part of the colour picture, so the face comes out blank and you paint the eyes yourself.</li>
+          </ol>
+
+          <h2 id="cost">What does it cost?</h2>
+          <p>We made an estimate for our 30 cm sample figure. With supports it takes about 130 to 200 g of PLA, the most common plastic for 3D printing, depending on the version of the figure and the settings. A kilo of PLA costs about $15 (Bambu Lab) to $25 (Prusament). That makes $2 to $5 of plastic for one figure.</p>
+          <p>Count on most of a day of printing. PrusaSlicer, a free program that prepares files for the printer, says 7.5 hours for an earlier version of the figure on a Prusa MK4. With general settings it says 19 hours for the current one. The printer, paint and failed prints come on top.</p>
+          <p style="font-size: 0.9rem">Prices read on 31 December 2026 at <a href="https://us.store.bambulab.com/products/pla-basic-filament" rel="noopener">Bambu Lab</a> and <a href="https://www.prusa3d.com/product/prusament-pla-prusa-galaxy-black-1kg/" rel="noopener">Prusa</a>, US stores, before tax and shipping.</p>
+
+          <h2 id="start">Where to start today</h2>
+          <p>Not sure yet? Print the <a href="/avatar/free-kit/" data-umami-event="naar-gratis-kit" data-umami-event-pagina="gids-action-figure" data-umami-event-plek="onder">free sample figure</a> first. It has all nine joints and small test joints for your printer. Like it? Then make your own character in VRoid Studio with <a href="/click-joints/vroid/">our step-by-step guide</a>.</p>
+
+          <h2 id="faq">Questions</h2>
+          <h3>How much does it cost to 3D print an action figure?</h3>
+          <p>The plastic costs a few dollars. Our 30 cm sample figure takes about 130 to 200 g of PLA with supports, by the estimate of PrusaSlicer. At $15 to $25 a kilo that is about $2 to $5. The printer, paint and failed prints come on top.</p>
+          <h3>Can I make an action figure of myself?</h3>
+          <p>Yes, in two ways. Build a character that looks like you in the free VRoid Studio, in anime style. Or turn a photo into a 3D model with a tool such as Meshy or Tripo. A photo model needs more work, and we have not tried one of a real person.</p>
+          <h3>Can I do it completely free?</h3>
+          <p>Yes, if you have a printer. VRoid Studio, Blender and our free Click Joints cost nothing. You place each joint yourself, which takes time. Our ready-made sample figure is free too.</p>
+          <h3>Do I need to know Blender?</h3>
+          <p>Not for a ready-made figure, or to add a neck joint with our browser tool. For a whole figure of your own you use Blender, and our guides show every click.</p>
+          <h3>Can I sell my action figure?</h3>
+          <p>Only if the character is yours, or its licence allows it. If you use Click Joints Pro, you also need the Studio version, $49.</p>
+        </div>
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+          <a class="btn btn-primary" href="/click-joints/free/" data-umami-event="naar-gratis" data-umami-event-pagina="gids-action-figure" data-umami-event-plek="onder">Start with the free version <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://shop.dortus.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-action-figure&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-action-figure" data-umami-event-plek="onder">Get Click Joints Pro, $19</a>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem">Pro has a 14-day money-back guarantee on Gumroad. Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender
+        Foundation. Other product names belong to their owners. Dortus is not affiliated with any of them.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+  <script src="/click-joints/na-gratis.js" defer></script>
+</body>
+</html>
