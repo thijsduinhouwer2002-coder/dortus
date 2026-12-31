@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Book nook generator: your names on a tiny street · Dortus</title>
+  <meta name="description" content="Type your names and get a small street of shops that stands between your books. Free STL files for your 3D printer, made in your browser. No account." />
+  <link rel="canonical" href="https://dortus.com/tools/book-nook/" />
+  <meta property="og:title" content="Your family as a tiny street between your books" />
+  <meta property="og:description" content="Type your names and get a small street of shops that stands between your books. Free STL files for your 3D printer, made in your browser. No account." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dortus.com/tools/book-nook/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/tools/book-nook/book-nook.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Computer drawing of a small brick street between books, with Emma's Street over the gate" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
+  <link rel="modulepreload" href="app-0b040afc.js" />
+  <script defer src="/teller-wacht.js"></script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the brick street is free in all three sizes, for yourself and for gifts. There is no account and no watermark."}}, {"@type": "Question", "name": "Has anyone printed this?", "acceptedAnswer": {"@type": "Answer", "text": "Not that we know of. The design is new, and we don't have photos of a print yet. A computer check found no parts that run into each other, and the parts loaded in PrusaSlicer without warnings. How well it goes together on your printer is something only a print can show. Start with the floor and one house row."}}, {"@type": "Question", "name": "Can I sell the streets I print?", "acceptedAnswer": {"@type": "Answer", "text": "Not without asking us first. For yourself and as gifts you can print as many as you like. If you want to sell them, write to us."}}, {"@type": "Question", "name": "How long can the names be?", "acceptedAnswer": {"@type": "Answer", "text": "That depends on the letters and the size you pick. If a name gets too small to print, the page tells you and you can shorten it or choose a bigger size. Letters like é, ü, ñ, å and ø work. Many Polish, Czech, Hungarian, Romanian and Turkish letters are not in the sign font yet, and emoji do not work."}}, {"@type": "Question", "name": "Why can't I download Timber town or Snowy village?", "acceptedAnswer": {"@type": "Answer", "text": "We want to see a brick street printed first. You can look at the other two now. The files follow once we know the first one works."}}, {"@type": "Question", "name": "Do the names I type stay private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The street is made in your browser, and the names are not sent to us. We do count visits and downloads, without the names."}}]}</script>
+  <style>
+    @font-face { font-family: "Patua One"; src: url("patua.woff2") format("woff2"); font-display: swap; }
+    [hidden] { display: none !important; }
+    .bn-hero { padding-block: clamp(1.4rem, 3vw, 2.2rem); }
+    .bn-hero h1 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3rem); margin-bottom: 0.7rem; }
+    .bn-hero .lede { margin-bottom: 0; }
+    .bn-hero .eyebrow { margin-bottom: 0.7rem; }
+    .bn-tool { padding-block: 1.4rem 0; }
+    .bn-by { margin: 0.9rem 0 0; color: var(--ink-3); font-size: 0.92rem; }
+    .bn { --g: #0f2e29; --p: #f6ecd8; --red: #b93b28; --bl: #cdbf9f; --bi: #1c2622; display: grid; grid-template-columns: minmax(0, 1fr) 372px; height: min(700px, calc(100vh - 90px)); min-height: 520px; border-radius: 14px; overflow: hidden; color: var(--bi); background: var(--p); }
+    .bn * { box-sizing: border-box; min-width: 0; }
+    .bn-stage { position: relative; background: var(--g); overflow: hidden; }
+    .bn-stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; outline-offset: -4px; }
+    .bn button, .bn input, .bn select { font: inherit; color: var(--bi); }
+    .bn button { min-height: 44px; padding: 0.4rem 0.8rem; border: 1.5px solid var(--bi); background: transparent; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .bn button:disabled { opacity: 0.55; cursor: default; }
+    .bn :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+    .bn-views { position: absolute; left: 10px; right: 10px; bottom: 14px; display: flex; gap: 6px; justify-content: center; }
+    .bn .bn-views button { background: var(--p); border-color: var(--p); }
+    .bn .bn-views button[aria-pressed=true] { background: var(--red); border-color: var(--red); color: #fff; }
+    .bn-busy { position: absolute; left: 14px; top: 14px; background: var(--p); padding: 0.4rem 0.8rem; border-radius: 6px; font-weight: 700; }
+    .bn-panel { overflow: auto; padding: 1.2rem 1.2rem 1.5rem; }
+    .bn .bn-panel h2 { font: 400 1.35rem/1.1 "Patua One", Georgia, serif; letter-spacing: 0; -webkit-text-stroke: 0; margin: 1.5rem 0 0.6rem; color: var(--bi); }
+    .bn .bn-panel h2:first-child { margin-top: 0; }
+    .bn-panel label, .bn-panel .bn-l { display: block; font-weight: 700; margin: 0.7rem 0 0.3rem; }
+    .bn-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .bn .bn-row button { padding: 0.3rem; line-height: 1.2; font-size: 0.95rem; }
+    .bn .bn-row button[aria-pressed=true] { background: var(--g); border-color: var(--g); color: #fff; }
+    .bn-panel input[type=text], .bn-panel select { width: 100%; min-height: 44px; padding: 0.4rem 0.6rem; border: 1.5px solid var(--bl); background: #fffaf0; border-radius: 6px; font-size: 16px; }
+    .shop { display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 6px; margin-bottom: 6px; }
+    .bn .bn-go { width: 100%; min-height: 52px; background: var(--red); border-color: var(--red); color: #fff; font-size: 1.08rem; margin-top: 0.9rem; }
+    .bn-wide { width: 100%; }
+    #notes { color: #8f2413; font-weight: 700; }
+    #notes p { margin: 0.6rem 0; }
+    .bn-new { margin: 0 0 0.6rem; padding: 0.7rem 0.8rem; background: #fffaf0; border-radius: 8px; font-size: 0.95rem; }
+    .bn-panel dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.9rem; margin: 0.8rem 0; }
+    .bn-panel dt { font-weight: 700; }
+    .bn-panel dd { margin: 0; text-align: right; }
+    .bn-panel input[type=range] { width: 100%; min-height: 32px; accent-color: var(--red); }
+    .bn-panel small { display: block; font-size: 0.88rem; }
+    .prose ol { margin: 0 0 1.1rem; padding-left: 1.3rem; display: grid; gap: 0.5rem; }
+    @media (max-width: 860px) {
+      .site-header { position: static; }
+      .bn-tool { padding-top: 0; }
+      .bn-tool > .wrap { padding-inline: 0; }
+      .bn-by { padding-inline: var(--gut); }
+      .bn { display: block; height: auto; overflow: visible; border-radius: 0; }
+      .bn-stage { height: 46vh; min-height: 320px; position: sticky; top: 0; z-index: 2; }
+      .bn-panel { overflow: visible; padding-inline: var(--gut); }
+      .bn-views { gap: 4px; }
+      .bn .bn-views button { padding: 0.3rem 0.55rem; font-size: 0.92rem; }
+    }
+    @media (max-width: 860px) and (max-height: 520px) { .bn-stage { position: relative; height: 80vh; min-height: 260px; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap menu-wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="tools-book-nook" data-umami-event-plek="nav">Click Joints</a><a href="/click-cuts/#get" data-umami-event="menu-prijs" data-umami-event-pagina="tools-book-nook" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="tools-book-nook" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="tools-book-nook" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="tools-book-nook" data-umami-event-plek="nav">日本語</a><a class="btn btn-primary" href="#tool">Make a street <span class="arrow" aria-hidden="true">&darr;</span></a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="tools-book-nook" data-umami-event-plek="nav">Free tools</a></nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="world-hero world-hero-blue bn-hero">
+      <div class="wrap">
+        <p class="eyebrow">Free book nook generator &middot; no account</p>
+        <h1>Your family as a tiny street between your books</h1>
+        <p class="lede">Type the names. Each one gets a shop sign in a small brick street that stands on your shelf. Then download the parts for your 3D printer.</p>
+      </div>
+    </section>
+
+    <section class="bn-tool" id="tool" aria-label="Book nook generator">
+      <div class="wrap">
+        <div class="bn">
+          <div class="bn-stage" id="stage"><canvas id="c" data-worker="worker-5da872d5.js" tabindex="0" role="img" aria-label="3D view of your street. Drag to turn it."></canvas>
+            <div id="busy" class="bn-busy" role="status">Laying the bricks. The first time can take a little while.</div>
+            <div class="bn-views"><button type="button" id="v-shelf" aria-pressed="true">Shelf</button><button type="button" id="v-open" aria-pressed="false">Open</button><button type="button" id="v-parts" aria-pressed="false">Parts</button><button type="button" id="lights" aria-pressed="true">Lights</button><button type="button" id="paint" aria-pressed="true">Paint</button></div>
+          </div>
+          <div class="bn-panel">
+            <h2>Who lives here?</h2>
+            <label for="street">Name over the gate</label><input type="text" id="street" maxlength="30" autocomplete="off">
+            <label for="end">Shop at the end of the street</label><div class="shop"><input type="text" id="end" maxlength="24" autocomplete="off"><select id="endShop" aria-label="Kind of shop at the end"></select></div>
+            <span class="bn-l">Six shops, front to back</span><div id="shops"></div>
+            <div id="notes" role="alert"></div>
+            <span class="bn-l">Size</span><div class="bn-row" id="preset"></div>
+            <span class="bn-l">Style</span><div class="bn-row" id="style"></div>
+            <button type="button" id="again" class="bn-wide" style="margin-top:0.9rem">Build a different street</button>
+            <h2>Print it</h2>
+            <p class="bn-new"><strong>New, and we need a first print.</strong> This is checked on a computer. We don&rsquo;t have a photo of a printed one yet. Print the floor and one house row first.</p>
+            <dl id="facts"></dl>
+            <label for="clear">Gap around each wall: <span id="cl"></span> mm</label><input type="range" id="clear" min="0.15" max="0.4" step="0.05">
+            <small>Every part comes out in one color, your filament. The colors on screen are an idea for painting. Press Paint to see it plain.</small>
+            <p id="looks" class="bn-new" style="margin-top:0.8rem" hidden>You can look at this style now. Its files follow once we have seen a brick street printed. Pick Brick alley to download.</p>
+            <button type="button" class="bn-go" id="save" disabled>Download all parts (STL)</button>
+            <small id="saved" role="status"></small>
+          </div>
+        </div>
+        <noscript><p class="bn-by">The street maker needs JavaScript. Turn it on and reload this page.</p></noscript>
+        <p class="bn-by">Made by <a href="/">Dortus</a>. The names you type stay in your browser. Print as many as you like for yourself and as gifts. Want to sell them? <a href="/support.html">Write to us</a> first.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose" style="padding-block:0">
+          <h2 id="photo">Be the first to print one</h2>
+          <p>We made the design and checked it on a computer, but we don&rsquo;t have a photo of a real one. If you print it, or only the floor and one house row, we would love to see it. Also if something didn&rsquo;t fit, because then we can fix it.</p>
+          <p><a class="btn btn-primary" href="mailto:thijs@dortus.com?subject=My%20book%20nook%20street&amp;body=My%20printer%3A%0AWhat%20I%20printed%3A%0AYou%20may%20show%20my%20photo%20on%20dortus.com%3A%20yes%20%2F%20no%0AName%20to%20show%20with%20it%3A%0A" data-umami-event="foto-mail" data-umami-event-pagina="tools-book-nook" data-umami-event-plek="foto">Send your photo <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+          <p>To thijs@dortus.com. We only show your photo here if you say yes.</p>
+
+          <h2>What is a book nook?</h2>
+          <p>A book nook is a small scene that stands on a shelf between your books, as if there is a hidden street behind them. This one is a brick street with a gate, six shops with signs, and one more shop at the end. You choose all the names.</p>
+
+          <h2>How to make it</h2>
+          <ol>
+            <li>Type the names and pick a kind of shop for each one.</li>
+            <li>Choose a size that is about as deep and high as your books.</li>
+            <li>Download the zip. It holds one STL per part and a READ ME with the building steps.</li>
+            <li>Print the floor and one house row. See if the row stands in its slot. Too tight or too loose? Change the gap around each wall, download again and print the floor again. From then on use the new files, because the top changes too.</li>
+            <li>Print the rest, glue on the signs and slide the walls into the floor.</li>
+          </ol>
+
+          <h2>Which size?</h2>
+          <table>
+            <thead><tr><th scope="col">Size</th><th scope="col">Width x height x depth</th><th scope="col">Printer bed</th><th scope="col">Filament and print time, about</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Pocket</th><td>100 x 178 x 142 mm</td><td>180 x 180 mm</td><td>400 g, 18 hours</td></tr>
+              <tr><th scope="row">Novel</th><td>110 x 225 x 166 mm</td><td>256 x 256 mm</td><td>560 g, 25 hours</td></tr>
+              <tr><th scope="row">Hardcover</th><td>130 x 245 x 192 mm</td><td>256 x 256 mm</td><td>710 g, 32 hours</td></tr>
+            </tbody>
+          </table>
+          <p>The filament and time come from PrusaSlicer, with 0.2 mm layers, 2 walls, 10% infill and PLA. Your slicer may say something else.</p>
+
+          <h2>Print settings to start with</h2>
+          <ul>
+            <li><strong>Layer height:</strong> 0.2 mm with a 0.4 mm nozzle.</li>
+            <li><strong>Material:</strong> PLA is an easy one to begin with.</li>
+            <li><strong>Position:</strong> every part lies flat in its file. Print it that way, at 100% size.</li>
+            <li><strong>Supports:</strong> off. The parts are drawn to print without them.</li>
+            <li><strong>Gold letters without paint:</strong> change filament once, at 1.6 mm for the shop signs, 2.0 mm for the hanging signs and 6.6 mm for the gate.</li>
+          </ul>
+
+          <h2>Lights</h2>
+          <p>There is a small space behind the houses for a 5 V LED strip up to 8 mm wide, and a hole in the back wall for the cable. Glue baking paper behind the windows to soften the light. The street stands fine without lights too. The strip is not in the download, of course.</p>
+
+          <h2 id="faq">Questions</h2>
+          <h3>Is it free?</h3>
+          <p>Yes, the brick street is free in all three sizes, for yourself and for gifts. There is no account and no watermark.</p>
+          <h3>Has anyone printed this?</h3>
+          <p>Not that we know of. The design is new, and we don&rsquo;t have photos of a print yet. A computer check found no parts that run into each other, and the parts loaded in PrusaSlicer without warnings. How well it goes together on your printer is something only a print can show. Start with the floor and one house row.</p>
+          <h3>Can I sell the streets I print?</h3>
+          <p>Not without asking us first. For yourself and as gifts you can print as many as you like. If you want to sell them, <a href="/support.html">write to us</a>.</p>
+          <h3>How long can the names be?</h3>
+          <p>That depends on the letters and the size you pick. If a name gets too small to print, the page tells you and you can shorten it or choose a bigger size. Letters like é, ü, ñ, å and ø work. Many Polish, Czech, Hungarian, Romanian and Turkish letters are not in the sign font yet, and emoji do not work.</p>
+          <h3>Why can&rsquo;t I download Timber town or Snowy village?</h3>
+          <p>We want to see a brick street printed first. You can look at the other two now. The files follow once we know the first one works.</p>
+          <h3>Do the names I type stay private?</h3>
+          <p>Yes. The street is made in your browser, and the names are not sent to us. We do count visits and downloads, without the names.</p>
+
+          <h2>More free tools</h2>
+          <p>Looking for a gift with a name on it that takes less filament? The <a href="/tools/maze-puzzle-box/" data-umami-event="naar-tools-maze-puzzle-box" data-umami-event-pagina="tools-book-nook" data-umami-event-plek="onderaan">maze puzzle box generator</a> makes a box they have to solve. Or see <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="tools-book-nook" data-umami-event-plek="onderaan">all free tools</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Geometry by <a href="https://github.com/elalish/manifold">Manifold</a>, preview by <a href="https://threejs.org/">three.js</a>, letters on the signs: Patua One. <a href="licenses.txt">Licenses</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app-0b040afc.js"></script>
+</body>
+</html>
