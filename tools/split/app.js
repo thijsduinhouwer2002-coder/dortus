@@ -23,8 +23,11 @@ const bed = () => {
 };
 
 // geometry engine
-let wasm = null;
-const ready = Module().then((w) => { w.setup(); wasm = w; }).catch(() => status("Could not load the cutting engine. Check your connection and reload the page.", true));
+// The engine never gives memory back (some 400 MB per split of a heavy model), and at 4 GB the page breaks. So every
+// split gets a fresh engine, and the browser throws the old one away. The first one starts loading with the page.
+const engine = () => Module().then((w) => { w.setup(); return w; })
+  .catch(() => { status("Could not load the cutting engine. Check your connection and reload the page.", true); return null; });
+let fresh = engine();
 
 // meten (Amami): alleen tellen, geen bestandsnamen of modeldata
 const track = (name, data) => { try { if (window.umami) window.umami.track(name, data); } catch (e) {} };
@@ -47,7 +50,7 @@ async function setModel(buffer, name) {
   // a new model: the parts, downloads and Split Pro card of the old one no longer apply
   proCardOff(); files = [];
   $("result").hidden = true;
-  group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); }); group.clear();
+  clearView();
   showModel();
   $("go").disabled = false;
   const auto = tellFit() && tris.length / 9 <= AUTO_MAX;
@@ -162,6 +165,11 @@ function geo(m) {
   g.computeVertexNormals();
   return g;
 }
+// three.js keeps geometry on the graphics card until it is disposed
+function clearView() {
+  group.traverse((o) => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose?.(); });
+  group.clear();
+}
 // the whole model in one color, before it is split
 function showModel() {
   const g = new THREE.BufferGeometry();
@@ -189,7 +197,7 @@ function label(text, color) {
   return s;
 }
 function show(parts) {
-  group.clear();
+  clearView();
   const box = new THREE.Box3();
   const items = parts.map((p, i) => {
     const g = geo(p.original); g.computeBoundingBox();
@@ -278,7 +286,8 @@ $("form").addEventListener("submit", async (e) => {
   proCardOff();
   $("go").disabled = true;
   status("Loading the cutting engine...");
-  await ready;
+  const wasm = await (fresh || engine());
+  fresh = null;
   if (!wasm) { busy = false; $("go").disabled = false; return; }
   try {
     status("Splitting...");
@@ -326,6 +335,7 @@ $("form").addEventListener("submit", async (e) => {
     const n = r.parts.length;
     $("sum").textContent = n === 1 ? "It already fits: 1 part, no cuts needed." : `${n} numbered parts, all fit the bed`;
     $("sub").textContent = (po.magnets ? `${r.pinCount} magnet hole pairs (${2 * r.pinCount} magnets of ${po.magD} x ${po.magH} mm)` : `${r.pinCount} pin${r.pinCount === 1 ? "" : "s"}`) + (po.labels ? `, ${r.labelCount} of ${r.joins.length} joint${r.joins.length === 1 ? "" : "s"} labelled on both cut faces` + (r.unlabelled.length ? ` (no room for a number on ${noLabel(r)})` : "") : "") + (po.flat ? ", parts laid flat" : "") + `, ${clearance.toFixed(2)} mm clearance, bed ${b.join(" x ")} mm.` + (pageNotes(r, po).length ? " " + pageNotes(r, po).join(" ") : "");
+    for (const a of $("files").querySelectorAll("a")) URL.revokeObjectURL(a.href); // the files of the split before this one
     $("files").innerHTML = "";
     for (const f of files) {
       const li = document.createElement("li");
@@ -350,7 +360,13 @@ $("form").addEventListener("submit", async (e) => {
       });
     }
   } catch (err) {
-    if (err.message === "stale") { busy = false; $("go").disabled = false; if (tellFit() && tris.length / 9 <= AUTO_MAX || quiet) $("form").requestSubmit(); return; }
+    if (err.message === "stale") {
+      $("result").hidden = true; // the downloads are gone, so do not offer them
+      busy = false; $("go").disabled = false;
+      if ((tellFit() && tris.length / 9 <= AUTO_MAX) || quiet) $("form").requestSubmit();
+      return;
+    }
+    if (/Aborted|memory|unreachable/i.test(err.message || "")) err = new Error("This model is too heavy to split again in this page. Reload the page and drop it in once more, or make it simpler first.");
     status(err.message || String(err), true);
     track("split-fout", { soort: /not watertight/.test(err.message || "") ? "open" : /no volume/.test(err.message || "") ? "leeg" : "anders" });
     // an open model: one click to the free repair tool
