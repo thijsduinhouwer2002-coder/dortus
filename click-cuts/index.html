@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script src="naar-gids.js"></script>
-  <title>Click Cuts: split models to 3D print in Blender · Dortus</title>
-  <meta name="description" content="Blender add-on that cuts a model into parts that fit your printer bed, with connector pins or magnet holes, part numbers and a fit test. $19, paid once." />
+  <title>Click Cuts: split a helmet for 3D printing in Blender · Dortus</title>
+  <meta name="description" content="Blender add-on that splits helmets, armor and hollow props for your printer bed. Wall too thin for a pin? It adds a small block on the inside, where there is room. $19 once." />
   <meta name="theme-color" content="#1d1426" />
   <link rel="icon" href="/assets/dortus-door-small.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/dortus-door-512.png" />
@@ -21,9 +21,7 @@
   <script src="/menu.js"></script>
   <style>
     .cj-hero h1 em { display: inline-block; }
-    .cc-loop { position: relative; }
-    .cc-loop video { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; border-radius: 18px; border: 1px solid var(--line); background: #0b0710; cursor: pointer; }
-    .cc-loop button { position: absolute; top: 10px; left: 10px; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.4); border-radius: 10px; background: rgba(11,7,16,.75); color: #fff; font: 600 14px var(--text); cursor: pointer; }
+    .droom img { display: block; width: 100%; height: auto; aspect-ratio: auto; background: none; border-radius: 18px; border: 1px solid var(--line); }
     button.btn { background: transparent; color: var(--ink); font-family: var(--text); cursor: pointer; }
     [hidden] { display: none !important; }
     .cc-three { display: grid; grid-template-columns: 1fr 400px; gap: 48px; align-items: center; }
@@ -75,13 +73,13 @@
     @media (max-width: 420px) { .cc-table th, .cc-table td { padding-right: 10px; font-size: 15px; } }
     @media (prefers-reduced-motion: reduce) { .cc-bar { transition: none; } }
   </style>
-  <meta property="og:title" content="Click Cuts for Blender: pick your printer, click once, every part fits" />
-  <meta property="og:description" content="Split a model into parts that fit your printer bed, with pins or magnet holes, engraved part numbers and a fit test for your printer." />
+  <meta property="og:title" content="Click Cuts for Blender: split a helmet, with pins in thin walls" />
+  <meta property="og:description" content="Splits helmets, armor and hollow props for your printer bed. Where the wall is too thin for a pin, it adds a small block on the inside, where there is room." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dortus.com/click-cuts/" />
   <meta property="og:site_name" content="Dortus" />
-  <meta property="og:image" content="https://dortus.com/click-cuts/poster-1200.jpg" />
-  <meta property="og:image:alt" content="Click Cuts. Pick your printer. Click once. Every part fits. A 520 mm horse statue in a gold box that marks a 256 mm printer bed, and after one click the same statue in 12 colored parts with 48 pins." />
+  <meta property="og:image" content="https://dortus.com/click-cuts/dunne-wand-1200x630.jpg" />
+  <meta property="og:image:alt" content="Render of a helmet split into 10 colored parts, and a close-up from the inside: two pins sit in small round blocks on the thin wall." />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
@@ -120,20 +118,40 @@
 
     <section class="cj-hero" aria-labelledby="kop">
       <p class="eyebrow cc-eye">Blender add-on for your computer</p>
-      <h1 id="kop">Too big for your 3D printer? <em>Split it in one click.</em></h1>
-      <p class="lead">Click Cuts is an add-on for Blender. Pick your printer and it cuts your model into parts for your bed, with pins, pin holes and part numbers where they fit.</p>
+      <h1 id="kop">Split a helmet. <em>Get pins, even in thin walls.</em></h1>
+      <p class="lead">Click Cuts splits helmets, armor and hollow props into parts for your printer bed. Is the wall too thin for a pin? It adds a small block on the inside to hold one, where there is room.</p>
       <figure class="droom">
-        <div class="cc-loop">
-          <video id="cc-loop" src="split-loop.mp4" poster="split-loop.jpg" width="1000" height="800" autoplay muted loop playsinline aria-label="A 520 mm horse statue next to a gold box that marks a 256 mm printer bed. It splits into 12 colored parts with pins and goes back together."></video>
-          <button type="button" id="cc-pause" hidden>Pause</button>
-        </div>
-        <figcaption>3D render: 520 mm statue, 256 mm bed, 12 parts.</figcaption>
+        <img src="dunne-wand.jpg" width="1200" height="960" alt="Left: a hollow helmet in 10 colored parts, pulled apart. Right, in a circle: the inside of one part, with two gold pins in small round blocks on the wall." />
+        <figcaption>3D render: a 36.5 cm helmet with a 4 mm wall, in 10 parts. In the circle: the blocks on the inside.</figcaption>
       </figure>
       <div class="cta">
         <a class="btn gold big" href="https://shop.dortus.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-cuts&amp;utm_campaign=hero" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="click-cuts" data-umami-event-plek="hero">Get Click Cuts, $19</a>
         <button type="button" class="btn big cc-send-open" data-umami-event="cuts-naar-computer" data-umami-event-pagina="click-cuts" data-umami-event-plek="hero" hidden>Send to my computer</button>
       </div>
       <p class="note">$19 once, excluding tax. 14-day money back guarantee on Gumroad. Needs Blender 4.5 or newer on a computer.</p>
+    </section>
+
+    <section id="thin" aria-labelledby="thin-title">
+      <div class="section-head">
+        <h2 id="thin-title">Same helmet, free tool and Click Cuts</h2>
+        <p>Pins line the parts up while the glue sets. We split our own test helmet with our free browser splitter and with Click Cuts, for the 18 cm bed of a Bambu Lab A1 mini.</p>
+      </div>
+      <div class="cc-three">
+      <table class="cc-table">
+        <thead><tr><th scope="col"><span class="visually-hidden">Result</span></th><th scope="col">Free splitter</th><th scope="col">Click Cuts, $19</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Parts</th><td>12</td><td>10</td></tr>
+          <tr><th scope="row">Seams without a pin</th><td>10 of 24 (6 long, 4 tiny)</td><td>0 of 17</td></tr>
+          <tr><th scope="row">Pins</th><td>31</td><td>34, of which 10 in blocks</td></tr>
+        </tbody>
+      </table>
+      <figure>
+        <img src="dunne-wand-binnen.jpg" width="1200" height="900" loading="lazy" alt="3D render of one helmet part from the inside. Small round blocks at the edges hold gold pins." />
+        <figcaption class="small">3D render of one part, seen from the inside. From the outside you only see the seam.</figcaption>
+      </figure>
+      </div>
+      <p style="margin: 16px 0 0; color: var(--ink-2)">Then we picked five other hollow models and split them too. Seams without a pin in Click Cuts: bucket 0 of 28, flowerpot 0 of 20, hat 1 of 7, jug 4 of 20, crate 8 of 17. It did clearly better than our free splitter on four of them. The free one could not split the bucket at all. The flowerpot is close to a tie: the free one missed six seams there, all small. In version 1.1.25 two flowerpot parts turned red with "wall 0.0". That was a false alarm: we measured the wall again and it is at least 1.2 mm thick. How many seams get a pin depends on the shape. The panel names every seam you have to glue without a pin.</p>
+      <p class="note">Helmet: 224 x 344 x 365 mm, 4 mm wall. The other five: 36 cm at the longest side. Same printer, Click Cuts 1.1.25, measured on the 3D models on 31 December 2026. Yours can differ.</p>
     </section>
 
     <section id="how" aria-labelledby="how-title">
@@ -168,14 +186,6 @@
           <div><h3>Draw your own cut</h3><p>Want the seam under the chin or at the shoulder? Drag a line. The part that comes off lights up first.</p></div>
         </div>
       </div>
-      <figure class="cc-wide">
-        <img src="deel-breed.jpg" width="1200" height="845" loading="lazy" alt="3D render: an elephant, a bust and a jug, whole and split into parts with pins. Elephant 4 parts, bust 2 parts, jug 4 parts." />
-        <figcaption>3D render. Each is 350 mm long or tall, split for a 256 mm bed.</figcaption>
-      </figure>
-      <figure class="cc-wide">
-        <img src="helmet.jpg" width="1280" height="720" loading="lazy" alt="3D render of a hollow helmet, split into 12 colored parts and pulled apart." />
-        <figcaption>A 36 cm helmet in 12 parts for the 18 cm bed of a Bambu Lab A1 mini. Where the 4 mm wall is too thin for a pin, the pin goes into a small block on the inside. The pins line the parts up while you glue. Two small joints have no room for a pin, and the panel tells you which.</figcaption>
-      </figure>
     </section>
 
     <section id="fit" aria-labelledby="fit-title">
@@ -183,16 +193,16 @@
         <h2 id="fit-title">Is it right for your model?</h2>
       </div>
       <div class="works">
-        <div><h3>Good for</h3><p>Animals, busts, statues, helmets, props, terrain, scans and everyday objects that are too big for one print.</p></div>
-        <div><h3>Good to know</h3><p>Cuts are straight, along X, Y and Z, or along a line you draw. It does not find a neck or a shoulder by itself.</p></div>
+        <div><h3>Good for</h3><p>Helmets, armor and other hollow shapes with a wall. It also splits statues, animals, busts and everyday objects.</p></div>
+        <div><h3>Good to know</h3><p>The blocks stand up to about 9 mm into a helmet, so check that your head still fits. Only pins get blocks, not magnets or rods. Cuts are straight, along X, Y and Z, or along a line you draw. It does not find a neck or a shoulder by itself.</p></div>
         <div><h3>Check first</h3><p>Very thin or open shapes, like a cape without thickness, can disappear. It warns you when about half a percent of the surface or more is lost, but it does not catch everything. Give them some thickness, and look at every part before you print.</p></div>
       </div>
     </section>
 
     <section id="compare" aria-labelledby="compare-title">
       <div class="section-head">
-        <h2 id="compare-title">No Blender? Start free.</h2>
-        <p>Our free splitter works in your browser. For a simple model it may be all you need.</p>
+        <h2 id="compare-title">Not sure you need it? Try the free splitter first.</h2>
+        <p>Our free splitter works in your browser. In our test a sword, a garden gnome and even a hollow vase got the same number of parts and pins as with Click Cuts. The free splitter lists the seams without a pin. Many of those? Then Click Cuts can help. It also has magnets, engraved numbers and your own cut lines.</p>
       </div>
       <table class="cc-table">
         <thead><tr><th scope="col"><span class="visually-hidden">What</span></th><th scope="col">Free splitter</th><th scope="col">Click Cuts, $19</th></tr></thead>
@@ -200,7 +210,6 @@
           <tr><th scope="row">Works in</th><td>Your browser</td><td>Blender 4.5 or newer</td></tr>
           <tr><th scope="row">Cuts</th><td>Planned for you</td><td>Planned for you. Move them, or draw your own</td></tr>
           <tr><th scope="row">Joints</th><td>Pins</td><td>Pins, disc magnets or rods (magnets and rods not included)</td></tr>
-          <tr><th scope="row">Thin walls</th><td>No pins where the wall is too thin</td><td>Pins in small blocks on the inside, where there is room</td></tr>
           <tr><th scope="row">Numbers</th><td>In the file names</td><td>Engraved, where there is room</td></tr>
         </tbody>
       </table>
@@ -226,7 +235,7 @@
       <div class="ask">
         <details open>
           <summary>Why not just use my slicer's cut tool?</summary>
-          <p>For one cut, your slicer is fine. A slicer cuts one plane at a time, and you set every cut and connector yourself. Click Cuts plans all the cuts for your bed, checks every part, numbers them and uses the clearance from your own fit test.</p>
+          <p>For one cut, your slicer is fine. Bambu Studio, for example, makes straight cuts with pins for free, and you place each cut yourself. Click Cuts is for a thin-walled model in many parts: it plans the cuts, adds blocks for the pins where there is room and checks every part.</p>
         </details>
         <details>
           <summary>I have never used Blender. Can I use this?</summary>
