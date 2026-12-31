@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>3D print a helmet in pieces: A1 mini to H2D · Dortus</title>
+  <meta name="description" content="How many parts a wearable helmet needs on an A1 mini, Ender 3, A1 or H2D, counted with one real file. Plus how to scale, split and join it. Free tools." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/tools/split/3d-print-helmet-in-pieces/" />
+  <meta property="og:image" content="https://dortus.com/tools/split/3d-print-helmet-in-pieces/a1-mini.jpg" />
+  <meta property="og:image:alt" content="A helmet cut into 8 coloured parts in the free splitter" />
+  <meta name="twitter:card" content="summary" />
+  <meta property="og:title" content="How to 3D print a helmet in pieces on a small printer" />
+  <meta property="og:description" content="One helmet, six bed sizes, counted: 8 parts on an A1 mini, 4 on an A1. How to scale, split and join it, with free tools." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/tools/split/3d-print-helmet-in-pieces/" />
+  <meta property="og:site_name" content="Dortus" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
+  <style>
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+    .prose ol li { margin-bottom: 0.35rem; }
+    .sl-toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+    .sl-toc a { display: inline-block; padding: 0.35rem 0.75rem; border: 1px solid var(--line-strong); border-radius: 99px; text-decoration: none; font-size: 0.93rem; background: #fff; color: var(--ink); }
+    .sl-toc a:hover, .sl-toc a:focus-visible { border-color: var(--ink); }
+    .sl-table-wrap { overflow-x: auto; margin: 1rem 0 1.4rem; }
+    .sl-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; overflow-wrap: anywhere; }
+    .sl-table th, .sl-table td { text-align: left; vertical-align: top; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--line); }
+    .sl-table thead th { border-bottom: 2px solid var(--line-strong); }
+    .sl-table tbody th { font-weight: 600; width: 34%; }
+    @media (max-width: 480px) { .sl-table th, .sl-table td { padding: 0.5rem 0.4rem; } .sl-table { font-size: 0.88rem; } }
+    .sl-src { font-size: 0.88rem; color: var(--ink-3); }
+    .sl-next { background: #fff; border: 1px solid var(--line-strong); border-radius: 14px; padding: 1.2rem 1.3rem; margin: 1.6rem 0; }
+    .sl-next h3 { margin-top: 0; }
+    .sl-next .btns { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.9rem; }
+    .hp-fig { margin: 1.2rem 0 1.5rem; }
+    .hp-fig img, .hp-fig svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #f1f2f6; }
+    .hp-fig figcaption { font-size: 0.9rem; color: var(--ink-3); margin-top: 0.5rem; }
+    .hp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you print a helmet on a Bambu Lab A1 mini?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in parts. The helmet in our test, 31 cm high at a size for a 155 mm wide head, became 8 parts on the A1 mini bed of 180 x 180 x 180 mm. The same file at 37 cm became 12."}}, {"@type": "Question", "name": "How many pieces does a helmet need?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size of the helmet and your bed. In our test a 31 cm helmet needed 8 parts on an A1 mini, 4 on an Ender 3, Core One or A1, and fitted a Bambu Lab H2D in one piece."}}, {"@type": "Question", "name": "Should I scale the helmet before or after I split it?", "acceptedAnswer": {"@type": "Answer", "text": "Before. Scale the whole helmet to your head first, then split it. If you scale loose parts, the pin holes change size with them and the joints can stop matching."}}, {"@type": "Question", "name": "Do the parts get pins?", "acceptedAnswer": {"@type": "Answer", "text": "Where there is room. A helmet has a thin wall, so some joints fit a pin and some do not. The free splitter tells you when a cut has no pin; that one you line up by hand and glue."}}, {"@type": "Question", "name": "Is a 3D printed helmet safe for riding or sports?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a costume piece and does not protect your head."}}, {"@type": "Question", "name": "Is the Dortus splitter really free, and is my file uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "It is free, with no account. The cutting happens in your browser, so your file is not uploaded."}}]}</script>
+  <script defer src="/teller-wacht.js"></script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap menu-wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="gids-helm-delen" data-umami-event-plek="nav">Click Joints</a><a href="/click-cuts/#get" data-umami-event="menu-prijs" data-umami-event-pagina="gids-helm-delen" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="gids-helm-delen" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="gids-helm-delen" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="gids-helm-delen" data-umami-event-plek="nav">日本語</a><a class="btn btn-primary" href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-helm-delen" data-umami-event-plek="nav">Free splitter <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="/tools/">Free tools</a></nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Cosplay helmets</p>
+          <h1 style="margin-bottom: 0.9rem">How to 3D print a helmet in pieces on a small printer</h1>
+          <p class="lede">A helmet that fits a head rarely fits the bed of an A1 mini, and often not a 256 mm bed either. We split the same helmet for six bed sizes and counted the parts, so you know what you are starting.</p>
+          <ul class="sl-toc" aria-label="On this page">
+            <li><a href="#count">How many pieces?</a></li>
+            <li><a href="#steps">Step by step</a></li>
+            <li><a href="#seams">Where the seams go</a></li>
+            <li><a href="#glue">Joints and thin walls</a></li>
+          </ul>
+          <p class="note tool-note">Have the file ready? <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-helm-delen" data-umami-event-plek="kop">The free splitter</a> cuts it for your printer in the browser. Nothing is uploaded.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h2 id="count">How many pieces does a helmet need?</h2>
+          <p>We took a full helmet with a crest, made by us, and ran it through our free splitter at two sizes. The first is scaled for a head 155 mm wide with 12 mm of padding on each side. The second is the file as it came, much roomier.</p>
+          <div class="sl-table-wrap">
+            <table class="sl-table">
+              <thead><tr><th scope="col">Printer</th><th scope="col">Bed (mm)</th><th scope="col">188 x 289 x 307 mm</th><th scope="col">224 x 344 x 365 mm</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Bambu Lab A1 mini</th><td>180 x 180 x 180</td><td>8 parts</td><td>12 parts</td></tr>
+                <tr><th scope="row">Creality Ender 3, K1</th><td>220 x 220 x 250</td><td>4 parts</td><td>4 parts</td></tr>
+                <tr><th scope="row">Prusa Core One</th><td>250 x 220 x 270</td><td>4 parts</td><td>4 parts</td></tr>
+                <tr><th scope="row">Bambu Lab P1S, X1</th><td>256 x 256 x 250</td><td>4 parts</td><td>4 parts</td></tr>
+                <tr><th scope="row">Bambu Lab A1</th><td>256 x 256 x 256</td><td>4 parts</td><td>4 parts</td></tr>
+                <tr><th scope="row">Bambu Lab H2D</th><td>350 x 320 x 325</td><td>1 part</td><td>3 parts</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Two things stand out. On the A1 mini the right size saves you four parts, so <a href="/tools/helmet-size/">work out your size first</a>. And from a 220 mm bed up it hardly matters which printer you have: four parts, until the bed is big enough for the whole helmet.</p>
+          <figure class="hp-fig">
+            <div class="hp-two">
+              <img src="a1-mini.jpg" alt="The helmet in the free splitter, cut into 8 coloured parts for a Bambu Lab A1 mini" width="640" height="786" loading="lazy" />
+              <img src="a1.jpg" alt="The same helmet in the free splitter, cut into 4 coloured parts for a Bambu Lab A1" width="640" height="786" loading="lazy" />
+            </div>
+            <figcaption>The same helmet in the free splitter: 8 parts for the A1 mini, 4 for the A1. These are pictures from the tool, not photos of a print.</figcaption>
+          </figure>
+          <p class="sl-src">Our own count, 31 December 2026, with the free Dortus splitter, 2 mm free on every side of the bed. A helmet without a crest is lower and can need fewer parts.</p>
+
+          <h2 id="steps">Step by step</h2>
+          <ol>
+            <li><strong>Get the size right.</strong> Measure your head and work out the scale with the <a href="/tools/helmet-size/" data-umami-event="naar-tools-helmet" data-umami-event-pagina="gids-helm-delen" data-umami-event-plek="stap">helmet size calculator</a>.</li>
+            <li><strong>Scale the whole helmet.</strong> Do it before you cut. The <a href="/tools/scale/">free STL scaler</a> takes a percentage and can pass the model straight on to the splitter.</li>
+            <li><strong>Test the size.</strong> Print one thin ring of the helmet at its tightest place, and try it on. That costs little filament and saves a whole print.</li>
+            <li><strong>Split it.</strong> Pick your printer in the <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-helm-delen" data-umami-event-plek="stap">free splitter</a> and click Split. You get numbered parts and the pins, as one 3MF or a zip with STL files.</li>
+            <li><strong>Check each part in your slicer.</strong> Supports and a brim need room too. If a part only just fits, pick a smaller bed in the splitter and split again.</li>
+            <li><strong>Put it together without glue first,</strong> in the order of the numbers. Sand what catches, then glue.</li>
+          </ol>
+          <div class="sl-next">
+            <h3>Split your helmet now, free</h3>
+            <p>Drop in the STL, 3MF or OBJ, pick your printer, click Split. No account, and the file stays on your computer.</p>
+            <div class="btns">
+              <a class="btn btn-primary" href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-helm-delen" data-umami-event-plek="vak-knop">Open the free splitter <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-line" href="/tools/split/bambu-lab-a1-mini/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-helm-delen" data-umami-event-plek="vak-mini">With the A1 mini filled in</a>
+            </div>
+          </div>
+
+          <h2 id="seams">Where the seams go</h2>
+          <p>A splitter that only looks at your bed cuts where the maths says so. On our helmet that puts a seam across the dome, just above the eyes. It works, but you will fill and sand it.</p>
+          <p>If you can choose, put seams where the design already has a line: the edge of the visor, the brow, the base of the crest, a ridge down the middle. A seam across a smooth curve on the front is the hardest to hide.</p>
+          <p>Some helmet files come in parts already. Try those first: the maker often put the seams on a line in the design.</p>
+
+          <h2 id="glue">Joints and thin walls</h2>
+          <p>The wall of our helmet is about 4 mm at full size. That is thin for a pin with some plastic left around it. In our runs the free splitter still found places for 3 to 26 pins, and in most of them told us that a small cut face got none. Those you glue flat, so clamp or tape them well.</p>
+          <p>Scaling changes the wall too. At 84% a 4 mm wall is about 3.4 mm.</p>
+          <h3>For a helmet you want to look good</h3>
+          <p>That is what we made <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-helm-delen" data-umami-event-plek="tekst">Click Cuts</a> for, our paid add-on for Blender (4.5 or newer). You draw the cut lines yourself, and where a wall is too thin for a pin hole it can add a small round block on the inside to hold one. On the <a href="/click-cuts/">Click Cuts page</a> you see it split this same helmet into 12 parts.</p>
+          <p><a class="btn btn-line" href="https://shop.dortus.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=gids-helm-delen&amp;utm_medium=zoek&amp;utm_campaign=helm-delen" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-helm-delen" data-umami-event-plek="slot">Click Cuts for Blender</a> &nbsp; <a href="/click-cuts/gids/cosplay-prop-3d-print-blender/">Split a cosplay prop in Blender, step by step</a></p>
+
+          <h2 id="faq">Questions</h2>
+          <h3>Can you print a helmet on a Bambu Lab A1 mini?</h3>
+          <p>Yes, in parts. The helmet in our test, 31 cm high at a size for a 155 mm wide head, became 8 parts on the A1 mini bed of 180 x 180 x 180 mm. The same file at 37 cm became 12.</p>
+          <h3>How many pieces does a helmet need?</h3>
+          <p>It depends on the size of the helmet and your bed. In our test a 31 cm helmet needed 8 parts on an A1 mini, 4 on an Ender 3, Core One or A1, and fitted a Bambu Lab H2D in one piece.</p>
+          <h3>Should I scale the helmet before or after I split it?</h3>
+          <p>Before. Scale the whole helmet to your head first, then split it. If you scale loose parts, the pin holes change size with them and the joints can stop matching.</p>
+          <h3>Do the parts get pins?</h3>
+          <p>Where there is room. A helmet has a thin wall, so some joints fit a pin and some do not. The free splitter tells you when a cut has no pin; that one you line up by hand and glue.</p>
+          <h3>Is a 3D printed helmet safe for riding or sports?</h3>
+          <p>No. It is a costume piece and does not protect your head.</p>
+          <h3>Is the Dortus splitter really free, and is my file uploaded?</h3>
+          <p>It is free, with no account. The cutting happens in your browser, so your file is not uploaded.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Bambu Lab, Creality and Prusa belong to their makers; Dortus is not affiliated with them. Blender is a trademark of the Blender Foundation.</p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
