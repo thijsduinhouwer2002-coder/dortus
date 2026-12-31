@@ -4,6 +4,7 @@ import Module from "https://cdn.jsdelivr.net/npm/manifold-3d@3.5.4/manifold.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { PRINTERS, toManifold, usable, DEFAULTS } from "../split/knip.js";
+import { joinShells } from "../split/dicht.js";
 import { readModel, ACCEPT } from "../split/formats.js";
 import { putHandoff } from "../split/handoff.js";
 import { extents } from "../scale/schaal.js";
@@ -93,7 +94,7 @@ async function countAll(my) {
   let wasm;
   try { wasm = await engine(); } catch (e) { status("The geometry engine did not load. Check your connection and reload the page.", true); return; }
   if (!model) {
-    try { model = toManifold(wasm, tris); }
+    try { model = joinShells(wasm, toManifold(wasm, tris)); }
     catch (e) { model = "open"; }
   }
   for (const r of todo) {

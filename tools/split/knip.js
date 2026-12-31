@@ -20,6 +20,20 @@ export const PRINTERS = [
   ["MINI", "Prusa MINI", [180, 180, 180]],                  // O: Prusa/machine/Prusa MINI 0.4 nozzle.json
   ["ENDER3", "Creality Ender 3 / Ender 3 V3 SE", [220, 220, 250]], // O: Creality/machine/Creality Ender-3 V3 SE 0.4 nozzle.json
   ["K1", "Creality K1", [220, 220, 250]],                   // O: Creality/machine/Creality K1 (0.4 nozzle).json
+  // Below: build volume from the maker's own product page, read 31 Dec 2026. Not in Click Cuts yet, see settings() in app.js.
+  ["P2S", "Bambu Lab P2S", [256, 256, 256]],                // us.store.bambulab.com/products/p2s
+  ["H2S", "Bambu Lab H2S", [340, 320, 340]],                // us.store.bambulab.com/products/h2s
+  ["H2C", "Bambu Lab H2C", [300, 320, 325]],                // us.store.bambulab.com/products/h2c (area both nozzles reach)
+  ["XL", "Prusa XL", [360, 360, 360]],                      // prusa3d.com, Original Prusa XL
+  ["K2PLUS", "Creality K2 Plus", [350, 350, 350]],          // creality.com/products/creality-k2-plus-cfs-combo
+  ["HI", "Creality Hi", [260, 260, 300]],                   // creality.com/products/creality-hi-combo
+  ["CC", "Elegoo Centauri Carbon", [256, 256, 256]],        // elegoo.com/products/centauri-carbon
+  ["N4PRO", "Elegoo Neptune 4 Pro", [225, 225, 265]],       // us.elegoo.com/products/elegoo-neptune-4-pro-fdm-3d-printer
+  ["KOBRAS1", "Anycubic Kobra S1", [250, 250, 250]],        // store.anycubic.com/products/kobra-s1-combo
+  ["Q2", "Qidi Q2", [270, 270, 256]],                       // qidi3d.com/products/qidi-q2
+  ["PLUS4", "Qidi Plus 4", [305, 305, 280]],                // qidi3d.com/products/plus4-3d-printer
+  ["U1", "Snapmaker U1", [270, 270, 270]],                  // snapmaker.com/snapmaker-u1
+  ["SV08", "Sovol SV08", [350, 350, 345]],                  // sovol3d.com/products/sovol-sv08-3d-printer
 ];
 
 export const DEFAULTS = {
@@ -57,37 +71,51 @@ export function parseSTL(buffer) {
   return tris; // 9 floats per triangle
 }
 
+// Number every different triple of integers (0, 1, 2, ...): a hash table on typed arrays, because a Map with
+// text keys takes many seconds on a model of a million triangles.
+function tripleIds(n, get) {
+  let cap = 16;
+  while (cap < n * 2) cap *= 2;
+  const slot = new Int32Array(cap).fill(-1), keys = new Int32Array(n * 3), k = new Int32Array(3), ids = new Uint32Array(n);
+  let count = 0;
+  for (let i = 0; i < n; i++) {
+    get(i, k);
+    let h = Math.imul(k[0], 73856093) ^ Math.imul(k[1], 19349663) ^ Math.imul(k[2], 83492791);
+    h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h ^= h >>> 13;
+    for (h &= cap - 1; ; h = (h + 1) & (cap - 1)) {
+      const s = slot[h];
+      if (s < 0) { slot[h] = count; keys.set(k, count * 3); ids[i] = count++; break; }
+      if (keys[s * 3] === k[0] && keys[s * 3 + 1] === k[1] && keys[s * 3 + 2] === k[2]) { ids[i] = s; break; }
+    }
+  }
+  return { ids, count };
+}
+
 // Weld the triangle soup into shared vertices (STL stores every corner separately).
 export function weld(tris) {
-  const map = new Map();
-  const verts = [];
-  const idx = new Uint32Array(tris.length / 3);
-  for (let i = 0; i < tris.length; i += 3) {
-    const key = tris[i] + "," + tris[i + 1] + "," + tris[i + 2];
-    let v = map.get(key);
-    if (v === undefined) {
-      v = verts.length / 3;
-      map.set(key, v);
-      verts.push(tris[i], tris[i + 1], tris[i + 2]);
-    }
-    idx[i / 3] = v;
-  }
+  const src = Float32Array.from(tris, (v) => v + 0); // + 0 turns -0 into 0
+  const bits = new Int32Array(src.buffer);
+  const { ids: idx, count } = tripleIds(src.length / 3, (i, k) => { k[0] = bits[i * 3]; k[1] = bits[i * 3 + 1]; k[2] = bits[i * 3 + 2]; });
+  const verts = new Float32Array(count * 3);
+  for (let i = 0; i < idx.length; i++) for (let j = 0; j < 3; j++) verts[idx[i] * 3 + j] = src[i * 3 + j];
   // drop triangles with two equal corners, and double-sided flat pairs (a triangle and its mirror twin):
   // they hold no volume and make edges with four faces
-  const seen = new Map();
-  const tri = [];
+  const tri = new Uint32Array(idx.length);
+  let n = 0;
   for (let t = 0; t < idx.length; t += 3) {
     const a = idx[t], b = idx[t + 1], c = idx[t + 2];
     if (a === b || b === c || a === c) continue;
-    const key = [a, b, c].sort((p, q) => p - q).join(",");
-    (seen.get(key) || seen.set(key, []).get(key)).push(tri.length);
-    tri.push([a, b, c]);
+    tri[n++] = a; tri[n++] = b; tri[n++] = c;
   }
-  const drop = new Set();
-  for (const list of seen.values()) if (list.length === 2) { drop.add(list[0]); drop.add(list[1]); }
-  const keep = [];
-  tri.forEach((t, i) => { if (!drop.has(i)) keep.push(...t); });
-  return { verts: new Float32Array(verts), tris: new Uint32Array(keep) };
+  const same = tripleIds(n / 3, (i, k) => {
+    const a = tri[i * 3], b = tri[i * 3 + 1], c = tri[i * 3 + 2], lo = Math.min(a, b, c), hi = Math.max(a, b, c);
+    k[0] = lo; k[1] = a + b + c - lo - hi; k[2] = hi;
+  });
+  const times = new Uint32Array(same.count);
+  for (const s of same.ids) times[s]++;
+  let m = 0;
+  for (let i = 0; i < n / 3; i++) if (times[same.ids[i]] !== 2) { tri[m++] = tri[i * 3]; tri[m++] = tri[i * 3 + 1]; tri[m++] = tri[i * 3 + 2]; }
+  return { verts, tris: tri.slice(0, m) };
 }
 
 export function toManifold(wasm, tris, scale = 1) {
@@ -266,7 +294,7 @@ function pinSolid(wasm, d, single, o) {
 }
 
 // Cut one piece (already in the Z frame) at height t, with pin holes. Returns {lo, hi, pins}.
-function cutWithPins(wasm, m, t, o, note) {
+function cutWithPins(wasm, m, t, o, note, bare = { n: 0 }) {
   const { Manifold, CrossSection } = wasm;
   const depth = holeDepth(o);
   const face = m.slice(t);
@@ -295,6 +323,7 @@ function cutWithPins(wasm, m, t, o, note) {
       break;
     }
     if (placed && o.magnets && got === 1) note.push("A cut face had room for only one magnet: that joint can turn, so line it up by hand when you glue or join it.");
+    if (!placed && area > 1) bare.n++;
     if (!placed && area > 1) note.push(o.magnets ? `A small cut face got no magnet hole (too thin for a ${o.magD} mm magnet). Glue it flat.` : "A small cut face got no pin (too thin for a 3 mm pin). Glue it flat.");
   }
   let cut = m;
@@ -461,6 +490,7 @@ export async function splitModel(wasm, model, bedFull, opts = {}, progress = () 
   const pins = [];
   let todo = [model];
   let cuts = 0;
+  const bare = { n: 0 }; // cut faces without a pin or magnet hole
   while (todo.length) {
     const m = todo.pop();
     const ext = extents(bbox(m));
@@ -473,7 +503,7 @@ export async function splitModel(wasm, model, bedFull, opts = {}, progress = () 
     const zm = tf(m, toZ(a));
     const zb = bbox(zm);
     const t = zb.min[2] + (zb.max[2] - zb.min[2]) / plan.n;
-    const r = cutWithPins(wasm, zm, t, o, note);
+    const r = cutWithPins(wasm, zm, t, o, note, bare);
     for (const p of r.pins) {
       p.at = a === 2 ? [p.u, p.v, p.t] : a === 0 ? [p.t, p.u, p.v] : [p.v, p.t, p.u];
       p.axis = a;
@@ -558,7 +588,7 @@ export async function splitModel(wasm, model, bedFull, opts = {}, progress = () 
     const name = `${g.single ? "dpins" : "pins"}_${g.d}mm_x${g.n}.stl`;
     return { name, solid: wasm.Manifold.union(row), count: g.n, d: g.d, single: g.single };
   });
-  return { parts, joins, pinFiles, pinCount: pins.length, holes: pins.map((p) => ({ at: p.at, axis: p.axis, d: p.d, single: p.single })), notes: [...new Set(note)], usable: use, labelCount, unlabelled: unlabelled.sort((x, y) => parseInt(x) - parseInt(y) || parseInt(x.split("-")[1]) - parseInt(y.split("-")[1])) };
+  return { parts, joins, pinFiles, pinCount: pins.length, bareFaces: bare.n, holes: pins.map((p) => ({ at: p.at, axis: p.axis, d: p.d, single: p.single })), notes: [...new Set(note)], usable: use, labelCount, unlabelled: unlabelled.sort((x, y) => parseInt(x) - parseInt(y) || parseInt(x.split("-")[1]) - parseInt(y.split("-")[1])) };
 }
 
 // ---------- tiny zip (store, no compression) ----------

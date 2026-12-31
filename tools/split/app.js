@@ -7,7 +7,7 @@ import { proCard, proCardOff } from "./procard.js";
 import { PRO, proVisible, storedKey, storeKey, checkKey } from "./pro.js";
 import { readModel, make3MF } from "./formats.js";
 import { takeHandoff } from "./handoff.js";
-import { repair } from "../repair/herstel.js";
+import { closeModel, joinShells } from "./dicht.js";
 
 const $ = (id) => document.getElementById(id);
 const status = (t, err) => { $("status").textContent = t; $("status").classList.toggle("is-error", !!err); };
@@ -30,6 +30,10 @@ const ready = Module().then((w) => { w.setup(); wasm = w; }).catch(() => status(
 const track = (name, data) => { try { if (window.umami) window.umami.track(name, data); } catch (e) {} };
 const printerKey = () => $("printer").value;
 
+// A model that is too big is split right away for the printer that is filled in; above this many triangles the
+// page would stand still for a while, so then the visitor starts it.
+const AUTO_MAX = 600000;
+
 // model
 let tris = null, fileName = "model", fixNote = ""; // fixNote: what the automatic repair did to this model
 async function setModel(buffer, name) {
@@ -44,12 +48,12 @@ async function setModel(buffer, name) {
   proCardOff(); files = [];
   $("result").hidden = true;
   group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); }); group.clear();
-  fixNote = "";
   showModel();
   $("go").disabled = false;
-  tellFit();
+  const auto = tellFit() && tris.length / 9 <= AUTO_MAX;
   const soort = (name.match(/\.(stl|3mf|obj)$/i) || [, "stl"])[1].toLowerCase();
   track("split-bestand-geladen", { soort, bron: name === "example-sword.stl" ? "voorbeeld" : "eigen" });
+  if (auto) $("form").requestSubmit();
 }
 function showSize() {
   if (!tris) return;
@@ -64,19 +68,28 @@ function tellFit() {
   if (!tris) return;
   const s = (+$("scale").value || 100) / 100, room = bed().map((v) => v - 2 * DEFAULTS.margin).sort((a, b) => a - b);
   const e = modelSize().map((v) => v * s).sort((a, b) => a - b);
-  status(e.every((v, i) => v <= room[i])
-    ? "Your model is in. It looks like it already fits this printer. To print it bigger, raise Size and press Split to fit."
-    : "Your model is in. It is too big for this printer in one piece. Press Split to fit.");
+  const tooBig = e.some((v, i) => v > room[i]);
+  status(tooBig
+    ? "Your model is in. It is too big for this printer in one piece. Press Split to fit."
+    : "Your model is in. It looks like it already fits this printer. To print it bigger, raise Size and press Split to fit.");
+  return tooBig;
 }
 function modelSize() {
   const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < tris.length; i++) { const k = i % 3; if (tris[i] < mn[k]) mn[k] = tris[i]; if (tris[i] > mx[k]) mx[k] = tris[i]; }
   return mn.map((v, k) => mx[k] - v);
 }
-// new numbers before splitting: update the line; after splitting the parts on screen are still the old ones
-const changed = () => { if (tris && $("result").hidden) tellFit(); };
-$("scale").addEventListener("input", () => { showSize(); changed(); });
-for (const id of ["printer", "cx", "cy", "cz"]) $(id).addEventListener("change", changed);
+// Other numbers: before splitting only the line changes. After splitting the parts on screen belong to the old
+// numbers, so split again (a big model: say so and wait for the button).
+const changed = () => {
+  if (!tris) return;
+  if ($("result").hidden) { tellFit(); return; }
+  if (tris.length / 9 <= AUTO_MAX) again(); else status("These parts are for the old settings. Press Split to fit to split again.");
+};
+let busy = false, waiting = false, quiet = false; // quiet: split again after a changed setting, so do not scroll away
+function again() { quiet = true; if (busy) waiting = true; else $("form").requestSubmit(); }
+$("scale").addEventListener("input", () => { showSize(); if (tris && $("result").hidden) tellFit(); });
+for (const id of ["printer", "cx", "cy", "cz", "scale", "clear"]) $(id).addEventListener("change", changed);
 $("file").addEventListener("change", async () => {
   const f = $("file").files[0];
   if (f) setModel(await f.arrayBuffer(), f.name);
@@ -259,43 +272,43 @@ const proOpts = () => {
 let files = [];
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (!tris) return;
+  if (!tris || busy) return;
+  busy = true; waiting = false;
   proCardOff();
   $("go").disabled = true;
   status("Loading the cutting engine...");
   await ready;
-  if (!wasm) { $("go").disabled = false; return; }
+  if (!wasm) { busy = false; $("go").disabled = false; return; }
   try {
     status("Splitting...");
     await new Promise((r) => setTimeout(r, 30));
     const size0 = (+$("scale").value || 100) / 100;
     let model;
-    try { model = toManifold(wasm, tris, size0); } catch (open) {
+    fixNote = "";
+    const mine = tris;
+    try { model = joinShells(wasm, toManifold(wasm, tris, size0)); } catch (open) {
       if (!/not watertight/.test(open.message || "")) throw open;
-      // an open model: try the same repair as /tools/repair/ right here, so the visitor does not have to start over
-      status("The model has holes or loose edges. Repairing it first. This can take a minute on a very detailed model...");
+      // an open model: close it right here, shell by shell, so the visitor does not have to start over
+      status("The model has holes or loose edges. Closing it first. This can take a minute on a very detailed model...");
       await new Promise((r) => setTimeout(r, 30));
       let fix;
-      try {
-        fix = repair(tris);
-        // a turned shell next to others can be the inside of a hollow model: do not fill that silently
-        if (fix.report.turnedShells && fix.report.parts > 1) throw new Error("hollow");
-        model = toManifold(wasm, fix.tris, size0);
-      }
+      try { fix = closeModel(wasm, tris, size0); }
       catch (e2) {
         track("split-herstel", { gelukt: "nee" });
-        throw new Error("The model is not watertight, and the automatic repair could not close it safely. Usually parts cut through each other or share an edge, or the model is hollow.");
+        throw new Error("The model is not watertight, and the automatic repair could not close it safely.");
       }
-      tris = fix.tris;
-      const h = fix.report.holes;
+      model = fix.model;
+      const h = fix.holes;
       fixNote = `This model was not closed, so it was repaired before cutting${h ? ` (${h} hole${h === 1 ? "" : "s"} filled)` : ""}. ` +
-        (fix.report.bigHoles ? "At least one big hole got a flat patch: check that spot before you print." : "Look the parts over before you print.");
+        (fix.lost ? `${fix.lost} small loose piece${fix.lost === 1 ? "" : "s"} could not be closed and ${fix.lost === 1 ? "is" : "are"} left out. ` : "") +
+        (fix.bigHoles ? "At least one big hole got a flat patch: check that spot before you print." : "Look the parts over before you print.");
       track("split-herstel", { gelukt: "ja", gaten: h });
     }
     const b = bed();
     const clearance = Math.min(1, Math.max(0, +$("clear").value || 0));
     const po = proOpts();
     const r = await splitModel(wasm, model, b, { clearance, ...po }, (t) => status(t));
+    if (tris !== mine) { files = []; throw new Error("stale"); } // another model came in meanwhile
     if (fixNote) r.notes.unshift(fixNote);
     files = r.parts.map((p, i) => ({ name: `${pn(i)}.stl`, data: meshToSTL(p.onBed), color: COLORS[i % COLORS.length] }));
     for (const p of r.pinFiles) files.push({ name: p.name, data: meshToSTL(p.solid) });
@@ -308,7 +321,7 @@ $("form").addEventListener("submit", async (e) => {
     show(r.parts);
     const n = r.parts.length;
     $("sum").textContent = n === 1 ? "It already fits: 1 part, no cuts needed." : `${n} numbered parts, all fit the bed`;
-    $("sub").textContent = (po.magnets ? `${r.pinCount} magnet hole pairs (${2 * r.pinCount} magnets of ${po.magD} x ${po.magH} mm)` : `${r.pinCount} pins`) + (po.labels ? `, ${r.labelCount} of ${r.joins.length} joint${r.joins.length === 1 ? "" : "s"} labelled on both cut faces` + (r.unlabelled.length ? ` (no room for a number on ${noLabel(r)})` : "") : "") + (po.flat ? ", parts laid flat" : "") + `, ${clearance.toFixed(2)} mm clearance, bed ${b.join(" x ")} mm.` + (pageNotes(r, po).length ? " " + pageNotes(r, po).join(" ") : "");
+    $("sub").textContent = (po.magnets ? `${r.pinCount} magnet hole pairs (${2 * r.pinCount} magnets of ${po.magD} x ${po.magH} mm)` : `${r.pinCount} pin${r.pinCount === 1 ? "" : "s"}`) + (po.labels ? `, ${r.labelCount} of ${r.joins.length} joint${r.joins.length === 1 ? "" : "s"} labelled on both cut faces` + (r.unlabelled.length ? ` (no room for a number on ${noLabel(r)})` : "") : "") + (po.flat ? ", parts laid flat" : "") + `, ${clearance.toFixed(2)} mm clearance, bed ${b.join(" x ")} mm.` + (pageNotes(r, po).length ? " " + pageNotes(r, po).join(" ") : "");
     $("files").innerHTML = "";
     for (const f of files) {
       const li = document.createElement("li");
@@ -322,18 +335,18 @@ $("form").addEventListener("submit", async (e) => {
     $("result").hidden = false;
     status(n === 1 ? "Done." : `Done: ${n} parts, ready to download.`);
     // on a phone the parts and the download are below the form: bring them into view
-    if ($("zip").getBoundingClientRect().bottom > window.innerHeight) view.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    if (!quiet && $("zip").getBoundingClientRect().bottom > window.innerHeight) view.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     track("split-klaar", { printer: printerKey(), delen: n, pro: proOn ? (po.magnets ? "magneet" : "") + (po.labels ? "label" : "") + (po.flat ? "plat" : "") || "aan" : "uit" });
     if (!proOn && n > 1 && proBox && !proBox.hidden) {
       await new Promise((res) => setTimeout(res, 30));
-      const scale = (+$("scale").value || 100) / 100, model0 = tris;
-      proCard(r, clearance, {
+            proCard(r, clearance, {
         wasm, pagina, track, status, show, colors: COLORS, view: { group, camera, controls },
-        resplit: async (o) => { status("Splitting with Split Pro..."); await new Promise((res) => setTimeout(res, 30)); return splitModel(wasm, toManifold(wasm, model0, scale), b, { clearance, ...o }, (t) => status(t)); },
+        resplit: async (o) => { status("Splitting with Split Pro..."); await new Promise((res) => setTimeout(res, 30)); return splitModel(wasm, model, b, { clearance, ...o }, (t) => status(t)); },
         onKey: () => { if ($("prodetails")) $("prodetails").open = true; $("prokeybox").open = true; proBox.scrollIntoView({ behavior: "smooth", block: "center" }); $("prokey").focus({ preventScroll: true }); },
       });
     }
   } catch (err) {
+    if (err.message === "stale") { busy = false; $("go").disabled = false; $("form").requestSubmit(); return; }
     status(err.message || String(err), true);
     track("split-fout", { soort: /not watertight/.test(err.message || "") ? "open" : /no volume/.test(err.message || "") ? "leeg" : "anders" });
     // an open model: one click to the free repair tool
@@ -343,7 +356,10 @@ $("form").addEventListener("submit", async (e) => {
       $("status").append(a);
     }
   }
+  busy = false;
   $("go").disabled = false;
+  if (!waiting) quiet = false;
+  if (waiting) $("form").requestSubmit(); // settings changed while it was splitting
 });
 // after the first download: one small box to get an email when there is a new free tool (Kit form, same as /click-joints/)
 // same page label as the buy links on this page (tools-split, tools-split-mk4, tools-split-a1-mini, tools-split-ender-3)
@@ -386,6 +402,8 @@ $("zip").addEventListener("click", () => {
 // page notes: the "can turn" warning is counted per joint after splitting, so page and README say the same
 function pageNotes(r, po = {}) {
   const notes = r.notes.filter((x) => !x.startsWith("A cut face had room for only one magnet"));
+  const thin = notes.findIndex((x) => x.startsWith("A small cut face got no"));
+  if (thin >= 0 && r.bareFaces > 1) notes[thin] = notes[thin].replace("A small cut face got no", `${r.bareFaces} small cut faces got no`).replace("Glue it flat", "Glue them flat");
   if (!po.magnets) return notes;
   const one = r.joins.filter((j) => j.pins === 1).length;
   if (one) notes.unshift(`${one} of ${r.joins.length} joint${r.joins.length === 1 ? "" : "s"} ${one === 1 ? "has" : "have"} room for only one magnet: ${one === 1 ? "that joint" : "those joints"} can turn, so line ${one === 1 ? "it" : "them"} up by hand (see README).`);
@@ -412,6 +430,8 @@ function order(r, po = {}) {
   out.push("");
   return out;
 }
+// printers Click Cuts 1.1 knows by name; the others go along as a custom size (bed_mm)
+const CUTS_KEYS = new Set(["A1MINI", "A1", "X1P1", "H2D", "MK4", "COREONE", "MINI", "ENDER3", "K1"]);
 // settings for Click Cuts in Blender (dortus-hq#1094): only numbers you typed or picked, never the file name
 function settings(r, b, clearance, po = {}) {
   const s = (+$("scale").value || 100) / 100;
@@ -420,7 +440,7 @@ function settings(r, b, clearance, po = {}) {
   const size = Math.max(...mn.map((v, k) => (mx[k] - v) * s));
   return JSON.stringify({
     format: "click_cuts_settings", version: 1, made_with: "https://dortus.com/tools/split/",
-    printer: printerKey(), bed_mm: b, margin_mm: DEFAULTS.margin,
+    printer: CUTS_KEYS.has(printerKey()) ? printerKey() : "CUSTOM", bed_mm: b, margin_mm: DEFAULTS.margin,
     scale_percent: Math.round(s * 10000) / 100, size_mm: Math.round(size * 10) / 10,
     clearance_mm: Math.round(clearance * 100) / 100, pin_mm: DEFAULTS.pinD, pin_length_mm: DEFAULTS.pinLength,
     parts: r.parts.length, ...(po.magnets ? { pins: 0, magnet_pairs: r.pinCount, magnet_mm: [po.magD, po.magH] } : { pins: r.pinCount }),
