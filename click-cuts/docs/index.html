@@ -206,7 +206,7 @@
           <h3>3 Joints and numbers</h3>
           <p>Joint (Pins, Magnets or Rods). For pins: Pin diameter (mm) (default 5), Smaller pins on small faces (down to 3 mm, on by default) and Pin length (mm) (default 12; each hole is half this deep plus 0.3 mm). Clearance (mm) (default 0.20) and the fit test. Min. wall (mm), the least material around every hole (default 1.2). Engrave numbers: the cut faces get their part number and its neighbor, for example 3-5 on part 3 where it meets part 5, with Number depth (mm) (default 0.6). Split cuts again with these settings.</p>
           <h3>4 Check and export</h3>
-          <p>Every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue the parts in number order: each next part fits onto one you already have. Lay parts flat, Folder, and Export. Keep the format on STL (the default): one file per part, plus the pins. There is a 3MF choice too, but its files can contain triangles with no area, so use STL for now.</p>
+          <p>Every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue in groups: first join the parts that slide straight together, then join the groups (see In which order do I glue the parts?). Lay parts flat, Folder, and Export. Keep the format on STL (the default): one file per part, plus the pins. There is a 3MF choice too, but its files can contain triangles with no area, so use STL for now.</p>
         </div>
 
         <div class="head" id="big" style="margin-top: 3rem">
@@ -278,7 +278,7 @@
           </details>
           <details>
             <summary>In which order do I glue the parts?</summary>
-            <p>Glue the parts in number order: each next part fits onto one you already have. The numbers on a cut face, like 3-5, tell you which two parts meet there.</p>
+            <p>Work in groups, not simply by number. With cuts in one direction only, you can add the parts one after the other. With cuts in two or three directions, one part can have pins on two sides, and it can't slide onto both neighbors at once. So first join the parts that slide straight together in one direction, for example 1 to 2 and 3 to 4. Then join those halves. Put everything together once without glue before you start. The numbers on a cut face, like 3-5, tell you which two parts meet there.</p>
           </details>
           <details>
             <summary>Thin or hollow models?</summary>
