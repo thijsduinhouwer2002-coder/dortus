@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>How to cut a model in half in Cura (5.14) · Dortus</title>
+  <meta name="description" content="Cura has no cut tool. Here is the trick that works for one cut, the free Banana Split plugin, what Mesh Tools really does, and how to get more parts." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/tools/split/cut-model-in-cura/" />
+  <meta property="og:image" content="https://dortus.com/assets/logo-dortus-d-1024.png" />
+  <meta property="og:image:alt" content="Dortus logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta property="og:title" content="How to cut a model in half in Cura" />
+  <meta property="og:description" content="Cura has no cut tool. The trick that works, the free plugin that helps, and what to do when you need more than two parts." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/tools/split/cut-model-in-cura/" />
+  <meta property="og:site_name" content="Dortus" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/menu.css" />
+  <script src="/menu.js"></script>
+  <style>
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+    .prose ol li { margin-bottom: 0.35rem; }
+    .sl-toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+    .sl-toc a { display: inline-block; padding: 0.35rem 0.75rem; border: 1px solid var(--line-strong); border-radius: 99px; text-decoration: none; font-size: 0.93rem; background: #fff; color: var(--ink); }
+    .sl-toc a:hover, .sl-toc a:focus-visible { border-color: var(--ink); }
+    .sl-table-wrap { overflow-x: auto; margin: 1rem 0 1.4rem; }
+    .sl-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; overflow-wrap: anywhere; }
+    .sl-table th, .sl-table td { text-align: left; vertical-align: top; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--line); }
+    .sl-table thead th { border-bottom: 2px solid var(--line-strong); }
+    .sl-table tbody th { font-weight: 600; width: 34%; }
+    @media (max-width: 480px) { .sl-table th, .sl-table td { padding: 0.5rem 0.4rem; } .sl-table { font-size: 0.88rem; } }
+    .sl-src { font-size: 0.88rem; color: var(--ink-3); }
+    .sl-next { background: #fff; border: 1px solid var(--line-strong); border-radius: 14px; padding: 1.2rem 1.3rem; margin: 1.6rem 0; }
+    .sl-next h3 { margin-top: 0; }
+    .sl-next .btns { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.9rem; }
+    .hp-fig { margin: 1.2rem 0 1.5rem; }
+    .hp-fig img, .hp-fig svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #f1f2f6; }
+    .hp-fig figcaption { font-size: 0.9rem; color: var(--ink-3); margin-top: 0.5rem; }
+    .hp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Cura cut a model in half?", "acceptedAnswer": {"@type": "Answer", "text": "Not with a tool of its own: Cura 5.14.1 has no cut or split tool. You can sink the model through the build plate so only the top half prints, then do the same with a copy turned upside down. The free Banana Split plugin from the Cura Marketplace makes that second copy for you."}}, {"@type": "Question", "name": "Why does Cut in the Edit menu remove my model?", "acceptedAnswer": {"@type": "Answer", "text": "Edit, Cut is the normal cut and paste of your computer: it takes the model off the plate and puts it on the clipboard. It does not slice the model."}}, {"@type": "Question", "name": "Does the Mesh Tools plugin cut a model?", "acceptedAnswer": {"@type": "Answer", "text": "No. Its “Split model into parts” only separates bodies that were already loose inside one file. A model that is one solid piece stays one piece."}}, {"@type": "Question", "name": "How do I cut a model into three or more parts for Cura?", "acceptedAnswer": {"@type": "Answer", "text": "Cut it before you open Cura. Sinking works for a top and a bottom, but a middle part would need a cut on both sides. The free Dortus STL Splitter cuts an STL, 3MF or OBJ into as many parts as your bed needs and gives you files that Cura opens."}}, {"@type": "Question", "name": "Is the Dortus splitter really free, and is my file uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "It is free, with no account. The cutting happens in your browser, so your file is not uploaded."}}]}</script>
+  <script defer src="/teller-wacht.js"></script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap menu-wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+      <div class="menu-panel" id="menu">
+        <nav class="menu-main" aria-label="Main"><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="gids-cura" data-umami-event-plek="nav">Click Joints</a><a href="/click-cuts/#get" data-umami-event="menu-prijs" data-umami-event-pagina="gids-cura" data-umami-event-plek="nav">Pricing</a><a href="/click-joints/gids/" data-umami-event="menu-gidsen" data-umami-event-pagina="gids-cura" data-umami-event-plek="nav">Guides</a><a href="/click-joints/#support" data-umami-event="menu-support" data-umami-event-pagina="gids-cura" data-umami-event-plek="nav">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="menu-ja" data-umami-event-pagina="gids-cura" data-umami-event-plek="nav">日本語</a><a class="btn btn-primary" href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-cura" data-umami-event-plek="nav">Free splitter <span class="arrow" aria-hidden="true">&rarr;</span></a></nav>
+        <nav class="menu-page" aria-label="On this page"><a href="/tools/">Free tools</a></nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; Split an STL for 3D printing</p>
+          <h1 style="margin-bottom: 0.9rem">How to cut a model in half in Cura</h1>
+          <p class="lede">Short answer: Cura has no cut tool, not even in version 5.14.1. There is a trick that works for one cut, a free plugin that makes the trick easier, and a point where you are better off cutting the file first. All three are below.</p>
+          <ul class="sl-toc" aria-label="On this page">
+            <li><a href="#trick">The trick, no plugin</a></li>
+            <li><a href="#banana">Banana Split plugin</a></li>
+            <li><a href="#mesh">Mesh Tools</a></li>
+            <li><a href="#compare">Which one?</a></li>
+            <li><a href="#many">More than two parts</a></li>
+          </ul>
+          <p class="note tool-note">Just want parts that fit your printer? <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-cura" data-umami-event-plek="kop">The free splitter</a> cuts your STL in the browser and adds pin holes where they fit. Then open the parts in Cura.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h2 id="trick">Cut a model in Cura without a plugin</h2>
+          <p>Cura skips everything below the build plate. So if you push a model down through the plate, only the part above it gets printed, with a flat cut face on the bed. Do that twice and you have two halves.</p>
+          <figure class="hp-fig">
+            <svg viewBox="0 0 640 230" role="img" aria-label="Left: a tall model sunk halfway through the build plate, only the top half prints. Right: the same model turned upside down, so the other half prints.">
+              <g font-family="system-ui, sans-serif" font-size="19" fill="#3a4152" text-anchor="middle">
+                <path d="M110 130 v-70 q0 -30 50 -30 q50 0 50 30 v70 z" fill="#5847d4" />
+                <path d="M110 134 h100 v62 h-100 z" fill="#e4e2f6" stroke="#5847d4" stroke-dasharray="5 5" />
+                <rect x="50" y="129" width="220" height="7" rx="3" fill="#13213a" />
+                <text x="160" y="92" fill="#fff">prints</text><text x="160" y="170">skipped</text>
+                <text x="160" y="222">1. Sink to the cut</text>
+                <path d="M430 130 v-62 h100 v62 z" fill="#2f9e8f" />
+                <path d="M430 134 h100 v32 q0 30 -50 30 q-50 0 -50 -30 z" fill="#dff1ee" stroke="#2f9e8f" stroke-dasharray="5 5" />
+                <rect x="370" y="129" width="220" height="7" rx="3" fill="#13213a" />
+                <text x="480" y="104" fill="#fff">prints</text><text x="480" y="170">skipped</text>
+                <text x="480" y="222">2. Turn copy, sink it</text>
+              </g>
+            </svg>
+            <figcaption>One model, two copies. The dashed part is under the plate, so Cura does not print it.</figcaption>
+          </figure>
+          <ol>
+            <li>Open your model and click it. Note its height, for example 300 mm, and decide where the cut goes, for example 150 mm up.</li>
+            <li>Open the <strong>Move</strong> tool in the toolbar on the left and turn off <strong>Drop Down Model</strong>. Otherwise Cura puts the model straight back on the plate.</li>
+            <li>In the <strong>Z</strong> box, type the cut height with a minus sign: <strong>-150</strong>. The Z box counts from the bottom of the model, so 150 mm of it now sits below the plate.</li>
+            <li>Right click the model, choose <strong>Multiply Selected</strong> and make one copy.</li>
+            <li>Turn the copy 180 degrees around X or Y with the <strong>Rotate</strong> tool, so it stands upside down. Set its Z to minus the rest of the height. Cut at 100 mm of a 300 mm model? Then the first copy gets -100 and the turned one -200.</li>
+            <li>Check that Drop Down Model is off for the copy too, put the two next to each other, slice, and look at both cut faces in the preview.</li>
+          </ol>
+          <p>Is the model too long instead of too tall? Turn it upright first, so the cut you want lies flat on the plate.</p>
+          <p>If models keep jumping back up, open <strong>Preferences</strong>, General, and turn off <em>Automatically drop models to the build plate</em>.</p>
+          <p class="sl-src">How we checked this: we read the tools and settings in the files of Cura 5.14.1 (December 2026) and ran its slicing engine on a 300 mm bar placed halfway through the plate. It made 150 mm of layers, only the half above the plate.</p>
+
+          <h2 id="banana">The Banana Split plugin does step 4 and 5 for you</h2>
+          <p><strong>Banana Split</strong> is a free plugin in the Cura <strong>Marketplace</strong> (the button at the top right). Put the model partly below the plate, press Split, and it adds a mirrored copy that prints the other half. Move the first one up or down and the cut moves with it.</p>
+          <p>Its maker is clear about what it does: a pseudo-split. The model is not really cut; there are two copies, each half under the plate. So you get two plain halves, without pin holes to line them up. We have not tried the plugin ourselves.</p>
+          <p class="sl-src">Source: the plugin's own description in the Cura Marketplace and its page on <a href="https://github.com/jarrrgh/banana-split" rel="noopener">GitHub</a> (version 1.0.4).</p>
+
+          <h2 id="mesh">Mesh Tools: only for models that are already loose</h2>
+          <p>Many guides tell you to install <strong>Mesh Tools</strong> and use <em>Split model into parts</em>. That does something else. It separates bodies that were already loose inside one file, like six dice saved as one STL. A statue or a helmet that is one piece stays one piece.</p>
+          <p class="sl-src">Source: <a href="https://github.com/fieldOfView/Cura-MeshTools" rel="noopener">Mesh Tools on GitHub</a>.</p>
+
+          <h2 id="compare">Which one should you use?</h2>
+          <div class="sl-table-wrap">
+            <table class="sl-table">
+              <thead><tr><th scope="col">Way</th><th scope="col">Good for</th><th scope="col">Not for</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Sink it through the plate</th><td>One flat cut, right now, nothing to install</td><td>Middle parts, pin holes</td></tr>
+                <tr><th scope="row">Banana Split plugin</th><td>One flat cut, with the second half made for you</td><td>Middle parts, pin holes</td></tr>
+                <tr><th scope="row">Mesh Tools plugin</th><td>One file that holds several loose objects</td><td>Cutting a solid model</td></tr>
+                <tr><th scope="row">Free splitter in your browser</th><td>As many parts as your bed needs, with pin holes where they fit</td><td>Choosing where each cut goes: it cuts straight, on the longest side</td></tr>
+                <tr><th scope="row">Another slicer</th><td>A tilted cut, or a cut with connectors: Bambu Studio, PrusaSlicer and OrcaSlicer have a Cut tool</td><td>Many cuts at once</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Here are <a href="/tools/split/split-stl-in-slicer/">the steps for Bambu Studio, PrusaSlicer and OrcaSlicer</a>.</p>
+
+          <h2 id="many">More than two parts? Cut the file first</h2>
+          <p>Sinking gives you a top and a bottom. A part from the middle needs a cut on both sides, and the plate can only hide one. A model that is too big in two directions, like a helmet on a small bed, needs even more.</p>
+          <div class="sl-next">
+            <h3>Free: split it in your browser, then open it in Cura</h3>
+            <ol>
+              <li>Open the <a href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-cura" data-umami-event-plek="vak-tekst">Dortus STL Splitter</a> and drop in your STL, 3MF or OBJ.</li>
+              <li>Pick your printer, or type your bed size.</li>
+              <li>Click Split. It cuts until every part fits, with 2 mm to spare on each side, and makes pin holes on both sides of a cut that has room for them. A cut that is too thin gets no pin; the page tells you to glue it.</li>
+              <li>Download the zip and open the numbered STL files in Cura. The pins are in there as their own STL.</li>
+            </ol>
+            <div class="btns">
+              <a class="btn btn-primary" href="/tools/split/" data-umami-event="naar-tools-split" data-umami-event-pagina="gids-cura" data-umami-event-plek="vak-knop">Open the free splitter <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+          <h3>Want to choose where the seams go?</h3>
+          <p>The free splitter picks the cuts itself. In <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="gids-cura" data-umami-event-plek="tekst">Click Cuts</a>, our paid add-on for Blender (4.5 or newer), you draw your own cut lines, see which parts fit, and get pins or magnet holes and part numbers where they fit.</p>
+          <p><a class="btn btn-line" href="https://shop.dortus.com/l/click-cuts?option=9PE0po3PU8LOic8gCAvr7w%3D%3D&amp;utm_source=gids-cura&amp;utm_medium=zoek&amp;utm_campaign=cura" data-umami-event="koop-gumroad-click-cuts" data-umami-event-pagina="gids-cura" data-umami-event-plek="slot">Click Cuts for Blender</a> &nbsp; <a href="/click-cuts/gids/model-too-big-for-3d-printer/">All ways to print a model that is too big</a></p>
+
+          <h2 id="faq">Questions</h2>
+          <h3>Can Cura cut a model in half?</h3>
+          <p>Not with a tool of its own: Cura 5.14.1 has no cut or split tool. You can sink the model through the build plate so only the top half prints, then do the same with a copy turned upside down. The free Banana Split plugin from the Cura Marketplace makes that second copy for you.</p>
+          <h3>Why does Cut in the Edit menu remove my model?</h3>
+          <p>Edit, Cut is the normal cut and paste of your computer: it takes the model off the plate and puts it on the clipboard. It does not slice the model.</p>
+          <h3>Does the Mesh Tools plugin cut a model?</h3>
+          <p>No. Its “Split model into parts” only separates bodies that were already loose inside one file. A model that is one solid piece stays one piece.</p>
+          <h3>How do I cut a model into three or more parts for Cura?</h3>
+          <p>Cut it before you open Cura. Sinking works for a top and a bottom, but a middle part would need a cut on both sides. The free Dortus STL Splitter cuts an STL, 3MF or OBJ into as many parts as your bed needs and gives you files that Cura opens.</p>
+          <h3>Is the Dortus splitter really free, and is my file uploaded?</h3>
+          <p>It is free, with no account. The cutting happens in your browser, so your file is not uploaded.</p>
+
+          <p class="sl-src">Checked on 31 December 2026 against Cura 5.14.1. Menus can move between versions.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">Made by <a href="/">Dortus</a>. Cura belongs to UltiMaker, and the plugins and other slicers belong to their makers; Dortus is not affiliated with them. Blender is a trademark of the Blender Foundation.</p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>
