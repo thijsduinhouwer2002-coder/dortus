@@ -83,12 +83,13 @@ function modelSize() {
 // numbers, so split again (a big model: say so and wait for the button).
 const changed = () => {
   if (!tris) return;
-  if ($("result").hidden) { tellFit(); return; }
+  if (busy) { waiting = true; return; } // it is splitting for the old numbers: do it over
+  if ($("result").hidden) { if (tellFit() && tris.length / 9 <= AUTO_MAX) $("form").requestSubmit(); return; }
   if (tris.length / 9 <= AUTO_MAX) again(); else status("These parts are for the old settings. Press Split to fit to split again.");
 };
 let busy = false, waiting = false, quiet = false; // quiet: split again after a changed setting, so do not scroll away
-function again() { quiet = true; if (busy) waiting = true; else $("form").requestSubmit(); }
-$("scale").addEventListener("input", () => { showSize(); if (tris && $("result").hidden) tellFit(); });
+function again() { quiet = true; $("form").requestSubmit(); }
+$("scale").addEventListener("input", () => { showSize(); if (tris && !busy && $("result").hidden) tellFit(); });
 for (const id of ["printer", "cx", "cy", "cz", "scale", "clear"]) $(id).addEventListener("change", changed);
 $("file").addEventListener("change", async () => {
   const f = $("file").files[0];
@@ -308,7 +309,9 @@ $("form").addEventListener("submit", async (e) => {
     const clearance = Math.min(1, Math.max(0, +$("clear").value || 0));
     const po = proOpts();
     const r = await splitModel(wasm, model, b, { clearance, ...po }, (t) => status(t));
-    if (tris !== mine) { files = []; throw new Error("stale"); } // another model came in meanwhile
+    // another model or other settings came in meanwhile: these parts are not the ones to show
+    const current = () => { if (tris !== mine || waiting) { files = []; throw new Error("stale"); } };
+    current();
     if (fixNote) r.notes.unshift(fixNote);
     files = r.parts.map((p, i) => ({ name: `${pn(i)}.stl`, data: meshToSTL(p.onBed), color: COLORS[i % COLORS.length] }));
     for (const p of r.pinFiles) files.push({ name: p.name, data: meshToSTL(p.solid) });
@@ -316,6 +319,7 @@ $("form").addEventListener("submit", async (e) => {
     for (const p of r.pinFiles) all.push({ name: p.name.replace(/\.stl$/, ""), mesh: p.solid.getMesh() });
     const mf = make3MF(all, b, `${fileName} split`, makeZip);
     files.push({ name: `${fileName}_all_parts.3mf`, data: await mf.blob.arrayBuffer(), mime: "model/3mf" });
+    current();
     files.push({ name: "README.txt", data: new TextEncoder().encode(readme(r, b, clearance, po)).buffer, mime: "text/plain" });
     files.push({ name: "click_cuts_settings.json", data: new TextEncoder().encode(settings(r, b, clearance, po)).buffer, mime: "application/json" });
     show(r.parts);
@@ -346,7 +350,7 @@ $("form").addEventListener("submit", async (e) => {
       });
     }
   } catch (err) {
-    if (err.message === "stale") { busy = false; $("go").disabled = false; $("form").requestSubmit(); return; }
+    if (err.message === "stale") { busy = false; $("go").disabled = false; if (tellFit() && tris.length / 9 <= AUTO_MAX || quiet) $("form").requestSubmit(); return; }
     status(err.message || String(err), true);
     track("split-fout", { soort: /not watertight/.test(err.message || "") ? "open" : /no volume/.test(err.message || "") ? "leeg" : "anders" });
     // an open model: one click to the free repair tool
@@ -359,7 +363,7 @@ $("form").addEventListener("submit", async (e) => {
   busy = false;
   $("go").disabled = false;
   if (!waiting) quiet = false;
-  if (waiting) $("form").requestSubmit(); // settings changed while it was splitting
+  else $("form").requestSubmit(); // settings changed while it was splitting
 });
 // after the first download: one small box to get an email when there is a new free tool (Kit form, same as /click-joints/)
 // same page label as the buy links on this page (tools-split, tools-split-mk4, tools-split-a1-mini, tools-split-ender-3)

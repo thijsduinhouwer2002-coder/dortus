@@ -7,12 +7,36 @@ import { toManifold, weld } from "./knip.js";
 
 const MAX_LOST = 0.02; // shells that cannot be closed may be left out, up to 2% of the surface together
 
-// Join overlapping shells into one solid. A shell with negative volume is the inside of a hollow model: then
-// leave the model as it is, because it is already right.
+const flip = (wasm, m) => { // the same solid with its faces the other way round
+  const g = m.getMesh(), t = g.triVerts.slice();
+  for (let i = 0; i < t.length; i += 3) { const x = t[i]; t[i] = t[i + 1]; t[i + 1] = x; }
+  return new wasm.Manifold(new wasm.Mesh({ numProp: g.numProp, vertProperties: g.vertProperties, triVerts: t }));
+};
+
+// Put closed shells together, big ones first. list = [{ m, inner }]: m has positive volume, inner says the file
+// drew it inside out. Inside out and fully inside what is there already: the hollow of a model, taken away.
+// Inside out anywhere else: just drawn the wrong way round, added. Big first, so a loose part inside a hollow stays.
+function assemble(wasm, list) {
+  const v = new Map(list.map((x) => [x, x.m.volume()]));
+  const sorted = [...list].sort((p, q) => v.get(q) - v.get(p));
+  const turned = sorted[0].inner; // the biggest shell is the outside: is that inside out, then the whole file is
+  let model = null, add = [], hollow = 0;
+  const join = () => { if (add.length) { model = wasm.Manifold.union(model ? [model, ...add] : add); add = []; } };
+  for (const x of sorted) {
+    if (x.inner === turned) { add.push(x.m); continue; }
+    join();
+    if (wasm.Manifold.intersection(model, x.m).volume() > 0.98 * v.get(x)) { model = wasm.Manifold.difference(model, x.m); hollow++; }
+    else add.push(x.m);
+  }
+  join();
+  return { model: model.simplify(0.01), hollow };
+}
+
+// A model that is closed already: join its overlapping shells into one solid.
 export function joinShells(wasm, model) {
   const parts = model.decompose();
-  if (parts.length < 2 || parts.some((p) => p.volume() <= 0)) return model;
-  return wasm.Manifold.union(parts).simplify(0.01);
+  if (parts.length < 2 && model.volume() > 0) return model;
+  return assemble(wasm, parts.map((p) => (p.volume() < 0 ? { m: flip(wasm, p), inner: true } : { m: p, inner: false }))).model;
 }
 
 // Triangles per shell. Edges with more than two triangles (shells that only touch) do not connect shells.
@@ -77,7 +101,7 @@ function closeShell(wasm, s, scale) {
 // Close every shell on its own and put them together. Returns { model, holes, bigHoles, lost, hollow }.
 // Throws when too much of the surface cannot be closed.
 export function closeModel(wasm, tris, scale = 1) {
-  const solid = [], turned = [];
+  const list = [];
   let holes = 0, bigHoles = 0, lost = 0, lostArea = 0, area = 0;
   for (const s of shells(tris)) {
     const a = surface(s);
@@ -86,18 +110,9 @@ export function closeModel(wasm, tris, scale = 1) {
     try { rep = closeShell(wasm, s, scale); m = rep.m; } catch (e) { m = null; }
     if (!m || !(m.volume() > 0)) { lost++; lostArea += a; continue; }
     holes += rep.report.holes; bigHoles += rep.report.bigHoles;
-    // drawn inside out: the inside of a hollow model, or just a shell with its faces the wrong way round
-    (rep.report.turnedShells ? turned : solid).push(m);
+    list.push({ m, inner: rep.report.turnedShells > 0 });
   }
   if (lostArea > MAX_LOST * area) throw new Error("not closed");
-  // every shell the wrong way round: the whole file is inside out
-  if (!solid.length) solid.push(...turned.splice(0));
-  if (!solid.length) throw new Error("not closed");
-  let model = wasm.Manifold.union(solid), hollow = 0;
-  for (const t of turned) {
-    const v = t.volume(), inside = wasm.Manifold.intersection(model, t).volume();
-    if (inside > 0.98 * v) { model = wasm.Manifold.difference(model, t); hollow++; }
-    else model = wasm.Manifold.union(model, t);
-  }
-  return { model: model.simplify(0.01), holes, bigHoles, lost, hollow };
+  if (!list.length) throw new Error("not closed");
+  return { ...assemble(wasm, list), holes, bigHoles, lost };
 }
