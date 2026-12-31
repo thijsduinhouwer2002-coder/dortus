@@ -293,44 +293,50 @@ function pinSolid(wasm, d, single, o) {
   return Manifold.extrude(prof, o.pinLength);
 }
 
-// Cut one piece (already in the Z frame) at height t, with pin holes. Returns {lo, hi, pins}.
-function cutWithPins(wasm, m, t, o, note, bare = { n: 0 }) {
-  const { Manifold, CrossSection } = wasm;
-  const depth = holeDepth(o);
-  const face = m.slice(t);
-  const islands = face.decompose();
-  const tools = [];
-  const pins = [];
-  for (const isl of islands) {
-    const area = isl.area();
-    let placed = false, got = 0;
-    // try the default pin, then smaller pins down to 3 mm (as Click Cuts does on small faces)
-    const sizes = o.magnets ? [o.magD] : [o.pinD, 4, 3].filter((x, i, a) => x <= o.pinD && a.indexOf(x) === i);
+// Pins for one seam: parts lo and hi (both in the Z frame) meet at height t. Every island of the shared face gets
+// its own pins, so each pair of parts that has room for a pin gets one, and no later cut runs through a hole.
+// Returns {tools, pins, area, one}: area = shared face in mm2.
+function seamPins(wasm, lo, hi, t, o, axis, holes) {
+  const { CrossSection } = wasm;
+  const depth = holeDepth(o), eps = 0.02;
+  const face = CrossSection.intersection(lo.slice(t - eps), hi.slice(t + eps));
+  const area = face.area();
+  const tools = [], pins = [];
+  let one = false; // an island with room for one magnet only
+  if (area <= MIN_SEAM) return { tools, pins, area, one };
+  const ends = [0.2, 0.4, 0.6, 0.8, 1].flatMap((f) => [lo.slice(t - f * (depth - 0.05)), hi.slice(t + f * (depth - 0.05))]);
+  // earlier holes, sideways ones too: keep the wall between them and the new holes, also just past the hole's bottom
+  const [ui, vi, ti] = axis === 2 ? [0, 1, 2] : axis === 0 ? [1, 2, 0] : [2, 0, 1];
+  const taken = holes.map((p) => {
+    const r = p.d / 2 + o.clearance, half = [0, 1, 2].map((k) => (k === p.axis ? depth : r));
+    if (Math.abs(p.at[ti] - t) >= half[ti] + depth + o.wall) return null;
+    return CrossSection.square([2 * half[ui], 2 * half[vi]], true).translate([p.at[ui], p.at[vi]]);
+  }).filter(Boolean);
+  const blocked = taken.length ? CrossSection.union(taken) : null;
+  // try the default pin, then smaller pins down to 3 mm (as Click Cuts does on small faces)
+  const sizes = o.magnets ? [o.magD] : [o.pinD, 4, 3].filter((x, i, a) => x <= o.pinD && a.indexOf(x) === i);
+  for (const isl of face.decompose()) {
+    const islArea = isl.area();
+    let free = CrossSection.intersection([isl, ...ends]);
+    if (blocked) free = CrossSection.difference(free, blocked);
     for (const d of sizes) {
-      const inset = d / 2 + o.clearance + o.wall;
-      const ends = [-1, -0.66, -0.33, 0.33, 0.66, 1].map((f) => m.slice(t + f * (depth - 0.05)));
-      let room = CrossSection.intersection([isl, ...ends]).offset(-inset, "Round");
+      const room = free.offset(-(d / 2 + o.clearance + o.wall), "Round");
       if (room.isEmpty()) continue;
-      const spots = pinSpots(room, area, { ...o, pinD: d });
+      const spots = pinSpots(room, islArea, { ...o, pinD: d });
       if (!spots.length) continue;
       const single = spots.length === 1 && !o.magnets;
+      if (spots.length === 1 && o.magnets) one = true;
       for (const s of spots) {
         s.single = single;
         tools.push(holeTool(wasm, s, t, d, o));
         pins.push({ d, single, u: s.u, v: s.v, t });
       }
-      placed = true; got = spots.length;
       break;
     }
-    if (placed && o.magnets && got === 1) note.push("A cut face had room for only one magnet: that joint can turn, so line it up by hand when you glue or join it.");
-    if (!placed && area > 1) bare.n++;
-    if (!placed && area > 1) note.push(o.magnets ? `A small cut face got no magnet hole (too thin for a ${o.magD} mm magnet). Glue it flat.` : "A small cut face got no pin (too thin for a 3 mm pin). Glue it flat.");
   }
-  let cut = m;
-  if (tools.length) cut = Manifold.difference(m, Manifold.union(tools));
-  const [hi, lo] = cut.splitByPlane([0, 0, 1], t);
-  return { lo, hi, pins };
+  return { tools, pins, area, one };
 }
+const MIN_SEAM = 1; // mm2: two parts that touch on less than this do not count as a seam
 
 // Split Pro: turn a part so its biggest flat face (after a split that is nearly always a cut face) is on
 // the bed. Tries the six faces of its box, each also turned 90 degrees, and keeps the one with the most
@@ -486,95 +492,97 @@ export async function splitModel(wasm, model, bedFull, opts = {}, progress = () 
   const o = { ...DEFAULTS, ...opts };
   const use = usable(bedFull, o.margin);
   const note = [];
-  const done = [];
-  const pins = [];
-  let todo = [model];
-  let cuts = 0;
-  const bare = { n: 0 }; // cut faces without a pin or magnet hole
-  while (todo.length) {
-    const m = todo.pop();
+  // 1. cut, and remember the tree: every cut splits one piece into pieces below (lo) and above (hi) the cut
+  const leaves = []; // {m, no}
+  let cuts = 0, open = 1;
+  const cut = async (m) => {
     const ext = extents(bbox(m));
     const plan = fits(ext, use) ? null : cutPlan(ext, use);
-    if (!plan) { done.push(m); continue; }
-    if (done.length + todo.length + plan.n > o.maxParts) {
+    if (!plan) { const leaf = { m }; leaves.push(leaf); open--; return { leaf }; }
+    if (leaves.length + open - 1 + plan.n > o.maxParts) {
       throw new Error(`Too big: this needs more than ${o.maxParts} parts. Scale the model down or pick a bigger printer.`);
     }
     const a = plan.axis;
     const zm = tf(m, toZ(a));
     const zb = bbox(zm);
     const t = zb.min[2] + (zb.max[2] - zb.min[2]) / plan.n;
-    const r = cutWithPins(wasm, zm, t, o, note, bare);
-    for (const p of r.pins) {
-      p.at = a === 2 ? [p.u, p.v, p.t] : a === 0 ? [p.t, p.u, p.v] : [p.v, p.t, p.u];
-      p.axis = a;
-    }
-    pins.push(...r.pins);
+    const [hi, lo] = zm.splitByPlane([0, 0, 1], t);
+    const sides = [lo, hi].map((h) => tf(h, fromZ(a)).decompose().filter((p) => p.volume() > 1e-3).map((p) => ({ p, b: bbox(p).min }))
+      .sort((x, y) => x.b[2] - y.b[2] || x.b[0] - y.b[0] || x.b[1] - y.b[1]).map((x) => x.p));
+    open += sides[0].length + sides[1].length - 1;
     cuts++;
-    for (const half of [r.hi, r.lo]) {
-      for (const part of tf(half, fromZ(a)).decompose()) {
-        if (part.volume() > 1e-3) todo.push(part);
-      }
-    }
-    progress(`Cut ${cuts}: ${done.length} parts ready`);
+    progress(`Cut ${cuts}: ${leaves.length} parts ready`);
     await new Promise((res) => setTimeout(res, 0));
-  }
-  // order the parts from bottom to top, then left to right
-  done.sort((p, q) => {
-    const a = bbox(p), b = bbox(q);
-    return a.min[2] - b.min[2] || a.min[0] - b.min[0] || a.min[1] - b.min[1];
-  });
-  // which parts a pin joins: test a speck of wall next to each pin, on both sides of the cut
+    const node = { axis: a, t, lo: [], hi: [] };
+    for (const p of sides[0]) node.lo.push(await cut(p));
+    for (const p of sides[1]) node.hi.push(await cut(p));
+    return node;
+  };
+  const tree = await cut(model);
+  // 2. the parts come out of the tree in build order: what belongs together is numbered together
+  const done = leaves.map((l, i) => { l.no = i; return l.m; });
   const boxes = done.map(bbox);
-  const links = new Map(); // "i-j" -> pin count
-  const linkCut = new Map(); // "i-j" -> {axis, t} of the cut that made that joint
-  for (const p of pins) {
-    const lat = [p.axis === 2 ? 1 : 0, p.axis === 0 ? 1 : 0, p.axis === 1 ? 1 : 0];
-    const r = p.d / 2 + o.clearance + o.wall / 2;
-    const side = [];
-    for (const sgn of [-1, 1]) {
-      const q = [0, 1, 2].map((k) => p.at[k] + lat[k] * r + (k === p.axis ? sgn * 2 : 0));
-      const speck = wasm.Manifold.cube([0.3, 0.3, 0.3], true).translate(q);
-      const hit = done.findIndex((m, i) => {
-        const b = boxes[i];
-        if (q.some((v, k) => v < b.min[k] - 0.2 || v > b.max[k] + 0.2)) return false;
-        return wasm.Manifold.intersection(m, speck).volume() > 1e-6;
-      });
-      side.push(hit);
+  // 3. walk the tree from the last cut back to the first. At each cut the pieces on both sides are complete, and all
+  // its pins point the same way, so they always slide together. One cut = one step of the build order.
+  const pins = [], joins = [], glue = [], steps = [];
+  const group = done.map((_, i) => [i]); // which parts are already together
+  const leavesOf = (n) => (n.leaf ? [n.leaf.no] : [...n.lo, ...n.hi].flatMap(leavesOf));
+  const join = (n) => {
+    if (n.leaf) return;
+    for (const c of [...n.lo, ...n.hi]) join(c);
+    const { axis, t } = n, mat = toZ(axis), side = [0, 1, 2].filter((k) => k !== axis);
+    const A = n.lo.flatMap(leavesOf).filter((i) => Math.abs(boxes[i].max[axis] - t) < 1e-3);
+    const B = n.hi.flatMap(leavesOf).filter((i) => Math.abs(boxes[i].min[axis] - t) < 1e-3);
+    const seams = [];
+    for (const i of A) for (const j of B) {
+      if (side.some((k) => boxes[i].max[k] <= boxes[j].min[k] || boxes[j].max[k] <= boxes[i].min[k])) continue;
+      const r = seamPins(wasm, tf(done[i], mat), tf(done[j], mat), t, o, axis, pins);
+      if (r.area <= MIN_SEAM) continue;
+      if (r.tools.length) {
+        const holes = tf(wasm.Manifold.union(r.tools), fromZ(axis));
+        done[i] = wasm.Manifold.difference(done[i], holes);
+        done[j] = wasm.Manifold.difference(done[j], holes);
+      }
+      for (const p of r.pins) {
+        p.at = axis === 2 ? [p.u, p.v, p.t] : axis === 0 ? [p.t, p.u, p.v] : [p.v, p.t, p.u];
+        p.axis = axis;
+      }
+      pins.push(...r.pins);
+      if (r.one) note.push("A cut face had room for only one magnet: that joint can turn, so line it up by hand when you glue or join it.");
+      seams.push({ a: Math.min(i, j), b: Math.max(i, j), pins: r.pins.length, area: r.area, cut: { axis, t } });
     }
-    if (side[0] >= 0 && side[1] >= 0 && side[0] !== side[1]) {
-      const k = Math.min(...side) + "-" + Math.max(...side);
-      links.set(k, (links.get(k) || 0) + 1);
-      if (!linkCut.has(k)) linkCut.set(k, { axis: p.axis, t: p.t });
+    // parts that hang on this cut, in one step per set of pieces that touch
+    const before = new Map();
+    const start = [...new Set([...n.lo, ...n.hi].flatMap(leavesOf).map((i) => group[i]))];
+    for (const g of start) before.set(g, [g]);
+    for (const q of seams) {
+      const g = group[q.a], h = group[q.b];
+      if (g === h) continue;
+      const sum = [...g, ...h].sort((x, y) => x - y);
+      before.set(sum, [...before.get(g), ...before.get(h)]);
+      before.delete(g); before.delete(h);
+      for (const i of sum) group[i] = sum;
     }
-  }
-  // number the parts so you can build in order: start at the lowest part, each next part joins one you already have
-  const adj = done.map(() => new Set());
-  for (const k of links.keys()) { const [a, b] = k.split("-").map(Number); adj[a].add(b); adj[b].add(a); }
-  const order = [], seen = new Set();
-  for (let s = 0; s < done.length; s++) {
-    if (seen.has(s)) continue;
-    const front = [s]; seen.add(s);
-    while (front.length) {
-      front.sort((a, b) => a - b);
-      const c = front.shift(); order.push(c);
-      for (const nb of adj[c]) if (!seen.has(nb)) { seen.add(nb); front.push(nb); }
+    for (const [all, from] of before) if (from.length > 1) {
+      const low = new Set(n.lo.flatMap(leavesOf)), up = from.sort((x, y) => x[0] - y[0]);
+      steps.push({ groups: up, sides: [up.filter((g) => low.has(g[0])), up.filter((g) => !low.has(g[0]))], seams: seams.filter((q) => all.includes(q.a)).sort((x, y) => x.a - y.a || x.b - y.b) });
     }
-  }
-  const newNo = new Map(order.map((old, i) => [old, i]));
-  const joins = [...links].map(([k, n]) => { const [a, b] = k.split("-").map((x) => newNo.get(+x)); return { a: Math.min(a, b), b: Math.max(a, b), pins: n, cut: linkCut.get(k) }; })
-    .sort((x, y) => x.a - y.a || x.b - y.b);
+    for (const q of seams) (q.pins ? joins : glue).push(q);
+  };
+  join(tree);
+  const byNo = (x, y) => x.a - y.a || x.b - y.b;
+  joins.sort(byNo); glue.sort(byNo);
   let labelCount = 0;
   const unlabelled = []; // joints (like "3-4") whose cut face had no room for a label
   if (o.labels) {
-    for (const [k, c] of linkCut) {
-      const [a, b] = k.split("-").map(Number);
-      const text = `${Math.min(newNo.get(a), newNo.get(b)) + 1}-${Math.max(newNo.get(a), newNo.get(b)) + 1}`;
+    for (const { a, b, cut: c } of joins) {
+      const text = `${a + 1}-${b + 1}`;
       const res = engraveJoint(wasm, done, a, b, c, text, o);
       if (res) { done[a] = res[0]; done[b] = res[1]; labelCount++; }
       else unlabelled.push(text);
     }
   }
-  const parts = order.map((i) => ({ original: done[i], onBed: layOnBed(done[i], bedFull, use, o.margin, o.flat) }));
+  const parts = done.map((m) => ({ original: m, onBed: layOnBed(m, bedFull, use, o.margin, o.flat) }));
   // pins grouped by size and shape, laid in a row on the bed
   const groups = {};
   for (const p of pins) {
@@ -588,7 +596,7 @@ export async function splitModel(wasm, model, bedFull, opts = {}, progress = () 
     const name = `${g.single ? "dpins" : "pins"}_${g.d}mm_x${g.n}.stl`;
     return { name, solid: wasm.Manifold.union(row), count: g.n, d: g.d, single: g.single };
   });
-  return { parts, joins, pinFiles, pinCount: pins.length, bareFaces: bare.n, holes: pins.map((p) => ({ at: p.at, axis: p.axis, d: p.d, single: p.single })), notes: [...new Set(note)], usable: use, labelCount, unlabelled: unlabelled.sort((x, y) => parseInt(x) - parseInt(y) || parseInt(x.split("-")[1]) - parseInt(y.split("-")[1])) };
+  return { parts, joins, glue, steps, pinFiles, pinCount: pins.length, holes: pins.map((p) => ({ at: p.at, axis: p.axis, d: p.d, single: p.single })), notes: [...new Set(note)], usable: use, labelCount, unlabelled: unlabelled.sort((x, y) => parseInt(x) - parseInt(y) || parseInt(x.split("-")[1]) - parseInt(y.split("-")[1])) };
 }
 
 // ---------- tiny zip (store, no compression) ----------
