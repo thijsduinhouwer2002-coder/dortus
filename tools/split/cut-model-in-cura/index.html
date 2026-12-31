@@ -107,19 +107,19 @@
             <figcaption>One model, two copies. The dashed part is under the plate, so Cura does not print it.</figcaption>
           </figure>
           <ol>
+            <li>Open <strong>Preferences</strong>, <strong>Configure Cura</strong>, General, and turn off <strong>Automatically drop models to the build plate</strong>. Otherwise Cura lifts your model straight back onto the plate.</li>
             <li>Open your model and click it. Note its height, for example 300 mm, and decide where the cut goes, for example 150 mm up.</li>
-            <li>Open the <strong>Move</strong> tool in the toolbar on the left and turn off <strong>Drop Down Model</strong>. Otherwise Cura puts the model straight back on the plate.</li>
-            <li>In the <strong>Z</strong> box, type the cut height with a minus sign: <strong>-150</strong>. The Z box counts from the bottom of the model, so 150 mm of it now sits below the plate.</li>
             <li>Right click the model, choose <strong>Multiply Selected</strong> and make one copy.</li>
-            <li>Turn the copy 180 degrees around X or Y with the <strong>Rotate</strong> tool, so it stands upside down. Set its Z to minus the rest of the height. Cut at 100 mm of a 300 mm model? Then the first copy gets -100 and the turned one -200.</li>
-            <li>Check that Drop Down Model is off for the copy too, put the two next to each other, slice, and look at both cut faces in the preview.</li>
+            <li>Click the first one and open the <strong>Move</strong> tool on the left. In the <strong>Z</strong> box, type the cut height with a minus sign: <strong>-150</strong>. The Z box counts from the bottom of the model, so 150 mm of it now sits below the plate.</li>
+            <li>Turn the copy 180 degrees around X or Y with the <strong>Rotate</strong> tool, so it stands upside down. Then set its Z to minus the rest of the height. Cut at 100 mm of a 300 mm model? Then the first one gets -100 and the turned one -200.</li>
+            <li>Put the two next to each other, slice, and look at both cut faces in the preview.</li>
           </ol>
           <p>Is the model too long instead of too tall? Turn it upright first, so the cut you want lies flat on the plate.</p>
-          <p>If models keep jumping back up, open <strong>Preferences</strong>, General, and turn off <em>Automatically drop models to the build plate</em>.</p>
+          <p>Does a model still jump back up? Click it, open the Move tool and check that <em>Drop Down Model</em> is off. Turn the preference back on when you are done.</p>
           <p class="sl-src">How we checked this: we read the tools and settings in the files of Cura 5.14.1 (December 2026) and ran its slicing engine on a 300 mm bar placed halfway through the plate. It made 150 mm of layers, only the half above the plate.</p>
 
-          <h2 id="banana">The Banana Split plugin does step 4 and 5 for you</h2>
-          <p><strong>Banana Split</strong> is a free plugin in the Cura <strong>Marketplace</strong> (the button at the top right). Put the model partly below the plate, press Split, and it adds a mirrored copy that prints the other half. Move the first one up or down and the cut moves with it.</p>
+          <h2 id="banana">The Banana Split plugin makes the second half for you</h2>
+          <p><strong>Banana Split</strong> is a free plugin in the Cura <strong>Marketplace</strong> (the button at the top right). Put the model partly below the plate, press Split, and it adds a copy turned upside down that prints the other half. Move the first one up or down and the cut moves with it.</p>
           <p>Its maker is clear about what it does: a pseudo-split. The model is not really cut; there are two copies, each half under the plate. So you get two plain halves, without pin holes to line them up. We have not tried the plugin ourselves.</p>
           <p class="sl-src">Source: the plugin's own description in the Cura Marketplace and its page on <a href="https://github.com/jarrrgh/banana-split" rel="noopener">GitHub</a> (version 1.0.4).</p>
 

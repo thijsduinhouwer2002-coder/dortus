@@ -15,9 +15,9 @@ const show = (v) => (unit === "in" ? `${(v / 25.4).toFixed(1)} in` : `${Math.rou
 function run() {
   const v = Object.fromEntries(NUM.map((id) => [id, mm(id)]));
   const out = $("out");
-  if (!v.hw || !v.hl || !v.iw) {
+  if (!v.hw || !v.iw || (v.il && !v.hl)) {
     out.className = "hs-out"; $("pct").textContent = "...";
-    $("size").textContent = "Fill in your head width and length, and the inside width of the helmet file.";
+    $("size").textContent = "Fill in your head width and the inside width of the helmet file. Use both lengths or neither.";
     $("fit").textContent = ""; return;
   }
   const { scale, by } = helmetScale([v.hw, v.hl], v.pad, [v.iw, v.il]);
@@ -27,6 +27,7 @@ function run() {
   let t = `Inside at that scale: ${show(v.iw * scale)} wide` + (v.il ? ` and ${show(v.il * scale)} long` : "") + `. The ${by} of your head sets the scale.`;
   if (odd) t = "That is a big change. Check that the inside width comes from the file at 100%, in the unit chosen above. " + t;
   $("size").textContent = t;
+  if (odd) { $("fit").textContent = ""; return; }
   if (!v.ox || !v.oy || !v.oz) { $("fit").textContent = "Fill in the outside size too, to see if it fits your printer."; return; }
   const p = PRINTERS.find((x) => x[0] === $("printer").value), s = [v.ox, v.oy, v.oz].map((x) => x * scale);
   const f = fitCheck(s, p[2]), n = partsAbout(s, p[2]);
