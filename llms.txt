@@ -4,7 +4,7 @@
 
 ## Click Joints
 
-- [Click Joints](https://dortus.com/click-joints/): ball joint Blender add-on for poseable 3D print figures. The free add-on makes 3D print ball joints; Pro reads the skeleton of a VRoid character and tries nine joints in one click. Results vary a lot by model: 9 of 9 joints on one VRoid sample avatar, 0 to 8 on six others with clothes, 4 on a Meshy character and 5 on a Tripo character. On ten other rigged figures, none made in VRoid, Pro 1.2.34 placed 8, 6, 5, 5, 5, 4, 3, 0, 0 and 0 (31 December 2026).
+- [Click Joints](https://dortus.com/click-joints/): ball joint Blender add-on for poseable 3D print figures. The free add-on makes 3D print ball joints; Pro reads the skeleton of a VRoid character and tries to place nine joints in one click. Results vary a lot by model: 9 of 9 joints on one VRoid sample avatar, 0 to 8 on six others with clothes, 4 on a Meshy character and 5 on a Tripo character. On ten other rigged figures, none made in VRoid, Pro 1.2.34 placed 8, 6, 5, 5, 5, 4, 3, 0, 0 and 0 (31 December 2026).
 - [Click Joints docs](https://dortus.com/click-joints/docs/): your first poseable 3D print figure in 4 steps, then every setting explained, with tips for VRoid, VRChat and Mixamo rigs.
 - [First steps with the free Click Joints](https://dortus.com/click-joints/free/): from a new Blender file to three STL files with two ball joints at the knees, on the sample character in the free add-on.
 - [Bend a jointed robot in your browser](https://dortus.com/click-joints/try/): a 3D preview of the joints Click Joints Pro made in our own sample robot. No Blender needed. Other characters may get fewer joints.

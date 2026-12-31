@@ -6,14 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Mixamo character to poseable 3D printed action figure · Dortus</title>
-  <meta name="description" content="Turn a Mixamo character into a poseable 3D printed action figure: FBX with skin, scale it to 30 cm in Blender, place joints from the rig, export STL files." />
+  <meta name="description" content="Turn a Mixamo character into a poseable 3D printed action figure: FBX with skin, scale it to 30 cm in Blender, try joints from the rig, export STL files." />
   <meta name="theme-color" content="#13213a" />
   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/assets/app-icon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://dortus.com/click-joints/gids/mixamo-character-3d-print/" />
   <meta property="og:title" content="Mixamo character to poseable 3D printed action figure" />
-  <meta property="og:description" content="Your Mixamo character already has a skeleton. Click Joints Pro reads it and tries hinges and ball joints. Four test figures with a Mixamo rig got 5, 5, 4 and 3 of 9 joints, so check yours first." />
+  <meta property="og:description" content="Your Mixamo character already has a skeleton. Click Joints Pro reads it and tries to place hinges and ball joints. Four test figures with a Mixamo rig got 5, 5, 4 and 3 of 9 joints, so check yours first." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://dortus.com/click-joints/gids/mixamo-character-3d-print/" />
   <meta property="og:site_name" content="Dortus" />
@@ -85,7 +85,7 @@
       "name": "What is the difference between the free Click Joints and Pro?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The free version places one ball or pin joint per click, at the 3D cursor. Pro ($19, one payment) reads the skeleton: Figure from rig tries nine joints in one click, with hinges that have an end stop (135° by default, or the limit set in your rig; 90° and 115° are presets too). Results vary by model."
+        "text": "The free version places one ball or pin joint per click, at the 3D cursor. Pro ($19, one payment) reads the skeleton: Figure from rig tries to place nine joints in one click, with hinges that have an end stop (135° by default, or the limit set in your rig; 90° and 115° are presets too). Results vary by model."
       }
     },
     {
@@ -212,7 +212,7 @@
           <p>Check the outfit first. A clear gap between the legs works best. Where the legs touch, as in a long coat or wide trousers, Pro usually skips the knees and hips. On our own test figure with a Mixamo rig it placed 7 of 9 joints, without the hips. Four other figures got 5, 5, 4 and 3. If Pro doesn&rsquo;t work for you, you have 14 days to get your money back on Gumroad.</p>
           <p>Or send us your character. We run Click Joints Pro on it in Blender and send you pictures of your own figure cut into parts, with an honest note on which joints worked and which you would place by hand. Free, before you buy.</p>
 
-          <p>More on the same idea: <a href="/click-joints/gids/articulated-figure-3d-print-blender/">an articulated figure from any rig</a>, <a href="/click-joints/gids/hinge-joint-3d-print-blender/">a hinge with an end stop</a> and <a href="/click-joints/gids/ball-joint-3d-print-blender/">a ball joint</a>. Made your character in VRoid Studio? See <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid to 3D print</a>. Made it in Meshy or Tripo? See <a href="/click-joints/gids/ai-3d-model-poseable/">Meshy or Tripo character to poseable figure</a>.</p>
+          <p>More on the same idea: <a href="/click-joints/gids/articulated-figure-3d-print-blender/">an articulated figure from a rig</a>, <a href="/click-joints/gids/hinge-joint-3d-print-blender/">a hinge with an end stop</a> and <a href="/click-joints/gids/ball-joint-3d-print-blender/">a ball joint</a>. Made your character in VRoid Studio? See <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid to 3D print</a>. Made it in Meshy or Tripo? See <a href="/click-joints/gids/ai-3d-model-poseable/">Meshy or Tripo character to poseable figure</a>.</p>
         </div>
         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem">
           <a class="btn btn-primary" href="https://shop.dortus.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=gids-mixamo&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-mixamo">Get Click Joints Pro, $19</a>
@@ -226,7 +226,7 @@
           <details><summary>Can you 3D print a Mixamo character?</summary><p>Yes. Adobe&rsquo;s Mixamo FAQ names 3D printing as one of the uses of its characters, royalty free for personal, commercial and non-profit projects (read on 7 Dec 2026).</p></details>
           <details><summary>How big should the figure be?</summary><p>We test figures at about 300 mm. On smaller figures the arms can get too thin for a hinge: at 170 mm, our VRoid sample avatar got only four of its nine joints in Blender.</p></details>
           <details><summary>Why were the hips skipped?</summary><p>Usually the legs touch (coats, skirts, wide trousers) or the hip joints are too close to another joint. Pro lists the reason; you can put the 3D cursor on the hip and try the Hip preset by hand, but in our tests that rarely worked.</p></details>
-          <details><summary>What is the difference between the free Click Joints and Pro?</summary><p>The free version places one ball or pin joint per click, at the 3D cursor. Pro ($19, one payment) reads the skeleton: Figure from rig tries nine joints in one click, with hinges that have an end stop (135&deg; by default, or the limit set in your rig; 90&deg; and 115&deg; are presets too). Results vary by model.</p></details>
+          <details><summary>What is the difference between the free Click Joints and Pro?</summary><p>The free version places one ball or pin joint per click, at the 3D cursor. Pro ($19, one payment) reads the skeleton: Figure from rig tries to place nine joints in one click, with hinges that have an end stop (135&deg; by default, or the limit set in your rig; 90&deg; and 115&deg; are presets too). Results vary by model.</p></details>
           <details><summary>Are the pictures on this page real prints?</summary><p>No. They are renders in Blender. Every printer is different, so before printing the whole figure, print one joint from your model and check how it fits.</p></details>
         </div>
       </div>
