@@ -16,6 +16,7 @@
     [/^There is more than one character in this file/, "このファイルには、キャラクターが2体以上入っています。このページで確認できるのは1体ずつです。1体ずつ書き出して、ここにドロップしてください。"],
     [/^This character is lying down, tilted or upside down/, "キャラクターが横になっているか、傾いているか、上下が逆になっています。VRoid Studioから書き出したときのように、まっすぐ立った状態にして書き出し直し、新しいファイルをここにドロップしてください。"],
     [/^Something in this file lies far away from the character(?: \(the part is called "([^]*)"\))?, so/, (naam) => `キャラクターから遠く離れた位置に、何かがあります${naam ? `（パーツ名：「${naam}」）` : ""}。このままでは正しく確認できません。取り除いて書き出し直し、新しいファイルをここにドロップしてください。`],
+    [/^This character has a 3ds Max Biped skeleton/, "このキャラクターには、3ds MaxのBipedのスケルトンが使われています。現在販売中の Click Joints Pro 1.2.34 は、まだBipedにうまく対応していません。胸のあたりで切れてしまったり、関節が1つも入らなかったりすることがあります。そのため、ここでは予測を表示しません。"],
     [/^This model is completely flat/, "このモデルは完全に平らなので、確認できるところがありません。"],
     [/^This model is very wide or deep for its height/, "このモデルは、高さに対して幅か奥行きが大きすぎて、このページでは扱えません。背景や大きな武器、大きな翼のない、立っているキャラクター1体でお試しください。"],
   ];

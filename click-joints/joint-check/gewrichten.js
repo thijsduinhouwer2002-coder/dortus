@@ -179,7 +179,12 @@
   const LIJST = [["NECK", "HEAD", [0, 0.25, 0.5]], ["L SHOULDER", "L ELBOW", [0, 0.1, 0.2]], ["R SHOULDER", "R ELBOW", [0, 0.1, 0.2]], ["L ELBOW", "L HAND", [0, 0.1, 0.2]], ["R ELBOW", "R HAND", [0, 0.1, 0.2]],
     ["L HIP", "L KNEE", [0.1, 0.2, 0.3]], ["R HIP", "R KNEE", [0.1, 0.2, 0.3]], ["L KNEE", "L ANKLE", [0, 0.1, 0.2]], ["R KNEE", "R ANKLE", [0, 0.1, 0.2]]];
   const anders = (s) => (s[0] === "L" ? "R" : "L") + s.slice(1);
+  /* 3ds Max Biped ("Bip01 L UpperArm"). Nagemeten op 1 jan 2027 met winkelversie 1.2.34, 30 cm: vrouw 7 voorspeld, 2 echt; bij de man
+   * zaagde de rechterschouder schuin door de borst en kwam de nek in de linkerbovenarm. Daarom geen schatting. Gaat Pro 1.2.38 live: dit blok weg, en de regel in teksten.js (ja). */
+  const BIPED = /^bip(?:\d+[ _.]| )(?:[lr][ _.])?(?:pelvis|spine|neck|head|upperarm|forearm|thigh|calf)/i;
+  const isBiped = (stukken) => stukken.some((s) => (s.botten || []).some((b) => BIPED.test(b.naam.trim().split(":").pop())));
   function meet(stukken, opties) {
+    if (isBiped(stukken)) throw fout("This character has a 3ds Max Biped skeleton. Click Joints Pro 1.2.34, the version on sale now, does not work well with it yet: it can cut through the chest or place no joints at all. So we give no estimate here.");
     const lijsten = stukken.map((s) => s.botten).filter(Boolean).map(herken).sort((a, b) => Object.keys(b).length - Object.keys(a).length), H = lijsten[0] || {};
     if (!LIJST.some(([naam]) => H[naam])) return { gewrichten: [], vroid: false, herkend: 0 };
     vooraf(stukken, H);
