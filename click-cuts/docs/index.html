@@ -79,7 +79,7 @@
           <h2>Getting started</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p id="install"><strong>Install:</strong> open Blender 4.5 or newer. On Linux, get Blender from blender.org. The version from Ubuntu&rsquo;s own packages does not cut properly. Drag click_cuts-1.1.25.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
+          <p id="install"><strong>Install:</strong> open Blender 4.5 or newer. On Linux, get Blender from blender.org. The version from Ubuntu&rsquo;s own packages does not cut properly. Drag click_cuts-1.1.27.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the <a href="#faq-folder">FAQ</a>. Updating later? Install the new zip the same way.</p>
           <p><strong>Open the panel:</strong> in the 3D viewport press N and open the Click Cuts tab. Or click your model, then right-click it and choose Split to fit (Click Cuts): it splits and opens the tab for you.</p>
           <h3 id="first-split">Your first split</h3>
           <ol class="cc-steps">
@@ -175,6 +175,7 @@
             <li>Click Cut piece. The part is cut in two, with pins (or magnet holes) and numbers like the other cuts.</li>
           </ol>
           <p>Want to set the angle exactly? Move (G), turn (R) and scale (S) the cut plane before you click Cut piece. It only cuts what lies inside its rectangle. Add free cut (More settings, step 4) gives the same cut plane without drawing.</p>
+          <p>Want the seam in a groove instead of straight across? Switch on Follow the shape before you draw the line, and the seam shows as a line on the model. Did you draw first, move the plane, or use Add free cut? Press Show seam. Then click Cut piece. Curved parts often need supports. On a smooth arm or neck, leave it off.</p>
         </div>
         <figure class="frame cc-shot">
           <span class="frame-media">
@@ -187,7 +188,7 @@
           <h2>Lay parts flat</h2>
         </div>
         <div class="prose" style="padding-block: 0">
-          <p>On by default (More settings, step 4). On export, every part is turned so a cut face lies on the bed, if it still fits your printer. A part with no cut face that fits keeps its own way up. Your parts in the scene do not move; only the files are turned. Pins are already flat.</p>
+          <p>On by default (More settings, step 4). On export, every part is turned so a cut face lies on the bed, if it still fits your printer. A part with no cut face that fits keeps its own way up, or is laid on its side when it is too tall for your printer. Your parts in the scene do not move; only the files are turned. Pins are already flat.</p>
         </div>
       </div>
     </section>
@@ -206,7 +207,7 @@
           <h3>3 Joints and numbers</h3>
           <p>Joint (Pins, Magnets or Rods). For pins: Pin diameter (mm) (default 5), Smaller pins on small faces (down to 3 mm, on by default) and Pin length (mm) (default 12; each hole is half this deep plus 0.3 mm). Clearance (mm) (default 0.20) and the fit test. Min. wall (mm), the least material around every hole (default 1.2). Engrave numbers: the cut faces get their part number and its neighbor, for example 3-5 on part 3 where it meets part 5, with Number depth (mm) (default 0.6). Split cuts again with these settings.</p>
           <h3>4 Check and export</h3>
-          <p>Every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue in groups: first join the parts that slide straight together, then join the groups (see In which order do I glue the parts?). Lay parts flat, Folder, and Export. Keep the format on STL (the default): one file per part, plus the pins. There is a 3MF choice too, but its files can contain triangles with no area, so use STL for now.</p>
+          <p>Every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Fit and glue in these steps: the order to put the parts together (see In which order do I glue the parts?). Lay parts flat, Folder, and Export. Keep the format on STL (the default): one file per part, plus the pins. There is a 3MF choice too, but its files can contain triangles with no area, so use STL for now.</p>
         </div>
 
         <div class="head" id="big" style="margin-top: 3rem">
@@ -230,7 +231,7 @@
           </details>
           <details>
             <summary>How do I install it?</summary>
-            <p>Drag click_cuts-1.1.25.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.</p>
+            <p>Drag click_cuts-1.1.27.zip into the Blender window and confirm. Do not unzip it. Or go to Edit &gt; Preferences &gt; Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.</p>
           </details>
           <details id="faq-folder">
             <summary>The install failed or I got a folder instead of a zip. What now?</summary>
@@ -262,7 +263,7 @@
           </details>
           <details>
             <summary>Can I choose where it cuts, so it does not go through a character's face?</summary>
-            <p>Yes. Split to fit cuts along the X, Y and Z axes. After splitting, click a part, click Draw cut and drag a line where you want it cut, for example an arm at the shoulder or under the chin. The part that comes off lights up white before you cut, and it gets pins and numbers like the other cuts. Click Cuts does not find a shoulder or a chin by itself. It does try to keep its own cuts out of a figure’s head. That does not always work, for example on big prints, so look at the cuts before you print.</p>
+            <p>Yes. Split to fit cuts along the X, Y and Z axes. After splitting, click a part, click Draw cut and drag a line where you want it cut, for example an arm at the shoulder or under the chin. The part that comes off lights up white before you cut, and it gets pins and numbers like the other cuts. Click Cuts does not find a shoulder or a chin by itself, but near the line you draw it can look for a groove: switch on Follow the shape (from version 1.1.27). It does try to keep its own cuts out of a figure’s head. That does not always work, for example on big prints, so look at the cuts before you print.</p>
           </details>
           <details>
             <summary>Can I move the cuts?</summary>
@@ -270,7 +271,7 @@
           </details>
           <details>
             <summary>Do parts lie flat for printing?</summary>
-            <p>Yes. Lay parts flat (on by default) turns every part on export so a flat face, usually a cut face, lies on the bed, if it still fits your printer. Otherwise the part keeps its own way up.</p>
+            <p>Yes. Lay parts flat (on by default) turns every part on export so a flat face, usually a cut face, lies on the bed, if it still fits your printer. Otherwise the part keeps its own way up, or is laid on its side when it is too tall for your printer. A curved cut face (Follow the shape) can't lie flat, so those parts often need supports.</p>
           </details>
           <details>
             <summary>A part is red. What now?</summary>
@@ -278,7 +279,7 @@
           </details>
           <details>
             <summary>In which order do I glue the parts?</summary>
-            <p>Work in groups, not simply by number. With cuts in one direction only, you can add the parts one after the other. With cuts in two or three directions, one part can have pins on two sides, and it can't slide onto both neighbors at once. So first join the parts that slide straight together in one direction, for example 1 to 2 and 3 to 4. Then join those halves. Put everything together once without glue before you start. In version 1.1.25 the panel and README.txt still say number order: use groups instead. The numbers on a cut face, like 3-5, tell you which two parts meet there.</p>
+            <p>Follow the steps in the panel (More settings, step 4) or in the README.txt next to your exported parts, for example 1 + 2, then 3 + 4, then those two halves. In every step all pins point the same way. Put everything together once without glue first. No steps shown? Then Click Cuts found no good order, a part was removed, or you split the model with an older version. Try the fit and work out the order before you glue. The numbers on a cut face, like 3-5, tell you which two parts meet there.</p>
           </details>
           <details>
             <summary>Thin or hollow models?</summary>
@@ -286,7 +287,7 @@
           </details>
           <details>
             <summary>Can one part be several loose bits?</summary>
-            <p>Sometimes. With One solid part per number on, Split to fit keeps a loose chunk on its neighbor or gives it its own number. But a part you cut with Draw cut or Add free cut, or a model with a closed hollow inside, can still come out as two or more loose bits, in one STL, and Click Cuts may not warn about it. A small bit may have no pin or number. Look at every part in Blender or your slicer before you print.</p>
+            <p>Sometimes. With One solid part per number on, Split to fit keeps a loose chunk on its neighbor or gives it its own number. From version 1.1.27 a flat cut with Draw cut or Add free cut does that too: cut through two arms, and each arm gets its own number. But a model with a closed hollow inside, or one that was already made of loose bits, can still give a part with two or more loose bits, in one STL, and Click Cuts may not warn about it. A small bit may have no pin or number. Look at every part in Blender or your slicer before you print.</p>
           </details>
           <details>
             <summary>Does it fix broken meshes?</summary>
