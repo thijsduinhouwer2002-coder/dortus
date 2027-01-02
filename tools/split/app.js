@@ -246,10 +246,6 @@ if (proBox && proVisible()) {
   if ($("probuy").dataset.utmSource) buy.searchParams.set("utm_source", $("probuy").dataset.utmSource);
   $("probuy").href = buy.href;
   $("probuy").textContent = `Get Split Pro, ${PRO.price} once`;
-  // magnets, engraved numbers and laying flat are now in Split Pro: drop those "only in Click Cuts" cards
-  for (const plek of ["pro-magneten", "pro-nummers", "pro-plat"]) document.querySelector(`[data-umami-event-plek="${plek}"]`)?.closest("li")?.remove();
-  // no cards left under "Only in Click Cuts for Blender": drop the empty heading too (the Click Cuts link further down stays)
-  if ($("pro") && !$("pro").querySelector("li")) $("pro").remove();
   $("pmag").addEventListener("change", () => { $("magsize").hidden = !$("pmag").checked; });
   const msg = (t) => { $("promsg").textContent = t; };
   $("prounlock").addEventListener("click", async () => {
@@ -397,7 +393,7 @@ function showMail(soort) {
 <button class="btn btn-line" type="submit">Keep me posted</button>
 </form>
 <p class="signup-note">You will get one email to confirm. Your address is kept by Kit, our mail service, and only used for these emails.</p>`;
-  (document.getElementById("pro") || $("files")).after(box);
+  $("files").after(box);
   box.querySelector("form").addEventListener("submit", () => track("mail-aanmelding", { pagina, plek: "na-download" }));
   track("mail-vak-getoond", { pagina, na: soort });
 }
