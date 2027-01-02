@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { PRINTERS, DEFAULTS, toManifold, splitModel, meshToSTL, makeZip } from "./knip.js";
 import { proCard, proCardOff } from "./procard.js";
+import { clearReport, showReport } from "./rapport.js";
 import { PRO, proVisible, storedKey, storeKey, checkKey } from "./pro.js";
 import { readModel, make3MF } from "./formats.js";
 import { takeHandoff } from "./handoff.js";
@@ -279,7 +280,7 @@ $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!tris || busy) return;
   busy = true; waiting = false;
-  proCardOff();
+  proCardOff(); clearReport();
   $("go").disabled = true;
   status("Loading the cutting engine...");
   const wasm = await (fresh || engine());
@@ -292,6 +293,7 @@ $("form").addEventListener("submit", async (e) => {
     let model;
     fixNote = "";
     const mine = tris;
+    const sizeMM = modelSize().map((x) => x * size0);
     try { model = joinShells(wasm, toManifold(wasm, tris, size0)); } catch (open) {
       if (!/not watertight/.test(open.message || "")) throw open;
       // an open model: close it right here, shell by shell, so the visitor does not have to start over
@@ -355,6 +357,7 @@ $("form").addEventListener("submit", async (e) => {
         onKey: () => { if ($("prodetails")) $("prodetails").open = true; $("prokeybox").open = true; proBox.scrollIntoView({ behavior: "smooth", block: "center" }); $("prokey").focus({ preventScroll: true }); },
       });
     }
+    showReport(r, b, sizeMM, po, group, pagina, track);
   } catch (err) {
     if (err.message === "stale") {
       $("result").hidden = true; // the downloads are gone, so do not offer them
